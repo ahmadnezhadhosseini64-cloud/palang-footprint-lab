@@ -1,0 +1,20 @@
+{
+  "host_id": "UNVERIFIED",
+  "session_id": "UNVERIFIED",
+  "task_id": "UNASSIGNED",
+  "receipt_id": "UNASSIGNED",
+  "provider": "UNKNOWN",
+  "model_version": "UNKNOWN",
+  "platform": "UNKNOWN",
+  "snapshot_id": "PALANG-COPY3-PUBLIC-SNAPSHOT-2026-11-29-v1",
+  "repository_access_tested": "NOT_TESTED",
+  "available_tools": [],
+  "limitations": [],
+  "identity_status": "DECLARED_NOT_AUTHENTICATED",
+  "copy2_access": "MUST_BE_DENIED",
+  "copy1_access": "MUST_BE_DENIED",
+  "core_access": "MUST_BE_DENIED",
+  "rahm_access": "MUST_BE_DENIED",
+  "message_1_only": true,
+  "work_started": false
+}

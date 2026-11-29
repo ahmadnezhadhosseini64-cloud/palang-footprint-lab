@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/palang-copy3/evidence-receipt.schema.json",
+  "title": "Palang Copy3 Evidence Receipt",
+  "type": "object",
+  "required": ["receipt_id","task_id","host_id","session_id","repository","branch","source_snapshot_id","commit_sha","changed_paths","tests","readback","status"],
+  "properties": {
+    "receipt_id": {"type":"string","minLength":1},
+    "task_id": {"type":"string","minLength":1},
+    "host_id": {"type":"string","minLength":1},
+    "session_id": {"type":"string","minLength":1},
+    "repository": {"type":"string","minLength":1},
+    "branch": {"type":"string","minLength":1},
+    "source_snapshot_id": {"type":"string","minLength":1},
+    "commit_sha": {"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "changed_paths": {"type":"array","items":{"type":"string","minLength":1}},
+    "tests": {"type":"array","items":{"type":"string"}},
+    "exit_codes": {"type":"array","items":{"type":"integer"}},
+    "ci_run_urls": {"type":"array","items":{"type":"string","format":"uri"}},
+    "readback": {"type":"string"},
+    "known_failures": {"type":"array","items":{"type":"string"}},
+    "limitations": {"type":"array","items":{"type":"string"}},
+    "status": {"enum":["DONE WITH EVIDENCE","FEASIBLE AND QUEUED","REQUIRES EXTERNAL ACTION","NOT_VERIFIED"]}
+  },
+  "additionalProperties": true
+}

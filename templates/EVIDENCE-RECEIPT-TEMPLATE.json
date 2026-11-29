@@ -1,0 +1,21 @@
+{
+  "receipt_id": "UNASSIGNED",
+  "task_id": "UNASSIGNED",
+  "host_id": "UNVERIFIED",
+  "session_id": "UNVERIFIED",
+  "repository": "UNASSIGNED_COPY3_FORK",
+  "branch": "UNASSIGNED",
+  "source_snapshot_id": "PALANG-COPY3-PUBLIC-SNAPSHOT-2026-11-29-v1",
+  "commit_sha": "NOT_RECORDED",
+  "changed_paths": [],
+  "tests": [],
+  "exit_codes": [],
+  "ci_run_urls": [],
+  "readback": "NOT_RUN",
+  "known_failures": [],
+  "limitations": [],
+  "rollback_pointer": "UNASSIGNED",
+  "status": "NOT_VERIFIED",
+  "copy2_access": "NOT_GRANTED",
+  "owner_transfer_authorization": "NOT_GRANTED"
+}

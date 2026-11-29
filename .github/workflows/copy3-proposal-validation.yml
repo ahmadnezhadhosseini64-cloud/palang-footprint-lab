@@ -1,0 +1,49 @@
+name: Copy3 proposal scope and contract checks
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  proposal-scope:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout trusted base revision
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ${{ github.repository }}
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: trusted
+      - name: Checkout untrusted proposal head
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          path: candidate
+      - name: Setup Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+      - name: Verify exact head and collect changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          test "$(git -C candidate rev-parse HEAD^{commit})" = "$HEAD_SHA"
+          git -C candidate fetch --no-tags "https://github.com/$BASE_REPOSITORY.git" "$BASE_SHA"
+          git -C candidate diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/copy3-changed-paths.txt"
+          echo "COPY3_HEAD_SHA=$HEAD_SHA"
+      - name: Enforce paths using trusted base validator
+        run: python trusted/scripts/validate_host_paths.py --paths-file "$RUNNER_TEMP/copy3-changed-paths.txt"
+      - name: Validate candidate public JSON contracts without executing candidate code
+        working-directory: candidate
+        run: |
+          python -m json.tool reference/SNAPSHOT-MANIFEST.json >/dev/null
+          python -m json.tool schemas/host-receipt.schema.json >/dev/null
+          python -m json.tool schemas/evidence-receipt.schema.json >/dev/null
