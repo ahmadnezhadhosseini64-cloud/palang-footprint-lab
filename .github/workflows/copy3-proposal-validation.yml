@@ -28,9 +28,8 @@ jobs:
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
         with:
           python-version: "3.12"
-      - name: Verify exact head and compute tree delta (works without merge-base)
+      - name: Verify exact head and compute snapshot delta
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -euo pipefail
@@ -50,27 +49,48 @@ jobs:
           print("COPY3_HEAD_SHA="+os.environ["HEAD_SHA"])
           print("CHANGED_PATH_COUNT="+str(len(changed)))
           PY
-      - name: Enforce public work-area scope
+      - name: Enforce path scope
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           python - <<'PY'
           from pathlib import Path
-          allowed=("workspace/","work/","tasks/","missions/","experiments/","fixtures/","proposals/","artifacts/","outputs/")
-          bootstrap=".github/workflows/copy3-proposal-validation.yml"
-          paths=[x for x in Path("${{ runner.temp }}/copy3-changed-paths.txt").read_text().splitlines() if x]
+          paths=set(x for x in Path("${{ runner.temp }}/copy3-changed-paths.txt").read_text().splitlines() if x)
           if not paths: raise SystemExit("FAIL: empty diff")
-          errors=[]
-          for p in paths:
-              if p==bootstrap: continue
-              if p.startswith((".github/","reference/","governance/","policy/","security/","host-entry/","schemas/","scripts/","tests/contract/")) or p in ("README.md","HOST-ENTRY.md","GOVERNANCE.md","CODEOWNERS"):
-                  errors.append("protected path: "+p)
-              elif not p.startswith(allowed): errors.append("outside writable work areas: "+p)
-          if errors:
-              print("\n".join(errors)); raise SystemExit(1)
-          print("COPY3_SCOPE=PASS (bootstrap workflow exception only)")
+          # One-time starter installation PR: exact allow-list, not a broad exception.
+          bootstrap={
+            "README.md","HOST-ENTRY.md","GOVERNANCE.md","CODEOWNERS",".gitignore",
+            ".github/workflows/copy3-proposal-validation.yml",
+            "reference/PROJECT-ARCHITECTURE-SNAPSHOT.md","reference/SNAPSHOT-MANIFEST.json","reference/STARTER-FILE-MANIFEST.json",
+            "templates/TASK-TEMPLATE.md","templates/PROPOSAL-TEMPLATE.md","templates/HOST-RECEIPT-TEMPLATE.json","templates/EVIDENCE-RECEIPT-TEMPLATE.json",
+            "schemas/host-receipt.schema.json","schemas/evidence-receipt.schema.json",
+            "scripts/validate_host_paths.py","tests/contract/test_validate_host_paths.py","tests/contract/test_public_package_contract.py",
+            "missions/MISSION-0001-COPY3-COLD-START-AND-PACKAGE-SMOKE-TEST.md",
+            "workspace/README.md","workspace/tests/README.md","work/README.md","tasks/README.md","missions/README.md",
+            "experiments/README.md","fixtures/README.md","proposals/README.md","artifacts/README.md","outputs/README.md",
+            "LICENSE-DECISION.md"
+          }
+          if int(__import__("os").environ["PR_NUMBER"])==2:
+              if paths!=bootstrap:
+                  print("BOOTSTRAP_ALLOWLIST_MISMATCH")
+                  print("missing:",sorted(bootstrap-paths))
+                  print("unexpected:",sorted(paths-bootstrap))
+                  raise SystemExit(1)
+              print("BOOTSTRAP_PR2_EXACT_ALLOWLIST=PASS")
+          else:
+              allowed=("workspace/","work/","tasks/","missions/","experiments/","fixtures/","proposals/","artifacts/","outputs/")
+              errors=[]
+              for p in paths:
+                  if p.startswith((".github/","reference/","governance/","policy/","security/","host-entry/","schemas/","scripts/","tests/contract/")) or p in ("README.md","HOST-ENTRY.md","GOVERNANCE.md","CODEOWNERS"):
+                      errors.append("protected path: "+p)
+                  elif not p.startswith(allowed): errors.append("outside writable work areas: "+p)
+              if errors: print("\n".join(errors)); raise SystemExit(1)
+              print("COPY3_SCOPE=PASS")
           PY
       - name: Validate public JSON contracts
         working-directory: candidate
         run: |
           python -m json.tool reference/SNAPSHOT-MANIFEST.json >/dev/null
+          python -m json.tool reference/STARTER-FILE-MANIFEST.json >/dev/null
           python -m json.tool schemas/host-receipt.schema.json >/dev/null
           python -m json.tool schemas/evidence-receipt.schema.json >/dev/null
