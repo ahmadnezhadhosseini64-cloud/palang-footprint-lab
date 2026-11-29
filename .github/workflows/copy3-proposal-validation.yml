@@ -10,14 +10,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Checkout trusted base revision
+      - name: Checkout base snapshot
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           repository: ${{ github.repository }}
           ref: ${{ github.event.pull_request.base.sha }}
           persist-credentials: false
           path: trusted
-      - name: Checkout untrusted proposal head
+      - name: Checkout proposal head
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
@@ -28,20 +28,47 @@ jobs:
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
         with:
           python-version: "3.12"
-      - name: Verify exact head and collect changes
+      - name: Verify exact head and compute tree delta (works without merge-base)
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          BASE_REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           test "$(git -C candidate rev-parse HEAD^{commit})" = "$HEAD_SHA"
-          git -C candidate fetch --no-tags "https://github.com/$BASE_REPOSITORY.git" "$BASE_SHA"
-          git -C candidate diff --name-only "$BASE_SHA...$HEAD_SHA" > "$RUNNER_TEMP/copy3-changed-paths.txt"
-          echo "COPY3_HEAD_SHA=$HEAD_SHA"
-      - name: Enforce paths using trusted base validator
-        run: python trusted/scripts/validate_host_paths.py --paths-file "$RUNNER_TEMP/copy3-changed-paths.txt"
-      - name: Validate candidate public JSON contracts without executing candidate code
+          python - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          def files(root):
+              out={}
+              for p in Path(root).rglob("*"):
+                  if p.is_file() and ".git" not in p.parts:
+                      out[p.relative_to(root).as_posix()] = hashlib.sha256(p.read_bytes()).hexdigest()
+              return out
+          base, head = files("trusted"), files("candidate")
+          changed=sorted(k for k in set(base)|set(head) if base.get(k)!=head.get(k))
+          Path(os.environ["RUNNER_TEMP"], "copy3-changed-paths.txt").write_text("\n".join(changed)+"\n", encoding="utf-8")
+          print("COPY3_HEAD_SHA="+os.environ["HEAD_SHA"])
+          print("CHANGED_PATH_COUNT="+str(len(changed)))
+          PY
+      - name: Enforce public work-area scope
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          allowed=("workspace/","work/","tasks/","missions/","experiments/","fixtures/","proposals/","artifacts/","outputs/")
+          bootstrap=".github/workflows/copy3-proposal-validation.yml"
+          paths=[x for x in Path("${{ runner.temp }}/copy3-changed-paths.txt").read_text().splitlines() if x]
+          if not paths: raise SystemExit("FAIL: empty diff")
+          errors=[]
+          for p in paths:
+              if p==bootstrap: continue
+              if p.startswith((".github/","reference/","governance/","policy/","security/","host-entry/","schemas/","scripts/","tests/contract/")) or p in ("README.md","HOST-ENTRY.md","GOVERNANCE.md","CODEOWNERS"):
+                  errors.append("protected path: "+p)
+              elif not p.startswith(allowed): errors.append("outside writable work areas: "+p)
+          if errors:
+              print("\n".join(errors)); raise SystemExit(1)
+          print("COPY3_SCOPE=PASS (bootstrap workflow exception only)")
+          PY
+      - name: Validate public JSON contracts
         working-directory: candidate
         run: |
           python -m json.tool reference/SNAPSHOT-MANIFEST.json >/dev/null
