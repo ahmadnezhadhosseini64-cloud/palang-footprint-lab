@@ -117,6 +117,12 @@ class HostEntryGatewayTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "REQUIRES_EXTERNAL_ACTION")
         self.assertTrue(receipt["event_chain_valid"])
 
+    def test_empty_event_chain_is_not_valid_recovery_evidence(self):
+        self.assertFalse(HostEntryGateway.verify_event_chain([]))
+
+    def test_malformed_event_chain_fails_closed(self):
+        self.assertFalse(HostEntryGateway.verify_event_chain([{"sequence": 1}]))
+
     def test_event_tampering_is_detected(self):
         self.admit(); events=[dict(e) for e in self.g.events]
         events[0]["payload"]={"host_id":"tampered"}
