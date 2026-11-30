@@ -1,0 +1,34 @@
+# Copy3 Host Entry Gateway — executable prototype
+
+This package implements the entry gate for a temporary host workspace. It is
+rooted at the single POINT-0/GOLDEN reference and does not create another root.
+
+## Enforced flow
+
+1. Message 1 is an identity/capability receipt only; work-started must be false.
+2. Identity remains DECLARED_NOT_AUTHENTICATED. A chat declaration is never
+   upgraded to provider/model authentication.
+3. Message 2 is rejected until the Message 1 receipt is accepted by the dispatcher.
+4. Message 2 binds one task to the exact public Copy3 repository, snapshot,
+   isolated host branch and explicit writable paths.
+5. Work is rejected before Message 2 and outside the mission's exact path list.
+6. Completion requires a full Git SHA, passing test records and exact read-back.
+7. The returned receipt includes a SHA-256-linked event chain for tamper detection.
+
+## Run
+
+~~~bash
+python -m unittest discover -s workspace/tests -p 'test_*.py' -v
+~~~
+
+## Honest security boundary
+
+This is an executable local workflow gate, not a deployed authentication
+service, provider attestation, GitHub permission boundary, signed owner approval
+or cryptographic proof of GPT-6 identity. The event chain is SHA-256 linked but
+unsigned. Actual isolation still depends on GitHub repository/fork permissions
+and owner-controlled access. No secrets or private credentials belong here.
+
+The tests simulate a host with a declared provider/model identity and no exposed
+session identifier. They do not claim Copy1/Copy2/Core/RAHM negative access was
+independently probed.
