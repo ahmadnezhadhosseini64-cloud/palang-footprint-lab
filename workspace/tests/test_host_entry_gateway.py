@@ -58,6 +58,39 @@ class HostEntryGatewayTests(unittest.TestCase):
     def test_done_without_evidence_is_rejected(self):
         self.admit(); self.g.start_work("workspace/host-entry-gateway/gateway.py")
         with self.assertRaises(GateError): self.g.close("DONE_WITH_EVIDENCE")
+    def test_exit_requires_closed_mission_and_independent_revoker(self):
+        self.admit()
+        with self.assertRaises(GateError): self.g.revoke_host("palang-supervisor")
+        self.g.start_work("workspace/host-entry-gateway/gateway.py")
+        self.g.record_evidence("b"*40,[{"command":"python -m unittest","exit_code":0}],True)
+        self.g.close("DONE_WITH_EVIDENCE")
+        with self.assertRaises(GateError): self.g.revoke_host("palang-yar-current-session")
+        self.g.revoke_host("owner-controlled-revoker")
+        self.assertTrue(self.g.host_revoked)
+
+    def test_recovery_requires_revocation_and_exact_root_snapshot_sha(self):
+        self.admit()
+        self.g.start_work("workspace/host-entry-gateway/gateway.py")
+        self.g.record_evidence("c"*40,[{"command":"python -m unittest","exit_code":0}],True)
+        self.g.close("DONE_WITH_EVIDENCE")
+        with self.assertRaises(GateError): self.g.recover("POINT-0/GOLDEN",SNAPSHOT,"c"*40,"palang-yar-return")
+        self.g.revoke_host("owner-controlled-revoker")
+        with self.assertRaises(GateError): self.g.recover("OTHER-ROOT",SNAPSHOT,"c"*40,"palang-yar-return")
+        with self.assertRaises(GateError): self.g.recover("POINT-0/GOLDEN",SNAPSHOT,"d"*40,"palang-yar-return")
+        receipt=self.g.recover("POINT-0/GOLDEN",SNAPSHOT,"c"*40,"palang-yar-return")
+        self.assertTrue(receipt["host_revoked"])
+        self.assertEqual(receipt["recovery_operator_id"],"palang-yar-return")
+        self.assertTrue(receipt["event_chain_valid"])
+
+    def test_recovery_operator_must_differ_from_exited_host(self):
+        self.admit()
+        self.g.start_work("workspace/host-entry-gateway/gateway.py")
+        self.g.record_evidence("e"*40,[{"command":"python -m unittest","exit_code":0}],True)
+        self.g.close("DONE_WITH_EVIDENCE")
+        self.g.revoke_host("owner-controlled-revoker")
+        with self.assertRaises(GateError):
+            self.g.recover("POINT-0/GOLDEN",SNAPSHOT,"e"*40,"palang-yar-current-session")
+
     def test_event_tampering_is_detected(self):
         self.admit(); events=[dict(e) for e in self.g.events]
         events[0]["payload"]={"host_id":"tampered"}
