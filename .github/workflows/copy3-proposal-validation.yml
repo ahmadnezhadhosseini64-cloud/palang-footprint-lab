@@ -94,3 +94,26 @@ jobs:
           python -m json.tool reference/STARTER-FILE-MANIFEST.json >/dev/null
           python -m json.tool schemas/host-receipt.schema.json >/dev/null
           python -m json.tool schemas/evidence-receipt.schema.json >/dev/null
+      - name: Verify starter manifest blob identities
+        working-directory: candidate
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          manifest = json.loads(Path("reference/STARTER-FILE-MANIFEST.json").read_text(encoding="utf-8"))
+          failures = []
+          for path, expected in sorted(manifest["files"].items()):
+              if not Path(path).is_file():
+                  failures.append(f"MISSING {path}")
+                  continue
+              actual = subprocess.check_output(["git", "hash-object", "--", path], text=True).strip()
+              if actual != expected:
+                  failures.append(f"SHA_MISMATCH {path}: expected={expected} actual={actual}")
+          if failures:
+              print("\\n".join(failures))
+              raise SystemExit(1)
+          print(f"STARTER_MANIFEST_BLOB_IDENTITIES=PASS ({len(manifest['files'])} files)")
+          PY
+      - name: Run contract and path-scope unit tests
+        working-directory: candidate
+        run: python -m unittest discover -s tests/contract -p 'test_*.py' -v
