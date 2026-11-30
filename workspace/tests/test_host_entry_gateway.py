@@ -1,4 +1,8 @@
+import sys
 import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "host-entry-gateway"))
 from gateway import GateError, HostEntryGateway
 
 REPO = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
