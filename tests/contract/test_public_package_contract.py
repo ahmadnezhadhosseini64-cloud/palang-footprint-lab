@@ -28,7 +28,8 @@ class PublicPackageContractTests(unittest.TestCase):
 
     def test_public_pr_workflow_uses_repository_root_paths(self):
         workflow = (ROOT / ".github" / "workflows" / "copy3-proposal-validation.yml").read_text(encoding="utf-8")
-        self.assertIn("trusted/scripts/validate_host_paths.py", workflow)
+        self.assertIn("Enforce path scope", workflow)
+        self.assertIn("BOOTSTRAP_PR2_EXACT_ALLOWLIST=PASS", workflow)
         self.assertIn("reference/SNAPSHOT-MANIFEST.json", workflow)
         self.assertIn("schemas/host-receipt.schema.json", workflow)
         self.assertNotIn("PUBLIC-COPY3-STARTER/", workflow)
