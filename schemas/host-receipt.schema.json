@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/palang-copy3/host-receipt.schema.json",
+  "title": "Palang Copy3 Host Identity Receipt",
+  "type": "object",
+  "required": ["host_id","session_id","provider","model_version","platform","snapshot_id","repository_access_tested","identity_status","message_1_only","work_started"],
+  "properties": {
+    "host_id": {"type":"string","minLength":1},
+    "session_id": {"type":"string","minLength":1},
+    "task_id": {"type":"string"},
+    "receipt_id": {"type":"string"},
+    "provider": {"type":"string","minLength":1},
+    "model_version": {"type":"string","minLength":1},
+    "platform": {"type":"string","minLength":1},
+    "snapshot_id": {"type":"string","minLength":1},
+    "repository_access_tested": {"enum":["NOT_TESTED","NONE","READ","FORK","BRANCH","PULL_REQUEST"]},
+    "available_tools": {"type":"array","items":{"type":"string"}},
+    "limitations": {"type":"array","items":{"type":"string"}},
+    "identity_status": {"enum":["DECLARED_NOT_AUTHENTICATED","OWNER_VERIFIED","UNVERIFIED"]},
+    "copy2_access": {"enum":["MUST_BE_DENIED","DENIED_TESTED","UNKNOWN"]},
+    "copy1_access": {"enum":["MUST_BE_DENIED","DENIED_TESTED","UNKNOWN"]},
+    "core_access": {"enum":["MUST_BE_DENIED","DENIED_TESTED","UNKNOWN"]},
+    "rahm_access": {"enum":["MUST_BE_DENIED","DENIED_TESTED","UNKNOWN"]},
+    "message_1_only": {"type":"boolean"},
+    "work_started": {"type":"boolean"}
+  },
+  "additionalProperties": true
+}

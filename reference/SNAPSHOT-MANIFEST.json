@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "PALANG-COPY3-PUBLIC-SNAPSHOT-2026-11-29-v1",
+  "version": "1.0.0",
+  "root_id": "POINT-0/GOLDEN",
+  "graph": "existing 0.0",
+  "sole_queue": "NEXT-051",
+  "visibility_class": "PUBLIC_SANITIZED",
+  "private_repository_access_required": false,
+  "host_access_scope": "COPY3_ONLY",
+  "source_pins": {
+    "point_0_golden_path": "docs/0.0/anchors/GPT6-RAHM-USER-POINT-0-GOLDEN-20261122-001.md",
+    "next_051_path": "docs/0.0/anchors/PALANG-0.0-NEXT-20261024-051-FULL-GRAPH-TRIAGE-AND-CLEAN-HOST-RECOVERY.md",
+    "next_051_blob_sha256_git_object": "bb71dc5915a96721c99fe49369b4edcab85254f8"
+  },
+  "public_payload_excludes": [
+    "private Core repository files",
+    "Copy2 missions and operational payloads",
+    "private RAHM files and receipts",
+    "credentials and secrets",
+    "raw private chat data",
+    "private user data",
+    "internal repository settings and workflows"
+  ],
+  "refresh_policy": "Owner refreshes source pins and public snapshot after canonical changes; hosts must not claim private source read access.",
+  "promotion": "OWNER_APPROVAL_REQUIRED",
+  "independent_installation_verified": false
+}

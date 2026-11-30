@@ -1,0 +1,13 @@
+# All upstream merges require owner review.
+* @ahmadnezhadhosseini64-cloud
+
+# The reference and control plane are always owner-controlled.
+/.github/ @ahmadnezhadhosseini64-cloud
+/reference/ @ahmadnezhadhosseini64-cloud
+/governance/ @ahmadnezhadhosseini64-cloud
+/policy/ @ahmadnezhadhosseini64-cloud
+/security/ @ahmadnezhadhosseini64-cloud
+/host-entry/ @ahmadnezhadhosseini64-cloud
+/schemas/ @ahmadnezhadhosseini64-cloud
+/scripts/ @ahmadnezhadhosseini64-cloud
+/tests/contract/ @ahmadnezhadhosseini64-cloud
