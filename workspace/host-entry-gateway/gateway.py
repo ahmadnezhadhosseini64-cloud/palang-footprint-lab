@@ -27,6 +27,8 @@ class HostEntryGateway:
     mission: dict[str, Any] | None = None
     evidence: dict[str, Any] | None = None
     events: list[dict[str, Any]] = field(default_factory=list)
+    host_revoked: bool = False
+    recovery_operator_id: str | None = None
 
     def _event(self, kind: str, payload: dict[str, Any]) -> None:
         previous = self.events[-1]["event_hash"] if self.events else "0" * 64
@@ -150,5 +152,32 @@ class HostEntryGateway:
         self._event("MISSION_CLOSED", {"status": status, "blocker": blocker})
         return self.export_receipt(status, blocker)
 
+    def revoke_host(self, operator_id: str) -> None:
+        if self.state != "CLOSED":
+            raise GateError("Host access can be revoked only after mission closure.")
+        host_id = (self.identity_receipt or {}).get("host_id")
+        if not operator_id or operator_id == host_id:
+            raise GateError("Revocation must be performed by an independent operator.")
+        if self.host_revoked:
+            raise GateError("Host access has already been revoked.")
+        self.host_revoked = True
+        self._event("HOST_ACCESS_REVOKED", {"operator_id": operator_id, "host_id": host_id})
+
+    def recover(self, root_id: str, snapshot_id: str, commit_sha: str | None, operator_id: str) -> dict[str, Any]:
+        if self.state != "CLOSED" or not self.host_revoked:
+            raise GateError("Recovery is blocked until closure and host revocation.")
+        if root_id != self.root_id or snapshot_id != self.snapshot_id:
+            raise GateError("Recovery must resume from the same POINT-0 root and snapshot.")
+        if not operator_id or operator_id == (self.identity_receipt or {}).get("host_id"):
+            raise GateError("Recovery operator must be independent from the exited host.")
+        expected_sha = (self.evidence or {}).get("commit_sha")
+        if expected_sha is not None and commit_sha != expected_sha:
+            raise GateError("Recovery commit SHA does not match the closed mission evidence.")
+        if not self.verify_event_chain(self.events):
+            raise GateError("Recovery refused: event chain integrity check failed.")
+        self.recovery_operator_id = operator_id
+        self._event("PALANG_RECOVERY_ACCEPTED", {"operator_id": operator_id, "root_id": root_id, "snapshot_id": snapshot_id, "commit_sha": commit_sha})
+        return self.export_receipt("DONE_WITH_EVIDENCE" if self.evidence else "REQUIRES_EXTERNAL_ACTION")
+
     def export_receipt(self, status: str, blocker: str | None = None) -> dict[str, Any]:
-        return {"root_id": self.root_id, "repository": self.repository, "snapshot_id": self.snapshot_id, "state": self.state, "host_id": (self.identity_receipt or {}).get("host_id"), "task_id": (self.mission or {}).get("task_id"), "identity_status": (self.identity_receipt or {}).get("identity_status", "UNVERIFIED"), "evidence": self.evidence, "status": status, "blocker": blocker, "events": list(self.events), "event_chain_valid": self.verify_event_chain(self.events), "event_chain_is_signed": False}
+        return {"root_id": self.root_id, "repository": self.repository, "snapshot_id": self.snapshot_id, "state": self.state, "host_id": (self.identity_receipt or {}).get("host_id"), "task_id": (self.mission or {}).get("task_id"), "identity_status": (self.identity_receipt or {}).get("identity_status", "UNVERIFIED"), "evidence": self.evidence, "status": status, "blocker": blocker, "events": list(self.events), "event_chain_valid": self.verify_event_chain(self.events), "event_chain_is_signed": False, "host_revoked": self.host_revoked, "recovery_operator_id": self.recovery_operator_id}
