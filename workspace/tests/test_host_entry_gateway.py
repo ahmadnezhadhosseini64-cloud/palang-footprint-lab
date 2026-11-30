@@ -1,0 +1,62 @@
+import unittest
+from gateway import GateError, HostEntryGateway
+
+REPO = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
+SNAPSHOT = "PALANG-COPY3-PUBLIC-SNAPSHOT-2026-11-29-v1"
+BRANCH = "host/palang-entry-gateway-20261130"
+
+def identity():
+    return {"host_id":"palang-yar-current-session","session_id":"NOT_EXPOSED_BY_PLATFORM","provider":"OpenAI","model_version":"GPT-6","platform":"ChatGPT Android","available_tools":["GitHub repository read/write via connected integration","Python isolated execution"],"repository_access_tested":"BRANCH","identity_status":"DECLARED_NOT_AUTHENTICATED","copy1_access":"MUST_BE_DENIED","copy2_access":"MUST_BE_DENIED","core_access":"MUST_BE_DENIED","rahm_access":"MUST_BE_DENIED","message_1_only":True,"work_started":False}
+
+def mission():
+    return {"task_id":"P0-HOST-ENTRY-GATEWAY-0001","root_id":"POINT-0/GOLDEN","snapshot_id":SNAPSHOT,"repository":REPO,"branch":BRANCH,"target_branch":"setup/copy3-public-starter-20261130","objective":"Build and test a fail-closed host-entry gate in Copy3 work areas.","allowed_paths":["workspace/host-entry-gateway/gateway.py","workspace/tests/test_host_entry_gateway.py","workspace/host-entry-gateway/README.md"]}
+
+class HostEntryGatewayTests(unittest.TestCase):
+    def setUp(self): self.g = HostEntryGateway(REPO, SNAPSHOT)
+    def admit(self):
+        self.g.submit_message_1(identity()); self.g.record_owner_decision(True); self.g.issue_message_2(mission())
+    def test_message_2_blocked_before_identity(self):
+        with self.assertRaises(GateError): self.g.issue_message_2(mission())
+    def test_message_1_rejects_claimed_authentication(self):
+        r=identity(); r["identity_status"]="OWNER_VERIFIED"
+        with self.assertRaises(GateError): self.g.submit_message_1(r)
+    def test_message_1_rejects_work_started(self):
+        r=identity(); r["work_started"]=True
+        with self.assertRaises(GateError): self.g.submit_message_1(r)
+    def test_owner_rejection_stops_entry(self):
+        self.g.submit_message_1(identity()); self.g.record_owner_decision(False)
+        with self.assertRaises(GateError): self.g.issue_message_2(mission())
+    def test_wrong_root_is_rejected(self):
+        self.g.submit_message_1(identity()); self.g.record_owner_decision(True)
+        m=mission(); m["root_id"]="ANOTHER-ROOT"
+        with self.assertRaises(GateError): self.g.issue_message_2(m)
+    def test_private_or_other_repo_is_rejected(self):
+        self.g.submit_message_1(identity()); self.g.record_owner_decision(True)
+        m=mission(); m["repository"]="private/core"
+        with self.assertRaises(GateError): self.g.issue_message_2(m)
+    def test_unsafe_or_control_plane_paths_are_rejected(self):
+        for path in ("../secrets.txt","/etc/passwd","GOVERNANCE.md",".github/workflows/evil.yml","docs/MASTER.md"):
+            with self.subTest(path=path), self.assertRaises(GateError): HostEntryGateway.validate_path(path)
+    def test_work_is_blocked_until_message_2(self):
+        self.g.submit_message_1(identity())
+        with self.assertRaises(GateError): self.g.start_work("workspace/host-entry-gateway/gateway.py")
+    def test_unlisted_path_is_rejected(self):
+        self.admit()
+        with self.assertRaises(GateError): self.g.start_work("workspace/other/file.py")
+    def test_authorized_work_and_receipt_chain(self):
+        self.admit(); self.g.start_work("workspace/host-entry-gateway/gateway.py")
+        self.g.record_evidence("a"*40,[{"command":"python -m unittest","exit_code":0}],True)
+        receipt=self.g.close("DONE_WITH_EVIDENCE")
+        self.assertEqual(receipt["root_id"],"POINT-0/GOLDEN")
+        self.assertTrue(receipt["event_chain_valid"])
+        self.assertFalse(receipt["event_chain_is_signed"])
+        self.assertEqual(receipt["evidence"]["commit_sha"],"a"*40)
+    def test_done_without_evidence_is_rejected(self):
+        self.admit(); self.g.start_work("workspace/host-entry-gateway/gateway.py")
+        with self.assertRaises(GateError): self.g.close("DONE_WITH_EVIDENCE")
+    def test_event_tampering_is_detected(self):
+        self.admit(); events=[dict(e) for e in self.g.events]
+        events[0]["payload"]={"host_id":"tampered"}
+        self.assertFalse(HostEntryGateway.verify_event_chain(events))
+
+if __name__ == "__main__": unittest.main(verbosity=2)
