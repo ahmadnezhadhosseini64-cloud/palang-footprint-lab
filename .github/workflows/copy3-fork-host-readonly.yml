@@ -1,0 +1,67 @@
+name: Copy3 external host fork — read-only admission
+on:
+  pull_request:
+    branches: [ci/host-gateway-base-20261130]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  fork-host-readonly:
+    if: github.event.pull_request.head.repo.fork == true && github.event.pull_request.head.repo.full_name != github.event.pull_request.base.repo.full_name
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Assert untrusted fork boundary
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          test "$EVENT_NAME" = "pull_request"
+          test -n "$HEAD_REPO"
+          test -n "$BASE_REPO"
+          test "$HEAD_REPO" != "$BASE_REPO"
+          printf 'HOST_FORK_REPO=%s\nBASE_REPO=%s\nEXACT_HEAD_SHA=%s\n' "$HEAD_REPO" "$BASE_REPO" "$HEAD_SHA"
+      - name: Checkout exact fork PR head without persisting credentials
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+      - name: Verify exact SHA and run gateway tests
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          test "$ACTUAL_SHA" = "$EXPECTED_HEAD_SHA"
+          python -m unittest discover -s workspace/tests -p 'test_*.py' -v 2>&1 | tee fork-host-tests.log
+          python - <<'PY'
+          import json, pathlib, subprocess
+          sha=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          pathlib.Path("fork-host-receipt.json").write_text(json.dumps({
+              "root_id":"POINT-0/GOLDEN",
+              "host_repository":"${{ github.event.pull_request.head.repo.full_name }}",
+              "base_repository":"${{ github.event.pull_request.base.repo.full_name }}",
+              "commit_sha":sha,
+              "credential_model":"NO_HOST_CREDENTIAL_GRANTED",
+              "workflow_token_permissions":{"contents":"read","pull-requests":"read"},
+              "checkout_credentials_persisted":False,
+              "tests":"python -m unittest discover -s workspace/tests -p 'test_*.py' -v",
+              "exit_code":0
+          },indent=2)+"\n")
+          PY
+      - name: Upload fork-host receipt and test log
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: copy3-fork-host-readonly-receipt
+          path: |
+            fork-host-receipt.json
+            fork-host-tests.log
