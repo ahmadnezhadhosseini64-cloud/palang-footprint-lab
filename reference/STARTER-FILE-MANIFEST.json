@@ -7,7 +7,7 @@
   "distribution_class": "PUBLIC_SANITIZED",
   "sha_type": "Git blob SHA-1 returned by GitHub contents read-back; this is a path/content identity pin, not an archive SHA-256",
   "files": {
-    "README.md": "eb9e27cb40df97a6d8f7d40926ab66f0ad62f926",
+    "README.md": "e4cb8da448c78b9d6a686da3628de74050919bf6",
     "HOST-ENTRY.md": "27db190ea1945094f34007030d33d276a63151d0",
     "GOVERNANCE.md": "9c1be9efe67571ad39eda2925d6e1beacf77ff96",
     "reference/PROJECT-ARCHITECTURE-SNAPSHOT.md": "012a0e43119ce5a88d5b63f793a99c03055f1ad1",
