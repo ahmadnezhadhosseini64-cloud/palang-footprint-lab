@@ -31,6 +31,20 @@ jobs:
           repository: ${{ github.event.pull_request.head.repo.full_name }}
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
+      - name: Reject changes to read-only reference and control paths
+        env:
+          BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags "https://github.com/${BASE_REPO}.git" "${BASE_SHA}" --depth=1
+          git diff --name-only "${BASE_SHA}" "${EXPECTED_HEAD_SHA}" > changed-files.txt
+          if grep -E '^(\.github/workflows/|workspace/host-entry-gateway/reference/|workspace/tests/|workspace/host-entry-gateway/gateway\.py$)' changed-files.txt; then
+            echo "PR modifies a protected read-only reference/control path" >&2
+            exit 1
+          fi
+          echo "Protected reference/control paths unchanged."
       - name: Setup Python
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
         with:
