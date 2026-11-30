@@ -38,15 +38,22 @@ class HostEntryGateway:
 
     @staticmethod
     def verify_event_chain(events: list[dict[str, Any]]) -> bool:
+        if not isinstance(events, list) or not events:
+            return False
         previous = "0" * 64
-        for index, event in enumerate(events, start=1):
-            body = {key: event[key] for key in ("sequence", "kind", "payload", "previous_hash")}
-            if body["sequence"] != index or body["previous_hash"] != previous:
-                return False
-            digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-            if digest != event.get("event_hash"):
-                return False
-            previous = digest
+        try:
+            for index, event in enumerate(events, start=1):
+                if not isinstance(event, dict):
+                    return False
+                body = {key: event[key] for key in ("sequence", "kind", "payload", "previous_hash")}
+                if body["sequence"] != index or body["previous_hash"] != previous:
+                    return False
+                digest = hashlib.sha256(json.dumps(body, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+                if digest != event.get("event_hash"):
+                    return False
+                previous = digest
+        except (KeyError, TypeError, ValueError):
+            return False
         return True
 
     def submit_message_1(self, receipt: dict[str, Any]) -> None:
