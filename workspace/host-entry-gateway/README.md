@@ -13,7 +13,9 @@ rooted at the single POINT-0/GOLDEN reference and does not create another root.
    isolated host branch and explicit writable paths.
 5. Work is rejected before Message 2 and outside the mission's exact path list.
 6. Completion requires a full Git SHA, passing test records and exact read-back.
-7. The returned receipt includes a SHA-256-linked event chain for tamper detection.
+7. Mission closure is followed by explicit host revocation by an operator other than the host.
+8. Recovery is blocked until revocation and requires the same root, snapshot and evidenced commit SHA.
+9. The returned receipt includes a SHA-256-linked event chain for tamper detection.
 
 ## Run
 
@@ -31,4 +33,5 @@ and owner-controlled access. No secrets or private credentials belong here.
 
 The tests simulate a host with a declared provider/model identity and no exposed
 session identifier. They do not claim Copy1/Copy2/Core/RAHM negative access was
-independently probed.
+independently probed. Exit/recovery tests exercise the local state machine only;
+they do not revoke a real GitHub token or prove a second independent AI host resumed.
