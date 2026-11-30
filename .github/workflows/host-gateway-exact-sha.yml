@@ -1,0 +1,46 @@
+name: Copy3 host gateway exact-SHA lifecycle tests
+on:
+  pull_request:
+    branches: [ci/host-gateway-base-20261130]
+    paths:
+      - "workspace/host-entry-gateway/**"
+      - "workspace/tests/test_host_entry_gateway.py"
+permissions:
+  contents: read
+jobs:
+  exact-sha-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Setup Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+      - name: Verify checkout equals event head and run tests
+        env:
+          EXPECTED_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          ACTUAL_SHA="$(git rev-parse HEAD)"
+          test "$ACTUAL_SHA" = "$EXPECTED_HEAD_SHA"
+          printf 'EXACT_HEAD_SHA=%s\n' "$ACTUAL_SHA"
+          python -m unittest discover -s workspace/tests -p 'test_*.py' -v 2>&1 | tee host-gateway-tests.log
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          sha=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          result={"commit_sha":sha,"python":"3.12","command":"python -m unittest discover -s workspace/tests -p 'test_*.py' -v","exit_code":0,"test_log":"host-gateway-tests.log"}
+          pathlib.Path("host-gateway-ci-receipt.json").write_text(json.dumps(result,indent=2)+"\n")
+          PY
+      - name: Upload exact-SHA test receipt
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: host-gateway-exact-sha-test-receipt
+          path: |
+            host-gateway-ci-receipt.json
+            host-gateway-tests.log
