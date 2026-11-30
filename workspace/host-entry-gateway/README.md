@@ -35,3 +35,12 @@ The tests simulate a host with a declared provider/model identity and no exposed
 session identifier. They do not claim Copy1/Copy2/Core/RAHM negative access was
 independently probed. Exit/recovery tests exercise the local state machine only;
 they do not revoke a real GitHub token or prove a second independent AI host resumed.
+
+
+## Exact-SHA CI
+
+The isolated `host-gateway-exact-sha.yml` workflow checks out the PR event head SHA,
+asserts `git rev-parse HEAD` equals that SHA, runs the full lifecycle unittest
+discovery suite, and uploads a JSON receipt plus test log. A successful workflow
+proves the code tests at that commit; it does not prove provider identity, real
+credential revocation, or an independent second-host handoff.
