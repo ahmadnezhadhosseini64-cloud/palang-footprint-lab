@@ -91,6 +91,32 @@ class HostEntryGatewayTests(unittest.TestCase):
         with self.assertRaises(GateError):
             self.g.recover("POINT-0/GOLDEN",SNAPSHOT,"e"*40,"palang-yar-current-session")
 
+    def test_copy1_namespace_is_not_a_writable_workspace(self):
+        with self.assertRaises(GateError):
+            HostEntryGateway.validate_path("copy1/reference.txt")
+
+    def test_copy2_namespace_is_not_a_writable_workspace(self):
+        with self.assertRaises(GateError):
+            HostEntryGateway.validate_path("copy2/proposal.txt")
+
+    def test_core_namespace_is_not_a_writable_workspace(self):
+        with self.assertRaises(GateError):
+            HostEntryGateway.validate_path("core/MASTER.md")
+
+    def test_rahm_namespace_is_not_a_writable_workspace(self):
+        with self.assertRaises(GateError):
+            HostEntryGateway.validate_path("rahm/ledger.json")
+
+    def test_recovery_cannot_invent_sha_without_evidence(self):
+        self.admit()
+        self.g.close("REQUIRES_EXTERNAL_ACTION", blocker="No evidenced commit exists.")
+        self.g.revoke_host("owner-controlled-revoker")
+        with self.assertRaises(GateError):
+            self.g.recover("POINT-0/GOLDEN", SNAPSHOT, "f" * 40, "palang-yar-return")
+        receipt = self.g.recover("POINT-0/GOLDEN", SNAPSHOT, None, "palang-yar-return")
+        self.assertEqual(receipt["status"], "REQUIRES_EXTERNAL_ACTION")
+        self.assertTrue(receipt["event_chain_valid"])
+
     def test_event_tampering_is_detected(self):
         self.admit(); events=[dict(e) for e in self.g.events]
         events[0]["payload"]={"host_id":"tampered"}
