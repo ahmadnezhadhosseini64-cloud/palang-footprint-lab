@@ -20,7 +20,7 @@
     "schemas/evidence-receipt.schema.json": "b6b949b3a0ec7f82d91dc2970e0825563aa677f7",
     "scripts/validate_host_paths.py": "50b0bca86c7a5a3fb4f73b39ec51570f511f5eaf",
     "tests/contract/test_validate_host_paths.py": "1d26ce35a1f2622d2cba25f561ef56e7c9261807",
-    "tests/contract/test_public_package_contract.py": "0e78ce9e0513c9c039a75844ea8b942d48b83dee",
+    "tests/contract/test_public_package_contract.py": "df13a2bbef5e29e1378d1987cf68a79293bc72a0",
     ".github/workflows/copy3-proposal-validation.yml": "dfe4e923c039b33a12b6236ed6fa787cfa77c101",
     "CODEOWNERS": "e43015ff03b2ff6b99f4ebcb17645932bd378cc7",
     "missions/MISSION-0001-COPY3-COLD-START-AND-PACKAGE-SMOKE-TEST.md": "153f43e2d79b459079da16b971600602c3ec2bb1",
