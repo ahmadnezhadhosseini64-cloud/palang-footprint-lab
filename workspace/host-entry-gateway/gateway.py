@@ -171,6 +171,8 @@ class HostEntryGateway:
         if not operator_id or operator_id == (self.identity_receipt or {}).get("host_id"):
             raise GateError("Recovery operator must be independent from the exited host.")
         expected_sha = (self.evidence or {}).get("commit_sha")
+        if expected_sha is None and commit_sha is not None:
+            raise GateError("Recovery cannot claim a commit SHA when the mission has no evidenced commit.")
         if expected_sha is not None and commit_sha != expected_sha:
             raise GateError("Recovery commit SHA does not match the closed mission evidence.")
         if not self.verify_event_chain(self.events):
