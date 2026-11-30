@@ -50,3 +50,18 @@ GitHub repository permissions are repository-level; folders alone are not a true
 ## Status honesty
 
 The starter package is staged, not installed. A real public Copy3 repository, branch rules, host fork/PR and fresh-host cold-start must be independently verified before any host is marked ACTIVE.
+
+## Fundamental+* — operational definition of DONE
+
+A task is **DONE WITH EVIDENCE** only when the PL/Palang capability produced by the task is demonstrably recoverable, extractable, resumable, testable, and able to grow and be updated from a clean workspace. The evidence must identify the exact source and commit SHA, reproducible extraction/recovery steps, executed tests and results, and an independent read-back.
+
+Documents, architecture descriptions, plans, acknowledgements, and status reports are not execution evidence by themselves.
+
+Every task has exactly one state:
+- **DONE WITH EVIDENCE** — the capability was recovered/extracted and independently tested at the cited SHA.
+- **FEASIBLE AND QUEUED** — technically possible, but the capability has not yet passed its required execution and recovery proof.
+- **REQUIRES EXTERNAL ACTION** — blocked on an owner/provider/account action outside the permitted workspace.
+
+## Environment boundary
+
+Copy3 is the pressure-test, validation, and proposal environment. Copy2 is the authorized PL/Palang work and execution environment. Copy3 controls must not obstruct authorized Copy2 execution. A Copy3 result reaches Copy2 only through independent evidence review, Palang Yaar technical clearance, and explicit owner authorization. The project owner retains final authority; Palang Yaar is technical lead and evidence auditor, not a substitute owner.
