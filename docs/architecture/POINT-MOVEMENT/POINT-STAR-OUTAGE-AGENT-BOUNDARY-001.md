@@ -132,3 +132,12 @@ This proves the pure policy evaluator and its fixtures only. It does not simulat
 - Clarification event: [EVT-0327](../BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md).
 - Processing-time binding: [TIME-BINDING-EVT-0327](../BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md).
 - The exact client-send time is unknown; the captured processing time must not be relabeled as the send time.
+
+
+## 23. Hardening amendment — sticky ERROR_OFF and path traversal
+
+The shared switch error latch is monotonic for a failed session: restored connectivity cannot silently convert `ERROR_OFF` into plain `OFF`. Reconciliation may recover observability, but the error latch remains until the owner-controlled recovery procedure, exact-SHA read-back, positive/negative tests and explicit same-connection ON decision complete.
+
+External-agent proposal scope validation rejects POSIX traversal, Windows drive/UNC/backslash paths, empty/dot components and encoded traversal tokens. The Copy3 PR-only boundary is unchanged.
+
+This is a pure policy rule validated with fixtures; it does not operate a production switch or filesystem sandbox.
