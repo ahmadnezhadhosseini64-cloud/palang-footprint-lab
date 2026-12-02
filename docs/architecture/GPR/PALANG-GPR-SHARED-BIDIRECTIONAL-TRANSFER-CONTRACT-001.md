@@ -134,3 +134,30 @@ OWNER INSTRUCTION → INTAKE → ROOT/TASK BIND → SCOPE CHECK → EXECUTE → 
 Every cycle records task ID, parent POINT-0/GOLDEN, NEXT-051 linkage, Issue #218 linkage where relevant, source/destination repository and refs, exact SHA, owner scope, Connection ID, shared ON/OFF state, UTC timestamp, Tehran display, test outcome, evidence digest, PR URL, and recovery/resume pointer. Missing scope, mismatched source, failed tests, missing evidence, or failed read-back leaves the task OPEN and requires the shared route OFF where the connection is implicated. A successful PR is not a merge; only owner direction can authorize promotion.
 
 This section defines the required operating model. It does not claim that a scheduler, automatic daily runner, runtime ON/OFF switch, or live Publisher Effect has already been implemented or tested.
+
+
+## 16. POINT-STAR — one-step backward / one-step forward PR↔PL movement
+
+- Point: [PALANG-POINT-STAR-20261202-001](../../0.0/anchors/PALANG-0.0-POINT-STAR-20261202-001.md)
+- Input and time: [EVT-0326](../BEHAVIOR-TRACE/EVT-0326-OWNER-POINT-STAR-REVERSIBLE-STEP-2026-12-02.md) / [TIME-BINDING-EVT-0326](../BEHAVIOR-TRACE/TIME-BINDING-EVT-0326-POINT-STAR-2026-12-02.md)
+- Full model: [POINT-STAR reversible-step engine](../POINT-MOVEMENT/POINT-STAR-REVERSIBLE-STEP-ENGINE-001.md)
+
+Every new interaction attaches to POINT-0/GOLDEN and the sole NEXT-051 queue. The backward move is a read-only trace to the last accepted predecessor and its exact SHA/time evidence; it never resets or rewrites history. The forward move is exactly one bounded child step and one PR proposal; no step skipping, duplicate queue or parallel bridge is permitted. `0.0` is the first child-step label of POINT-STAR, not a new root.
+
+## 17. PR ↔ PL owner-selection lifecycle
+
+- Every bounded forward step may produce one open PR proposal with a stable task ID, parent point, exact base/head SHA, UTC/Tehran time pair, tests, evidence digest and resume pointer.
+- PR creation remains available as proposal preparation while the Publisher Effect is OFF; it is not a GPR transfer, PL acceptance, merge or canonical promotion.
+- PR → PL acceptance is blocked while OFF. While ON, it still requires the owner's explicit selection of that exact PR/head SHA, fresh per-task owner authorization, validated tests and independent read-back. No automatic PR selection or conversion is allowed.
+- PL → PR returns the bounded result as an evidence-backed PR proposal linked to the source PL task and original PR. It never self-merges. If the shared route is OFF, the return may be prepared/parked as a proposal but cannot be treated as a completed GPR transfer.
+- The owner alone selects which PR becomes the next PL task and separately decides any canonical merge. All PRs remain candidates until that decision.
+
+## 18. Shared switch semantics for point movement
+
+The initial model default is `OFF`; the production endpoint's live state remains NOT VERIFIED until read back from an authenticated control plane.
+
+- `OFF`: both GPR transfer directions and all PR→PL execution/acceptance effects are blocked. Read-only tracing, evidence preservation, local fixtures and proposal preparation may continue.
+- `ON`: only the exact owner-authorized single operation may proceed. ON is not blanket permission and does not replace endpoint, ref, SHA, path, expiry, nonce, receipt or read-back checks.
+- `ERROR_OFF`: any ambiguity or mismatch disables both directions together and preserves receipts/history. Only the owner may restore ON on the same Connection ID after repair, relevant positive/negative tests, exact-SHA read-back and recovery proof.
+
+The pure Copy2 switch evaluator/tests merged in Copy2 PRs #24/#25 are not a persistent production control plane and do not by themselves prove that this contract is live.
