@@ -17,3 +17,10 @@ Lineage: POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR.
 Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001.
 Copy3 remains a proposal/experiment environment. External agents may submit PRs only; no external agent has PL execution authority. The model default is OFF and live production state is NOT VERIFIED.
 No raw owner prompt, credentials, private RAHM payloads or host secrets are carried here.
+
+## POINT-STAR hardening — sanitized evidence locator
+
+- [Sanitized ERROR_OFF/path hardening CI receipt](architecture/POINT-MOVEMENT/POINT-STAR-ERROR-LATCH-PATH-HARDENING-CI-RECEIPT-20261202-001.md)
+- Copy2 policy suite: 63/63 tests PASS on exact candidate head; GitHub Actions run 46842337112 / job 143325861497.
+- Same POINT-0/GOLDEN root, NEXT-051 queue and shared GPR Connection ID. Public mirror only; no raw owner input or private source diff.
+- Live Publisher Effect and persistent production ON/OFF remain NOT VERIFIED.
