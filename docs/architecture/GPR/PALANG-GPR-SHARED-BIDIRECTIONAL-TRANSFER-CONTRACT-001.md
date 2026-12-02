@@ -161,3 +161,14 @@ The initial model default is `OFF`; the production endpoint's live state remains
 - `ERROR_OFF`: any ambiguity or mismatch disables both directions together and preserves receipts/history. Only the owner may restore ON on the same Connection ID after repair, relevant positive/negative tests, exact-SHA read-back and recovery proof.
 
 The pure Copy2 switch evaluator/tests merged in Copy2 PRs #24/#25 are not a persistent production control plane and do not by themselves prove that this contract is live.
+
+
+## 19. Copy2 POINT-STAR policy evaluator — exact-head CI evidence
+
+- Implementation and tests: [Copy2 POINT-STAR implementation](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/main/palang_gpr/point_movement.py) and [tests](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/main/tests/test_point_movement.py).
+- Candidate PR: [Copy2 PR #26](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/26), merged as `0bbc3f210fbab0bc359744b317131bf6ec058f60`.
+- Exact tested PR head: `7c667983abac129040d28ceeef1f74f116b828e6`.
+- Hosted CI receipt: [PALANG-POINT-STAR-CI-COPY2-PR26-20261202-001](../POINT-MOVEMENT/POINT-STAR-COPY2-CI-RECEIPT-20261202-001.md).
+- Workflow run `46831149895`, job `143288245994`: **34/34 tests PASS** (8 switch + 7 event envelope + 19 reversible movement); PR event identity check PASS. Exact-head job log independently read back.
+- The pure model enforces one-step backward read-only tracing, one-step forward proposal preparation, owner-selected PR→PL only with ON and proof, PL→PR proposal return, and same-task/source/scope idempotency. OFF permits proposal preparation only; it blocks GPR transfer and PR→PL acceptance.
+- This is a tested decision-policy model in Copy2, not a production Publisher Effect or persistent authenticated owner switch. No live transfer, automatic ON, or live PR→PL dispatch is claimed.
