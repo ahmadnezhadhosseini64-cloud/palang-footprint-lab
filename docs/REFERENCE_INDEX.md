@@ -18,3 +18,5 @@ Lineage: POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR.
 Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001.
 Default model mode: OFF. Live production state: NOT VERIFIED.
 No raw owner prompt, credentials, private RAHM payloads or host secrets are carried here.
+
+- [POINT-STAR Copy2 exact-head CI receipt](architecture/POINT-MOVEMENT/POINT-STAR-COPY2-CI-RECEIPT-20261202-001.md) — run 46831149895, 34/34 tests PASS on exact PR #26 head.
