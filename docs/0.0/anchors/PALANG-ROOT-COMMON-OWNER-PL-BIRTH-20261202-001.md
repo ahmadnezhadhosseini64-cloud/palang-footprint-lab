@@ -72,3 +72,13 @@ The foundation is closed as the current baseline and remains open to owner-direc
 This anchor records the architecture, identity, task lifecycle, and time binding. It does not claim an autonomous daily scheduler, live Publisher Effect, runtime ON/OFF enforcement, real cross-repository OUT/IN transfer, or external-host execution has passed. Those become complete only with exact-SHA tests, receipts, independent read-back, and recovery evidence.
 
 **Owner / architect:** احمد نژادحسینی
+
+
+## POINT-STAR / EVT-0326 — sanitized Copy3 child-point mirror
+
+- Child point: [PALANG-POINT-STAR-20261202-001](PALANG-0.0-POINT-STAR-20261202-001.md).
+- Derived model: [POINT-STAR reversible-step engine](../../architecture/POINT-MOVEMENT/POINT-STAR-REVERSIBLE-STEP-ENGINE-001.md).
+- Time anchor: [TIME-BINDING-EVT-0326](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0326-POINT-STAR-2026-12-02.md).
+- Event reference: [sanitized EVT-0326](../../architecture/BEHAVIOR-TRACE/EVT-0326-OWNER-POINT-STAR-REVERSIBLE-STEP-2026-12-02.md); full immutable input remains only in private MAIN.
+- Parent lineage: POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR; shared Publisher Effect and existing Connection ID only.
+- Public Copy3 remains a sanitized thought/proposal room. Default model state OFF; live production switch state NOT VERIFIED. No host admission, direct write to MAIN/MASTER/Copy2, or live transfer is implied.
