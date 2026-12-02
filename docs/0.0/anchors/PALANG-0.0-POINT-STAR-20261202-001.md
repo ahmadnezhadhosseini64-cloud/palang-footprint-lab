@@ -19,3 +19,15 @@
 `POINT-STAR (*)` is read against the last accepted source, exact repository state, existing time anchors, and one existing GPR connection. Its first forward movement is a single child proposal `0.0`, represented by one PR. No step may skip the verified predecessor or create a parallel queue.
 
 Backward movement means trace/read-back to the previous verified point. It is not automatic rollback, branch reset, or deletion. Forward movement means one bounded child proposal, test, evidence receipt, PR and owner decision.
+
+
+## Outage/reconnect and external-agent authority extension
+
+- [POINT-STAR outage/reconnect + external-agent boundary](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md)
+- [Copy2 exact-head CI receipt](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-CI-RECEIPT-20261202-001.md)
+- Client internet, four repository endpoint links and the shared Publisher Effect are independent states. Internet OFF with all repos CONNECTED still disables both GPR directions and PL effects; only read-only inspection is permitted.
+- Reconnect is exact-SHA/receipt reconciliation and remains OFF. An unexpected change is ERROR_OFF. Owner alone restores ON.
+- An identified and owner-admitted external agent may only submit a scoped PR to Copy3. PL creation/execution remains owner + Palang Yaar only, and always under a bound owner instruction.
+
+
+- Owner clarification event for this extension: [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) with [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md).
