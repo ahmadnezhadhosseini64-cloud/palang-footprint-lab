@@ -56,3 +56,7 @@ Copy3 may analyze and prepare PRs. Every PR remains a proposal. PR → PL and an
 
 ### Truth boundary
 This is a proposed room mission and test protocol. No chaos test has been executed by this record; no live Publisher Effect, automatic monitor, or host admission is claimed.
+
+
+## Common foundation binding
+The living task families, repository roles, host authority, open discovery model, and shared ON/OFF invariants are defined by [POINT0-PALANG-CHAOS-FOUNDATION-001](../architecture/CHAOS-THEORY/POINT0-PALANG-CHAOS-FOUNDATION-001.md). This Copy3 record is subordinate to that one common POINT-0/GOLDEN foundation and the existing GPR connection.
