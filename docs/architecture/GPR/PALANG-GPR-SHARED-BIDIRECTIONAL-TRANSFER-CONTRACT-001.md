@@ -1,0 +1,136 @@
+# GPR — Shared Bidirectional Transfer Contract (POINT-0/GOLDEN)
+
+- Contract ID: PALANG-GPR-SHARED-BIDIRECTIONAL-TRANSFER-001
+- Parent: POINT-0/GOLDEN — initial Palang architecture model
+- State: FOUNDATIONAL MODEL CLOSED / SPECIFICATION ACTIVE / RUNTIME OPEN — owner-directed baseline; no production transfer is claimed
+- Scope: establish one shared GPR protocol for all verified endpoints; do not create endpoint-specific bridges or a new root/queue.
+
+## 1. Architecture and endpoint identity
+
+The single-root repository map is:
+- MAIN (`future-ai-palang-footprint`) — mother/operational canonical GPR location.
+- MASTER (`future-ai-palang-footprint-master`) — foundational reference mirror.
+- Copy2 (`palang-footprint`) — private owner-controlled implementation, test, stress, and recovery lane.
+- Copy3 (`palang-footprint-lab`) — thought room and bounded experiment/proposal lane; PR-only return.
+These four repositories are roles on one POINT-0/GOLDEN root, not a hierarchy of independent architectures. The owner may later change role assignments without creating another root. An admitted external host is a separate, owner-selected identity/workspace, not a fifth canonical repository.
+
+Endpoint mapping is not inferred from a label. Before any route is enabled, record and independently verify endpoint ID, repository full name, owner, visibility, branch/ref, protection/permission state, current commit SHA, operator identity, direction, scope, expiry, and owner authorization receipt.
+
+No secrets, credentials, owner tokens, private keys, or privileged control data may be put in public Copy 3 or host-visible packages.
+
+## 2. Two directions, same protocol
+
+**OUT / forward transfer:** source snapshot → manifest → immutable package → SHA-256 → owner authorization → destination write via least-privilege mechanism → destination independent fetch/read-back → exact content/SHA validation → authenticated receipt → source-side receipt and resume point.
+
+**IN / return/recovery:** destination ref → independent fetch → manifest/package verification → owner authorization for intake → PL intake (quarantine first) → validation/tests → durable receipt → verified resume point. Intake never auto-promotes.
+
+Both directions use the same receipt format and gate rules. They are two operations, not automatic reciprocal permissions.
+
+## 3. Owner command gate
+
+A transfer is permitted only after an explicit, fresh owner command identifies all of: GPR, direction (OUT or IN), source endpoint/ref/SHA, destination endpoint, exact scope/path set, transfer ID, and authorization expiry.
+
+A vague request (“sync”, “connect”, “finish”, “make ready”), a prior authorization, host instruction, bot event, PR approval, or simulation is NOT a transfer command. Missing/ambiguous fields fail closed. The command author must be verified as the repository owner by the protected owner-side mechanism; conversation text alone is not authentication.
+
+No host may authorize, issue, expand, renew, or impersonate the owner command. No auto-merge, promotion, or write to MASTER/MAIN/Copy 1.
+
+## 4. Immutable transfer manifest
+
+Each operation records protocol PALANG-GPR-001; unique transfer_id (never reused); direction; source endpoint/ref/commit SHA; destination endpoint/ref; explicit scope; package SHA-256 and per-file hashes/sizes; owner authorization receipt and expiry/scope; pre-write destination SHA (or EMPTY); post-write destination commit/ref/SHA and independent read-back result; validation; receipt sequence/hash; resume-point identity; and status (PREPARED, AUTHORIZED, TRANSFERRED, READBACK_VERIFIED, VALIDATED, REJECTED, or OPEN/UNVERIFIED).
+
+No transfer is VALIDATED without independent read-back. Missing evidence remains OPEN/UNVERIFIED.
+
+## 5. Fail-closed and recovery
+
+Reject on endpoint mismatch, changed source SHA, expired/reused authorization, unexpected destination state, scope expansion, hash mismatch, failed tests, or absent independent read-back. Never overwrite unexpected destination state. On interruption, resume only by re-reading both endpoints and matching the transfer ID/manifest; otherwise abort and issue a new transfer ID. Receipts are append-only and tamper-evident; authentication/signing and multi-writer protection must be provided by the owner-controlled implementation before production use.
+
+## 6. Readiness gates for Stage 2
+
+Stage 2 (two-way transfer-ready) requires evidence for ALL gates:
+1. exact endpoint registry read-back for each intended route;
+2. owner-only authorization mechanism independently tested, including unauthorized-host negative test;
+3. real OUT transfer in a disposable permitted destination, independent fetch/read-back, exact SHA, receipt;
+4. real IN/return transfer from destination, quarantine/intake, exact SHA, receipt and resume point;
+5. interruption/restart and tamper/mismatch negative tests;
+6. CI/test evidence tied to exact candidate commit SHA;
+7. route protections, least privilege, revocation, and no protected-root write test;
+8. owner review of receipts and explicit acceptance.
+
+**Current evidence:** none of the cross-environment production transfer gates are established by this contract. Copy2 runtime/ledger is a prototype; the five ledger tests, recovery, exact-SHA CI, endpoint identity and live two-way transfer gates remain open unless fresh evidence is attached. This file is a specification, not a transfer implementation or owner authorization.
+
+## 7. Stage 2 owner command template (not executable as authorization until mechanism exists)
+
+GPR AUTHORIZE <OUT|IN> transfer_id=<unique> source=<endpoint@ref#sha> destination=<endpoint@ref> scope=<explicit-paths-or-package> expires=<timestamp>
+
+Owner must separately verify and submit through the protected authorization mechanism. The text template alone never authorizes a transfer.
+
+## 8. Close boundary
+
+POINT-0 foundational model is closed as a model anchor. GPR protocol specification is proposed and read-back can be verified; operational Stage 2 remains OPEN until all readiness gates pass. No merge, endpoint write, transfer, promotion, or production-ready claim is made here.
+
+
+## Shared one-line ON/OFF connection — owner instruction 2026-12-02
+
+Canonical anchor: [PALANG-GPR-ONOFF-SHARED-CONNECTION-20261202-001](../../0.0/anchors/PALANG-0.0-GPR-ONOFF-SHARED-CONNECTION-20261202-001.md).
+
+Connection ID: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`.
+
+One logical connection links `POINT-0/GOLDEN ↔ MAIN ↔ TIME ↔ PR-PL ↔ GPR ↔ TASK ENGINE`. It is bidirectional, with one shared ON/OFF state: ON enables both directions; OFF disables both. Repeated events append to the same connection ID and never create duplicate lines, points, roots, or queues. Time is an event/anchor dimension only. UTC remains canonical and Asia/Tehran is derived from the same instant. ON/OFF does not bypass endpoint verification, per-transfer owner authorization, exact-SHA validation, independent read-back, or the no-host-write boundary. Existing PR #209 is not modified. The complete GPR model remains in this canonical repository; Copy2 is only a candidate/test lane.
+
+This proposal does not claim production activation. Both directions, ON/OFF behavior, deduplication, extraction, restart recovery, and exact-head validation remain proof gates until independently tested.
+
+
+## 9. One Publisher Effect — the only bridge
+
+There is exactly one logical bridge, named **Publisher Effect**, identified by the existing Connection ID `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`. It carries both OUT and IN under one shared ON/OFF state. No endpoint-specific bridge, direct side-channel sync, or parallel architecture is permitted. The publisher is the only route by which an owner-accepted effect is carried between roles.
+
+## 10. Error, OFF, repair, and ON
+
+Any source mismatch, interpretation drift, incorrect search/retrieval, endpoint/ref/SHA mismatch, invalid or missing output, failed test, missing receipt, or failed independent read-back is an ERROR. ERROR forces the shared connection OFF in the operating model; both directions stop while evidence and history remain intact. Repair requires cause classification, a minimal correction in the permitted work lane, relevant positive and negative tests, exact-SHA read-back, and recovery verification. ON may be restored only on the same Connection ID after those checks pass. An explanation or a green-looking status without evidence cannot close an error.
+
+## 11. Owner-selected host boundary
+
+Copy3 is the thought/proposal room in this four-repository map. The first external host is admitted only when the owner selects it. Its provider, AI-account username, and owner-assigned host code are recorded as a host identity receipt before any execution scope is granted. No mass admission, shared identity, or default write permission is implied. Host output is a proposal; only the owner may approve PR → PL.
+
+**Clarification status:** this text is proposed, not merged. It does not activate a live publisher, monitor, or cross-repository transfer.
+
+
+## 12. Owner-designated Chaos Room — EVT-0324
+
+Owner event: [EVT-0324](../BEHAVIOR-TRACE/EVT-0324-OWNER-CHAOS-ROOM-COPY3-GPR-2026-12-02.md) and its independent [TIME-BINDING-EVT-0324](../BEHAVIOR-TRACE/TIME-BINDING-EVT-0324-CHAOS-ROOM-2026-12-02.md).
+
+Copy3 and Palang Thought Room are one and the same role: the existing `palang-footprint-lab` repository. The owner designates it as the Chaos Room for broad reasoning, adversarial design review, fault-model generation, PR hunting, controlled stress tests, and extraction of safer simplified models. This does not create another repository, root, queue, connection, or bridge.
+
+All destructive/fault-injection/security tests are confined to disposable fixtures or explicitly owner-authorized isolated sandboxes. No production attack, real credential use, protected-branch write, or third-party test is authorized by this designation.
+
+Any mismatch, wrong source/search, invalid output, endpoint/ref/SHA error, failed test, missing receipt, or failed read-back is ERROR and trips the existing shared connection OFF. OFF blocks both directions and preserves evidence. Repair does not auto-enable: only the owner may restore ON on the same Connection ID, with an explicit scope and after relevant tests, exact-SHA read-back, and recovery proof. ON never grants blanket access.
+
+Copy3 outputs remain PR proposals. PR → PL, cross-repository promotion, host admission, and MAIN changes remain owner-controlled. This event is a role/test-protocol designation, not proof that tests, monitoring, or live Publisher Effect are operational.
+
+
+## 13. POINT-0 Palang Chaos Theory foundation
+- Common foundation: [POINT0-PALANG-CHAOS-FOUNDATION-001](../CHAOS-THEORY/POINT0-PALANG-CHAOS-FOUNDATION-001.md).
+- This foundation connects MAIN, MASTER, Copy2/RAHM, and Copy3/Chaos Room to the same POINT-0/GOLDEN root and this existing GPR connection. It does not create another bridge, root, queue, or connection identifier.
+- The Chaos Room task families are living and extensible after the first owner-selected host. All task outputs return through this GPR path with evidence and owner-controlled promotion.
+- The shared OUT/IN ON/OFF semantics and owner/host authority model in the foundation are part of this GPR contract.
+
+- Living Thought Room task register: [MAIN Issue #218](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/218), attached to this existing GPR/NEXT-051 path.
+
+
+## 14. Common-root authority and GPR reciprocity
+
+POINT-0/GOLDEN is the only common source of truth. Authority and commands flow one-way from the owner/architect through the root to MAIN, MASTER, Copy2/RAHM, Copy3/Chaos Room, and any later owner-selected host. The return direction carries information, evidence, defects, test results, and proposals only; it cannot grant authority or permission.
+
+GPR is the sole information/workflow bridge and remains two-way: OUT carries scoped instructions and work packages; IN returns validated results, evidence, defects, and recovery receipts. Both directions share the one Connection ID and one ON/OFF state. Two-way data flow does not mean two-way authority, automatic write access, or automatic promotion.
+
+PL is the execution/return engine bound to the existing NEXT-051 queue. Each owner instruction is converted into one traceable task identity, mapped to an authorized environment and path scope, executed, tested, and returned as a PR/evidence package. Repeated instructions update/resume the same task when task identity and scope match; they do not create duplicate queues or parallel connections. PL cannot self-approve, self-merge, change scope, admit a host, or restore ON.
+
+The foundational model is closed as a baseline, not frozen: future owner-directed upgrades are versioned, linked to this root, and independently read back. Issue #218 remains the living Thought Room task register under NEXT-051.
+
+## 15. Daily PL task-engine operating cycle
+
+OWNER INSTRUCTION → INTAKE → ROOT/TASK BIND → SCOPE CHECK → EXECUTE → TEST → EVIDENCE → PR RETURN → INTAKE/READ-BACK → OWNER DECISION
+
+Every cycle records task ID, parent POINT-0/GOLDEN, NEXT-051 linkage, Issue #218 linkage where relevant, source/destination repository and refs, exact SHA, owner scope, Connection ID, shared ON/OFF state, UTC timestamp, Tehran display, test outcome, evidence digest, PR URL, and recovery/resume pointer. Missing scope, mismatched source, failed tests, missing evidence, or failed read-back leaves the task OPEN and requires the shared route OFF where the connection is implicated. A successful PR is not a merge; only owner direction can authorize promotion.
+
+This section defines the required operating model. It does not claim that a scheduler, automatic daily runner, runtime ON/OFF switch, or live Publisher Effect has already been implemented or tested.
