@@ -68,3 +68,8 @@ The daily engine follows the same [POINT-STAR reversible-step model](../POINT-MO
 - Same task ID + same source SHA + same scope resumes the existing task; conflicts fail closed rather than creating duplicate work.
 
 Model default is OFF. Proposal preparation and read-only search may continue, while GPR transfer and PR→PL acceptance remain blocked until the owner authorizes ON for the exact operation. A live switch remains NOT VERIFIED.
+
+
+## 11. POINT-STAR Copy2 policy execution evidence
+
+The Copy2 movement policy implementation is merged as PR #26 and has an exact-head hosted CI receipt: [POINT-STAR Copy2 CI receipt](../POINT-MOVEMENT/POINT-STAR-COPY2-CI-RECEIPT-20261202-001.md). The hosted run tested 34 tests on the exact PR head and passed the PR identity guard. This proves the evaluator's local policy behavior, not a running PL service, persistent switch or cross-repository GPR transfer. PL remains owner-directed and only an owner-selected PR may become a PL task after ON plus exact-scope authorization.
