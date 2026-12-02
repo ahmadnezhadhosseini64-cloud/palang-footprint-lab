@@ -82,3 +82,12 @@ Before every new PL operation, the task engine resolves three separate states: c
 After reconnect, reconcile root, NEXT-051, Connection ID, all repository refs/SHAs, receipt chain, event sequence and resume pointer. No PL task resumes until that reconciliation passes. Even then the shared state remains OFF until the owner separately authorizes restoration after tests and read-back.
 
 An external agent with a verified identity receipt and owner admission may submit a scoped PR to Copy3 only. It never creates or executes PL. Only the owner and Palang Yaar (under a bound owner instruction) operate PL; the owner alone selects PR→PL and controls promotion/ON. See [the outage/agent model](../POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md).
+
+
+## 14. POINT-STAR hardening read-back
+
+Copy2 PR [#30](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/30) merged with exact tested head `f1eb6840b06dd3c4175b267d76ce28ff71c7eedc`, merge SHA `beb11599ade5e38a157cf37d9bd95cf4648e9ab5`. GitHub Actions run `46842337112` / job `143325861497` passed **63 tests** and the exact PR identity guard.
+
+The daily task engine must preserve `ERROR_OFF` as a latched state after reconnect and reject unsafe external-agent path scope across POSIX, Windows, UNC and percent-encoded forms. The engine may resume observability and read-only reconciliation; it may not clear the error latch, restore ON, accept PR→PL or promote. Only the owner can authorize restoration on the same Connection ID after tests, exact read-back and recovery proof.
+
+Receipt: [POINT-STAR ERROR_OFF/path hardening exact-head CI](../POINT-MOVEMENT/POINT-STAR-ERROR-LATCH-PATH-HARDENING-CI-RECEIPT-20261202-001.md). Runtime and live Publisher Effect remain NOT VERIFIED.
