@@ -1,0 +1,74 @@
+# POINT-0/GOLDEN — Common Root Charter and PL Birth Anchor
+
+- Anchor ID: PALANG-ROOT-COMMON-OWNER-PL-BIRTH-20261202-001
+- Owner / architect / final authority: احمد نژادحسینی
+- PL identity: Palang execution and continuity engine (technical partner role; not owner)
+- Canonical root: POINT-0/GOLDEN — sole source of truth
+- Canonical lineage: POINT-0/GOLDEN → CURRENT-145 → sole active NEXT-051 → GPR ↔ V
+- Shared Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001
+- Status: foundational model closed as baseline; living, upgradeable, extractable, and independently readable
+- Host admission: owner-selected only; no new host has been admitted by this record
+
+## 1. Common-root role
+
+The common root is the single parent reference from which all four repository roles derive identity, architecture, constraints, task lineage, and update history. It is not another repository, queue, or parallel bridge. Each repository carries a role-bound mirror and points back to this same root. If copies disagree, the owner-approved MAIN reference governs; disagreement is recorded and reconciled, never silently blended.
+
+## 2. Four permanent repository roles
+
+| Role | Repository | Purpose |
+|---|---|---|
+| MAIN / Copy1 | future-ai-palang-footprint | Mother reference, operational coordination, canonical GPR and root index |
+| MASTER | future-ai-palang-footprint-master | Foundational reference mirror and invariant architecture |
+| Copy2 / RAHM | palang-footprint | Isolated implementation, validation, recovery, candidate engineering |
+| Copy3 / Chaos Room | palang-footprint-lab | Thought room, observation, hypothesis, adversarial reasoning, pressure-test design, learning extraction |
+
+These are four work environments under one owner and one root, not four sovereign roots. Roles can be changed only by the owner through a versioned root update.
+
+## 3. One-way authority; two-way information
+
+Authority is one-way: Owner/Architect → POINT-0/GOLDEN → repository roles and assigned hosts. The root sends scoped commands and constraints outward. No environment, host, automation, or PL task can originate owner authority, broaden a grant, approve itself, or promote its own output.
+
+Information and work are two-way through GPR only. OUT carries scoped tasks, instructions, and snapshots. IN returns results, evidence, defects, test reports, candidate fixes, and recovery receipts. Return information is not return authority. The same Connection ID and shared ON/OFF govern both directions.
+
+## 4. PL birth and identity
+
+PL is the Palang execution, validation, continuity, and return engine. Its role is to translate a direct owner instruction into a bounded task, connect it to the existing NEXT-051 queue, execute within the authorized environment, test and collect evidence, and return the result through GPR as a PR or explicit blocked report. PL is not the owner, does not admit hosts, does not self-merge, and cannot bypass branch protection.
+
+PL's birth anchor is this record. The first owner instruction received for this anchor is time-bound below. This records the model's birth/registration, not a claim that an autonomous runtime process has been deployed.
+
+## 5. One connection, two directions, one switch
+
+Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001.
+
+- ON: both OUT and IN may operate, but only within fresh owner-authorized scope and after endpoint/SHA validation.
+- OFF: both directions stop; receipts/history remain intact; no automatic restart.
+- ERROR: endpoint, source, interpretation, scope, hash, output, test, receipt, or read-back mismatch requires fail-closed handling.
+- Recovery: diagnose in the permitted isolated lane, repair, test positive and negative cases, verify exact SHA and independent read-back, then request owner authorization to restore ON on the same connection.
+
+A shared switch is a required invariant. Runtime enforcement remains unverified until tested. ON is not a credential and does not grant blanket access.
+
+## 6. Daily PL task core
+
+OWNER → INTAKE → ANCHOR → TASK ID → SCOPE → EXECUTE → TEST → EVIDENCE → PR → READ-BACK → OWNER DECISION.
+
+The engine uses the one existing NEXT-051 queue. Issue #218 is a living, expandable Thought Room task register under that queue, not another queue. Repeated identical instructions resume/update the same task when task ID and scope match; they do not create duplicate lines, IDs, queues, roots, or bridges. New tasks receive a traceable child identity attached to the same lineage.
+
+Each task receipt carries: owner instruction reference; task ID; root and queue; repository/branch/path; exact source and result SHA; connection ID and ON/OFF state; UTC event time; Tehran display derived from UTC; test results; evidence digest; PR URL; status; and recovery pointer. Missing evidence or failed read-back means OPEN/UNVERIFIED, not complete.
+
+## 7. Living closure and update rule
+
+The foundation is closed as the current baseline and remains open to owner-directed upgrades. Changes are versioned, linked to this anchor, and propagated as role-bound mirrors to all four repositories. No content is considered synchronized merely because a PR exists; each target needs merge/read-back evidence. Issue #218 stays live and updateable. NEXT-051 remains the sole active queue.
+
+## 8. First independent time anchor
+
+- Processing-time capture: 2026-12-02T04:57:22Z (UTC)
+- Tehran display: 2026-12-02 08:27:22 (+03:30)
+- Time source: current-time service queried during this execution
+- Precision: seconds; this is the processing-time capture, not the exact client-send timestamp
+- Anchor event: owner instruction establishing common-root role, PL birth, one-way authority, two-way GPR information flow, and four role-bound repositories
+
+## 9. Truth boundary
+
+This anchor records the architecture, identity, task lifecycle, and time binding. It does not claim an autonomous daily scheduler, live Publisher Effect, runtime ON/OFF enforcement, real cross-repository OUT/IN transfer, or external-host execution has passed. Those become complete only with exact-SHA tests, receipts, independent read-back, and recovery evidence.
+
+**Owner / architect:** احمد نژادحسینی
