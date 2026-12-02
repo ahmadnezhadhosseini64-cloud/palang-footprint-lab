@@ -1,0 +1,119 @@
+# پروژه معماری پلنگ و AI نسل آینده و آینده نسل AI تعامل محور
+
+# POINT-0/GOLDEN — Common Root Charter and PL Birth Anchor
+
+- Anchor ID: PALANG-ROOT-COMMON-OWNER-PL-BIRTH-20261202-001
+- Owner / architect / final authority: احمد نژادحسینی
+- PL identity: Palang execution and continuity engine (technical partner role; not owner)
+- Canonical root: POINT-0/GOLDEN — sole source of truth
+- Canonical lineage: POINT-0/GOLDEN → CURRENT-145 → sole active NEXT-051 → GPR ↔ V
+- Shared Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001
+- Status: foundational model closed as baseline; living, upgradeable, extractable, and independently readable
+- Host admission: owner-selected only; no new host has been admitted by this record
+
+## 1. Common-root role
+
+The common root is the single parent reference from which all four repository roles derive identity, architecture, constraints, task lineage, and update history. It is not another repository, queue, or parallel bridge. Each repository carries a role-bound mirror and points back to this same root. If copies disagree, the owner-approved MAIN reference governs; disagreement is recorded and reconciled, never silently blended.
+
+## 2. Four permanent repository roles
+
+| Role | Repository | Purpose |
+|---|---|---|
+| MAIN / Copy1 | future-ai-palang-footprint | Mother reference, operational coordination, canonical GPR and root index |
+| MASTER | future-ai-palang-footprint-master | Foundational reference mirror and invariant architecture |
+| Copy2 / RAHM | palang-footprint | Isolated implementation, validation, recovery, candidate engineering |
+| Copy3 / Chaos Room | palang-footprint-lab | Thought room, observation, hypothesis, adversarial reasoning, pressure-test design, learning extraction |
+
+These are four work environments under one owner and one root, not four sovereign roots. Roles can be changed only by the owner through a versioned root update.
+
+## 3. One-way authority; two-way information
+
+Authority is one-way: Owner/Architect → POINT-0/GOLDEN → repository roles and assigned hosts. The root sends scoped commands and constraints outward. No environment, host, automation, or PL task can originate owner authority, broaden a grant, approve itself, or promote its own output.
+
+Information and work are two-way through GPR only. OUT carries scoped tasks, instructions, and snapshots. IN returns results, evidence, defects, test reports, candidate fixes, and recovery receipts. Return information is not return authority. The same Connection ID and shared ON/OFF govern both directions.
+
+## 4. PL birth and identity
+
+PL is the Palang execution, validation, continuity, and return engine. Its role is to translate a direct owner instruction into a bounded task, connect it to the existing NEXT-051 queue, execute within the authorized environment, test and collect evidence, and return the result through GPR as a PR or explicit blocked report. PL is not the owner, does not admit hosts, does not self-merge, and cannot bypass branch protection.
+
+PL's birth anchor is this record. The first owner instruction received for this anchor is time-bound below. This records the model's birth/registration, not a claim that an autonomous runtime process has been deployed.
+
+## 5. One connection, two directions, one switch
+
+Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001.
+
+- ON: both OUT and IN may operate, but only within fresh owner-authorized scope and after endpoint/SHA validation.
+- OFF: both directions stop; receipts/history remain intact; no automatic restart.
+- ERROR: endpoint, source, interpretation, scope, hash, output, test, receipt, or read-back mismatch requires fail-closed handling.
+- Recovery: diagnose in the permitted isolated lane, repair, test positive and negative cases, verify exact SHA and independent read-back, then request owner authorization to restore ON on the same connection.
+
+A shared switch is a required invariant. Runtime enforcement remains unverified until tested. ON is not a credential and does not grant blanket access.
+
+## 6. Daily PL task core
+
+OWNER → INTAKE → ANCHOR → TASK ID → SCOPE → EXECUTE → TEST → EVIDENCE → PR → READ-BACK → OWNER DECISION.
+
+The engine uses the one existing NEXT-051 queue. Issue #218 is a living, expandable Thought Room task register under that queue, not another queue. Repeated identical instructions resume/update the same task when task ID and scope match; they do not create duplicate lines, IDs, queues, roots, or bridges. New tasks receive a traceable child identity attached to the same lineage.
+
+Each task receipt carries: owner instruction reference; task ID; root and queue; repository/branch/path; exact source and result SHA; connection ID and ON/OFF state; UTC event time; Tehran display derived from UTC; test results; evidence digest; PR URL; status; and recovery pointer. Missing evidence or failed read-back means OPEN/UNVERIFIED, not complete.
+
+## 7. Living closure and update rule
+
+The foundation is closed as the current baseline and remains open to owner-directed upgrades. Changes are versioned, linked to this anchor, and propagated as role-bound mirrors to all four repositories. No content is considered synchronized merely because a PR exists; each target needs merge/read-back evidence. Issue #218 stays live and updateable. NEXT-051 remains the sole active queue.
+
+## 8. First independent time anchor
+
+- Processing-time capture: 2026-12-02T04:57:22Z (UTC)
+- Tehran display: 2026-12-02 08:27:22 (+03:30)
+- Time source: current-time service queried during this execution
+- Precision: seconds; this is the processing-time capture, not the exact client-send timestamp
+- Anchor event: owner instruction establishing common-root role, PL birth, one-way authority, two-way GPR information flow, and four role-bound repositories
+
+## 9. Truth boundary
+
+This anchor records the architecture, identity, task lifecycle, and time binding. It does not claim an autonomous daily scheduler, live Publisher Effect, runtime ON/OFF enforcement, real cross-repository OUT/IN transfer, or external-host execution has passed. Those become complete only with exact-SHA tests, receipts, independent read-back, and recovery evidence.
+
+**Owner / architect:** احمد نژادحسینی
+
+
+## POINT-STAR outage continuity and external-agent boundary — 2026-12-02
+
+Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md).
+
+- Client/host internet state and each repository endpoint state are independent dimensions. The client can be OFFLINE while MAIN, MASTER, Copy2 and Copy3 remain CONNECTED.
+- During that split outage, repository metadata may be inspected read-only, but the one Publisher Effect moves to logical ERROR_OFF: both GPR directions and all PL effects stop. Preserve checkpoint, refs/SHAs, receipt sequence and resume pointer.
+- Reconnect requires four-endpoint read-back, same root/queue/Connection ID, exact SHAs and intact receipts. Clean reconciliation remains OFF; unexpected changes remain ERROR_OFF; ON never restores automatically.
+- An external agent may be identified and owner-admitted to the Copy3 proposal lane only. It can submit bounded PR proposals, not create/execute PL or promote/merge/toggle ON.
+- PL is controlled only by the owner and Palang Yaar under a bound owner instruction. The owner alone selects PR→PL and authorizes promotion/ON. Palang Yaar cannot self-authorize.
+- Exact-head Copy2 proof: [outage/agent CI receipt](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-CI-RECEIPT-20261202-001.md), 61/61 tests PASS. Live network fault injection and production GPR remain OPEN.
+
+
+- Owner clarification of the network-outage split state and PL/agent boundary is preserved as [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) and [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md); both remain children of POINT-STAR under the same root and NEXT-051.
+
+
+
+## Interactive feasibility / ON-OFF scenario contract — child 0.0
+
+- Proposal: [INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001](../../architecture/INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001.md).
+- Applies to all projects and the four existing repository roles under POINT-0/GOLDEN → CURRENT-145 → this sole NEXT-051 queue.
+- Defines four evidence-based feasibility classes (DOABLE; CLOSED-BUT-LIVING; NOT-DOABLE-YET/UNDER TEST; IMPOSSIBLE UNDER DECLARED CONSTRAINTS), separate from the shared ON/OFF/ERROR_OFF route state.
+- Defines PR as a reversible proposal; PR→PL, ON restoration, and higher-stage promotion remain exact-scope owner-only decisions by احمد نژادحسینی.
+- Includes normal, degraded, negative, adversarial and worst-case scenarios plus repository posture, collaborator/App/key inventory and cold-start gates.
+- Proposal only: no runtime switch activation, ruleset mutation, permission change, merge, or promotion is claimed.
+
+
+## POINT-0/0.0 — Initial flourishing point for Future AI and AI in the Future
+
+- Official project name: **پروژه معماری پلنگ و AI نسل آینده و آینده نسل AI تعامل محور**
+- Point identity: **0.0 — نقطه شکوفایی مقدماتی اولیه / نقطه صفر سیر تکاملی AI آینده**.
+- Parent remains the sole canonical chain: POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → GPR ↔ V. This is a child point, not a new root, queue, checkpoint family, or parallel connection.
+- This same intake contract applies to the Time project, Interactive Behaviour project, and every future project admitted into the Palang architecture. Each is a project child with its own scope and evidence, never an independent root. The Time project's separate repository identity remains UNVERIFIED; the existing shared Connection ID is its current architectural association, not proof of a separate repository connection.
+- Every intake declares owner, purpose, source of truth, repository role, data boundary, exact source ref/SHA, scope, dependencies, feasibility class, ON/OFF precondition, positive and negative scenarios, acceptance tests, return path, recovery pointer, and owner decision.
+- Feasibility is classified separately as DOABLE, CLOSED-BUT-LIVING, NOT-DOABLE-YET/UNDER-TEST, or IMPOSSIBLE-UNDER-DECLARED-CONSTRAINTS. No project is abandoned merely because one capability is unavailable; safe work continues around the exact blocker and reassessment trigger.
+- GPR is one shared bidirectional information path: OUT sends a scoped task and source receipt; IN returns the result, exact candidate SHA, evidence, test report, limitations, and recovery receipt. Return information never grants return authority.
+- The same shared switch governs both directions: ON permits only a fresh, exact, owner-authorized operation; OFF stops both directions and PR→PL acceptance while preserving history; ERROR_OFF latches on mismatch, failed test, missing receipt, stale SHA, unauthorized endpoint, or failed read-back. Restore requires repair, positive and negative tests, independent read-back, and fresh owner authorization.
+- Before any host admission or real transfer, both directions must independently PASS: (1) OUT source→destination exact-SHA, scope, idempotency, ACK and forbidden-write tests; (2) IN destination→source exact-SHA, evidence integrity, ACK/reconciliation, read-back and forbidden-promotion tests. One-sided PASS is not a two-way PASS. Mock/unit tests do not establish live provider enforcement.
+- Repository roles remain MAIN/Copy1 = canonical operational reference; RAHM (palang-footprint) = private isolated implementation and recovery; MASTER = public sanitized reference mirror; Copy3 (palang-footprint-lab) = public adversarial/proposal workspace. Role changes require an owner-approved versioned root update.
+- Propagation status is per-repository and evidence-based. A branch or PR is a proposal, not synchronized state; each repository needs its own accepted change and independent read-back. No automatic cross-repository merge or promotion is permitted.
+
+**Status:** living architectural rule registered as a proposal; live GPR, runtime ON/OFF enforcement, two-way production PASS, and host admission remain OPEN until proven by exact-SHA evidence.
