@@ -198,3 +198,12 @@ An external agent requires an attributable identity receipt (provider, account u
 A verified and owner-admitted external agent may submit proposal PRs to Copy3/Chaos Room only. It is not a project member with PL privileges. It cannot create or execute PL, choose its own PR, access internal execution lanes, widen scope, approve/merge/promote, or restore ON.
 
 PL remains under only the owner's authority and Palang Yaar's bounded technical execution under a direct bound owner instruction. The owner chooses the exact PR/head SHA to become PL and alone authorizes promotion and ON restoration. Palang Yaar cannot self-authorize. External identity or PR/CI success never implies PL membership.
+
+
+## 24. POINT-STAR hardening — latched ERROR_OFF and cross-platform proposal paths
+
+Copy2 implementation PR [#30](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/30) is merged as `beb11599ade5e38a157cf37d9bd95cf4648e9ab5`. Its exact tested PR head `f1eb6840b06dd3c4175b267d76ce28ff71c7eedc` passed **63/63 tests** in GitHub Actions run `46842337112`, job `143325861497`; the event identity guard also passed. See the [exact-head hardening receipt](../POINT-MOVEMENT/POINT-STAR-ERROR-LATCH-PATH-HARDENING-CI-RECEIPT-20261202-001.md).
+
+- `ERROR_OFF` is a latched failure state. Restored connectivity alone cannot downgrade it to ordinary `OFF`; repair, positive/negative tests, exact-SHA read-back, recovery proof and a separate owner decision are still required.
+- External-agent proposal scopes reject POSIX traversal, Windows drive/UNC/backslash paths, empty/dot path components and percent-encoded traversal tokens.
+- This is proof of the pure policy evaluator and in-memory fixtures, not a persistent production switch, physical network cut, filesystem sandbox or live cross-repository Publisher Effect.
