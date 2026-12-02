@@ -31,3 +31,11 @@ Backward movement means trace/read-back to the previous verified point. It is no
 
 
 - Owner clarification event for this extension: [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) with [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md).
+
+
+## Hardening proof — Copy2 exact-head PR #30
+
+- [Sticky ERROR_OFF and path-scope hardening receipt](../../architecture/POINT-MOVEMENT/POINT-STAR-ERROR-LATCH-PATH-HARDENING-CI-RECEIPT-20261202-001.md)
+- Copy2 PR #30: exact tested head `f1eb6840b06dd3c4175b267d76ce28ff71c7eedc`; merged `beb11599ade5e38a157cf37d9bd95cf4648e9ab5`.
+- GitHub Actions run `46842337112`, job `143325861497`: 63/63 tests PASS and PR identity guard PASS.
+- This strengthens the same POINT-STAR and shared Connection ID; it creates no new root, queue, point family or switch. Runtime production state remains NOT VERIFIED.
