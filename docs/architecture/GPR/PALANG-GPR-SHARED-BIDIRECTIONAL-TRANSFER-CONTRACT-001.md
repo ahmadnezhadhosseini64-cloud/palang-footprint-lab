@@ -172,3 +172,29 @@ The pure Copy2 switch evaluator/tests merged in Copy2 PRs #24/#25 are not a pers
 - Workflow run `46831149895`, job `143288245994`: **34/34 tests PASS** (8 switch + 7 event envelope + 19 reversible movement); PR event identity check PASS. Exact-head job log independently read back.
 - The pure model enforces one-step backward read-only tracing, one-step forward proposal preparation, owner-selected PR→PL only with ON and proof, PL→PR proposal return, and same-task/source/scope idempotency. OFF permits proposal preparation only; it blocks GPR transfer and PR→PL acceptance.
 - This is a tested decision-policy model in Copy2, not a production Publisher Effect or persistent authenticated owner switch. No live transfer, automatic ON, or live PR→PL dispatch is claimed.
+
+
+## 20. Network interruption and independent endpoint states
+
+See [POINT-STAR outage/reconnect + external-agent boundary](../POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md).
+
+The following are distinct:
+- client/host internet;
+- each of MAIN, MASTER, Copy2 and Copy3 repository/API links;
+- the one shared Publisher Effect switch.
+
+A client internet outage may coexist with four connected repository endpoints. That state permits read-only repository metadata inspection only; it does not permit GPR OUT/IN, PL execution, intake, sync, promotion or ON restoration. The shared route is logically ERROR_OFF in both directions. If one or more repository links are also lost, record the degraded endpoint(s) separately. Unknown state fails closed.
+
+## 21. Reconnect and recovery
+
+Reconnect requires the same POINT-0/GOLDEN, CURRENT-145, sole NEXT-051, shared Connection ID, exact four-repository refs/SHAs, checkpoint identity, append-only receipt chain, monotonic event sequence and recovery pointer. Any unexpected remote head, missing receipt, root/queue/connection mismatch or sequence regression is ERROR_OFF. A remote advance is acceptable only with a fresh owner authorization and an exact matching receipt; reconciliation still remains OFF. A clean reconnect also remains OFF. Only the owner may restore ON after positive/negative tests, exact-SHA independent read-back and recovery proof.
+
+The Copy2 policy fixture proof is [receipt PALANG-POINT-STAR-OUTAGE-AGENT-COPY2-PR28-20261202-001](../POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-CI-RECEIPT-20261202-001.md): 61/61 tests PASS on exact PR #28 head. This is not a real network cut or production transfer.
+
+## 22. External-agent PR-only rule and PL sovereignty
+
+An external agent requires an attributable identity receipt (provider, account username, owner-assigned agent code, session/run ID, verification source/time, owner-admitted proposal lane, Copy3 target role, bounded path scope/expiry, PR URL and exact head SHA). A declaration is not authentication.
+
+A verified and owner-admitted external agent may submit proposal PRs to Copy3/Chaos Room only. It is not a project member with PL privileges. It cannot create or execute PL, choose its own PR, access internal execution lanes, widen scope, approve/merge/promote, or restore ON.
+
+PL remains under only the owner's authority and Palang Yaar's bounded technical execution under a direct bound owner instruction. The owner chooses the exact PR/head SHA to become PL and alone authorizes promotion and ON restoration. Palang Yaar cannot self-authorize. External identity or PR/CI success never implies PL membership.
