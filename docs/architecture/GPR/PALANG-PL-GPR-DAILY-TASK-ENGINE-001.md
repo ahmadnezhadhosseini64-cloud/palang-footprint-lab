@@ -73,3 +73,12 @@ Model default is OFF. Proposal preparation and read-only search may continue, wh
 ## 11. POINT-STAR Copy2 policy execution evidence
 
 The Copy2 movement policy implementation is merged as PR #26 and has an exact-head hosted CI receipt: [POINT-STAR Copy2 CI receipt](../POINT-MOVEMENT/POINT-STAR-COPY2-CI-RECEIPT-20261202-001.md). The hosted run tested 34 tests on the exact PR head and passed the PR identity guard. This proves the evaluator's local policy behavior, not a running PL service, persistent switch or cross-repository GPR transfer. PL remains owner-directed and only an owner-selected PR may become a PL task after ON plus exact-scope authorization.
+
+
+## 12. Outage, reconnect and agent-entry controls
+
+Before every new PL operation, the task engine resolves three separate states: client internet, each of the four repository endpoints, and the shared Publisher Effect. If client internet is OFF even while all repository links remain CONNECTED, keep repository inspection read-only and hold both GPR directions plus PL effects at ERROR_OFF.
+
+After reconnect, reconcile root, NEXT-051, Connection ID, all repository refs/SHAs, receipt chain, event sequence and resume pointer. No PL task resumes until that reconciliation passes. Even then the shared state remains OFF until the owner separately authorizes restoration after tests and read-back.
+
+An external agent with a verified identity receipt and owner admission may submit a scoped PR to Copy3 only. It never creates or executes PL. Only the owner and Palang Yaar (under a bound owner instruction) operate PL; the owner alone selects PR→PL and controls promotion/ON. See [the outage/agent model](../POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md).
