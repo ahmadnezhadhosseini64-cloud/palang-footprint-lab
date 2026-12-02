@@ -74,11 +74,16 @@ This anchor records the architecture, identity, task lifecycle, and time binding
 **Owner / architect:** احمد نژادحسینی
 
 
-## POINT-STAR / EVT-0326 — sanitized Copy3 child-point mirror
+## POINT-STAR outage continuity and external-agent boundary — 2026-12-02
 
-- Child point: [PALANG-POINT-STAR-20261202-001](PALANG-0.0-POINT-STAR-20261202-001.md).
-- Derived model: [POINT-STAR reversible-step engine](../../architecture/POINT-MOVEMENT/POINT-STAR-REVERSIBLE-STEP-ENGINE-001.md).
-- Time anchor: [TIME-BINDING-EVT-0326](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0326-POINT-STAR-2026-12-02.md).
-- Event reference: [sanitized EVT-0326](../../architecture/BEHAVIOR-TRACE/EVT-0326-OWNER-POINT-STAR-REVERSIBLE-STEP-2026-12-02.md); full immutable input remains only in private MAIN.
-- Parent lineage: POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR; shared Publisher Effect and existing Connection ID only.
-- Public Copy3 remains a sanitized thought/proposal room. Default model state OFF; live production switch state NOT VERIFIED. No host admission, direct write to MAIN/MASTER/Copy2, or live transfer is implied.
+Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md).
+
+- Client/host internet state and each repository endpoint state are independent dimensions. The client can be OFFLINE while MAIN, MASTER, Copy2 and Copy3 remain CONNECTED.
+- During that split outage, repository metadata may be inspected read-only, but the one Publisher Effect moves to logical ERROR_OFF: both GPR directions and all PL effects stop. Preserve checkpoint, refs/SHAs, receipt sequence and resume pointer.
+- Reconnect requires four-endpoint read-back, same root/queue/Connection ID, exact SHAs and intact receipts. Clean reconciliation remains OFF; unexpected changes remain ERROR_OFF; ON never restores automatically.
+- An external agent may be identified and owner-admitted to the Copy3 proposal lane only. It can submit bounded PR proposals, not create/execute PL or promote/merge/toggle ON.
+- PL is controlled only by the owner and Palang Yaar under a bound owner instruction. The owner alone selects PR→PL and authorizes promotion/ON. Palang Yaar cannot self-authorize.
+- Exact-head Copy2 proof: [outage/agent CI receipt](../../architecture/POINT-MOVEMENT/POINT-STAR-OUTAGE-AGENT-CI-RECEIPT-20261202-001.md), 61/61 tests PASS. Live network fault injection and production GPR remain OPEN.
+
+
+- Owner clarification of the network-outage split state and PL/agent boundary is preserved as [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) and [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md); both remain children of POINT-STAR under the same root and NEXT-051.
