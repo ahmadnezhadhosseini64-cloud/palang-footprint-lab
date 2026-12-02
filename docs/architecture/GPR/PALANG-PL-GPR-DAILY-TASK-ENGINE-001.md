@@ -1,0 +1,57 @@
+# PL — Daily GPR Task Engine Operating Model
+
+- Model ID: PALANG-PL-GPR-DAILY-TASK-ENGINE-001
+- Parent: POINT-0/GOLDEN / PALANG-ROOT-COMMON-OWNER-PL-BIRTH-20261202-001
+- Queue: NEXT-051 only
+- Living task register: MAIN Issue #218 (Thought Room / Chaos Room tasks)
+- Bridge: Publisher Effect / GPR
+- Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001
+- Authority: owner/architect Ahmad Nezhadhosseini
+- State: operating model defined; runtime automation and daily scheduler NOT YET VERIFIED
+
+## 1. Purpose
+
+PL is the single execution and return engine across the four role-bound environments. It converts one direct owner instruction into a bounded, traceable task; selects the correct repository role; executes, tests, and gathers evidence; and returns a PR/evidence package through the one GPR connection. It does not create a new queue or connection.
+
+## 2. Task state machine
+
+RECEIVED → IDENTIFIED → ROOT_BOUND → SCOPE_CHECKED → ASSIGNED → EXECUTING → TESTING → EVIDENCE_READY → PR_RETURNED → INDEPENDENT_READBACK → OWNER_DECISION
+
+Holding states: BLOCKED, ERROR_OFF, OPEN_UNVERIFIED, OWNER_REVIEW, ACCEPTED, REJECTED. A task cannot move to ACCEPTED solely because a document or PR exists.
+
+## 3. Environment routing
+
+- MAIN / Copy1: root index, canonical GPR, mother reference, owner-approved integration.
+- MASTER: invariant/foundational mirror; no independent root or authority.
+- Copy2 / RAHM: implementation, tests, recovery, bounded candidate code.
+- Copy3 / Chaos Room: observation, hypotheses, adversarial analysis, pressure-test design, failure forensics, learning extraction; candidate output only.
+
+No external host receives scope until the owner selects and admits it. Identity declaration is not authentication.
+
+## 4. Command and idempotency rule
+
+A direct owner command identifies or inherits a task only when its target and scope are unambiguous. PL binds it to POINT-0/GOLDEN and NEXT-051. If a matching task ID, scope, and source SHA already exist, PL resumes or updates that task and appends an event receipt; it does not duplicate the task, root, queue, or connection. A materially different scope or source SHA requires a new child task identity under the same queue.
+
+## 5. GPR flow and shared ON/OFF
+
+OUT: owner-approved scoped instruction/package → manifest → endpoint/source SHA check → permitted transfer → independent destination read-back → receipt.
+
+IN: result/evidence/package → source and manifest verification → quarantine/intake → tests → independent read-back → receipt → root/MAIN task update.
+
+Both directions use the same connection ID and one shared ON/OFF state. OFF stops both directions and preserves state/history. ERROR on source, endpoint, scope, hash, output, tests, receipt, or read-back requires OFF. Recovery requires diagnosis, repair in an authorized isolated environment, positive/negative tests, exact-SHA read-back, and owner decision before ON. IN never auto-promotes.
+
+## 6. Evidence receipt
+
+Every task records: task ID; parent root; NEXT-051 and optional Issue #218 link; owner instruction reference; repo/branch/path; host identity and scope if applicable; source/result commit and blob SHA; UTC event timestamp and derived Asia/Tehran display; test commands/results; evidence digest; PR URL; connection ID/state; errors; recovery and resume pointer; owner decision.
+
+## 7. Daily cycle and schedule boundary
+
+The daily task core is persistent and repeatable; the scheduler is a separate implementation concern. A daily run should reconcile the existing queue, identify overdue/open tasks, inspect new evidence and PRs, run only authorized checks, update task receipts, and return a concise owner-facing result. It must be idempotent and must not create another queue. No daily schedule is claimed active by this specification.
+
+## 8. Completion and safety
+
+Complete means reproducible execution, exact source SHA, passing relevant tests, independent read-back, recovery proof when required, and explicit owner acceptance for promotion. Otherwise report the precise blocked/open reason. Branch protections remain intact; do not bypass required review. No host or automation writes/merges/promotes into MAIN or MASTER by itself.
+
+## 9. Growth and extraction
+
+The model is living. New task families, checks, and learning can be added under POINT-0/GOLDEN and NEXT-051. Extraction must include this model, root charter, canonical GPR contract, current connection state, receipts, SHAs, and resume pointer so a fresh host can recover without chat memory.
