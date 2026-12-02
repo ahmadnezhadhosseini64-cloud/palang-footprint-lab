@@ -166,3 +166,16 @@ This initial model is closed as a versioned foundational baseline and remains op
 - clean-host recovery, unless a fresh external environment actually passes it.
 
 The model is designed to grow. Every new input attaches to this same root and NEXT-051. Each forward child is one PR; each accepted child gets an owner-selected PL task; each PL return is another traceable PR. Errors are preserved, corrected, pressure-tested and read back. The root and connection do not fork.
+
+
+## 11. Network interruption, reconnection and external-agent boundary
+
+The point has a separate [outage/reconnect and agent-boundary model](POINT-STAR-OUTAGE-AGENT-BOUNDARY-001.md) and [exact-head CI receipt](POINT-STAR-OUTAGE-AGENT-CI-RECEIPT-20261202-001.md).
+
+Client internet, MAIN/MASTER/Copy2/Copy3 endpoint reachability and the one shared Publisher Effect are distinct states. A client outage does not imply the repository links are also down. If client internet is OFF while all four repositories remain CONNECTED, only read-only endpoint inspection may continue; both GPR directions and every PL effect are held at ERROR_OFF. Each repository state is recorded independently.
+
+Reconnect re-reads the same root, sole NEXT-051 queue, shared Connection ID, four repository heads, checkpoint receipt chain and event sequence. Unexpected head/ref/receipt changes fail closed. Even a clean or owner-receipted reconciliation remains OFF until a separate owner decision; reconnect never turns ON automatically.
+
+External agents may be identified and owner-admitted to Copy3's proposal lane, where they may submit scoped, exact-SHA PRs only. They cannot create/execute PL, self-select a PR, promote, merge or restore ON. PL is executed only by the owner and Palang Yaar under the owner's bound instruction. The owner alone controls PR→PL selection, promotion and ON restoration.
+
+Copy2 exact-head tests passed 61/61 on PR #28's exact head. This proves pure policy fixtures only, not a physical network outage or live Publisher Effect.
