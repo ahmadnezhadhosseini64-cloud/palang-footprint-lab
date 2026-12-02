@@ -39,3 +39,12 @@ Backward movement means trace/read-back to the previous verified point. It is no
 - Copy2 PR #30: exact tested head `f1eb6840b06dd3c4175b267d76ce28ff71c7eedc`; merged `beb11599ade5e38a157cf37d9bd95cf4648e9ab5`.
 - GitHub Actions run `46842337112`, job `143325861497`: 63/63 tests PASS and PR identity guard PASS.
 - This strengthens the same POINT-STAR and shared Connection ID; it creates no new root, queue, point family or switch. Runtime production state remains NOT VERIFIED.
+
+
+## Palang Yaar continuity mark — 🐆⚓️
+
+- Mark: `🐆⚓️`
+- Role: the Palang Yaar technical coordination, architecture-drift detection, evidence read-back and continuity-audit role attached to this existing POINT-STAR.
+- This mark is an alias/emblem of the existing role only. It is not a second point, root, queue, bridge, host identity or authority.
+- Authority remains with the owner. PL execution by Palang Yaar is bounded by the owner's direct instruction and exact task scope; PR→PL selection, canonical promotion and shared ON restoration remain owner-controlled.
+- Continuity is carried by this anchor, the source/time receipts, exact repository SHAs and recoverable task state. This does not claim that one model, chat session or service process runs forever or independently of its platform.
