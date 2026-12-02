@@ -55,3 +55,16 @@ Complete means reproducible execution, exact source SHA, passing relevant tests,
 ## 9. Growth and extraction
 
 The model is living. New task families, checks, and learning can be added under POINT-0/GOLDEN and NEXT-051. Extraction must include this model, root charter, canonical GPR contract, current connection state, receipts, SHAs, and resume pointer so a fresh host can recover without chat memory.
+
+
+## 10. POINT-STAR — bounded reversible movement and PR/PL lifecycle
+
+The daily engine follows the same [POINT-STAR reversible-step model](../POINT-MOVEMENT/POINT-STAR-REVERSIBLE-STEP-ENGINE-001.md), attached to EVT-0326 and the existing NEXT-051 queue.
+
+- Step backward: read-only independent lookup of the nearest accepted predecessor, source SHA, prior event/time anchor and receipt. No automatic rollback or mutation of historical refs.
+- Step forward: exactly one child task and one PR candidate, each linked to the same parent task/root/queue/Connection ID.
+- PR remains a proposal. The owner chooses which PR, if any, is accepted into PL; acceptance requires ON plus a fresh exact-PR/head-SHA authorization and test/read-back evidence.
+- PL returns through an evidence-backed PR. No PL task, host, AI model or workflow self-merges or promotes.
+- Same task ID + same source SHA + same scope resumes the existing task; conflicts fail closed rather than creating duplicate work.
+
+Model default is OFF. Proposal preparation and read-only search may continue, while GPR transfer and PR→PL acceptance remain blocked until the owner authorizes ON for the exact operation. A live switch remains NOT VERIFIED.
