@@ -60,3 +60,5 @@ This is a proposed room mission and test protocol. No chaos test has been execut
 
 ## Common foundation binding
 The living task families, repository roles, host authority, open discovery model, and shared ON/OFF invariants are defined by [POINT0-PALANG-CHAOS-FOUNDATION-001](../architecture/CHAOS-THEORY/POINT0-PALANG-CHAOS-FOUNDATION-001.md). This Copy3 record is subordinate to that one common POINT-0/GOLDEN foundation and the existing GPR connection.
+
+The single living task register is [MAIN Issue #218](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/218), attached to NEXT-051/GPR; Copy3 does not create a separate task queue.
