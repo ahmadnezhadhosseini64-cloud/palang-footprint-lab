@@ -117,3 +117,18 @@ The model is informed by the linked research watchlist `AI-HUMAN-INTERACTION-RES
 ## 10. Completion boundary
 
 The Iceberg Model is a living rule, not a claim that human emotion or model internals are fully understood. Q11 remains open to new owner scenarios and new verified research. A candidate is ready for owner audit only when its scenario set, rejected alternatives, current uncertainties, tests, exact SHAs, escape version and recovery path are inspectable. MAIN admission remains the owner's decision.
+
+## POINT-0/0.0 — universal goal and interaction continuity (sanitized proposal)
+
+All projects follow one shared model beneath POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051; project IDs scope work but do not create new roots, ledgers or queues.
+
+- Every mission has one stable goal_id; each turn has a linked interaction_id, sequence index, previous-turn reference, exact USER-IN and ASSISTANT-OUT identities, and SHA-256 provenance.
+- Exact user/assistant text and delivery payloads are kept only in the private owner-controlled RAHM ledger. Public Copy3 receives proposal metadata and sanitized behavioral findings only, never raw conversations or secrets.
+- After each assistant output, compare the deliverable with the original acceptance criteria (MET, MISSING, CONTRADICTED, UNKNOWN); preserve unresolved gaps and user corrections. Silence never means acceptance.
+- Intermediate and final assistant outputs are append-only versions, not replacements. Each delivery attempt binds to one exact OUT version and digest.
+- PREPARED, SEALED, SENT, DELIVERY_UNKNOWN and ACKED remain distinct. A green check or SENT receipt never proves user visibility.
+- Points are CLOSED_REOPENABLE: new evidence reopens the same history; nothing is erased.
+- Required promotion path: public Copy3 proposal → Palang-first PL triage in private RAHM/Copy2 → sanitized MASTER mirror/training → MAIN owner review. A host's PR is a proposal, not authority to write to RAHM or promote to MAIN.
+- Preserve FORWARD A→B→C→A, REVERSE A→C→B→A, and DIRECT A↔C on the existing connection. Missing credentials/endpoints are recorded as BLOCKED/SKIPPED, not simulated as success.
+
+This is a sanitized proposal only. The live capture adapter, client-render acknowledgement, independent host recovery and production network transfer require separate direct evidence.
