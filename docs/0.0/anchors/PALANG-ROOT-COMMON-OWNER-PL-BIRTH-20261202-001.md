@@ -131,3 +131,16 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 - Forward and backward exploration has no one-step ceiling; each path remains traceable through exact parentage, SHAs, receipts, tests, escape versions and independent read-back. Historical records are never silently rewritten.
 - OFF and ERROR_OFF block live GPR/Publisher Effect transfer, not thinking, research, local PL execution/tests, lock-challenge simulations, audit or proposal preparation. Live production controls remain untouched during simulated lock-breaking.
 - Owner retains final authority to accept and promote architecture into MAIN. Proposal branches and mirrors are not default-branch integration evidence.
+
+
+## Copy3 → PL Palang-first triage receipt — 2026-12-03
+
+The first live review covered all seven open Copy3 PRs on their exact current head SHAs. Palang Yaar classified three positive candidates (#3, #5, #7), three duplicates (#1, #4, #6), and one bad/unsafe candidate (#2). The unsafe finding is preserved as a PL negative/adversarial test instead of being discarded.
+
+- [Seven-PR machine-readable triage receipt](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.json)
+- [Seven-PR triage summary](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.md)
+- [Exact-head RAHM CI: 115 tests PASS](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47087577820)
+
+PR #2's earlier 10-test CI passed but missed percent-encoded traversal strings accepted by its path validator; Palang preserved this as a negative security test. PR #3's exact-head 22 tests passed, while the actual independent fork-host workflow was SKIPPED. No independent second-host cold-start is claimed.
+
+This receipt is evidence under the existing NEXT-051 and existing GPR connection. It does not create a queue, perform a live transfer, merge a PR, or promote a change to MAIN.
