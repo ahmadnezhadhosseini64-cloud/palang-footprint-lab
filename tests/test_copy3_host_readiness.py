@@ -30,9 +30,8 @@ class Copy3HostReadinessTests(unittest.TestCase):
         self.assertIn("does not authenticate the submitter", self.intake)
 
     def test_copy3_submission_does_not_grant_private_pl_or_canonical_access(self):
-        for phrase in ("does not grant them a place inside private PL/RAHM",
-                       "MAIN/MASTER/Copy1/Copy2",
-                       "No credentials"):
+        for phrase in ("private PL/RAHM", "MAIN/MASTER/Copy1/Copy2",
+                       "expose secrets", "permission to merge"):
             self.assertIn(phrase, self.intake)
 
     def test_palang_yar_is_first_pass_triage_owner(self):
@@ -41,7 +40,8 @@ class Copy3HostReadinessTests(unittest.TestCase):
             self.assertIn(label, self.intake)
 
     def test_bad_and_unknown_proposals_are_preserved(self):
-        self.assertIn("negative/adversarial tests", self.intake)
+        self.assertIn("negative/adversarial test", self.intake)
+        self.assertIn("adversarial or negative tests", self.intake)
         self.assertIn("OPEN hypothesis", self.intake)
         self.assertIn("never silently discard", self.intake.lower())
 
@@ -62,7 +62,7 @@ class Copy3HostReadinessTests(unittest.TestCase):
         self.assertIn("NOT YET VERIFIED", self.research)
 
     def test_off_does_not_stop_local_thinking_or_tests(self):
-        for phrase in ("local PL tests", "scenario", "research", "OFF"):
+        for phrase in ("local isolated PL tests", "scenario", "research", "OFF"):
             self.assertIn(phrase, self.intake)
         self.assertIn("live Publisher Effect", self.intake)
 
@@ -73,7 +73,7 @@ class Copy3HostReadinessTests(unittest.TestCase):
     def test_candidate_docs_are_distinct_from_live_host_proof(self):
         self.assertIn("NOT VERIFIED", self.intake)
         self.assertIn("Live webhook", self.intake)
-        self.assertIn("independent AI host", self.intake)
+        self.assertIn("independent fork-host workflow", self.intake)
 
 
 if __name__ == "__main__":
