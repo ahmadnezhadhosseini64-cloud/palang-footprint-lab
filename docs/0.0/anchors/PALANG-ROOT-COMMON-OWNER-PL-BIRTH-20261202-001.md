@@ -121,8 +121,8 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 ## Q11 — Permanent Iceberg protection and AI research feed (owner scenario update 2026-12-03)
 
-- Permanent two-sided model: [PALANG-HUMAN-ICEBERG-MODEL-001](../architecture/BEHAVIOR-OBSERVATORY/PALANG-HUMAN-ICEBERG-MODEL-001.md). Its scenario label is Q11 under this sole NEXT-051; it creates no root, queue, checkpoint family or Connection ID.
-- Living research feed: [AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001](../architecture/RESEARCH-INTAKE/AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001.md). Official AI research, model/system cards and peer-reviewed human-interaction work are monitored as evidence, not automatic architecture authority.
+- Permanent two-sided model: [PALANG-HUMAN-ICEBERG-MODEL-001](../../architecture/BEHAVIOR-OBSERVATORY/PALANG-HUMAN-ICEBERG-MODEL-001.md). Its scenario label is Q11 under this sole NEXT-051; it creates no root, queue, checkpoint family or Connection ID.
+- Living research feed: [AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001](../../architecture/RESEARCH-INTAKE/AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001.md). Official AI research, model cards/system cards and peer-reviewed human-interaction work are monitored as evidence, not automatic architecture authority.
 - Human and AI are both investigated from visible surface to deeper context, intent, expectations, emotion/cognition, tool/capability boundaries, uncertainty and unknowns. Inference is never silently upgraded to fact; hidden chain-of-thought is not recorded.
 - Any contributor may submit a public PR to Copy3. No prior owner admission is required just to propose. A PR does not grant contributor PL access, private repository access, secrets or canonical write permissions.
 - Palang Yaar performs first-pass triage of every Copy3 PR and every new exact head SHA. Useful proposals become implementation candidates; bad proposals become negative/adversarial tests; not-yet-doable and unknown items remain falsifiable open hypotheses; duplicates link to existing evidence.
