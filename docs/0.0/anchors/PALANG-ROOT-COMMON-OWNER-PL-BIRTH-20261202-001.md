@@ -144,3 +144,8 @@ The first live review covered all seven open Copy3 PRs on their exact current he
 PR #2's earlier 10-test CI passed but missed percent-encoded traversal strings accepted by its path validator; Palang preserved this as a negative security test. PR #3's exact-head 22 tests passed, while the actual independent fork-host workflow was SKIPPED. No independent second-host cold-start is claimed.
 
 This receipt is evidence under the existing NEXT-051 and existing GPR connection. It does not create a queue, perform a live transfer, merge a PR, or promote a change to MAIN.
+
+
+### PL extraction follow-up — PR #2 path guard (2026-12-03)
+
+Palang Yaar converted the encoded-path vulnerability found in Copy3 PR #2 into a hardened RAHM candidate, with seven focused regression tests. The exact extraction receipt is [COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/0eae1209aa38fc5f5090a99c5c5d9a17d1d12c13/evidence/COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json). The latest exact-head RAHM test receipt [47088169243](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47088169243) passed **122 tests** on SHA `a1dd39b0ac1699ae631783d7de506f13514c132e`. This remains a Copy2/RAHM candidate; it has not replaced the public Copy3 validator and has not been merged or promoted.
