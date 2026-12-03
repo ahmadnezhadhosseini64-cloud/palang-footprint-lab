@@ -3,6 +3,20 @@
 This package implements the entry gate for a temporary host workspace. It is
 rooted at the single POINT-0/GOLDEN reference and does not create another root.
 
+## Two distinct entry routes
+
+**Public proposal route:** anyone may submit an ordinary proposal PR to the public
+Copy3 intake lane. No prior owner admission or Message 1/Message 2 exchange is
+required merely to propose an idea. A public PR grants no membership in PL/RAHM,
+no private-repository access, no secrets, and no authority to alter canonical
+architecture. Palang Yaar performs first-pass triage of every new PR/head SHA.
+
+**Assigned host-work route:** the two-message gateway below applies when a
+specific external host is being asked to perform bounded work in its own Copy3
+fork. Message 1 declares identity/capabilities only; Message 2 is issued only
+after the owner reviews and accepts the exact mission scope. The assigned host
+still returns only a Copy3 PR proposal.
+
 ## Enforced flow
 
 1. Message 1 is an identity/capability receipt only; work-started must be false.
