@@ -207,3 +207,16 @@ Copy2 implementation PR [#30](https://github.com/ahmadnezhadhosseini64-cloud/pal
 - `ERROR_OFF` is a latched failure state. Restored connectivity alone cannot downgrade it to ordinary `OFF`; repair, positive/negative tests, exact-SHA read-back, recovery proof and a separate owner decision are still required.
 - External-agent proposal scopes reject POSIX traversal, Windows drive/UNC/backslash paths, empty/dot path components and percent-encoded traversal tokens.
 - This is proof of the pure policy evaluator and in-memory fixtures, not a persistent production switch, physical network cut, filesystem sandbox or live cross-repository Publisher Effect.
+
+## 25. EVT-0329 — Delegated technical execution, retained owner decision
+
+- Sanitized source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
+- The owner, احمد نژادحسینی, remains the sole source of authority. Palang Yaar may choose the technical sequence and execute bounded analysis, design, implementation, tests, evidence collection, read-back and recovery within the delegated scope.
+- OUT sends scoped tasks/packages; IN returns results, evidence, defects, tests and recovery receipts. Both remain on this one contract and Connection ID.
+- OUT and IN share exactly one ON/OFF state. OFF blocks both transfer directions and PL dispatch while preserving receipts. Read-only inspection and local proposal preparation do not count as transfer.
+- ON enables only the route; it does not authenticate endpoints, widen path scope, approve a PR, bypass protection or authorize promotion. Exact identity/ref/SHA/scope checks and owner authorization gates still apply.
+- IN returns information, never owner authority. A returned PR, passing CI or technical recommendation is not owner approval.
+- Delegation removes repeated confirmation for ordinary in-scope technical steps; it does not authorize impersonation or owner self-review.
+- Genuine owner decisions return with exact PR/head and base SHAs, scope/files, tests/CI, independent read-back, risks, reversibility and a pending `APPROVE / HOLD / REJECT` decision.
+- Production Publisher Effect, persistent ON/OFF enforcement and live cross-repository transfer remain NOT VERIFIED.
