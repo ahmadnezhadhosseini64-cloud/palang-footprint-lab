@@ -1,3 +1,5 @@
+> **EVT-0330 / POINT-0-0.0 PAIRED GPR:** One shared Connection ID, two information directions (OUT/IN), one shared OFF/ON/ERROR_OFF state; default OFF, no auto-restart, IN returns evidence not authority. The paired contract and 0.0 execution sequence are mirrored on the current proposal branches for MAIN #231, MASTER #10, RAHM #33 and Copy3 #6; branch-level transfer only, not merged main synchronization or live GPR PASS. [Contract](architecture/GPR/PALANG-GPR-0.0-PAIRED-OUT-IN-SHARED-ONOFF-EXECUTION-CONTRACT-001.md) · [EVT-0330](architecture/BEHAVIOR-TRACE/EVT-0330-OWNER-GPR-PAIRED-DIRECTIONS-0.0-2026-12-03.md) · [Time binding](architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0330-GPR-PAIRED-DIRECTIONS-2026-12-03.md) · [Canonical register Issue #218](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/218).
+
 # Copy3 / Chaos Room reference index — POINT-0/GOLDEN and POINT-STAR
 
 MAIN is the canonical mother repository. Copy3 is the public Thought Room / Chaos Room, used for bounded hypotheses, adversarial review, stress-test design and proposal PRs only.
