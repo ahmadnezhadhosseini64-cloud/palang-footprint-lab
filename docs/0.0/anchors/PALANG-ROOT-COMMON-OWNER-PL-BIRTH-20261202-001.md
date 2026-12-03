@@ -136,3 +136,15 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 - This is not a transfer of ownership, identity, final authority, or GitHub review identity. Palang Yaar cannot impersonate the owner, self-approve, bypass repository protections, alter permissions, admit hosts, or independently promote candidate output.
 - Owner decision remains a distinct gate wherever the repository or architecture requires approval. Decision-ready returns must show exact PR/head SHA, scope, changed files, tests/CI, read-back, risk, reversibility, and an unfilled APPROVE / HOLD / REJECT field until the owner actually decides.
 - The four repository roles and one shared GPR Connection ID remain unchanged. No second root, queue, bridge, host, or authority source is created.
+
+
+## POINT-0/0.0 — paired GPR OUT/IN with one shared ON/OFF (EVT-0330)
+
+- Contract: [PALANG-GPR-0.0-PAIRED-OUT-IN-SHARED-ONOFF-EXECUTION-CONTRACT-001](../../architecture/GPR/PALANG-GPR-0.0-PAIRED-OUT-IN-SHARED-ONOFF-EXECUTION-CONTRACT-001.md).
+- Owner event: [EVT-0330](../../architecture/BEHAVIOR-TRACE/EVT-0330-OWNER-GPR-PAIRED-DIRECTIONS-0.0-2026-12-03.md); time binding: [TIME-BINDING-EVT-0330](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0330-GPR-PAIRED-DIRECTIONS-2026-12-03.md).
+- One canonical parent and one queue remain: POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR ↔ V. 0.0 is a child execution sequence, not a second root, queue, bridge, host, or authority source.
+- OUT and IN are two information directions of the one existing Connection ID `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`; one shared switch governs both. Default OFF; ON only for fresh scoped owner-authorized operations; any integrity/scope/endpoint/SHA/receipt/read-back failure latches both directions to ERROR_OFF. No automatic restart.
+- OUT sends scoped tasks/snapshots to an isolated proposal lane. IN returns results/evidence as a PR/receipt and never returns authority. Neither direction directly writes protected defaults, self-approves, self-merges, or self-promotes.
+- Both directions require independent exact-SHA positive and negative tests, ACK/idempotency, interruption/recovery, forbidden-write checks, and read-back before paired operational acceptance.
+- The same contract/event/time-binding files are mirrored on the existing MAIN #231, MASTER #10, RAHM #33, and Copy3 #6 proposal branches. This is branch-level proposal transfer, not four-default-branch synchronization, merge, or live GPR transfer.
+- Ordered 0.0 execution sequence is defined in the contract and remains under the single NEXT-051 queue. Production switch and live OUT/IN remain NOT VERIFIED; no new host is admitted.
