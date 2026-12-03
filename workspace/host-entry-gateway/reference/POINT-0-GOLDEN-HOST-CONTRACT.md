@@ -8,7 +8,8 @@
 
 - The only governing root is `POINT-0/GOLDEN`; all work remains attached to its existing lineage and the sole active queue `NEXT-051`.
 - The owner is the final authority for admission, mission scope, acceptance, and promotion.
-- Copy3 is the only external-host work surface. An admitted host works in its own GitHub fork and submits a PR to the designated Copy3 intake branch.
+- Copy3 is the only external-host work surface. **Public proposal submission is open:** any contributor may submit a PR without prior owner admission or a Message 1/Message 2 exchange. This does not grant contributor PL access, private-repository access, secrets or canonical write permissions.
+- **Assigned host execution is separately owner-gated:** a host asked to perform a bounded mission must complete Message 1, receive an owner-approved Message 2, work only in its own fork/allowlisted Copy3 paths, and return a PR.
 - Copy1, Copy2, canonical MAIN/MASTER, Core, and private RAHM are not host workspaces. No credentials or access are granted to them.
 - RAHM is private and owner-only. It is used by Palang and the owner for internal continuity, evidence, experiments, validation, and recovery.
 - No automatic Copy3/Fork → Copy2/MAIN/MASTER/RAHM transfer or promotion exists.
@@ -27,7 +28,7 @@ The path guard is a CI check, not a substitute for branch protection or reposito
 
 ## Mission contract
 
-Every mission must bind exact POINT-0/GOLDEN source identity, this packet's SHA, Copy3 repository/base SHA, fork/branch, allowed writable paths, forbidden paths, tests, and owner stop/review conditions. Identity declarations are not authentication. Message 1 is identity/capability intake only and must state `DECLARED_NOT_AUTHENTICATED` and `work_started=false`. Message 2 is withheld until owner review and acceptance.
+Every mission must bind exact POINT-0/GOLDEN source identity, this packet's SHA, Copy3 repository/base SHA, fork/branch, allowed writable paths, forbidden paths, tests, and owner stop/review conditions. Identity declarations are not authentication. Message 1 is identity/capability intake only and must state `DECLARED_NOT_AUTHENTICATED` and `work_started=false`. Message 2 is withheld until owner review and acceptance. This is required for an assigned execution mission, not for an ordinary public proposal PR.
 
 ## Evidence and closure
 
