@@ -24,3 +24,13 @@ No raw owner prompt, credentials, private RAHM payloads or host secrets are carr
 - Copy2 policy suite: 63/63 tests PASS on exact candidate head; GitHub Actions run 46842337112 / job 143325861497.
 - Same POINT-0/GOLDEN root, NEXT-051 queue and shared GPR Connection ID. Public mirror only; no raw owner input or private source diff.
 - Live Publisher Effect and persistent production ON/OFF remain NOT VERIFIED.
+
+## EVT-0329 — owner authority and Palang Yaar technical delegation (2026-12-03)
+
+- [Sanitized EVT-0329](architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md)
+- [Time binding](architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md)
+- Parent remains POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR; current child remains POINT-STAR / 0.0.
+- Authority remains with احمد نژادحسینی. Palang Yaar has bounded technical execution discretion; no owner identity, independent approval, protection bypass, host admission or automatic promotion.
+- One Connection ID, two directions (OUT/IN), one shared switch. Model default OFF; live production state NOT VERIFIED.
+- Four roles remain MAIN/mother; MASTER/reference; Copy2/RAHM/implementation; Copy3/Chaos Room/observation and candidate.
+- This public mirror contains no raw owner prompt or private RAHM payload.
