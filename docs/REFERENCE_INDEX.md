@@ -36,3 +36,12 @@ No raw owner prompt, credentials, private RAHM payloads or host secrets are carr
 - One Connection ID, two directions (OUT/IN), one shared switch. Model default OFF; live production state NOT VERIFIED.
 - Four roles remain MAIN/mother; MASTER/reference; Copy2/RAHM/implementation; Copy3/Chaos Room/observation and candidate.
 - This public mirror contains no raw owner prompt or private RAHM payload.
+
+
+## 0.0 — GPR bidirectional OUT/IN and shared ON/OFF protocol
+
+- [Shared GPR OUT/IN and one-switch protocol](0.0/GPR-BIDIRECTIONAL-OUT-IN-SHARED-SWITCH-001.md)
+- Direction names are defined from the PL / isolated execution-lane endpoint: OUT = PL → MAIN (result/evidence proposal); IN = MAIN → PL (scoped task/input).
+- One Connection ID, two directional acceptance gates, one shared switch. OFF/ERROR_OFF blocks both directions; no independent directional ON and no automatic restart.
+- Current Copy2 prototype exact-head run 47036154683: 47/47 plus clean-workspace 47/47 PASS; Fake API only. Live two-way transfer and production switch enforcement remain NOT VERIFIED.
+- Child execution sequence remains within the sole NEXT-051 queue: 0.0.1–0.0.8; no new queue or root.
