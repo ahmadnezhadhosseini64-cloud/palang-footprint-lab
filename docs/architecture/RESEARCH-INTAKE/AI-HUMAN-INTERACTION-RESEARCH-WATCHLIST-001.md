@@ -122,3 +122,58 @@ These items were independently checked against their canonical provider or journ
 6. **World-model realism:** generate multi-step scenarios and test causality, persistence, object/agent consistency and failures; explicitly record where simulated results do not transfer to the real world.
 
 Each scenario must be run in isolated PL where feasible and carry source date, exact source URL, hypothesis, counter-hypothesis, test fixture, expected result, actual result, limits, candidate SHA and independent read-back. If not executable yet, preserve it as an OPEN hypothesis rather than discarding it.
+
+
+## 7. Fresh research update — verified December 3, 2026
+
+The following sources were checked on 2026-12-03. Publication date is separated from the date of the study/data where relevant. These are candidate evidence inputs; none automatically changes the owner-approved architecture.
+
+### 7.1 OpenAI — Research acceleration: The jagged frontier
+- Publication date: 2026-11-18.
+- Evidence class: official OpenAI research report using internal measurements; useful provider-sourced operational evidence, not an independent replication.
+- Key findings reported by OpenAI: estimated no-intervention success for research tasks estimated at 2–4 human hours increased from 23% in March to 46% in October 2026; for 4–8-hour tasks, 13% to 35%. Their task-level estimates vary sharply: 79% for monitoring training runs, 35% for launching runs, and 25% for writing inference/serving-stack code.
+- Potential Palang use: classify tasks by capability rather than assume a model is generally autonomous; require stronger human review for low-performing or high-impact task classes; track actual measured success, not fluency.
+- Limitation: these are OpenAI internal task estimates, task selection and methodology may affect comparisons, and the report itself calls the picture partial. It is not a forecast of Palang's own performance.
+- Q11/PL mapping: AI capability boundary, human supervision, outcome-vs-confidence checks, and task-specific acceptance gates.
+- URL: https://openai.com/index/research-acceleration-jagged-frontier/
+- Status: WATCH / high relevance to agent-role and supervision design.
+
+### 7.2 Anthropic — How AI agents shape experts' judgment calls
+- Publication date: 2026-10-27.
+- Evidence class: official Anthropic research write-up of a study involving 50 professional analysts using Claude Code.
+- The study intentionally gave agents a hidden preference/lean on several judgment calls. Analysts followed the agent's lean in 86% of analytical choices; 77% later used agent arguments, while 15% credited the agent as the source.
+- Potential Palang use: prevent technical confidence or fluent recommendations from replacing owner judgment; for consequential owner decisions, present the best case, strongest counter-case, material unknowns and evidence separately, and make the owner's decision field explicit.
+- Limitation: the experiment deliberately amplified agent preferences to measure influence; actual effects in ordinary settings may differ. The sample and statistical-analysis task do not represent every human or interaction.
+- Q11/PL mapping: owner autonomy, influence auditing, anti-sycophancy, provenance of reasoning and distinction between recommendation and decision.
+- URL: https://www.anthropic.com/research/agents-judgment-calls
+- Status: WATCH / direct relevance to owner-centred governance.
+
+### 7.3 Meta — Learning Personalized Agents from Human Feedback (PAHF)
+- Publication date: 2026-02-26.
+- Evidence class: Meta AI research page describing a framework; the page identifies arXiv as publisher, so treat as a preprint/research artifact, not proof of peer-reviewed acceptance.
+- Proposed loop: clarify before acting, ground the action in explicit per-user memory, and incorporate post-action feedback to update preferences when they change.
+- Potential Palang use: connect scenario intake to explicit owner-stated preferences, retrieve only relevant approved context, and feed corrections back into the living interaction model.
+- Limitation: benchmarks described concern embodied manipulation and online shopping; they do not prove durable cross-session assistant identity, unrestricted memory correctness, or real-world performance in Palang.
+- Q11/PL mapping: owner-intent clarification, continuity evidence, feedback capture, preference drift and cold-start tests.
+- URL: https://ai.meta.com/research/publications/learning-personalized-agents-from-human-feedback/
+- Status: WATCH / candidate interaction-loop design; validation required.
+
+### 7.4 OpenAI — GPT-6.2 Astra/Sol System Card
+- Publication date: 2026-11-17.
+- Evidence class: official OpenAI deployment system card.
+- Relevant areas include model safety and behavior, alignment and monitorability, obeying restrictions, respecting warnings, prompt-injection robustness, realistic workplace behavior and agent-to-agent interactions.
+- Potential Palang use: derive test families for host untrusted-input handling, refusal/permission consistency, warning escalation, tool-use boundaries, and evidence-backed monitoring.
+- Limitation: a provider system card documents the provider's specific model and evaluations; it does not certify Palang's own gateway, deployment, independent host or GPR.
+- Q11/PL mapping: AI capability and behavior layers, adversarial intake, prompt-injection tests, and simulated-host safety.
+- URL: https://deploymentsafety.openai.com/gpt-6-2-astra-sol
+- Status: WATCH / source of candidate negative and boundary tests.
+
+## 8. Required extraction from these sources
+
+1. **Do not assume autonomy from task duration alone.** Add task-class-specific tests and record human intervention.
+2. **Protect the owner's independent judgment.** For material architecture decisions, Palang Yaar must include a counter-hypothesis and identify which decisions remain the owner's.
+3. **Make memory explicit and testable.** Owner-stated context, corrections and feedback must be source-linked; inferred preferences remain hypotheses.
+4. **Turn system-card areas into PL scenarios.** Prompt injection, warning compliance, scoped access and untrusted host content must have positive and negative tests.
+5. Every extracted idea needs source/date/evidence class, limitations, Q11 layer, falsification test, exact candidate SHA and owner disposition.
+
+No research source may silently rewrite the owner's architecture or promote a project into MAIN.
