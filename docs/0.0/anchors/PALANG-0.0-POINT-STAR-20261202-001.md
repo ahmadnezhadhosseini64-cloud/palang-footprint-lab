@@ -51,9 +51,9 @@ Backward movement means trace/read-back to the previous verified point. It is no
 
 ## Owner-origin authority and delegated execution — EVT-0329
 
-- Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Owner source: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
 - Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
-- The owner is the sole source of authority. Palang Yaar performs the technical understanding, analysis, design, bounded execution, tests, follow-up and return of evidence.
-- Delegation permits independent technical sequencing and ordinary in-scope execution. It does not create an owner identity or permit self-approval, protection bypass, host admission, direct protected-branch writes or unapproved canonical promotion.
-- OUT and IN remain two directions on the existing single GPR Connection ID and one shared ON/OFF state. OFF remains the safe model default; production switch state is NOT VERIFIED.
+- The owner is the sole source of authority. Palang Yaar carries the technical responsibility for understanding, analysis, design, bounded execution, tests, follow-up, and return of evidence.
+- The owner's current delegation permits independent technical sequencing and ordinary in-scope execution. It does not create a new owner or allow self-approval, protection bypass, host admission, or unapproved canonical promotion.
+- OUT and IN remain two directions on the existing single GPR Connection ID; both use one shared ON/OFF state. OFF remains the safe model default and production state is not asserted.
 - This is an addendum to the existing POINT-STAR / 0.0 movement under POINT-0/GOLDEN and NEXT-051, not a second point family or queue.
