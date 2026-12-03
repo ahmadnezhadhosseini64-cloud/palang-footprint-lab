@@ -94,7 +94,7 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 ## Interactive feasibility / ON-OFF scenario contract — child 0.0
 
-- Proposal: [INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001](../../architecture/INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001.md).
+- Proposal: [INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/233).
 - Applies to all projects and the four existing repository roles under POINT-0/GOLDEN → CURRENT-145 → this sole NEXT-051 queue.
 - Defines four evidence-based feasibility classes (DOABLE; CLOSED-BUT-LIVING; NOT-DOABLE-YET/UNDER TEST; IMPOSSIBLE UNDER DECLARED CONSTRAINTS), separate from the shared ON/OFF/ERROR_OFF route state.
 - Defines PR as a reversible proposal; PR→PL, ON restoration, and higher-stage promotion remain exact-scope owner-only decisions by احمد نژادحسینی.
