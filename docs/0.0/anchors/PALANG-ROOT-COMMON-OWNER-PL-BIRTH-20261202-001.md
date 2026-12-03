@@ -87,3 +87,13 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 
 - Owner clarification of the network-outage split state and PL/agent boundary is preserved as [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) and [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md); both remain children of POINT-STAR under the same root and NEXT-051.
+
+## Owner-origin authority and Palang Yaar technical delegation — EVT-0329
+
+- Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
+- Authority originates only from احمد نژادحسینی. Palang Yaar is responsible for technical understanding, analysis, design, bounded execution, testing, follow-up, and returning evidence.
+- The owner delegates technical discretion for repository inspection, safe sequencing, bounded working-branch changes, tests/CI, exact-SHA read-back, recovery checks, and living-register updates. Ordinary in-scope technical steps do not require repeated confirmation.
+- This is not a transfer of ownership, final authority, GitHub review identity, or provider permission. No owner impersonation, self-approval, protection bypass, permission changes, host admission, protected-branch writes to evade review, automatic promotion or production ON.
+- When a genuine owner decision is required, return exact PR/head SHA, scope/files, tests/CI, independent read-back, risks, reversibility and a pending `APPROVE / HOLD / REJECT` field. Never fill the decision as the owner.
+- The four repository roles, POINT-0/GOLDEN, NEXT-051 and the one shared GPR Connection ID remain unchanged.
