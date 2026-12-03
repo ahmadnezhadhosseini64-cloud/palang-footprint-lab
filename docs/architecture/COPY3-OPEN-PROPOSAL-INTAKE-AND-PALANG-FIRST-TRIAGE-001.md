@@ -80,3 +80,16 @@ Palang Yaar can design, compare, challenge, test, reject, repair and return cand
 - MAIN promotion: owner-only; no promotion is performed by this document.
 
 Reference implementation candidate: [RAHM PR #33](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/33).
+
+
+## 9. First observed Copy3 triage evidence — 2026-12-03
+
+Palang Yaar completed first-pass review of the seven currently open PRs. Exact current head/base SHAs and CI evidence are preserved in the linked RAHM receipt:
+
+- [Machine-readable seven-PR triage receipt](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.json)
+- [Human-readable triage summary](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.md)
+- [Exact-head RAHM test receipt — 115 tests PASS](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47087577820)
+
+The current classifications are three positive candidates (#3, #5, #7), three duplicates (#1, #4, #6), and one bad/unsafe candidate (#2). PR #2 is retained as a negative path-scope test because its original 10-test CI missed encoded traversal inputs. PR #3's actual independent fork-host workflow remained SKIPPED; this is not evidence that a second host completed onboarding.
+
+This section records a checked example, not a live webhook or automatic per-PR triage service.
