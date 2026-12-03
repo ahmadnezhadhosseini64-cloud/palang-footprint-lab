@@ -91,3 +91,14 @@ Copy2 PR [#30](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/p
 The daily task engine must preserve `ERROR_OFF` as a latched state after reconnect and reject unsafe external-agent path scope across POSIX, Windows, UNC and percent-encoded forms. The engine may resume observability and read-only reconciliation; it may not clear the error latch, restore ON, accept PR→PL or promote. Only the owner can authorize restoration on the same Connection ID after tests, exact read-back and recovery proof.
 
 Receipt: [POINT-STAR ERROR_OFF/path hardening exact-head CI](../POINT-MOVEMENT/POINT-STAR-ERROR-LATCH-PATH-HARDENING-CI-RECEIPT-20261202-001.md). Runtime and live Publisher Effect remain NOT VERIFIED.
+
+## 15. EVT-0329 — Operational delegation and owner decision return
+
+- Sanitized source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
+- Palang Yaar may independently choose the safe technical sequence and complete in-scope inspection, reconciliation, authorized-branch implementation, tests, read-back, recovery and living MAIN register updates.
+- Do not ask for repeated confirmation for ordinary in-scope tool steps. Stop and report a concrete blocker for missing credentials/permissions, required independent review, destructive change, protected-branch promotion or owner-only authorization.
+- Roles remain MAIN/mother; MASTER/foundational mirror; Copy2/RAHM/implementation-test-recovery; Copy3/Chaos Room/observation-candidate lane. No new host is assumed or admitted.
+- Every returned task includes event/time links, parent root and NEXT-051, repository role/ref, exact commit/blob SHAs, tests/CI, independent read-back, limitations and recovery pointer.
+- When a real owner decision is required, return the preferred `APPROVE / HOLD / REJECT` format with exact PR/head SHA. The decision remains pending until authentically supplied by the owner.
+- No extra queue, Connection ID, Publisher Effect, or switch is created. Production switch remains NOT VERIFIED; no automatic ON.
