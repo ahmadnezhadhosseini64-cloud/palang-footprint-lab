@@ -94,11 +94,11 @@ Receipt: [POINT-STAR ERROR_OFF/path hardening exact-head CI](../POINT-MOVEMENT/P
 
 ## 15. EVT-0329 — Operational delegation and owner decision return
 
-- Sanitized source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
 - Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
-- Palang Yaar may independently choose the safe technical sequence and complete in-scope inspection, reconciliation, authorized-branch implementation, tests, read-back, recovery and living MAIN register updates.
-- Do not ask for repeated confirmation for ordinary in-scope tool steps. Stop and report a concrete blocker for missing credentials/permissions, required independent review, destructive change, protected-branch promotion or owner-only authorization.
-- Roles remain MAIN/mother; MASTER/foundational mirror; Copy2/RAHM/implementation-test-recovery; Copy3/Chaos Room/observation-candidate lane. No new host is assumed or admitted.
-- Every returned task includes event/time links, parent root and NEXT-051, repository role/ref, exact commit/blob SHAs, tests/CI, independent read-back, limitations and recovery pointer.
-- When a real owner decision is required, return the preferred `APPROVE / HOLD / REJECT` format with exact PR/head SHA. The decision remains pending until authentically supplied by the owner.
+- Palang Yaar may independently select the safe technical sequence and complete ordinary in-scope work: inspect, reconcile, implement on authorized branches, test, read back, recover, and update the living MAIN register.
+- Do not ask the owner to approve each ordinary technical tool call when it is within the recorded scope. Stop and report a concrete blocker when a real credential, permission, independent review, destructive change, protected-branch promotion, or owner-only authorization is required.
+- The role boundary stays fixed: MAIN/Copy1 is the mother and decision register; MASTER is the foundational mirror; Copy2/RAHM is implementation/test/recovery; Copy3 is the observation and candidate lane. No new host is assumed or admitted.
+- Every completed task returns a pinned package containing event/time links, parent root and NEXT-051, repository role/ref, exact commit and blob SHAs, tests/CI, independent read-back, known limitations, recovery pointer, and recommended next action.
+- When a genuine owner decision is needed, show the preferred decision form with exact target PR/head SHA and the unfilled `APPROVE / HOLD / REJECT` field. Never fill it in as the owner.
 - No extra queue, Connection ID, Publisher Effect, or switch is created. Production switch remains NOT VERIFIED; no automatic ON.
