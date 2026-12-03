@@ -43,7 +43,7 @@ class Copy3HostReadinessTests(unittest.TestCase):
         self.assertIn("negative/adversarial test", self.intake)
         self.assertIn("adversarial or negative tests", self.intake)
         self.assertIn("OPEN hypothesis", self.intake)
-        self.assertIn("never silently discard", self.intake.lower())
+        self.assertIn("do not silently discard", self.intake.lower())
 
     def test_each_new_pr_head_requires_fresh_audit(self):
         self.assertIn("every new exact PR head SHA", self.intake)
