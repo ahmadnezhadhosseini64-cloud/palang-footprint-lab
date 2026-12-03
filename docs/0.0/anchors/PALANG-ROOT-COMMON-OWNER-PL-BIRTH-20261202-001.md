@@ -88,6 +88,31 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 - Owner clarification of the network-outage split state and PL/agent boundary is preserved as [EVT-0327](../../architecture/BEHAVIOR-TRACE/EVT-0327-OWNER-POINT-STAR-OUTAGE-AGENT-CLARIFICATION-2026-12-02.md) and [TIME-BINDING-EVT-0327](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0327-POINT-STAR-OUTAGE-2026-12-02.md); both remain children of POINT-STAR under the same root and NEXT-051.
 
+## Interactive feasibility / ON-OFF scenario contract — child 0.0
+
+- Proposal: [INTERACTIVE-FEASIBILITY-ONOFF-SCENARIO-CONTRACT-001](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/233) — DRAFT / OPEN / UNMERGED; the specification remains a proposal until accepted and independently read back.
+- Applies to all projects and the four existing repository roles under POINT-0/GOLDEN → CURRENT-145 → this sole NEXT-051 queue.
+- Defines four evidence-based feasibility classes (DOABLE; CLOSED-BUT-LIVING; NOT-DOABLE-YET/UNDER TEST; IMPOSSIBLE UNDER DECLARED CONSTRAINTS), separate from the shared ON/OFF/ERROR_OFF route state.
+- Defines PR as a reversible proposal; PR→PL, ON restoration, and higher-stage promotion remain exact-scope owner-only decisions by احمد نژادحسینی.
+- Includes normal, degraded, negative, adversarial and worst-case scenarios plus repository posture, collaborator/App/key inventory and cold-start gates.
+- Proposal only: no runtime switch activation, ruleset mutation, permission change, merge, or promotion is claimed.
+
+## POINT-0/0.0 — Initial flourishing point for Future AI and AI in the Future
+
+- Official project name: **پروژه معماری پلنگ و AI نسل آینده و آینده نسل AI تعامل محور**
+- Point identity: **0.0 — نقطه شکوفایی مقدماتی اولیه / نقطه صفر سیر تکاملی AI آینده**.
+- Parent remains the sole canonical chain: POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → GPR ↔ V. This is a child point, not a new root, queue, checkpoint family, or parallel connection.
+- This same intake contract applies to the Time project, Interactive Behaviour project, and every future project admitted into the Palang architecture. Each is a project child with its own scope and evidence, never an independent root. The Time project's separate repository identity remains UNVERIFIED; the existing shared Connection ID is its current architectural association, not proof of a separate repository connection.
+- Every intake declares owner, purpose, source of truth, repository role, data boundary, exact source ref/SHA, scope, dependencies, feasibility class, ON/OFF precondition, positive and negative scenarios, acceptance tests, return path, recovery pointer, and owner decision.
+- Feasibility is classified separately as DOABLE, CLOSED-BUT-LIVING, NOT-DOABLE-YET/UNDER-TEST, or IMPOSSIBLE-UNDER-DECLARED-CONSTRAINTS. No project is abandoned merely because one capability is unavailable; safe work continues around the exact blocker and reassessment trigger.
+- GPR is one shared bidirectional information path: OUT sends a scoped task and source receipt; IN returns the result, exact candidate SHA, evidence, test report, limitations, and recovery receipt. Return information never grants return authority.
+- The same shared switch governs both directions: ON permits only a fresh, exact, owner-authorized operation; OFF stops both directions and PR→PL acceptance while preserving history; ERROR_OFF latches on mismatch, failed test, missing receipt, stale SHA, unauthorized endpoint, or failed read-back. Restore requires repair, positive and negative tests, independent read-back, and fresh owner authorization.
+- Before any host admission or real transfer, both directions must independently PASS: (1) OUT source→destination exact-SHA, scope, idempotency, ACK and forbidden-write tests; (2) IN destination→source exact-SHA, evidence integrity, ACK/reconciliation, read-back and forbidden-promotion tests. One-sided PASS is not a two-way PASS. Mock/unit tests do not establish live provider enforcement.
+- Repository roles remain MAIN/Copy1 = canonical operational reference; RAHM (palang-footprint) = private isolated implementation and recovery; MASTER = public sanitized reference mirror; Copy3 (palang-footprint-lab) = public adversarial/proposal workspace. Role changes require an owner-approved versioned root update.
+- Propagation status is per-repository and evidence-based. A branch or PR is a proposal, not synchronized state; each repository needs its own accepted change and independent read-back. No automatic cross-repository merge or promotion is permitted.
+
+**Status:** living architectural rule registered as a proposal; live GPR, runtime ON/OFF enforcement, two-way production PASS, and host admission remain OPEN until proven by exact-SHA evidence.
+
 ## Owner-origin authority and Palang Yaar technical delegation — EVT-0329
 
 - Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
