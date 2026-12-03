@@ -87,3 +87,12 @@ Changes are versioned and append-only where they are events/receipts. Correction
 **Living closure:** the POINT-0 model and connection definition are closed as the current foundational baseline, but remain versionable and upgradeable through owner-directed changes. Issue #218 remains a living task register; it is not closed. Runtime transfer, automated ON/OFF enforcement, and recovery remain unverified until real tests and read-back prove them.
 
 **Time anchor for this owner instruction:** UTC 2026-12-02T04:57:22Z; Asia/Tehran 2026-12-02 08:27:22 (+03:30). Source: current-time service queried during this execution. This is a processing-time anchor, not a claim about the exact client-send timestamp.
+
+## Owner delegation without ownership transfer — EVT-0329
+
+- Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
+- Authority originates only from احمد نژادحسینی. Palang Yaar is delegated the technical work of understanding, analysis, design, bounded execution, testing, follow-up and returning evidence.
+- Ordinary in-scope steps may proceed without repeated confirmation. This does not confer ownership, owner identity, independent approval authority, protection-bypass authority, host-admission authority or automatic promotion rights.
+- OUT and IN remain two directions on this one Connection ID and share one switch. OFF blocks both transfers. ON is a route state, not an authorization bypass. Production switch remains NOT VERIFIED.
+- A returned package must reach the owner in the established decision format; no approval is assumed from a PR, passing test or technical recommendation.
