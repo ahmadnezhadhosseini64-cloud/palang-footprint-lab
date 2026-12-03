@@ -117,3 +117,16 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 - Propagation status is per-repository and evidence-based. A branch or PR is a proposal, not synchronized state; each repository needs its own accepted change and independent read-back. No automatic cross-repository merge or promotion is permitted.
 
 **Status:** living architectural rule registered as a proposal; live GPR, runtime ON/OFF enforcement, two-way production PASS, and host admission remain OPEN until proven by exact-SHA evidence.
+
+
+## Q11 — Permanent Iceberg protection and AI research feed (owner scenario update 2026-12-03)
+
+- Permanent two-sided model: [PALANG-HUMAN-ICEBERG-MODEL-001](../architecture/BEHAVIOR-OBSERVATORY/PALANG-HUMAN-ICEBERG-MODEL-001.md). Its scenario label is Q11 under this sole NEXT-051; it creates no root, queue, checkpoint family or Connection ID.
+- Living research feed: [AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001](../architecture/RESEARCH-INTAKE/AI-HUMAN-INTERACTION-RESEARCH-WATCHLIST-001.md). Official AI research, model/system cards and peer-reviewed human-interaction work are monitored as evidence, not automatic architecture authority.
+- Human and AI are both investigated from visible surface to deeper context, intent, expectations, emotion/cognition, tool/capability boundaries, uncertainty and unknowns. Inference is never silently upgraded to fact; hidden chain-of-thought is not recorded.
+- Any contributor may submit a public PR to Copy3. No prior owner admission is required just to propose. A PR does not grant contributor PL access, private repository access, secrets or canonical write permissions.
+- Palang Yaar performs first-pass triage of every Copy3 PR and every new exact head SHA. Useful proposals become implementation candidates; bad proposals become negative/adversarial tests; not-yet-doable and unknown items remain falsifiable open hypotheses; duplicates link to existing evidence.
+- Palang Yaar continuously audits owner scenarios, PR/head changes, code, tests, GPR preflight, transfer receipts, recovery and cold-start. Failed and contradictory results are preserved.
+- Forward and backward exploration has no one-step ceiling; each path remains traceable through exact parentage, SHAs, receipts, tests, escape versions and independent read-back. Historical records are never silently rewritten.
+- OFF and ERROR_OFF block live GPR/Publisher Effect transfer, not thinking, research, local PL execution/tests, lock-challenge simulations, audit or proposal preparation. Live production controls remain untouched during simulated lock-breaking.
+- Owner retains final authority to accept and promote architecture into MAIN. Proposal branches and mirrors are not default-branch integration evidence.
