@@ -210,13 +210,13 @@ Copy2 implementation PR [#30](https://github.com/ahmadnezhadhosseini64-cloud/pal
 
 ## 25. EVT-0329 — Delegated technical execution, retained owner decision
 
-- Sanitized source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Source event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
 - Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
-- The owner, احمد نژادحسینی, remains the sole source of authority. Palang Yaar may choose the technical sequence and execute bounded analysis, design, implementation, tests, evidence collection, read-back and recovery within the delegated scope.
-- OUT sends scoped tasks/packages; IN returns results, evidence, defects, tests and recovery receipts. Both remain on this one contract and Connection ID.
-- OUT and IN share exactly one ON/OFF state. OFF blocks both transfer directions and PL dispatch while preserving receipts. Read-only inspection and local proposal preparation do not count as transfer.
-- ON enables only the route; it does not authenticate endpoints, widen path scope, approve a PR, bypass protection or authorize promotion. Exact identity/ref/SHA/scope checks and owner authorization gates still apply.
-- IN returns information, never owner authority. A returned PR, passing CI or technical recommendation is not owner approval.
-- Delegation removes repeated confirmation for ordinary in-scope technical steps; it does not authorize impersonation or owner self-review.
-- Genuine owner decisions return with exact PR/head and base SHAs, scope/files, tests/CI, independent read-back, risks, reversibility and a pending `APPROVE / HOLD / REJECT` decision.
-- Production Publisher Effect, persistent ON/OFF enforcement and live cross-repository transfer remain NOT VERIFIED.
+- Authority source remains the owner, احمد نژادحسینی. Palang Yaar may choose the technical sequence and execute bounded analysis, design, implementation, tests, evidence collection, read-back, and recovery within the delegated repository scope.
+- OUT is the root-directed task/package route. IN is the result/evidence/defect/recovery return route. Both remain on this single GPR contract and the existing Connection ID.
+- OUT and IN share exactly one ON/OFF state. OFF blocks both transfer directions and PL dispatch while preserving state and receipts. Read-only inspection and local proposal preparation may continue; they do not count as a transfer.
+- ON only enables the shared route. It does not authenticate endpoints, widen path scope, approve a PR, bypass protection, or authorize promotion. Exact endpoint/ref/SHA/scope checks and any required owner gate still apply.
+- IN returns information, never owner authority. A returned PR, passing CI, successful read-back, or technical recommendation is not itself owner approval.
+- The owner's delegation removes the need for repeated confirmation of ordinary technical steps within the stated scope; it does not authorize Palang Yaar to impersonate the owner or create an approving review on the owner's behalf.
+- Decision-ready PR returns use the same owner decision record: recommendation; target PR and exact head SHA; base SHA; scope/files; tests and CI; independent read-back; risks and rollback/recovery; owner decision `APPROVE / HOLD / REJECT`. The decision remains pending until authentically supplied by the owner where required.
+- The model default remains OFF. This addendum does not claim production Publisher Effect, persistent ON/OFF enforcement, or live cross-repository transfer.
