@@ -1,3 +1,5 @@
+# پروژه معماری پلنگ و AI نسل آینده و آینده نسل AI تعامل محور
+
 # POINT-0/GOLDEN — Common Root Charter and PL Birth Anchor
 
 - Anchor ID: PALANG-ROOT-COMMON-OWNER-PL-BIRTH-20261202-001
@@ -113,7 +115,18 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 **Status:** living architectural rule registered as a proposal; live GPR, runtime ON/OFF enforcement, two-way production PASS, and host admission remain OPEN until proven by exact-SHA evidence.
 
-## Owner-origin authority and Palang Yaar technical delegation — EVT-0329
+## First movement of the Palang core — EVT-0328
+
+- Canonical event: [EVT-0328](../../architecture/BEHAVIOR-TRACE/EVT-0328-OWNER-POINT-STAR-FIRST-MOVEMENT-2026-12-02.md).
+- Independent time binding: [TIME-BINDING-EVT-0328](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0328-POINT-STAR-FIRST-MOVEMENT-2026-12-02.md).
+- This is the first 0.0 movement under POINT-STAR, the single POINT-0/GOLDEN root and the existing NEXT-051 queue.
+- Copy3 PR #6 was initially selected at source head `1bad983cb9290566495ea45709c2daa188794fe9`. That is the immutable selection-time head, not a claim that the currently updated PR head is identical.
+- The PR #6 branch has since received owner-delegated technical mirror updates. The current head must be read from GitHub and pinned in MAIN Issue #218 before any PR→PL selection or runtime action; any new head requires review of that exact head.
+- PR #6 remains OPEN / UNMERGED pending its required independent approving review from a writer. No self-approval or bypass is permitted.
+- One GPR Connection ID, two directions and one shared ON/OFF state remain unchanged. Model default OFF; production state NOT VERIFIED.
+- No host admission, live Publisher Effect, actual cross-repository transfer, runtime PL dispatch or merge is claimed.
+
+## Authority principle — EVT-0329
 
 - Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
 - Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
