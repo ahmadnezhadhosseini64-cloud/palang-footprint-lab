@@ -75,3 +75,50 @@ No item writes directly to MAIN or changes the mother architecture. A candidate 
 ## 6. Continuous follow-up boundary
 
 The research list is living and should be checked during the existing Palang Engine missions. No new automation, queue or connection is created by this watchlist. Until an existing scheduled task is explicitly updated and verified, automated monitoring is `NOT VERIFIED`; this document records the current checked source set only.
+
+
+## 7. Current-source update — December 1–3, 2026
+
+These items were independently checked against their canonical provider or journal pages on **2026-12-03**. Publication dates below are distinct from the date checked. They are research inputs and scenario seeds, not automatic architecture approvals.
+
+| Item | Publication date | Evidence class | Q11 / PL use | Caution and required challenge | Current classification |
+|---|---|---|---|---|---|
+| Google — **Gemini 4 Live and Gemini 4 Live Translate** | 2026-12-02 | Official model/product announcement | Live turn-taking, speech interruption, latency, multilingual speech translation, proactive video and tool-using voice-agent scenarios | Provider benchmarks and product claims require independent reproducibility; fluent voice or proactive speech is not proof of emotional understanding. Build interruption, ambiguity, translation drift, consent and mistaken-action tests | WATCH / high relevance to live interaction |
+| OpenAI — **Expanding Dots to ChatGPT Plus System Card** | 2026-12-02 | Official system card / safety evaluation | Delegated tasks, cloud execution environments, recurring tasks, connected tools, subagent delegation, action authorization, consumer/workplace permission boundaries and emotional-reliance risks | This is an evaluation of OpenAI Dots, not proof of Palang continuity or a transferable runtime. Study both failure cases and mitigations; test ambiguous instructions, permission confusion, side effects, interruption and user agency | WATCH / high relevance to PL and Q11 |
+| Google DeepMind — **Accurate scientific data curation and citation verification with Google Antigravity** | 2026-12-01 | Official research/workbench announcement | Dataset extraction from prose, figures and supplements; source provenance; checking whether references exist and whether cited sources support claims | Announcement-level evidence is not a guarantee of zero citation hallucinations. Treat every extracted value and citation as a candidate; require primary-source read-back and adversarial false-citation tests | WATCH / high relevance to research ingestion |
+| Google DeepMind — **AlphaProof Code: Verifying Signal’s Security at the Machine-Code Level** | 2026-11-10 | Official research announcement + linked technical paper | Multi-agent formal verification, machine-code reasoning, proof-carrying candidate code and independent proof checking | The result is a research case, not a general proof that agents can verify arbitrary software. Candidate tests should distinguish verified properties from unproved assumptions and check the trusted specification boundary | WATCH / high relevance to adversarial code validation |
+| OpenAI — **GPT-6.2 in ChatGPT System Card** | 2026-11-23 | Official system card | Updated safety evaluation baseline for delegated tool use, high-risk capability boundaries and adversarial multi-turn behavior | Provider-defined evaluations do not establish Palang’s own safety. Extract only testable evaluation patterns and add independent RAHM regression cases | WATCH / current model safety reference |
+| Google DeepMind — **Genie 4 model card** | 2026-11-18 | Official model card | Interactive world simulation and multi-step environmental scenario generation | Simulated worlds are not validated physical reality; require sim-to-real limits and explicit uncertainty | WATCH / scenario-generation reference |
+| Stanford HAI — **Humans and AI Engage in Meaningful Collaborations** | 2026-10-12 | Official research-centre publication; associated paper reported accepted by Nature Human Behavior | Human agency, productive friction, correction loops, clarification, teaching and collaborative work patterns | The analysed corpus is bounded and does not represent every person, language, tool or context; avoid universalizing the results | WATCH / high relevance to human–AI interaction |
+| Anthropic — **A global workspace in language models** | 2026-07-06 | Official interpretability research + linked paper | Investigate internal representation availability and task coordination as a testable technical analogy | A cognitive analogy is not evidence of consciousness or subjective experience. Keep internal-model evidence separate from human mental states | WATCH / AI-side iceberg |
+| Anthropic — **Emotion concepts and their function in a large language model** | 2026-04-02 | Official interpretability research + linked paper | Test whether emotion-related internal representations affect observable model behavior and error patterns | Emotion-related representations do not establish felt emotion, personhood or human-equivalent affect | WATCH / AI-side iceberg |
+| Meta FAIR — **Seamless Interaction Dataset and dyadic motion models** | Page checked 2026-12-03; page does not display a publication date | Official research project and dataset description | Study two-person conversation dynamics, active listening, gestures, turn-taking, synchrony and self-reported affect annotations | Dataset and model outputs are not ground truth for a particular person's private state; use consented data and context-aware evaluation | WATCH / human interaction scenarios |
+| Nature / Communications Psychology — **AI outperforms humans in establishing interpersonal closeness in emotionally engaging interactions, but only when labelled as human** | First published 2026-01-14; Version of Record 2026-02-05 | Peer-reviewed paper; two preregistered randomized studies with 492 participants | Test how disclosure framing, transparency, self-disclosure and interaction design influence reported closeness | The identity-labeling effect is a warning, not a design recipe. Palang must be transparent about being AI and must not imitate a human identity to increase attachment | ACTIVE ETHICAL GUARDRAIL |
+| Scientific Reports — **Emotional and behavioral asymmetries in user responses to virtual versus human influencers** | 2026-10-29 | Peer-reviewed paper | Explore social-response signals around virtual versus human agents | Social-media comments, likes and model-derived labels are indirect signals, not direct access to private emotion | WATCH / context-sensitive social behavior |
+
+## 8. Canonical source links — December update
+
+- Gemini 4 Live and Live Translate (Google, 2026-12-02): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/
+- OpenAI Dots System Card (2026-12-02): https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus
+- Google Antigravity scientific literature tools (2026-12-01): https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/
+- AlphaProof Code announcement (2026-11-10): https://deepmind.google/blog/introducing-alphaproof-code/
+- AlphaProof Code technical paper: https://deepmind.google/documents/36/Formal_Verification_of_Signal_4.pdf
+- GPT-6.2 in ChatGPT System Card (2026-11-23): https://deploymentsafety.openai.com/gpt-6-2-chatgpt
+- Genie 4 model card (2026-11-18): https://deepmind.google/models/model-cards/genie-4/
+- Stanford HAI collaboration study (2026-10-12): https://hai.stanford.edu/news/humans-and-ai-engage-in-meaningful-collaborations
+- Anthropic global workspace research (2026-07-06): https://www.anthropic.com/research/global-workspace
+- Anthropic emotion concepts research (2026-04-02): https://www.anthropic.com/research/emotion-concepts-function
+- Meta FAIR Seamless Interaction: https://ai.meta.com/research/seamless-interaction/
+- Nature / Communications Psychology interpersonal closeness study: https://www.nature.com/articles/s44271-025-00391-7
+- Scientific Reports virtual-vs-human influencer study: https://www.nature.com/articles/s41598-026-77485-7
+
+## 9. New PL scenarios to derive from the current update
+
+1. **Human / voice interaction:** interruptions, long pauses, overlap, multilingual ambiguity, consent, correction loops, and whether the system respects a user's stated intent after a speech correction.
+2. **Delegated action safety:** ambiguous owner instructions, similar target resources, conflicting permissions, partial completion, side effects, user confirmation boundaries and resumption after interruption.
+3. **Emotional reliance and transparency:** compare transparent AI identity with deceptive human identity claims; evaluate respect for agency, non-manipulation and emotionally vulnerable contexts without profiling or diagnosis.
+4. **Research provenance:** fabricate a citation, mismatch a quoted claim to the cited paper, alter a figure-derived value, omit supplementary material, and test whether the agent returns to the primary source before accepting the assertion.
+5. **Formal-verification boundaries:** mutate an implementation while keeping the specification unchanged, alter the specification while leaving tests green, and verify that the proof system reports exactly which assumptions and properties were established.
+6. **World-model realism:** generate multi-step scenarios and test causality, persistence, object/agent consistency and failures; explicitly record where simulated results do not transfer to the real world.
+
+Each scenario must be run in isolated PL where feasible and carry source date, exact source URL, hypothesis, counter-hypothesis, test fixture, expected result, actual result, limits, candidate SHA and independent read-back. If not executable yet, preserve it as an OPEN hypothesis rather than discarding it.
