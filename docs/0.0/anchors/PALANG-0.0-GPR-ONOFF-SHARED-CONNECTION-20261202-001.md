@@ -90,9 +90,9 @@ Changes are versioned and append-only where they are events/receipts. Correction
 
 ## Owner delegation without ownership transfer — EVT-0329
 
-- Sanitized owner event: [EVT-0329](../../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
-- Time binding: [TIME-BINDING-EVT-0329](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
-- Authority originates only from احمد نژادحسینی. Palang Yaar is delegated the technical work of understanding, analysis, design, bounded execution, testing, follow-up and returning evidence.
-- Ordinary in-scope steps may proceed without repeated confirmation. This does not confer ownership, owner identity, independent approval authority, protection-bypass authority, host-admission authority or automatic promotion rights.
-- OUT and IN remain two directions on this one Connection ID and share one switch. OFF blocks both transfers. ON is a route state, not an authorization bypass. Production switch remains NOT VERIFIED.
-- A returned package must reach the owner in the established decision format; no approval is assumed from a PR, passing test or technical recommendation.
+- Owner instruction: [EVT-0329](../architecture/BEHAVIOR-TRACE/EVT-0329-OWNER-DELEGATED-EXECUTION-AUTHORITY-2026-12-03.md).
+- Time binding: [TIME-BINDING-EVT-0329](../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0329-DELEGATED-EXECUTION-2026-12-03.md).
+- Authority originates only from احمد نژادحسینی. Palang Yaar is delegated the technical work of understanding, analysis, design, bounded execution, testing, follow-up, and returning evidence.
+- This delegation allows ordinary in-scope technical steps without repeated confirmation. It does not confer ownership, owner identity, independent approval authority, protection-bypass authority, host-admission authority, or automatic promotion rights.
+- OUT and IN remain two directions on this one Connection ID and share one switch. `OFF` blocks both transfer directions. `ON` is a route state, not an authorization bypass. The production switch remains NOT VERIFIED.
+- A returned package must reach the owner in the established decision format; no approval is assumed from a PR, a passing test, or a technical recommendation.
