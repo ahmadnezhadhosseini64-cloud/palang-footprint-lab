@@ -9,3 +9,9 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 - Deterministic simulator: `tools/owner_approval_route_simulator.py`
 - Regression tests: `tests/test_owner_approval_route_simulator.py`
 - The simulation stops at explicit owner review; no auto-transfer, merge, promotion, or production activation is implied.
+
+
+## Golden Blooming Point / 0.0
+- [PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001](docs/0.0/anchors/PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001.md)
+- [Independent time binding](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001.md)
+- Public sanitized child of POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR. Candidate birth only; no private owner payload, host admission or promotion authority.
