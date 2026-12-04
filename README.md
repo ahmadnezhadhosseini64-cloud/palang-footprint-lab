@@ -11,5 +11,5 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 
 
 ## Owner decision page 007 — sanitized simulation boundary
-- [OWNER-DECISION-PAGE-20261204-007](docs/0.0/OWNER-DECISION-PAGE-20261204-007.md) — seven owner decision checkpoints; proposal/simulation only, live GPR and production remain OFF.
+- [OWNER-DECISION-PAGE-20261204-007](docs/0.0/OWNER-DECISION-PAGE-20261204-007.md) — seven owner decisions; SW-07 is owner-approved for merge only after GitHub review/check gates; live GPR, promotion, host admission and production remain OFF.
 - [Palang-Yaar initial operational birth anchor](docs/0.0/anchors/PALANG-YAAR-PALANG-INITIAL-OPERATIONAL-BIRTH-20261204-001.md) — same POINT-0/GOLDEN and Connection ID; Eye/Hunter duties.
