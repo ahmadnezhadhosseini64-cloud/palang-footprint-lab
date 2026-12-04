@@ -75,3 +75,14 @@ Palang-Yaar returns one consolidated package on the same MAIN PR / Issue #218 / 
 - no status promotion without evidence.
 
 **This page records approval for bounded continuation and validation only. It is not a merge approval, production authorization, delivery ACK, or closure of any open gate.**
+
+
+## Addendum 1 — 2026-12-04 execution read-back
+
+- Copy3 selected PR #6 exact head `8ebc1721047a1643b0aff54f2b1799395243d12a`; workflow [47337079327](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337079327) passed **23/23 tests**. This includes the new offline artifact-quota fail-closed cases. Simulation PASS only.
+- MAIN audit workflow was improved in the existing proposal branch: commit `1811f68a8318bad5bf36894824067a631c9e548f`; exact-head metadata and SHA256SUMS manifest, compression level 9, 7-day retention, and fail-on-missing-artifact behavior.
+- The first audit on the improved workflow, [run 47337148678](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47337148678), ran on exact MAIN SHA `54b958ff2e07892451c86fb2eb596bbbe5b0a969`. Steps 1–20 and the new manifest step passed; step 21 again failed with `Artifact storage quota has been hit`. It prepared 19 files; artifact list is empty. MAIN audit remains NOT PASS.
+- Repository artifact inventory API reported 41,103 artifacts. No historical artifacts were deleted. Retention reduction applies to future successful audit artifacts only and does not immediately free existing storage.
+- The latest completed run is not inherited by a later commit; the final owner package must cite the exact head it actually audits.
+
+No live GPR transfer, receiver ACK, live Copy2 correction-002 application, merge/promotion, host admission or production ON is authorized by this page. ON-VALIDATION remains the only approved mode for this instruction.
