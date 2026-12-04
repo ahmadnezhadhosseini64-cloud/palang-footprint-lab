@@ -75,3 +75,8 @@ Copy3 can propose and test sanitized interfaces in its own public candidate lane
 ## Validation boundary — sanitized status
 
 The dual-simulation contract has an executable private candidate and an exact-head test receipt in its isolated implementation lane. This public Copy3 reference intentionally omits private branch names, code SHAs, run IDs and private receipt details. The tests do not imply live owner-message capture, private workspace access, production execution, owner delivery/ACK or promotion. Copy3 remains architecture-only.
+
+
+## Sanitized implementation maturity note
+
+The owner-correction model now has a tested private implementation candidate with append-only task revisions, parent/task existence checks, exact read-back and clean-workspace coverage. The public proposal records only the architecture shape and evidence boundary. No private branch, owner message, task ID, revision ID, source SHA, run ID, receipt or runtime data is published here. Live public-host execution, owner-device delivery, owner ACK and promotion remain unproven.
