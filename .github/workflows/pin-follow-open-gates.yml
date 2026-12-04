@@ -50,5 +50,8 @@ jobs:
           grep -q 'SIMULATION_ONLY' docs/0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md
           grep -q 'No step in this route authorizes automatic transfer' docs/0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md
           echo "LIVE_GPR=NOT_TESTED"
+          echo "MERGE_AUTHORIZATION=OWNER_APPROVED_BUT_GATED"
+          echo "MERGE_EXECUTION=NOT_INVOKED"
+          echo "PROMOTION=OFF"
+          echo "HOST_ADMISSION=OFF"
           echo "PRODUCTION=OFF"
-          echo "MERGE_PROMOTION=OFF"
