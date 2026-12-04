@@ -45,3 +45,12 @@ No raw owner prompt, credentials, private RAHM payloads or host secrets are carr
 - One Connection ID, two directional acceptance gates, one shared switch. OFF/ERROR_OFF blocks both directions; no independent directional ON and no automatic restart.
 - Current Copy2 prototype exact-head run 47036154683: 47/47 plus clean-workspace 47/47 PASS; Fake API only. Live two-way transfer and production switch enforcement remain NOT VERIFIED.
 - Child execution sequence remains within the sole NEXT-051 queue: 0.0.1–0.0.8; no new queue or root.
+
+
+## 0.0 — PIN / FOLLOW / OPEN-GATE simulation
+
+- [PIN / FOLLOW / OPEN-GATE simulation anchor](0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md)
+- Deterministic simulator: [tools/pin_follow_open_gates_simulator.py](../tools/pin_follow_open_gates_simulator.py)
+- Exact-head tests: [tests/test_pin_follow_open_gates_simulator.py](../tests/test_pin_follow_open_gates_simulator.py)
+- This is a Copy3 simulation/proposal only. It adds no root, queue, ledger, bridge or connection; MAIN Issue #218 / NEXT-051 remains the sole living register.
+- Current open gates and owner-review route are recorded in the anchor; no gate is closed by simulation or CI.
