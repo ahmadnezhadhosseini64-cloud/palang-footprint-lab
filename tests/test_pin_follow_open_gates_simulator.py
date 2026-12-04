@@ -117,5 +117,44 @@ class PinFollowOpenGatesTests(unittest.TestCase):
         self.assertEqual(package["delivery_ack"], "NOT_ESTABLISHED")
 
 
+    def test_owner_correction_002_is_bound_to_the_same_parent_task_and_connection(self):
+        # Sanitized metadata only: raw owner direction and private receipts stay in RAHM.
+        pin = pin_reference(
+            pin_id=ANCHOR_ID,
+            source_repo="ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+            source_ref="mirror/gpr-root-engine-20261202",
+            source_commit_sha="f31f9e342db3d7b8dc7b147dd792602a1037709b",
+            source_path="docs/0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md",
+            content="PALANG-0.0-PIN-FOLLOW-OPEN-GATES-20261204-001",
+        )
+        record = follow_instruction(
+            event_id="OWNER-DIRECTION-CORRECTION-20261204-002",
+            pin=pin,
+            parent_receipt_id="PR3-COMMENT-7404076981",
+            relation="CORRECTION",
+            target_task_id="INTAKE-OWNER-MISSION-20261204-001",
+            content="Sanitized route correction: Copy3 simulation -> Palang-Yaar review -> private RAHM -> sanitized MASTER -> MAIN owner review.",
+            revision_id="TASK-REV-OWNER-DIRECTION-CORRECTION-20261204-002",
+        )
+        self.assertFalse(record.creates_new_task)
+        self.assertEqual(record.target_task_id, "INTAKE-OWNER-MISSION-20261204-001")
+        self.assertEqual(record.parent_receipt_id, "PR3-COMMENT-7404076981")
+        self.assertEqual(record.queue_id, CANONICAL_QUEUE)
+        self.assertEqual(record.connection_id, CONNECTION_ID)
+        self.assertEqual([r.revision_id for r in record.revisions],
+                         ["TASK-REV-OWNER-DIRECTION-CORRECTION-20261204-002"])
+        status, missing = evaluate_closure(
+            proof_level="SIMULATION",
+            source_sha="f31f9e342db3d7b8dc7b147dd792602a1037709b",
+            test_sha="f31f9e342db3d7b8dc7b147dd792602a1037709b",
+            clean_workspace_sha="f31f9e342db3d7b8dc7b147dd792602a1037709b",
+            independent_readback=True,
+            owner_decision="PENDING",
+        )
+        self.assertEqual(status, "OPEN")
+        self.assertIn("LIVE_EXECUTION_PROOF", missing)
+        self.assertIn("OWNER_ACCEPTANCE", missing)
+
+
 if __name__ == "__main__":
     unittest.main()
