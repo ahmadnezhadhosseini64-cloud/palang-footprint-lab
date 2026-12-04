@@ -101,3 +101,26 @@ Copy3 now models this exact proof boundary with `evaluate_artifact_publication` 
 - only exact audit-head match + nonempty artifact + successful upload + matching downloaded SHA-256 → this artifact sub-gate may PASS.
 
 This is an offline simulation only. It does not free GitHub storage, publish a MAIN artifact, or prove MAIN audit PASS. The MAIN workflow must still publish and independently read back a real artifact on its exact current head.
+
+
+## 8. Seven-switch owner decision surface — connected to the same root
+
+Owner: احمد نژادحسینی. This is a bounded validation decision surface attached to the existing owner decision record, not a new root, task, queue, ledger, or connection.
+
+| Switch | Decision | Scope |
+|---|---|---|
+| SW-01 — Owner ↔ Palang-Yaar continuity | ON | Continue the same root/task/queue/connection; no parallel lineage |
+| SW-02 — Palang Eye | ON | Source-bound observation of exact heads, runs, receipts and OPEN gates; no background-monitoring claim |
+| SW-03 — Palang Hunter | ON | Search/excavate existing refs and compare hashes before proposing repair; no duplicate IDs |
+| SW-04 — Read-only MAIN audit | ON | Read-only checks, diagnostics and evidence collection |
+| SW-05 — Isolated simulation | ON | Copy3/offline simulation and exact-head tests only |
+| SW-06 — Live Copy2 correction-002 application / GPR OUT-IN / receiver ACK | OFF | No live dispatch or transfer until exact receipts and independent receiver read-back exist |
+| SW-07 — Merge / promotion / production GPR | OFF | No protected merge, promotion, host admission or production activation |
+
+The previously recorded owner authorization `ON-VALIDATION / PRODUCTION-OFF` is the authority for SW-01 through SW-05 within the bounded scope above. It does not turn SW-06 or SW-07 ON. The user's current confirmation authorizes this package registration and isolated simulation; it is not interpreted as production or merge approval.
+
+## 9. MAIN artifact gate — simulated fail-closed contract
+
+The Copy3 simulator now checks that MAIN's artifact gate remains OPEN unless all three are true: upload succeeded, an artifact exists at the destination, and independent read-back succeeded. The current MAIN quota failure maps to all three missing proofs. A passing simulation validates the rule only; it does not create the MAIN artifact.
+
+The MAIN workflow's current uploader requests 90-day retention. A safe proposal is to lower future retention and use maximum compression after checking repository policy, but this cannot free already-consumed GitHub Actions storage or bypass a full quota. The current workflow still requires a successful real upload and independent read-back before MAIN can PASS.
