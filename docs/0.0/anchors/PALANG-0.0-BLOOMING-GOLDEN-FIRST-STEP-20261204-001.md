@@ -105,3 +105,39 @@ For every new owner input, Palang Yaar must:
 ## 9. Closure
 
 This point is a living, reopenable child of POINT-0/GOLDEN. Registration in proposal branches is not merge, production activation, or owner acceptance. Keep it OPEN until the required evidence and owner decision exist.
+
+
+## 10. Four-repository role stabilization — permanent mission binding
+
+This section stabilizes the operating role of the four existing repositories under this same point. It creates no root, repository, branch, PR, queue, bridge or connection.
+
+| Order | Repository role | Existing PR | Binding responsibility |
+|---|---|---:|---|
+| 1 | **Copy3 — birth and exploration** | [PR #7](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/7) | Public, sanitized discovery, experiments, challenge cases and candidate births. It never receives private owner IN/OUT or credentials and has no promotion authority. |
+| 2 | **RAHM / Copy2 — womb and growth** | [PR #13](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/13) | Private intake, processing, task execution, immutable IN/OUT, delivery receipts, tests, corrections and recovery. Raw owner payload and private receipts stay here. |
+| 3 | **MASTER — mother document and training** | [PR #10](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint-master/pull/10) | Sanitized common reference, reusable learning, provenance, source/destination hashes, portable rescue package and independent cold-start instructions. It is not a second operational root. |
+| 4 | **MAIN — operational mother reference** | [PR #235](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/235) | Canonical operational pointer, append-only owner rescue/continuity record, index integration proposal and final owner-review boundary. MAIN is the mother reference; the owner alone accepts or promotes. |
+
+The only permitted candidate route is:
+`Copy3/PR#7 → RAHM-Copy2/PR#13 → MASTER/PR#10 → MAIN/PR#235`
+All four are views/stages of the same lineage:
+`POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`
+and the same Connection ID:
+`PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`.
+
+**Permanent execution mission attached to this point:** every owner instruction is captured in the existing private RAHM intake/IN-OUT ledger; classified without erasing history; bound to the existing goal/task engine and shared connection; executed only in the authorized lane; tested and independently read back; sanitized learning is mirrored to MASTER; the mother pointer and complete owner package return to MAIN; and evidence/feedback returns to the same root. A failed stage must produce a cause, a bounded correction, a regression check and an explicit open gate—not a blind retry or a success claim. Every actual activation has its own UTC timestamp, Tehran conversion, source/base/head SHA, CI run, read-back and delivery state.
+
+This is a durable mission rule, **not a claim of autonomous background execution**. Work not actually triggered or observed remains pending. Palang Yaar coordinates and implements within the connected tools and granted branch permissions; it is not the owner, does not self-approve, and does not merge or promote.
+
+### Artifact quota incident — cause and corrected audit delivery
+
+- MAIN Living Architecture Audit run: [47371007374](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47371007374), commit `8ed23241b3e5e54aff9fd0dc0a6ef51ff96d6568`.
+- Its structural, continuity, historical graph, timestamp, host-adapter, governance and test steps passed. The only failed step was `Upload inspectable audit evidence`.
+- The raw runner log reports: `Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts.` The run produced no artifact. This is a storage/billing gate, not a failed graph or test assertion.
+- The repository Artifacts listing reported `total_count=41103` at this read-back. The returned list is paginated; this is the reported count, not a full byte-size measurement.
+- The MAIN audit workflow is being changed to publish a bounded evidence inventory, hashes and readable text excerpts in the GitHub Actions job summary, with the run logs retained as the detailed evidence. Routine audit success will no longer depend on Actions Artifact storage.
+- This repository-side change does not erase historical artifacts or reset account-level Actions/Packages usage. Owner billing review and any required historical cleanup/support request remain OPEN.
+
+### Current proposal state
+
+At this role-stabilization capture, Copy3 PR #7, RAHM PR #13, MASTER PR #10 and MAIN PR #235 are all OPEN / DRAFT / UNMERGED. No default branch is written, no PR is merged, no live GPR transfer or receiver ACK is asserted, and no independent Host 2 or owner acceptance is claimed.
