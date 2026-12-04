@@ -196,3 +196,35 @@ The latest Copy3 exact-head simulation is [run 47338257099](https://github.com/a
 The latest MAIN Living Architecture Audit is [run 47338059107](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47338059107), exact PR #234 head `1df2cc018cef0fa6738eab876f8d5bb28a639b92`, FAILURE at artifact upload due GitHub Actions storage quota. Nineteen evidence files were prepared, but no artifact was published and no independent read-back exists. MAIN remains NOT PASS.
 
 **No merge is claimed until GitHub returns `merged=true` and the merge commit SHA is independently read back.**
+
+
+## 14. Owner's explicit Merge direction — 2026-12-04
+
+- **Owner:** احمد نژادحسینی.
+- **Capture:** 2026-12-04 16:09 Asia/Tehran, minute-level conversation context only; not a native message-send timestamp.
+- **Owner instruction:** proceed with `Merge` for the existing Copy3 → private RAHM/Copy2 → MASTER → MAIN proposal route, using the current PRs and their existing branches.
+- **Authority update:** this new owner instruction supersedes the earlier `SW-07 = OFF` only for the **merge permission**. It does not change SW-06 or authorize promotion, host admission, or production.
+
+### Updated seven-switch state
+
+| Switch | State | Boundary |
+|---|---|---|
+| SW-01 — Owner ↔ Palang-Yaar continuity | ON | Same POINT-0/GOLDEN, parent task, NEXT-051 and Connection ID |
+| SW-02 — Palang Eye | ON | Source-bound observation; no fabricated background monitoring |
+| SW-03 — Palang Hunter | ON | Search/excavate existing refs before creating anything; no duplicate IDs |
+| SW-04 — Read-only MAIN audit | ON | Exact-head audit, diagnostics and evidence collection |
+| SW-05 — Isolated simulation/tests | ON | Offline/Copy3 tests only; simulation cannot close live gates |
+| SW-06 — Live Copy2 correction-002 / GPR OUT-IN / receiver ACK | OFF / OPEN | No live transfer under this approval |
+| SW-07 — Merge of the existing four-lane proposal route | ON — MERGE ONLY | Merge the exact eligible PR only after GitHub-required review, checks, clean merge state and exact-head verification |
+
+**Separate hard OFF controls:** `PROMOTION=OFF`; `HOST_ADMISSION=OFF`; `PRODUCTION_GPR=OFF`. These are not included in the merge approval.
+
+### Approved route and stop conditions
+
+1. Copy3 PR #6 → private RAHM/Copy2 PR #37 → MASTER PR #11 → MAIN PR #234.
+2. The approval is for these existing PR identities and their intended role-bound contents, not a bypass of branch protection. Re-fetch the exact HEAD immediately before each merge; if the head changes, checks become stale, or content scope changes, stop and re-evaluate.
+3. Copy3 PR #6 currently has no independent approving review and GitHub reports its merge state as blocked. No self-review, review fabrication, ruleset change or bypass is permitted.
+4. RAHM PR #37 and MASTER PR #11 are draft proposals; they may be marked ready only when the staged route reaches them, then merged only if GitHub accepts the current head and all repository requirements pass.
+5. MAIN PR #234 cannot merge until the full Living Architecture Audit is PASS on the exact current MAIN HEAD and its artifact is published, downloaded and independently read back. The known artifact-quota failure remains a hard stop.
+
+The owner's Merge approval is an authority decision. It is not a GitHub approving review, passing check, successful merge response, or proof of default-branch integration. Keep those states separate. An unstable connection does not justify duplicate tasks or parallel branches: persist all steps on the existing NEXT-051 register and return one package.
