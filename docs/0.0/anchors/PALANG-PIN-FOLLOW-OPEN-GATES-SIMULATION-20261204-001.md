@@ -154,3 +154,13 @@ The permanent Palang-Yaar duties and Eye/Hunter operating contract are defined b
 - The GitHub artifact inventory query reported 41,103 records; no deletion was performed. The current connection does not expose an artifact-delete operation.
 
 Correction 002 remains simulation PASS / live Copy2 application OPEN. GPR OUT/IN, receiver ACK, HOST-002, default-branch reconciliation, merge/promotion and production remain OPEN/OFF.
+
+
+## 12. Latest exact-head run after owner decision page 007
+
+- Exact Copy3 head: `7444bc62e76d2bb38aac570a8859a969caa531c7`.
+- Workflow [47337620678](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337620678): SUCCESS; 23/23 tests.
+- The 23 tests include exact-source pinning, append-only corrections, simulation-only non-closure, seven owner switches, rejection of unsafe live/production ON, and artifact publication/read-back fail-closed cases.
+- This remains an offline simulation; no MAIN artifact was uploaded by this run.
+
+The MAIN workflow now records metadata and SHA256SUMS, fails if no files exist, uses compression level 9 and 7-day retention. The latest exact MAIN run 47337666734 still failed due storage quota with no artifact. The current GitHub connector cannot delete old artifacts; no deletion was performed. MAIN audit remains NOT PASS.
