@@ -3,7 +3,8 @@ from tools.pin_follow_open_gates_simulator import (
     ANCHOR_ID, CANONICAL_ROOT, CANONICAL_QUEUE, CONNECTION_ID, OPEN_GATES,
     OWNER_DECISION_SWITCHES, append_revision, build_owner_package,
     evaluate_artifact_gate, evaluate_artifact_publication, evaluate_closure,
-    follow_instruction, pin_reference, validate_owner_decision_switches,
+    evaluate_merge_readiness, follow_instruction, pin_reference,
+    validate_owner_decision_switches,
 )
 
 SHA = "a" * 40
@@ -206,15 +207,21 @@ class PinFollowOpenGatesTests(unittest.TestCase):
         self.assertEqual([states[f"SW-0{i}"] for i in range(1, 6)],
                          ["ON", "ON", "ON", "ON", "ON"])
         self.assertEqual(states["SW-06"], "OFF")
-        self.assertEqual(states["SW-07"], "OFF")
+        self.assertEqual(states["SW-07"], "ON")
 
-    def test_owner_cannot_turn_live_or_production_switches_on_through_validation_surface(self):
+    def test_merge_only_switch_keeps_promotion_host_and_production_off(self):
+        sw07 = next(x for x in OWNER_DECISION_SWITCHES if x["id"] == "SW-07")
+        self.assertEqual(sw07["state"], "ON")
+        for boundary in ("PROMOTION=OFF", "HOST_ADMISSION=OFF", "PRODUCTION=OFF"):
+            self.assertIn(boundary, sw07["scope"])
+
+    def test_owner_cannot_turn_live_transfer_on_or_remove_sw07_boundaries(self):
         unsafe = [dict(x) for x in OWNER_DECISION_SWITCHES]
         unsafe[5]["state"] = "ON"
         with self.assertRaises(ValueError):
             validate_owner_decision_switches(unsafe)
         unsafe = [dict(x) for x in OWNER_DECISION_SWITCHES]
-        unsafe[6]["state"] = "ON"
+        unsafe[6]["scope"] = "Merge and production may proceed."
         with self.assertRaises(ValueError):
             validate_owner_decision_switches(unsafe)
 
@@ -231,6 +238,41 @@ class PinFollowOpenGatesTests(unittest.TestCase):
             upload_succeeded=True, artifact_present=True, independent_readback=True)
         self.assertEqual(status, "PASS")
         self.assertEqual(missing, ())
+
+
+    def test_owner_approved_merge_is_allowed_only_when_all_repo_gates_pass(self):
+        status, missing = evaluate_merge_readiness(
+            owner_approved=True, pr_open=True, draft=False,
+            mergeable_state="clean", exact_head_match=True,
+            required_checks_pass=True, independent_review_satisfied=True)
+        self.assertEqual(status, "MERGE_ALLOWED")
+        self.assertEqual(missing, ())
+
+    def test_owner_approval_does_not_bypass_missing_independent_review(self):
+        status, missing = evaluate_merge_readiness(
+            owner_approved=True, pr_open=True, draft=False,
+            mergeable_state="blocked", exact_head_match=True,
+            required_checks_pass=True, independent_review_satisfied=False)
+        self.assertEqual(status, "BLOCKED")
+        self.assertIn("REQUIRED_INDEPENDENT_REVIEW_MISSING", missing)
+        self.assertIn("GITHUB_MERGEABLE_STATE_NOT_CLEAN", missing)
+
+    def test_owner_approval_does_not_bypass_draft_or_failed_required_check(self):
+        status, missing = evaluate_merge_readiness(
+            owner_approved=True, pr_open=True, draft=True,
+            mergeable_state="unstable", exact_head_match=True,
+            required_checks_pass=False, independent_review_satisfied=True)
+        self.assertEqual(status, "BLOCKED")
+        self.assertIn("PR_STILL_DRAFT", missing)
+        self.assertIn("REQUIRED_CHECKS_NOT_PASS", missing)
+
+    def test_head_movement_blocks_merge_even_after_owner_approval(self):
+        status, missing = evaluate_merge_readiness(
+            owner_approved=True, pr_open=True, draft=False,
+            mergeable_state="clean", exact_head_match=False,
+            required_checks_pass=True, independent_review_satisfied=True)
+        self.assertEqual(status, "BLOCKED")
+        self.assertIn("APPROVED_HEAD_MOVED_OR_MISMATCHED", missing)
 
 
 if __name__ == "__main__":
