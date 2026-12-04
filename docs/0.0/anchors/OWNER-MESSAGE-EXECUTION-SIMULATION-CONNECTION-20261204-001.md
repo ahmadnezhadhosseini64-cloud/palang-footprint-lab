@@ -80,3 +80,8 @@ The dual-simulation contract has an executable private candidate and an exact-he
 ## Sanitized implementation maturity note
 
 The owner-correction model now has a tested private implementation candidate with append-only task revisions, parent/task existence checks, exact read-back and clean-workspace coverage. The public proposal records only the architecture shape and evidence boundary. No private branch, owner message, task ID, revision ID, source SHA, run ID, receipt or runtime data is published here. Live public-host execution, owner-device delivery, owner ACK and promotion remain unproven.
+
+
+## Owner-directed correction — validation status (sanitized)
+
+The owner correction path now has a durable append-only correction record linked to the existing owner mission and same task in the private RAHM ledger. The original task is preserved; no parallel task/queue was created. Its implementation and tests passed in the isolated private Copy2 proposal lane, including exact-head and clean-workspace verification. This public architecture mirror omits the private owner payload, IDs, comments, receipts, branch names and hashes. The candidate is not merged/promoted and production remains OFF; owner-device delivery/ACK and independent HOST-002 recovery remain separate open gates.
