@@ -70,3 +70,8 @@ Copy3 can propose and test sanitized interfaces in its own public candidate lane
 - `MERGE / PROMOTION = OFF` pending technical gates and the owner's separate final decision.
 - No protected-branch write, merge, production activation, host admission, fabricated ACK or promotion is implied by this record.
 - Any test, simulation, proposal or CI pass must be labelled at its actual evidence level. A passing simulation is not live end-to-end execution.
+
+
+## Validation boundary — sanitized status
+
+The dual-simulation contract has an executable private candidate and an exact-head test receipt in its isolated implementation lane. This public Copy3 reference intentionally omits private branch names, code SHAs, run IDs and private receipt details. The tests do not imply live owner-message capture, private workspace access, production execution, owner delivery/ACK or promotion. Copy3 remains architecture-only.
