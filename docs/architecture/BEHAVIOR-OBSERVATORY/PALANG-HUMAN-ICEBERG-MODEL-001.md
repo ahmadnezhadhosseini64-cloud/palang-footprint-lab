@@ -132,3 +132,10 @@ All projects follow one shared model beneath POINT-0/GOLDEN → CURRENT-145 → 
 - Preserve FORWARD A→B→C→A, REVERSE A→C→B→A, and DIRECT A↔C on the existing connection. Missing credentials/endpoints are recorded as BLOCKED/SKIPPED, not simulated as success.
 
 This is a sanitized proposal only. The live capture adapter, client-render acknowledgement, independent host recovery and production network transfer require separate direct evidence.
+
+
+## Q11 operational route extension — PALANG-0.0-ICEBERG-BIDIRECTIONAL-REPO-4-TO-1-20261204-001
+
+Q11's two-sided human/AI iceberg is now bound to the existing four-repository birth-to-mother path. Numbering: 4=Copy3/Chaos Room, 3=private RAHM/Copy2, 2=MASTER, 1=MAIN. Forward idea path: `4 → 3 → 2 → 1`. Return evidence/learning path: `1 → 2 → 3 → 4`. Both directions share the existing Publisher Effect, Connection ID and one ON/OFF/ERROR_OFF state; this does not create a new route or grant reverse authority.
+
+Copy3 receives the sanitized conceptual idea surface only. Exact raw owner IN/OUT and private receipts stay in RAHM. Palang Yaar inspects the visible surface and the deep evidence (context, dependencies, source refs/SHAs, tests, permission boundaries, failures, uncertainties and recovery) together, but never invents hidden facts or records hidden chain-of-thought. See the [new child route point](../../0.0/anchors/PALANG-0.0-ICEBERG-BIDIRECTIONAL-REPO-4-TO-1-20261204-001.md). The point remains a proposal/owner-review record; live GPR OUT/IN, production ON, receiver ACK and promotion are not claimed.
