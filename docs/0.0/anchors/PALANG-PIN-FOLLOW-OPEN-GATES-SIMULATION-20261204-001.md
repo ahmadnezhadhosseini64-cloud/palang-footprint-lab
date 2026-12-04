@@ -142,3 +142,15 @@ The permanent Palang-Yaar duties and Eye/Hunter operating contract are defined b
 - Exact test output: `Ran 23 tests`, `OK`.
 - New artifact-gate cases cover quota/upload failure, missing artifact ID, missing independent read-back, mismatched audit head, and the complete matching evidence case.
 - **Classification:** Copy3 offline simulation PASS; MAIN live artifact publication and MAIN full audit remain OPEN / NOT PASS.
+
+
+## 11. Latest exact-head simulation receipt — owner page 007 and artifact quota
+
+- Owner decision page 007 is present in this selected Copy3 lane and mirrored with the same content blob SHA `fd201e2429736c1a4beceffee422d7f24b806858` across all four proposal lanes.
+- Exact Copy3 head: `8ebc1721047a1643b0aff54f2b1799395243d12a`.
+- Workflow [47337079327](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337079327): SUCCESS; **23/23 tests**. Test blob SHA: `c39e258768c969a901a6aac4570ff08429e39c3f`.
+- The tests exercise seven owner switches, reject unsafe ON for live transfer/production, and keep the artifact gate OPEN when upload, artifact presence or independent read-back is missing. This is an offline simulation; it cannot publish MAIN's artifact.
+- The current MAIN audit uploader has since been changed to metadata + SHA256SUMS, fail on missing files, compression level 9 and 7-day retention. The exact MAIN run 47336896588 still failed due quota, so the real audit remains NOT PASS.
+- The GitHub artifact inventory query reported 41,103 records; no deletion was performed. The current connection does not expose an artifact-delete operation.
+
+Correction 002 remains simulation PASS / live Copy2 application OPEN. GPR OUT/IN, receiver ACK, HOST-002, default-branch reconciliation, merge/promotion and production remain OPEN/OFF.
