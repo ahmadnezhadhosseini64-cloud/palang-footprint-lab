@@ -90,3 +90,8 @@ The owner correction path now has a durable append-only correction record linked
 ## Latest private-candidate validation (sanitized)
 
 The owner correction IN and same-task append-only revision have durable private-ledger read-backs. The private Copy2 proposal's latest exact HEAD passed 190 primary and 190 clean-workspace tests on the same SHA, including the owner-correction and owner-package test coverage. Private task/receipt identifiers, branch details and payloads are intentionally omitted from this public Copy3 reference. No default-branch merge, promotion, production activation, owner-device delivery/ACK or independent HOST-002 recovery is claimed.
+
+
+## Final candidate validation status (sanitized)
+
+The private owner-correction record, same-task append-only revision and candidate-application record have durable read-backs in the isolated RAHM ledger. The latest exact private Copy2 candidate passed 190 primary and 190 clean-workspace tests on one matching SHA. The public proposal remains architecture-only and contains no private owner payloads or ledger IDs. No default-branch merge, promotion, production activation, owner-device delivery/ACK or independent HOST-002 recovery is claimed.
