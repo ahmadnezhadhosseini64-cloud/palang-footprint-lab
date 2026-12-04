@@ -206,3 +206,16 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 - **Return boundary:** a separate compensation receipt is targeted for the same A lineage at 2026-12-05 00:01 Asia/Tehran. It is not a new scheduler task; the ordinary A 00:01 output is not modified, replaced, delayed or merged with it.
 - **Proposal and safety state:** the private RAHM/Copy2 candidate remains a proposal. No protected branch was written, no PR was merged/promoted, and production remains OFF. The latest exact-head task-engine validation confirmed at SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119` in run `47309790605`; later backlog inbox additions are separately subject to their own current-head CI and PL persistence.
 - **Privacy:** detailed IN/OUT and private ledger receipts remain in RAHM. This cross-repository pointer contains only sanitized mission IDs, statuses, SHAs and workflow references.
+
+
+---
+
+## 15. Latest execution and persistence read-back — 2026-12-04
+
+- Private PL workflow run `47309790548` completed SUCCESS on checked-out SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119`: 225 tests and 225 clean-workspace tests passed; the A/B/C mission corrections were persisted to the existing private RAHM PR #3 ledger and independently read back; an authenticated workflow receipt was appended. Live CL transport/ACK/fresh-process recovery remained SKIPPED, not proven.
+- Latest Copy2 task-engine exact-head validation run `47310933532` completed SUCCESS on SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`: 149 tests and 149 clean-workspace tests passed; live Actions API verification reported five validated compensation receipts, including the single `A.000001` quota.
+- Backlog serials are now recorded in the same 2026-12-04 task-engine event stream: `A.000002` for the old A 00:01 slot, `B.000002` for the old B 06:00 slot, and `C.000002` for the existing open C28 obligation. The A/B inbox files are read back in the private Copy2 branch. They are **not yet claimed as task-appended**: the first PL persistence attempts rejected an unsupported explicit `relation: NEW`; that field was removed and the corrected intake is awaiting PL run `47310933649`. C28's existing assignment `G-2026-11-29-0942` remains unchanged.
+- The 2026-11-27 through 2026-12-04 backlog is only partially reconciled from durable evidence. Any dates without exact source receipts remain UNKNOWN/OPEN; no guessed daily quota or completion is allowed.
+- Current mission state remains: `A.000001 = USED (one quota)`; `B.000001 = DONE WITH EVIDENCE (zero quota)`; `C.000001 = DEFERRED (zero quota)`. C's earliest eligibility remains 14:15:28 Tehran, subject to B's durable read-back.
+- The separate return receipt is still targeted at 2026-12-05 00:01 Tehran. It is not a new scheduled trigger and does not alter the ordinary A 00:01 output.
+- All changes remain on existing proposal branches. `ON-VALIDATION=ON`, `PRODUCTION=OFF`, `MERGE/PROMOTION=OFF`; no protected branch write or merge occurred.
