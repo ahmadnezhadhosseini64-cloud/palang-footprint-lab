@@ -88,3 +88,16 @@ The test fixture uses a dummy 40-character SHA to exercise validation; it is not
 - **Result:** `COPY3_SIMULATION_APPLICATION = PASS`; `LIVE_PROJECT_APPLICATION = OPEN / NOT PROVEN`; `GPR_TRANSFER = NOT TESTED`; `RECEIVER_ACK = NOT ESTABLISHED`.
 
 This is a real application of correction 002 to the Copy3 simulation model and test suite only. It is not a live Copy2 worker behavior change, a live GPR transfer, or an owner acceptance. The gate remains OPEN for those separate proof layers.
+
+
+## 8. MAIN artifact quota — fail-closed simulation
+
+The MAIN Living Architecture Audit currently reaches its evidence-upload step but GitHub rejects the upload because repository artifact storage is at quota. The full audit therefore remains NOT PASS even when its structural/test steps 1–20 succeed.
+
+Copy3 now models this exact proof boundary with `evaluate_artifact_publication` and dedicated tests:
+- quota/upload failure with no artifact ID → OPEN;
+- upload reported successful but no independent download/read-back → OPEN;
+- artifact bound to a different audit head → OPEN;
+- only exact audit-head match + nonempty artifact + successful upload + matching downloaded SHA-256 → this artifact sub-gate may PASS.
+
+This is an offline simulation only. It does not free GitHub storage, publish a MAIN artifact, or prove MAIN audit PASS. The MAIN workflow must still publish and independently read back a real artifact on its exact current head.
