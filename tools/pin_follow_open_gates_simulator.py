@@ -167,3 +167,33 @@ def build_owner_package(*, pin: ReferencePin, follow: FollowRecord,
         "closure_rule": "No gate closes on simulation, CI, SENT, or document presence alone; require live exact-SHA proof, clean-workspace SHA match, independent read-back, and explicit owner acceptance.",
         "next_route": ["OWNER_REVIEW", "PRIVATE_RAHM_COPY2_TRIAGE", "SANITIZED_MASTER_MIRROR", "MAIN_OWNER_APPROVAL"],
     }
+
+
+def evaluate_artifact_publication(*, audit_head_sha: str, artifact_head_sha: str | None,
+                                  upload_succeeded: bool, artifact_id: str | None,
+                                  artifact_size_bytes: int | None,
+                                  downloaded_sha256: str | None,
+                                  expected_sha256: str | None) -> tuple[str, tuple[str, ...]]:
+    """Fail closed unless an exact-head audit artifact is uploaded and read back.
+
+    This is an offline simulation of the GitHub Actions artifact evidence gate.
+    It does not call GitHub or prove that any real artifact exists.
+    """
+    missing: list[str] = []
+    if not _valid_sha(audit_head_sha or ""):
+        missing.append("AUDIT_HEAD_SHA_INVALID")
+    if artifact_head_sha != audit_head_sha or not _valid_sha(artifact_head_sha or ""):
+        missing.append("ARTIFACT_HEAD_MISMATCH")
+    if not upload_succeeded:
+        missing.append("ARTIFACT_UPLOAD_FAILED")
+    if not (isinstance(artifact_id, str) and artifact_id.strip()):
+        missing.append("ARTIFACT_ID_MISSING")
+    if not (isinstance(artifact_size_bytes, int) and artifact_size_bytes > 0):
+        missing.append("ARTIFACT_EMPTY_OR_MISSING")
+    if not (isinstance(downloaded_sha256, str) and re.fullmatch(r"[0-9a-f]{64}", downloaded_sha256)):
+        missing.append("ARTIFACT_READBACK_MISSING")
+    if not (isinstance(expected_sha256, str) and re.fullmatch(r"[0-9a-f]{64}", expected_sha256)):
+        missing.append("EXPECTED_ARTIFACT_DIGEST_INVALID")
+    elif downloaded_sha256 != expected_sha256:
+        missing.append("ARTIFACT_DIGEST_MISMATCH")
+    return ("PUBLISHED_AND_READBACK_VERIFIED" if not missing else "OPEN", tuple(missing))
