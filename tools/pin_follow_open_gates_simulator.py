@@ -197,3 +197,53 @@ def evaluate_artifact_publication(*, audit_head_sha: str, artifact_head_sha: str
     elif downloaded_sha256 != expected_sha256:
         missing.append("ARTIFACT_DIGEST_MISMATCH")
     return ("PUBLISHED_AND_READBACK_VERIFIED" if not missing else "OPEN", tuple(missing))
+
+
+# Seven-switch owner decision surface. ON means bounded permission only.
+# OFF means the operation is not authorized; every underlying proof gate remains open.
+OWNER_DECISION_SWITCHES: tuple[Mapping[str, str], ...] = (
+    {"id": "SW-01", "name": "Owner ↔ Palang-Yaar continuity", "state": "ON",
+     "scope": "Continue the same existing root/task/queue/connection; no new parallel lineage."},
+    {"id": "SW-02", "name": "Palang Eye observation", "state": "ON",
+     "scope": "Source-bound manual observation of exact heads, runs, receipts and open gates; no background claim."},
+    {"id": "SW-03", "name": "Palang Hunter repository excavation", "state": "ON",
+     "scope": "Read/search/compare existing sources and hashes before proposing repair; no duplicate IDs."},
+    {"id": "SW-04", "name": "Read-only MAIN audit and reconciliation", "state": "ON",
+     "scope": "Read-only checks, diagnostics and evidence collection on authorized proposal lanes."},
+    {"id": "SW-05", "name": "Isolated simulation and tests", "state": "ON",
+     "scope": "Copy3/offline simulation and exact-head tests only; simulation cannot close project gates."},
+    {"id": "SW-06", "name": "Live Copy2 correction-002 application / GPR OUT-IN / receiver ACK",
+     "state": "OFF",
+     "scope": "No live dispatch or transfer until separately proven with exact source/destination receipts and independent receiver read-back."},
+    {"id": "SW-07", "name": "Merge / promotion / production GPR",
+     "state": "OFF",
+     "scope": "Protected-branch merge, promotion, host admission and production activation remain owner-controlled and OFF."},
+)
+
+
+def validate_owner_decision_switches(
+    switches: Iterable[Mapping[str, str]] = OWNER_DECISION_SWITCHES,
+) -> tuple[str, ...]:
+    """Validate the seven bounded owner switches; reject unsafe ON transitions."""
+    items = tuple(dict(item) for item in switches)
+    ids = tuple(item.get("id", "") for item in items)
+    if len(items) != 7 or len(set(ids)) != 7 or any(not value for value in ids):
+        raise ValueError("owner decision surface must contain exactly seven unique switch IDs")
+    if any(item.get("state") not in {"ON", "OFF"} for item in items):
+        raise ValueError("each owner switch must be explicitly ON or OFF")
+    if items[5]["state"] != "OFF" or items[6]["state"] != "OFF":
+        raise ValueError("live execution/transfer and merge/promotion/production must remain OFF")
+    return ids
+
+
+def evaluate_artifact_gate(*, upload_succeeded: bool, artifact_present: bool,
+                           independent_readback: bool) -> tuple[str, tuple[str, ...]]:
+    """Artifact gate passes only after publication and independent destination read-back."""
+    missing: list[str] = []
+    if not upload_succeeded:
+        missing.append("ARTIFACT_UPLOAD")
+    if not artifact_present:
+        missing.append("ARTIFACT_NOT_PUBLISHED")
+    if not independent_readback:
+        missing.append("INDEPENDENT_ARTIFACT_READBACK")
+    return ("PASS" if not missing else "OPEN", tuple(missing))
