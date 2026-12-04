@@ -123,7 +123,7 @@ The previously recorded owner authorization `ON-VALIDATION / PRODUCTION-OFF` is 
 
 The Copy3 simulator now checks that MAIN's artifact gate remains OPEN unless all three are true: upload succeeded, an artifact exists at the destination, and independent read-back succeeded. The current MAIN quota failure maps to all three missing proofs. A passing simulation validates the rule only; it does not create the MAIN artifact.
 
-The MAIN workflow's current uploader requests 90-day retention. A safe proposal is to lower future retention and use maximum compression after checking repository policy, but this cannot free already-consumed GitHub Actions storage or bypass a full quota. The current workflow still requires a successful real upload and independent read-back before MAIN can PASS.
+At the original anchor capture, the MAIN workflow requested 90-day retention. This historical observation is superseded by section 12: the current proposal workflow now requests 7-day retention and compression level 9. Neither setting frees already-consumed GitHub Actions storage or bypasses a full quota; a successful real upload and independent read-back are still required before MAIN can PASS.
 
 
 ## 9. Owner decision page 007 — shared root and ON/OFF boundary
