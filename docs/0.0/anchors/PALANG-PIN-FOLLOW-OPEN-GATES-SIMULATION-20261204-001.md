@@ -124,3 +124,12 @@ The previously recorded owner authorization `ON-VALIDATION / PRODUCTION-OFF` is 
 The Copy3 simulator now checks that MAIN's artifact gate remains OPEN unless all three are true: upload succeeded, an artifact exists at the destination, and independent read-back succeeded. The current MAIN quota failure maps to all three missing proofs. A passing simulation validates the rule only; it does not create the MAIN artifact.
 
 The MAIN workflow's current uploader requests 90-day retention. A safe proposal is to lower future retention and use maximum compression after checking repository policy, but this cannot free already-consumed GitHub Actions storage or bypass a full quota. The current workflow still requires a successful real upload and independent read-back before MAIN can PASS.
+
+
+## 9. Owner decision page 007 — shared root and ON/OFF boundary
+
+The owner approved bounded continuation and validation on 2026-12-04 16:08 Asia/Tehran (minute-precision chat-context capture). The shared decision page is [OWNER-DECISION-PAGE-20261204-007](../OWNER-DECISION-PAGE-20261204-007.md). It authorizes proposal-branch propagation, isolated simulation, read-only excavation, exact-head CI and audit evidence packaging only. Live GPR transfer, receiver ACK, merge/promotion, host admission and production ON remain separately gated and are not authorized by the message.
+
+## 10. Palang Eye / Palang Hunter continuity
+
+The permanent Palang-Yaar duties and Eye/Hunter operating contract are defined by the mirrored [birth anchor](PALANG-YAAR-PALANG-INITIAL-OPERATIONAL-BIRTH-20261204-001.md). This Copy3 lane remains a sanitized public simulation surface; private RAHM evidence and owner payloads must not be copied here.
