@@ -141,3 +141,16 @@ The seven proof checkpoints above remain distinct from the seven decision permis
 MAIN artifact publication/read-back, live Copy2 correction-002 application, GPR OUT and IN, receiver ACK, OUT-07 `SENT / DELIVERY_UNKNOWN`, HOST-002 cold-start recovery, four-repository default-branch reconciliation, and independent Copy3 review remain OPEN. No simulation, CI pass, file registration or branch proposal closes them.
 
 This addendum is a timestamped evidence update to the existing owner decision page. It does not change the root, create a second task/queue/connection, authorize live transfer, approve a merge, or activate production.
+
+
+## 13. Latest exact-head update — 2026-12-04
+
+- MAIN candidate head `9265874af9db3aee4916f2b7b36e5cc72eb38096`:
+  - POINT-0 read-only audit [47337666880](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47337666880): SUCCESS.
+  - Security/Promotion conformance [47337666736](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47337666736): SUCCESS.
+  - Living Architecture Audit [47337666734](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47337666734): FAILURE at artifact upload. The checksum-manifest step succeeded; 19 files were prepared; upload failed again with `Artifact storage quota has been hit`; artifact list empty. This exact MAIN head is **NOT PASS**.
+- Copy3 exact head `7444bc62e76d2bb38aac570a8859a969caa531c7`:
+  - Simulation [47337620678](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337620678): SUCCESS; **23/23 tests**. The suite validates the seven owner switches and the fail-closed artifact publication/read-back model. Test blob SHA remains `c39e258768c969a901a6aac4570ff08429e39c3f`.
+- MAIN artifact workflow mitigation is present on the proposal branch: evidence metadata + SHA256SUMS, fail if no files, compression level 9, 7-day retention. It does not release the existing 41,103-record artifact inventory or bypass the quota.
+- Owner mode remains `ON-VALIDATION`: SW-01 through SW-05 ON; SW-06 and SW-07 OFF. Live Copy2 correction-002 application, GPR OUT/IN, receiver ACK, OUT-07, HOST-002, four-repository default-branch reconciliation, and MAIN artifact publication/read-back remain OPEN.
+- No merge, promotion, host admission, production activation, receiver ACK or gate closure is claimed.
