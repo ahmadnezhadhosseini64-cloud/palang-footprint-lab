@@ -10,7 +10,7 @@
 
 ## 1. Independent time binding
 
-The processing-time capture and its UTC/Asia-Tehran pair are in the companion [time-binding record](../architecture/BEHAVIOR-TRACE/TIME-BINDING-PALANG-0.0-TASK-ENGINE-HAMMER-AUDIT-20261204-001.md). Exact owner client-send time is UNKNOWN and is not inferred from processing time or commit metadata.
+The processing-time capture and its UTC/Asia-Tehran pair are in the companion [time-binding record](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-PALANG-0.0-TASK-ENGINE-HAMMER-AUDIT-20261204-001.md). Exact owner client-send time is UNKNOWN and is not inferred from processing time or commit metadata.
 
 ## 2. Four existing repository roles — no new repository
 
