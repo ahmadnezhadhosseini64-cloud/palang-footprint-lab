@@ -149,3 +149,7 @@ This receipt is evidence under the existing NEXT-051 and existing GPR connection
 ### PL extraction follow-up — PR #2 path guard (2026-12-03)
 
 Palang Yaar converted the encoded-path vulnerability found in Copy3 PR #2 into a hardened RAHM candidate, with seven focused regression tests. The exact extraction receipt is [COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/0eae1209aa38fc5f5090a99c5c5d9a17d1d12c13/evidence/COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json). The latest exact-head RAHM test receipt [47088169243](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47088169243) passed **122 tests** on SHA `a1dd39b0ac1699ae631783d7de506f13514c132e`. This remains a Copy2/RAHM candidate; it has not replaced the public Copy3 validator and has not been merged or promoted.
+
+
+## Sanitized owner-message execution proposal — 2026-12-04
+The public architecture-only simulation contract is linked in [OWNER-MESSAGE-EXECUTION-SIMULATION-CONNECTION-20261204-001](OWNER-MESSAGE-EXECUTION-SIMULATION-CONNECTION-20261204-001.md). It defines the single-root owner-input/correction loop, logical queue compensation under a three-slot scheduler limit, append-only revisions and a package-return contract. Copy3 receives no private owner payloads, Copy2 runtime state, credentials or protected write authority.
