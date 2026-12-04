@@ -95,3 +95,8 @@ The owner correction IN and same-task append-only revision have durable private-
 ## Final candidate validation status (sanitized)
 
 The private owner-correction record, same-task append-only revision and candidate-application record have durable read-backs in the isolated RAHM ledger. The latest exact private Copy2 candidate passed 190 primary and 190 clean-workspace tests on one matching SHA. The public proposal remains architecture-only and contains no private owner payloads or ledger IDs. No default-branch merge, promotion, production activation, owner-device delivery/ACK or independent HOST-002 recovery is claimed.
+
+
+## Consolidated owner-deliverable maturity — sanitized
+
+The owner correction IN, same-task append-only revision and candidate application have now completed private RAHM workflow persistence and exact read-back. The private implementation candidate passed exact-head and clean-workspace tests. The live external CL transport/receiver ACK substep was skipped, so no external delivery or ACK is claimed. This public architecture lane contains no private owner payload, ledger IDs, receipt IDs, branch names or source hashes. No merge, promotion, production activation or independent-host recovery is claimed.
