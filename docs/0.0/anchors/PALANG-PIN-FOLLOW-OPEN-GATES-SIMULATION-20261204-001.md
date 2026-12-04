@@ -73,3 +73,18 @@ The test fixture uses a dummy 40-character SHA to exercise validation; it is not
 - `PRODUCTION`: OFF.
 - `MERGE / PROMOTION`: OFF pending the owner's separate decision and repository review gates.
 - No historical receipt is rewritten and no previously open obligation is closed by this simulation.
+
+
+## 7. Exact owner correction 002 — simulation application receipt
+
+- Sanitized correction ID: `OWNER-DIRECTION-CORRECTION-20261204-002`.
+- Existing parent receipt: `PR3-COMMENT-7404076981` (private RAHM; raw owner content is not copied here).
+- Existing target task: `INTAKE-OWNER-MISSION-20261204-001`.
+- Append-only revision: `TASK-REV-OWNER-DIRECTION-CORRECTION-20261204-002`.
+- The dedicated Copy3 test binds the correction to the same parent task, existing `NEXT-051` queue, and unchanged Connection ID; it asserts that no sibling task is created.
+- The test also asserts that simulation cannot close the obligation while live proof and owner acceptance are absent.
+- Exact simulation candidate commit: `592a06ab6811f12177f8c233037b64794eedebe6`.
+- Exact-head workflow: [47332478428](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47332478428) — SUCCESS; 14/14 tests passed, including the dedicated correction-002 case.
+- **Result:** `COPY3_SIMULATION_APPLICATION = PASS`; `LIVE_PROJECT_APPLICATION = OPEN / NOT PROVEN`; `GPR_TRANSFER = NOT TESTED`; `RECEIVER_ACK = NOT ESTABLISHED`.
+
+This is a real application of correction 002 to the Copy3 simulation model and test suite only. It is not a live Copy2 worker behavior change, a live GPR transfer, or an owner acceptance. The gate remains OPEN for those separate proof layers.
