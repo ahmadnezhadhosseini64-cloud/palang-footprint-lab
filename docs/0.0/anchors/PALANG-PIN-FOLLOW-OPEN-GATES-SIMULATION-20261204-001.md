@@ -164,3 +164,8 @@ Correction 002 remains simulation PASS / live Copy2 application OPEN. GPR OUT/IN
 - This remains an offline simulation; no MAIN artifact was uploaded by this run.
 
 The MAIN workflow now records metadata and SHA256SUMS, fails if no files exist, uses compression level 9 and 7-day retention. The latest exact MAIN run 47337666734 still failed due storage quota with no artifact. The current GitHub connector cannot delete old artifacts; no deletion was performed. MAIN audit remains NOT PASS.
+
+
+## 10. Owner Merge authorization — bounded and fail-closed
+
+The owner has now explicitly requested Merge for the existing Copy3 → RAHM/Copy2 → MASTER → MAIN proposal route. The simulator models this as SW-07 ON for MERGE ONLY, gated by an exact open PR, non-draft status, clean GitHub merge state, exact approved HEAD, passing required checks and any required independent review. SW-06 live transfer remains OFF. Promotion, host admission and production remain OFF. Owner approval never substitutes for GitHub review or checks.
