@@ -1,8 +1,9 @@
 import unittest
 from tools.pin_follow_open_gates_simulator import (
-    ANCHOR_ID, CANONICAL_QUEUE, CONNECTION_ID, OPEN_GATES,
-    append_revision, build_owner_package, evaluate_closure,
-    follow_instruction, pin_reference, evaluate_artifact_publication,
+    ANCHOR_ID, CANONICAL_ROOT, CANONICAL_QUEUE, CONNECTION_ID, OPEN_GATES,
+    OWNER_DECISION_SWITCHES, append_revision, build_owner_package,
+    evaluate_artifact_gate, evaluate_artifact_publication, evaluate_closure,
+    follow_instruction, pin_reference, validate_owner_decision_switches,
 )
 
 SHA = "a" * 40
@@ -188,6 +189,47 @@ class PinFollowOpenGatesTests(unittest.TestCase):
             upload_succeeded=True, artifact_id="artifact-123", artifact_size_bytes=128,
             downloaded_sha256="c" * 64, expected_sha256="c" * 64)
         self.assertEqual(status, "PUBLISHED_AND_READBACK_VERIFIED")
+        self.assertEqual(missing, ())
+
+
+    def test_owner_decision_surface_has_exactly_seven_unique_switches_on_same_root(self):
+        switch_ids = validate_owner_decision_switches()
+        self.assertEqual(len(switch_ids), 7)
+        self.assertEqual(len(set(switch_ids)), 7)
+        self.assertEqual(CANONICAL_ROOT, "POINT-0/GOLDEN")
+        self.assertEqual(CANONICAL_QUEUE, "NEXT-051")
+        self.assertEqual(CONNECTION_ID,
+                         "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001")
+
+    def test_seven_switches_allow_only_continuity_observation_readonly_and_simulation(self):
+        states = {item["id"]: item["state"] for item in OWNER_DECISION_SWITCHES}
+        self.assertEqual([states[f"SW-0{i}"] for i in range(1, 6)],
+                         ["ON", "ON", "ON", "ON", "ON"])
+        self.assertEqual(states["SW-06"], "OFF")
+        self.assertEqual(states["SW-07"], "OFF")
+
+    def test_owner_cannot_turn_live_or_production_switches_on_through_validation_surface(self):
+        unsafe = [dict(x) for x in OWNER_DECISION_SWITCHES]
+        unsafe[5]["state"] = "ON"
+        with self.assertRaises(ValueError):
+            validate_owner_decision_switches(unsafe)
+        unsafe = [dict(x) for x in OWNER_DECISION_SWITCHES]
+        unsafe[6]["state"] = "ON"
+        with self.assertRaises(ValueError):
+            validate_owner_decision_switches(unsafe)
+
+    def test_artifact_gate_simulation_keeps_quota_failure_open(self):
+        status, missing = evaluate_artifact_gate(
+            upload_succeeded=False, artifact_present=False, independent_readback=False)
+        self.assertEqual(status, "OPEN")
+        self.assertEqual(set(missing), {
+            "ARTIFACT_UPLOAD", "ARTIFACT_NOT_PUBLISHED", "INDEPENDENT_ARTIFACT_READBACK"
+        })
+
+    def test_artifact_gate_simulation_pass_requires_publication_and_readback(self):
+        status, missing = evaluate_artifact_gate(
+            upload_succeeded=True, artifact_present=True, independent_readback=True)
+        self.assertEqual(status, "PASS")
         self.assertEqual(missing, ())
 
 
