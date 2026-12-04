@@ -173,3 +173,20 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 - **State after this decision:** `ON_VALIDATION — PRODUCTION_OFF — MERGE_NOT_AUTHORIZED_BY_THIS_SWITCH — OUT_07_DELIVERY_UNKNOWN — A_B_C_OPEN — HOST_002_OPEN`.
 
 **Interpretation rule:** this explicit owner decision supersedes the earlier `PENDING_OWNER_DECISION` wording only for the validation switch. It does not supersede any production, merge, promotion, host-admission, or delivery-proof gate. Record subsequent changes additively; never rewrite prior receipts.
+
+
+---
+
+## 11. Owner reaffirmation — continue ON-VALIDATION / keep PRODUCTION-OFF
+
+- **Owner reaffirmation date:** 2026-12-04.
+- **Owner / final authority:** احمد نژادحسینی.
+- **Owner's clarification:** “منم همین رو میگم دیگه” — reaffirming the previously stated ON-VALIDATION / PRODUCTION-OFF operating mode.
+- **Validation:** ON — continue work and evidence collection through the four existing proposal lanes, attached to the existing shared root and existing connection ID.
+- **Production:** OFF — no production activation, live production traffic, automatic promotion, or production switch-on.
+- **Merge / promotion:** no merge or promotion is implied by this reaffirmation. Keep all four PRs open and subject to their existing technical gates and the owner's separate final merge decision.
+- **Identity / continuity:** preserve the existing shared root and connection identity; do not create a parallel root, connection, ledger, queue, or replacement ID.
+- **Evidence discipline:** continue exact-head validation, RAHM read-back and OUT-07 receipt recovery, A/B/C transport validation, independent HOST-002 recovery, and artifact publication/read-back. Keep every unproven item OPEN / UNKNOWN; do not manufacture ACKs or passing results.
+- **Recorded state:** ON_VALIDATION — PRODUCTION_OFF — MERGE_NOT_AUTHORIZED — OUT_07_DELIVERY_UNKNOWN — A_B_C_OPEN — HOST_002_OPEN.
+
+**Authority rule:** this entry records the owner's reaffirmation of the validation switch only. It does not waive branch protection, technical gates, delivery proof, or owner-only control of merge and production activation.
