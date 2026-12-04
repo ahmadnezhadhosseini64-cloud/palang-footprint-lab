@@ -128,3 +128,8 @@ This registration does **not** prove:
 
 ## Repository role note
 Copy3 / Chaos Room — public sanitized observation/proposal mirror; no private payloads or execution authority.
+
+
+## Owner decision page 007 — shared root and seven decisions
+
+The owner-approved decision page is maintained in the selected Copy3 proposal lane [OWNER-DECISION-PAGE-20261204-007](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/mirror/gpr-root-engine-20261202/docs/0.0/OWNER-DECISION-PAGE-20261204-007.md). It preserves the same POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR and Connection ID. SW-01 through SW-05 are ON for bounded continuity, Eye/Hunter, read-only audit and simulation; SW-06 and SW-07 remain OFF/OPEN for live correction-002/GPR/ACK and merge/promotion/production. No gate is closed by this anchor.
