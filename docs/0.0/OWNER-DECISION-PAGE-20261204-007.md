@@ -154,3 +154,45 @@ This addendum is a timestamped evidence update to the existing owner decision pa
 - MAIN artifact workflow mitigation is present on the proposal branch: evidence metadata + SHA256SUMS, fail if no files, compression level 9, 7-day retention. It does not release the existing 41,103-record artifact inventory or bypass the quota.
 - Owner mode remains `ON-VALIDATION`: SW-01 through SW-05 ON; SW-06 and SW-07 OFF. Live Copy2 correction-002 application, GPR OUT/IN, receiver ACK, OUT-07, HOST-002, four-repository default-branch reconciliation, and MAIN artifact publication/read-back remain OPEN.
 - No merge, promotion, host admission, production activation, receiver ACK or gate closure is claimed.
+
+
+## Addendum 2 — latest owner direction on PR merge and four-repository route
+
+- **Owner instruction captured:** 2026-12-04 17:09:02 Asia/Tehran (UTC 13:39:02Z; conversation capture time, not a claimed native send timestamp).
+- **Owner:** احمد نژادحسینی.
+- **Same parent:** `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`.
+- **Same Connection ID:** `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`.
+- **Same queue:** `PALANG-SHARED-MISSION`.
+- This addendum is append-only. It supersedes only the earlier row-7 statement that PR merge was not approved; it does not erase the earlier record or broaden any other authorization.
+
+### Updated decision 7
+
+**APPROVED — PR-based merge of the owner's selected 0.0 continuation and its role-bound four-repository mirrors, but only when each exact PR head satisfies that repository's required independent review, code-owner review, required checks, and mergeability rules.** No direct protected-branch write, rule weakening, review forgery, self-approval, bypass, or merge by inference is authorized.
+
+| Action | State after this addendum | Boundary |
+|---|---|---|
+| Merge eligible proposal PRs in the existing four-repository route | **ON — conditional** | Exact current PR head, successful required checks, independent reviews where required, and GitHub merge acceptance |
+| Copy3 PR #6 | **HOLD / BLOCKED** | Active Copy3 ruleset requires one approving review and Code Owner review; PR author is the owner, no review is recorded, bypass is unavailable. Do not self-approve or weaken the rule |
+| RAHM PR #37 | **ON — conditional** | Merge only after its exact-head gate passes and GitHub accepts the merge |
+| MASTER PR #11 | **ON — conditional** | Sanitized mirror only; exact branch read-back and GitHub merge acceptance |
+| MAIN PR #234 | **HOLD / OPEN** | Do not merge while Living Architecture Audit is FAIL / artifact is absent; first obtain a successful exact-head audit and independent artifact read-back |
+| Promotion beyond the approved PR merge, host admission, or production GPR ON | **OFF** | Requires a separate explicit owner authorization |
+| Live Copy2 correction-002 application, GPR OUT/IN dispatch, or receiver ACK | **OFF** | Requires exact task-scoped live authorization and independent source/destination/receiver proofs |
+
+### Seven-switch surface — current state
+
+1. Owner ↔ Palang-Yaar continuity: **ON**.
+2. Palang Eye source-bound observation: **ON** (read-based; no background-monitoring claim).
+3. Palang Hunter repository excavation: **ON**.
+4. MAIN read-only audit and evidence diagnosis: **ON**.
+5. Isolated Copy3 simulation and exact-head tests: **ON**.
+6. Live Copy2 application / GPR OUT-IN / receiver ACK: **OFF**.
+7. PR merge: **ON — conditional on repository safeguards**; promotion, host admission and production: **OFF**.
+
+### Proof and recovery rule
+
+The latest Copy3 exact-head simulation is [run 47338257099](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47338257099), exact PR #6 head `0e887052dd69570972bfb6aac070543dd3d216f8`, SUCCESS, 23/23 tests. This is simulation evidence only.
+
+The latest MAIN Living Architecture Audit is [run 47338059107](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47338059107), exact PR #234 head `1df2cc018cef0fa6738eab876f8d5bb28a639b92`, FAILURE at artifact upload due GitHub Actions storage quota. Nineteen evidence files were prepared, but no artifact was published and no independent read-back exists. MAIN remains NOT PASS.
+
+**No merge is claimed until GitHub returns `merged=true` and the merge commit SHA is independently read back.**
