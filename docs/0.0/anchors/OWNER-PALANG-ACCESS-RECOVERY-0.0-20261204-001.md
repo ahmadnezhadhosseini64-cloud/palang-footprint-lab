@@ -219,3 +219,17 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 - Current mission state remains: `A.000001 = USED (one quota)`; `B.000001 = DONE WITH EVIDENCE (zero quota)`; `C.000001 = DEFERRED (zero quota)`. C's earliest eligibility remains 14:15:28 Tehran, subject to B's durable read-back.
 - The separate return receipt is still targeted at 2026-12-05 00:01 Tehran. It is not a new scheduled trigger and does not alter the ordinary A 00:01 output.
 - All changes remain on existing proposal branches. `ON-VALIDATION=ON`, `PRODUCTION=OFF`, `MERGE/PROMOTION=OFF`; no protected branch write or merge occurred.
+
+
+---
+
+## 16. Backlog task append — independent private-ledger read-back (2026-12-04)
+
+- PL intake run `47310933649` checked out exact SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`. Its owner-inbox persistence step completed SUCCESS; the A/B backlog records below were appended to the existing private shared mission queue and independently read back.
+- `A.000002` → `COMP-A-MISSED-20261204T000100`, task `INTAKE-COMP-A-MISSED-20261204T000100`, status OPEN / NEXT_AVAILABLE. This is the old A 00:01 slot with `quota_count=0`; it is not the 20:30 slot and does not change the ordinary 2026-12-05 00:01 output.
+- `B.000002` → `COMP-B-MISSED-20261203T060000`, task `INTAKE-COMP-B-MISSED-20261203T060000`, status OPEN / NEXT_AVAILABLE. Its prior B receipt explicitly says QUOTA UNUSED.
+- Both tasks use the existing shared mission queue `PALANG-SHARED-MISSION` under `POINT-0/GOLDEN`; no parallel queue was created. `NEXT-051` remains the existing logical next pointer.
+- `C.000002` remains linked to existing open obligation `COMP-C-2026-11-28`; its assignment `G-2026-11-29-0942` is preserved, with no duplicate task and no quota use.
+- These three backlog assignments consume zero additional quota. The only quota used in this instruction remains `A.000001` for `COMP-A-MISSED-20261203T203000`.
+- At the time of this append, PL run `47310933649` was still completing the separate IN/OUT receipt step; live CL transport/ACK/fresh-process recovery remains unproven. Do not infer owner-device delivery.
+- Other dates without durable exact receipts remain UNKNOWN/OPEN; the entire 2026-11-27–2026-12-04 backlog is not claimed fully reconciled. Production remains OFF; merge/promotion remains OFF.
