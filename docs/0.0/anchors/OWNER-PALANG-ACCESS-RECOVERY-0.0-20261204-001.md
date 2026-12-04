@@ -1,6 +1,9 @@
-# OWNER ↔ PALANG-YAAR — 0.0 Access and Recovery Pin
+# OWNER ↔ PALANG-YAAR — 0.0 Offline Recovery Addendum
 
-- **Stable pin ID:** `OWNER-PALANG-ACCESS-RECOVERY-0.0-20261204-001`
+- **Stable addendum ID:** `OWNER-PALANG-ACCESS-RECOVERY-0.0-20261204-001`
+- **Parent principle:** `PALANG-0.0-OWNER-DELIVERY-ONE-OWNER-TWO-PATHS-ONE-CONNECTION-20261204-001` — one owner, two independently authorized paths, one shared connection.
+- **Parent MAIN anchor:** [MAIN PR #235](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/235)
+- **Private recovery checkpoint:** [RAHM PR #36](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/36)
 - **Canonical root:** `POINT-0/GOLDEN`
 - **Current chain:** `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`
 - **Existing shared Connection ID:** `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
@@ -10,6 +13,8 @@
 - **State:** PINNED AS A PROPOSAL ON EXISTING 0.0 LINEAGE; owner ON/OFF decision pending.
 
 ## 1. Single connection rule
+
+This is the outage/recovery implementation addendum to the existing one-owner/two-paths/one-connection principle, not a competing contract or a second switch. The parent principle remains authoritative for direction-specific OUT/IN authorization and shared ON/OFF/ERROR_OFF semantics.
 
 The owner access point, every continuation point, and the emergency/recovery package all resolve to the **same existing logical connection**:
 
