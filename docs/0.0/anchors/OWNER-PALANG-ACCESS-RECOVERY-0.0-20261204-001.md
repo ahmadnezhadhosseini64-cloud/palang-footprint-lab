@@ -91,3 +91,67 @@ Prepare one consolidated owner packet and wait for my ON/OFF and merge decisions
 This pin defines the common rule and the owner handoff contract. It does **not** by itself prove a live outage detector, persistent transport, independent HOST-001 session, cross-repository byte identity, exact-head CI, live IN/OUT delivery, or recovery after a real disconnect. Each capability remains OPEN until its own exact-SHA evidence and independent read-back are attached.
 
 **Closure rule:** Keep this pin open/reopenable under the existing 0.0 lineage. Corrections are additive; historical receipts are never rewritten to conceal earlier states.
+
+
+---
+
+## 9. Owner-approved continuation — OUT-07 recovery and bidirectional proof
+
+- **Owner instruction:** On 2026-12-04, owner احمد نژادحسینی explicitly authorized Palang Yaar to carry this consolidated continuation into the existing four-repository proposal lanes. This authorization is for recording/coordinating the proposal; it is **not** a merge, promotion, production activation, or ON command.
+- **Root and chain (unchanged):** `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → GPR`.
+- **Connection ID (unchanged):** `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`.
+- **No new identity or infrastructure:** no new root, queue, ledger, connection, task family, or replacement interaction ID is created.
+
+### 9.1 Last confirmed interaction evidence
+
+The latest verified private RAHM workflow receipt available at this checkpoint is:
+
+- Workflow run: `47281823327` — [Private PL intake persistence](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47281823327)
+- Run attempt: `2`; branch: `autonomy/pl-intake-durable-adapter-20261130`.
+- Workflow head commit: `675e5a85d4e26663c8a9dd6a868c58e8926039d0`.
+- Exact checked-out/tested source SHA: `0583ad0612810e1302a74aec8df34849c3481412`.
+- Clean-workspace test count: `220`; outcome: `success`.
+- Independent read-back of existing intake/task/IN-OUT receipt records: `success`.
+- Workflow appended and read back its authenticated run receipt: `success`.
+- The receipt identifies interaction 07 as persisted. This proves persistence/read-back in the private RAHM ledger, not arrival at the owner's device.
+
+### 9.2 Delivery boundary — no false ACK
+
+The same workflow explicitly marked **Live CL A/B/C transport, durable ACK and fresh-process recovery** as `skipped`. Therefore:
+
+- OUT-07 is recorded in the private workflow/ledger evidence, but owner-device delivery is not proven.
+- No owner ACK is present in the evidence reviewed at this checkpoint.
+- Delivery remains `SENT / DELIVERY_UNKNOWN` until the owner independently confirms receipt or a permitted transport-level receipt is verified.
+- No ACK, timestamp, delivery event, or owner confirmation may be fabricated or backfilled.
+- A successful workflow, a persisted record, or a successful test is not a live transport receipt.
+
+### 9.3 Required continuation — same lineage
+
+1. Re-read the exact OUT-07 payload and its parent/goal linkage from the existing private RAHM ledger; preserve its original interaction ID, content hash, timestamps, and historical status.
+2. Present/recover that exact OUT-07 through the existing owner-facing channel when transport is available; capture an independently verifiable delivery receipt. If unavailable, keep `DELIVERY_UNKNOWN`.
+3. Obtain owner-side confirmation only from an actual owner response; bind it to the same OUT-07 identity and payload hash. Do not treat this repository update as that confirmation.
+4. Complete both directions over the existing authorized path: owner IN → durable private persistence → read-back; Palang Yaar OUT → durable private persistence → actual delivery evidence → owner ACK/read-back.
+5. Run the existing A/B/C transfer and recovery tests on exact SHAs, then repeat recovery in an independent HOST-002 session. A workflow simulation or Palang Yaar self-check does not qualify as independent-host proof.
+6. Re-run the artifact publication/read-back audit; record the exact artifact IDs/URLs or the exact failure. Do not report the evidence bundle as complete while artifact publication is failing.
+7. Deliver one consolidated owner packet with all four repo heads, PR states, exact SHAs, workflow evidence, remaining blockers, and the next reversible action.
+
+### 9.4 Four-lane proposal state at this update
+
+This continuation is written only to the existing proposal branches and existing PRs:
+
+| Lane | Existing PR | Proposal branch |
+|---|---:|---|
+| MAIN | #234 | `pl/point-0-0-delivery-integrity-crosslink-20261203` |
+| RAHM / private Copy2 | #36 | `owner/offline-point-20261204-001` |
+| MASTER | #10 | `proposal/point-0-0-common-root-20261202` |
+| Copy3 | #7 | `proposal/point-0-0-common-root-20261202` |
+
+No default branch is modified. No PR is merged by this update. Each lane must be independently read back after commit; matching document blob identity is necessary but does not prove runtime transport or delivery.
+
+### 9.5 Current owner-facing decision
+
+- **Palang Yaar recommendation:** continue first with exact OUT-07 recovery and independently verifiable owner receipt; then close the bidirectional IN/OUT proof; then run the independent HOST-002 recovery test.
+- **Owner authority:** all ON/OFF, merge, promotion, host-admission, and production-activation decisions remain with احمد نژادحسینی.
+- **State:** `PROPOSAL_UPDATED — OUT-07_DEVICE_DELIVERY_UNVERIFIED — OWNER_ACK_PENDING — LIVE_A_B_C_TRANSPORT_OPEN — HOST_002_RECOVERY_OPEN`.
+
+**Preservation rule:** this is an additive continuation on the existing 0.0 pin. Never rewrite earlier receipts or upgrade an unverified state to ACKED.
