@@ -1,0 +1,75 @@
+# Palang 0.0 — PIN / FOLLOW / OPEN-GATE simulation
+
+- **Anchor:** `PALANG-0.0-PIN-FOLLOW-OPEN-GATES-20261204-001`
+- **Owner / final authority:** احمد نژادحسینی
+- **Technical coordinator:** Palang Yaar
+- **Source lane:** Repository 4 / Copy3 / public Chaos Room
+- **Purpose:** simulate exact-source pinning, append-only follow/correction, owner-package return, and fail-closed handling of project obligations that must remain OPEN.
+- **State:** `SIMULATION_ONLY / OWNER_REVIEW_PENDING`
+
+## 1. Canonical attachment — no new root, queue, or connection
+
+This anchor is a child under the existing architecture only:
+
+`POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`
+
+- Existing queue: `NEXT-051` / `PALANG-SHARED-MISSION`.
+- Existing Connection ID: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`.
+- Existing 0.0 / POINT-STAR remains the parent. This record creates no competing root, queue, ledger, bridge, host identity, or connection.
+- Repeated follow-ups append to the existing event/task lineage. They do not overwrite a pinned source or create parallel task history.
+
+## 2. Simulation contract
+
+The Copy3 model exercises four bounded operations:
+
+1. **PIN:** bind one exact repository, ref, full commit SHA, file path, and SHA-256 content digest. The pin is immutable; an updated source requires a separately identified version or supersession, never an in-place edit.
+2. **FOLLOW:** append a new event linked to its parent receipt, same queue and same Connection ID. `CORRECTION` and `SUPERSEDES` must name an existing task; the old task and revisions remain intact. `DUPLICATE` links to an existing target rather than creating duplicate work.
+3. **REVISE:** append a unique revision ID and digest. The previous revision remains byte-preserved and independently readable.
+4. **RETURN:** assemble an owner package with source pin, event/parent, target task, revision digests, exact proposal head, open gates, owner decision, and the next authorized path.
+
+The simulator is deterministic and offline. It does not call GitHub, capture native ChatGPT messages, write private RAHM ledgers, execute tasks, deliver a message, infer ACK, change a branch, or promote/close a project obligation.
+
+## 3. Closure rule — what must stay OPEN
+
+A simulation pass, documentation mirror, CI pass, `SENT`, or a successful write is not a closure receipt. A project gate can be considered closed only when the exact source SHA, test SHA, clean-workspace SHA, independent read-back, live execution proof, and explicit owner `ACCEPT` all agree. Otherwise it remains `OPEN` with its blocker and next proof step attached.
+
+The current carried-open obligations are:
+
+| Gate | State | Why it remains open | Next evidence required |
+|---|---|---|---|
+| Native owner-message capture | OPEN | A user message can be relayed into the project; always-on native ChatGPT capture is not proven | Authenticated native capture, parent receipt, independent read-back |
+| Live GPR/CL OUT-IN | OPEN | Live receiver transfer was skipped; no transfer PASS | Owner-authorized live transfer and independent receiver read-back |
+| Historical OUT-07 | OPEN | `SENT / DELIVERY_UNKNOWN` is not ACK | Resolve exact delivery ID and payload digest with receiver proof, or retain UNKNOWN |
+| HOST-002 cold-start recovery | OPEN | Independent fresh-host recovery is not proven | Clean independent host recovery using exact refs, SHAs and receipts |
+| MAIN Living Architecture Audit artifact | OPEN | Prior audit could not complete artifact upload/read-back due storage quota | Exact-head rerun, artifact publication and read-back |
+| Four-repository default-branch reconciliation | OPEN | Proposal-branch copies/read-backs do not prove default-branch integration; role-specific charters require additive reconciliation | Exact ref/blob comparison, additive reconciliation, required decisions |
+| Selected Copy3 candidate review | OPEN | The selected Copy3 candidate still requires an independent approving review on its current head | Write-authorized reviewer approval of the current head; re-fetch that SHA |
+| Production GPR / shared ON | OPEN | Production remains OFF; simulation and branch tests are not activation | Keep OFF until owner authorization and all exact-scope runtime gates pass |
+
+These are not marked closed by this package. The list is a minimum current known-open set, not a declaration that no other obligations exist. The central living register remains MAIN Issue #218 / NEXT-051.
+
+## 4. Simulated owner-direction path
+
+`COPY3 SIMULATION → OWNER REVIEW PACKAGE → PRIVATE RAHM/COPY2 TRIAGE → SANITIZED MASTER MIRROR → MAIN OWNER APPROVAL`
+
+- Copy3 supplies a public, sanitized simulation proposal only.
+- The owner reviews the package and may approve, hold, reject, or correct it.
+- RAHM/Copy2 is the private execution and evidence lane. Raw owner input and private receipts stay there.
+- MASTER receives a sanitized reference/training mirror only.
+- MAIN receives the canonical owner package and root/index pointer for owner review.
+- No step in this route authorizes automatic transfer, owner approval, merge, promotion, host admission, or production ON.
+
+## 5. Acceptance tests
+
+The executable test file covers exact-source pin identity, malformed SHA rejection, same-task correction, fail-closed correction without a target, one shared queue/Connection ID, append-only revisions, duplicate revision rejection, simulation-only non-closure, CI without owner acceptance, SHA mismatch, complete live-evidence closure conditions, preserved open obligations, and owner-package state.
+
+The test fixture uses a dummy 40-character SHA to exercise validation; it is not represented as a live repository pin or delivery receipt. The GitHub Actions workflow runs tests from the exact PR head in a read-only workspace. A green run proves this simulator and its tests on that SHA only; it is not proof of live GPR, delivery, independent host recovery, or production state.
+
+## 6. Owner decision
+
+- Proposed disposition: `HOLD_FOR_OWNER_REVIEW`.
+- Owner decision: `PENDING`.
+- `ON-VALIDATION`: ON only within existing authorized validation scope.
+- `PRODUCTION`: OFF.
+- `MERGE / PROMOTION`: OFF pending the owner's separate decision and repository review gates.
+- No historical receipt is rewritten and no previously open obligation is closed by this simulation.
