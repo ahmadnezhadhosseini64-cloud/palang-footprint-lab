@@ -155,3 +155,21 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 - **State:** `PROPOSAL_UPDATED — OUT-07_DEVICE_DELIVERY_UNVERIFIED — OWNER_ACK_PENDING — LIVE_A_B_C_TRANSPORT_OPEN — HOST_002_RECOVERY_OPEN`.
 
 **Preservation rule:** this is an additive continuation on the existing 0.0 pin. Never rewrite earlier receipts or upgrade an unverified state to ACKED.
+
+
+---
+
+## 10. Explicit owner decision — ON-VALIDATION / PRODUCTION-OFF
+
+- **Owner decision date:** 2026-12-04.
+- **Owner / final authority:** احمد نژادحسینی.
+- **Explicit command:** `ON-VALIDATION / PRODUCTION-OFF`.
+- **Validation state:** `ON` — continue the authorized validation and evidence-gathering work across the existing four proposal lanes and the existing shared connection.
+- **Production state:** `OFF` — no production activation, live production traffic, automatic promotion, or production switch-on is authorized by this decision.
+- **Merge state:** unchanged; no PR merge is authorized merely by ON-VALIDATION. All merges and promotions remain subject to exact-head technical gates and the owner's separate final approval.
+- **Scope:** continue exact-SHA checks, RAHM receipt/read-back recovery, A/B/C transport and recovery validation, independent HOST-002 recovery, and artifact publication/read-back verification. Preserve failures and unknown states.
+- **Safety boundary:** do not write to protected default branches; do not create a new root, connection, queue, ledger, task family, or replacement interaction ID. Continue only on the four existing proposal branches listed in this addendum.
+- **Delivery truth:** OUT-07 remains `SENT / DELIVERY_UNKNOWN` until owner-side confirmation or an independently verifiable transport receipt exists. This owner command is not an OUT-07 delivery ACK.
+- **State after this decision:** `ON_VALIDATION — PRODUCTION_OFF — MERGE_NOT_AUTHORIZED_BY_THIS_SWITCH — OUT_07_DELIVERY_UNKNOWN — A_B_C_OPEN — HOST_002_OPEN`.
+
+**Interpretation rule:** this explicit owner decision supersedes the earlier `PENDING_OWNER_DECISION` wording only for the validation switch. It does not supersede any production, merge, promotion, host-admission, or delivery-proof gate. Record subsequent changes additively; never rewrite prior receipts.
