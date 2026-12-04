@@ -15,3 +15,9 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 - [PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001](docs/0.0/anchors/PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001.md)
 - [Independent time binding](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-PALANG-0.0-BLOOMING-GOLDEN-FIRST-STEP-20261204-001.md)
 - Public sanitized child of POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → existing GPR. Candidate birth only; no private owner payload, host admission or promotion authority.
+
+
+## Latest owner idea-birth route
+
+- [PALANG-0.0-ICEBERG-BIDIRECTIONAL-REPO-4-TO-1-20261204-001](docs/0.0/anchors/PALANG-0.0-ICEBERG-BIDIRECTIONAL-REPO-4-TO-1-20261204-001.md) — sanitized Copy3 idea surface; forward route 4→3→2→1; return evidence route 1→2→3→4; same POINT-0/GOLDEN root and shared GPR ON/OFF state.
+- Raw owner IN/OUT payloads are kept in private RAHM only; this public repository contains no verbatim owner message or private receipt payload.
