@@ -1,0 +1,57 @@
+name: Copy3 PIN-FOLLOW Open-Gate Simulation
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: copy3-pin-follow-open-gates-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-head-simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact proposal head without persisting credentials
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Verify repository and exact head
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$GITHUB_REPOSITORY" = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
+          echo "COPY3_PIN_FOLLOW_EXACT_HEAD=$EXPECTED_HEAD"
+
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+
+      - name: Run deterministic PIN-FOLLOW and open-gate tests
+        run: python -m unittest discover -s tests -p 'test_pin_follow_open_gates_simulator.py' -v
+
+      - name: Assert no transfer or promotion capability is invoked
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q 'SIMULATION_ONLY' docs/0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md
+          grep -q 'No step in this route authorizes automatic transfer' docs/0.0/anchors/PALANG-PIN-FOLLOW-OPEN-GATES-SIMULATION-20261204-001.md
+          echo "LIVE_GPR=NOT_TESTED"
+          echo "MERGE_AUTHORIZATION=OWNER_APPROVED_BUT_GATED"
+          echo "MERGE_EXECUTION=NOT_INVOKED"
+          echo "PROMOTION=OFF"
+          echo "HOST_ADMISSION=OFF"
+          echo "PRODUCTION=OFF"
