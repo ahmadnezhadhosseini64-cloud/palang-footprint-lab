@@ -40,6 +40,7 @@ jobs:
       - name: Run Copy3 architecture and host-intake tests
         run: |
           python -m unittest discover -s tests -p 'test_copy3_host_readiness.py' -v
+          python -m unittest discover -s tests -p 'test_owner_approval_route_simulator.py' -v
           python tools/validate_copy3_host_readiness.py
       - name: Confirm no automatic promotion
         run: |
