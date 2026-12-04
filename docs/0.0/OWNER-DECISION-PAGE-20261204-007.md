@@ -86,3 +86,58 @@ Palang-Yaar returns one consolidated package on the same MAIN PR / Issue #218 / 
 - The latest completed run is not inherited by a later commit; the final owner package must cite the exact head it actually audits.
 
 No live GPR transfer, receiver ACK, live Copy2 correction-002 application, merge/promotion, host admission or production ON is authorized by this page. ON-VALIDATION remains the only approved mode for this instruction.
+
+
+## 8. Exact cross-repository snapshot — 2026-12-04 12:44:56Z / 16:14:56 Asia/Tehran
+
+The following are exact proposal-branch heads read from GitHub before this page update. Their commit creation times are the same UTC instants shown with Tehran derived by +03:30. They are not default-branch merge claims.
+
+| Lane | PR / branch | Exact head | Commit time UTC | Tehran |
+|---|---|---|---|---|
+| MAIN / Copy1 | PR #234 / `pl/point-0-0-delivery-integrity-crosslink-20261203` | `10cd89b19af4f30bafddb96b44d17f68c9af5d75` | 12:43:22Z | 16:13:22 |
+| MASTER | PR #11 / `palang-yar-birth-point-20261204` | `51b8d5cddbc37818ffef91405d01cacfcedaf254` | 12:43:25Z | 16:13:25 |
+| Private RAHM / Copy2 | PR #37 / `palang-yar-birth-point-20261204` | `10e4bd7a8061b28e5c1cdcc5527805649b8fa9bc` | 12:43:30Z | 16:13:30 |
+| Copy3 / Chaos Room | PR #6 / `mirror/gpr-root-engine-20261202` | `8ebc1721047a1643b0aff54f2b1799395243d12a` | 12:44:33Z | 16:14:33 |
+
+The four lanes retain one parent root, one NEXT-051 register and one Connection ID. Role-specific files and proposal heads are not represented as byte-identical default branches.
+
+## 9. Latest exact proof read-back
+
+- **Copy3 simulation:** [run 47337079327](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337079327), exact head `8ebc1721047a1643b0aff54f2b1799395243d12a`, SUCCESS; **23/23 tests**. Test file blob: `c39e258768c969a901a6aac4570ff08429e39c3f`. This includes the seven-switch owner decision validator and the artifact fail-closed simulation. It proves the simulator only.
+- **MAIN POINT-0 audit:** [47336896467](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47336896467), SUCCESS on MAIN head `10cd89b19af4f30bafddb96b44d17f68c9af5d75`.
+- **MAIN Security/Promotion conformance:** [47336896582](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47336896582), SUCCESS on the same head.
+- **MAIN Living Architecture Audit:** [47336896588](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47336896588), COMPLETED / FAILURE on the same exact head. Structural, graph, timestamp, transfer-receipt and host-adapter checks succeeded; the new checksum-manifest step succeeded; 19 files were prepared. Upload step failed again with `Artifact storage quota has been hit`; the run's artifact list is empty. **MAIN audit remains NOT PASS.**
+- The repository artifact listing reported `total_count=41103` (first page returned 100 records). Several visible older Living Architecture Audit artifacts were approximately 2.7 MB each with 90-day expiry. This is a storage inventory signal, not proof that each artifact is the cause of the quota.
+
+## 10. Artifact mitigation boundary
+
+The current MAIN audit workflow has been improved on the existing PR #234 proposal branch:
+- exact run/repository/head metadata is written to `audit-output/EVIDENCE-METADATA.txt`;
+- `SHA256SUMS` is generated for the audit evidence files;
+- upload now fails if no evidence files exist;
+- compression level is 9;
+- new artifacts request 7-day retention rather than 90 days.
+
+This is a future-footprint and provenance improvement. It does **not** release storage already consumed by existing artifacts and did not bypass the quota in run 47336896588. The current GitHub connection exposes artifact listing/download but no artifact-delete action. No historical artifact was deleted. Owner/admin cleanup of obsolete artifacts or GitHub-side quota relief is still required; after that, rerun on the then-current exact MAIN head and download/read back the published artifact.
+
+## 11. Seven-switch decision state — current owner authorization
+
+The owner's current confirmation authorizes registration, the shared-root propagation, bounded proposal-branch work, read-only excavation, exact-head audit packaging and isolated simulation. The previously recorded `ON-VALIDATION / PRODUCTION-OFF` remains the active mode.
+
+| Switch | State | Boundary |
+|---|---|---|
+| SW-01 — Owner ↔ Palang-Yaar continuity | ON | Same root/task/queue/connection only |
+| SW-02 — Palang Eye observation | ON | Source-bound observation; no invented background monitoring |
+| SW-03 — Palang Hunter excavation | ON | Search and reconcile existing records before creating anything |
+| SW-04 — Read-only MAIN audit | ON | Exact-ref inspection, diagnostics and evidence collection |
+| SW-05 — Isolated Copy3 simulation/tests | ON | Simulation and CI only; cannot close live gates |
+| SW-06 — Live Copy2 correction-002 application / GPR OUT-IN / receiver ACK | OFF / OPEN | Not authorized as live transfer by this message; exact scope and independent receipts required |
+| SW-07 — Merge / promotion / host admission / production GPR | OFF | No merge, promotion, host admission or production activation |
+
+The seven proof checkpoints above remain distinct from the seven decision permissions. The same governing law applies to all: ثبت ≠ اجرا ≠ read-back مستقل ≠ تأیید مالک.
+
+## 12. Open gates retained
+
+MAIN artifact publication/read-back, live Copy2 correction-002 application, GPR OUT and IN, receiver ACK, OUT-07 `SENT / DELIVERY_UNKNOWN`, HOST-002 cold-start recovery, four-repository default-branch reconciliation, and independent Copy3 review remain OPEN. No simulation, CI pass, file registration or branch proposal closes them.
+
+This addendum is a timestamped evidence update to the existing owner decision page. It does not change the root, create a second task/queue/connection, authorize live transfer, approve a merge, or activate production.
