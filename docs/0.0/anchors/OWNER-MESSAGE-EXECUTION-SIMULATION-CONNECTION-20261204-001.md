@@ -100,3 +100,14 @@ The private owner-correction record, same-task append-only revision and candidat
 ## Consolidated owner-deliverable maturity — sanitized
 
 The owner correction IN, same-task append-only revision and candidate application have now completed private RAHM workflow persistence and exact read-back. The private implementation candidate passed exact-head and clean-workspace tests. The live external CL transport/receiver ACK substep was skipped, so no external delivery or ACK is claimed. This public architecture lane contains no private owner payload, ledger IDs, receipt IDs, branch names or source hashes. No merge, promotion, production activation or independent-host recovery is claimed.
+
+
+## 10. Repo4 → owner → MAIN approval route — 2026-12-04
+
+- This remains a child of the same `POINT-0/GOLDEN` and 0.0 connection; no second root, queue, task family, or Connection ID is introduced.
+- Copy3 is the public proposal source. The new deterministic scenario is documented at [OWNER-TO-PALANG-REPO4-OWNER-APPROVAL-SIMULATION-20261204-001](../OWNER-TO-PALANG-REPO4-OWNER-APPROVAL-SIMULATION-20261204-001.md) and implemented in `tools/owner_approval_route_simulator.py` with regression tests.
+- Route under test: `COPY3 → Palang-first review → private RAHM/Copy2 → sanitized MASTER mirror → MAIN owner-review package`.
+- A correction must append to the existing task with its parent receipt. Missing parent evidence, private payload leakage, failed read-back, a changed Connection ID, or an exact-head mismatch stops the route.
+- The scenario stops at `OWNER_APPROVAL_PENDING`. A simulated approval never merges, promotes, or activates production. Raw owner content and private ledger receipts remain in RAHM.
+- The owner-review destination is MAIN PR #234, package path `docs/0.0/OWNER-PACKAGE-20261204-004.md`. This is a proposal hand-off, not proof of automatic cross-repository transport.
+- Current gates: automatic Copy3 webhook, direct ChatGPT message capture, live GPR/CL, owner-device ACK, independent HOST-002 recovery, MAIN merge, promotion, and production remain NOT VERIFIED / OFF.
