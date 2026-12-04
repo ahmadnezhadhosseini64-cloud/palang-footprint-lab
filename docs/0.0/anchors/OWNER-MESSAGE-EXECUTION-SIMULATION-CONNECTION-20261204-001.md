@@ -85,3 +85,8 @@ The owner-correction model now has a tested private implementation candidate wit
 ## Owner-directed correction — validation status (sanitized)
 
 The owner correction path now has a durable append-only correction record linked to the existing owner mission and same task in the private RAHM ledger. The original task is preserved; no parallel task/queue was created. Its implementation and tests passed in the isolated private Copy2 proposal lane, including exact-head and clean-workspace verification. This public architecture mirror omits the private owner payload, IDs, comments, receipts, branch names and hashes. The candidate is not merged/promoted and production remains OFF; owner-device delivery/ACK and independent HOST-002 recovery remain separate open gates.
+
+
+## Latest private-candidate validation (sanitized)
+
+The owner correction IN and same-task append-only revision have durable private-ledger read-backs. The private Copy2 proposal's latest exact HEAD passed 190 primary and 190 clean-workspace tests on the same SHA, including the owner-correction and owner-package test coverage. Private task/receipt identifiers, branch details and payloads are intentionally omitted from this public Copy3 reference. No default-branch merge, promotion, production activation, owner-device delivery/ACK or independent HOST-002 recovery is claimed.
