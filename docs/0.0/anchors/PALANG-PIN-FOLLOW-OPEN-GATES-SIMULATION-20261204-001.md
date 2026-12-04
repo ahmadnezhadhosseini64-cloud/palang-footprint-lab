@@ -133,3 +133,12 @@ The owner approved bounded continuation and validation on 2026-12-04 16:08 Asia/
 ## 10. Palang Eye / Palang Hunter continuity
 
 The permanent Palang-Yaar duties and Eye/Hunter operating contract are defined by the mirrored [birth anchor](PALANG-YAAR-PALANG-INITIAL-OPERATIONAL-BIRTH-20261204-001.md). This Copy3 lane remains a sanitized public simulation surface; private RAHM evidence and owner payloads must not be copied here.
+
+
+## 11. Exact-head artifact-quota simulation receipt
+
+- Exact Copy3 selected PR #6 head: `8ebc1721047a1643b0aff54f2b1799395243d12a`.
+- Workflow [47337079327](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/47337079327): SUCCESS.
+- Exact test output: `Ran 23 tests`, `OK`.
+- New artifact-gate cases cover quota/upload failure, missing artifact ID, missing independent read-back, mismatched audit head, and the complete matching evidence case.
+- **Classification:** Copy3 offline simulation PASS; MAIN live artifact publication and MAIN full audit remain OPEN / NOT PASS.
