@@ -2,7 +2,7 @@ import unittest
 from tools.pin_follow_open_gates_simulator import (
     ANCHOR_ID, CANONICAL_QUEUE, CONNECTION_ID, OPEN_GATES,
     append_revision, build_owner_package, evaluate_closure,
-    follow_instruction, pin_reference,
+    follow_instruction, pin_reference, evaluate_artifact_publication,
 )
 
 SHA = "a" * 40
@@ -154,6 +154,41 @@ class PinFollowOpenGatesTests(unittest.TestCase):
         self.assertEqual(status, "OPEN")
         self.assertIn("LIVE_EXECUTION_PROOF", missing)
         self.assertIn("OWNER_ACCEPTANCE", missing)
+
+
+    def test_artifact_quota_failure_keeps_main_audit_gate_open(self):
+        status, missing = evaluate_artifact_publication(
+            audit_head_sha=SHA, artifact_head_sha=SHA,
+            upload_succeeded=False, artifact_id=None, artifact_size_bytes=None,
+            downloaded_sha256=None, expected_sha256="c" * 64)
+        self.assertEqual(status, "OPEN")
+        self.assertIn("ARTIFACT_UPLOAD_FAILED", missing)
+        self.assertIn("ARTIFACT_ID_MISSING", missing)
+        self.assertIn("ARTIFACT_READBACK_MISSING", missing)
+
+    def test_uploaded_artifact_without_independent_readback_stays_open(self):
+        status, missing = evaluate_artifact_publication(
+            audit_head_sha=SHA, artifact_head_sha=SHA,
+            upload_succeeded=True, artifact_id="artifact-123", artifact_size_bytes=128,
+            downloaded_sha256=None, expected_sha256="c" * 64)
+        self.assertEqual(status, "OPEN")
+        self.assertIn("ARTIFACT_READBACK_MISSING", missing)
+
+    def test_artifact_for_different_audit_head_stays_open(self):
+        status, missing = evaluate_artifact_publication(
+            audit_head_sha=SHA, artifact_head_sha="b" * 40,
+            upload_succeeded=True, artifact_id="artifact-123", artifact_size_bytes=128,
+            downloaded_sha256="c" * 64, expected_sha256="c" * 64)
+        self.assertEqual(status, "OPEN")
+        self.assertIn("ARTIFACT_HEAD_MISMATCH", missing)
+
+    def test_exact_head_artifact_with_matching_readback_can_pass_its_own_gate(self):
+        status, missing = evaluate_artifact_publication(
+            audit_head_sha=SHA, artifact_head_sha=SHA,
+            upload_succeeded=True, artifact_id="artifact-123", artifact_size_bytes=128,
+            downloaded_sha256="c" * 64, expected_sha256="c" * 64)
+        self.assertEqual(status, "PUBLISHED_AND_READBACK_VERIFIED")
+        self.assertEqual(missing, ())
 
 
 if __name__ == "__main__":
