@@ -215,9 +215,9 @@ OWNER_DECISION_SWITCHES: tuple[Mapping[str, str], ...] = (
     {"id": "SW-06", "name": "Live Copy2 correction-002 application / GPR OUT-IN / receiver ACK",
      "state": "OFF",
      "scope": "No live dispatch or transfer until separately proven with exact source/destination receipts and independent receiver read-back."},
-    {"id": "SW-07", "name": "Merge / promotion / production GPR",
-     "state": "OFF",
-     "scope": "Protected-branch merge, promotion, host admission and production activation remain owner-controlled and OFF."},
+    {"id": "SW-07", "name": "Owner-approved merge of exact reviewed proposal heads",
+     "state": "ON",
+     "scope": "Merge only exact owner-approved PR heads after repository-required independent review, passing checks and unchanged-head verification. PROMOTION=OFF; HOST_ADMISSION=OFF; PRODUCTION=OFF."},
 )
 
 
@@ -231,9 +231,39 @@ def validate_owner_decision_switches(
         raise ValueError("owner decision surface must contain exactly seven unique switch IDs")
     if any(item.get("state") not in {"ON", "OFF"} for item in items):
         raise ValueError("each owner switch must be explicitly ON or OFF")
-    if items[5]["state"] != "OFF" or items[6]["state"] != "OFF":
-        raise ValueError("live execution/transfer and merge/promotion/production must remain OFF")
+    if items[5]["state"] != "OFF":
+        raise ValueError("live Copy2/GPR/receiver-ACK switch must remain OFF")
+    if items[6]["state"] != "ON":
+        raise ValueError("the explicitly owner-approved merge-only switch must be ON")
+    merge_scope = items[6].get("scope", "")
+    for boundary in ("PROMOTION=OFF", "HOST_ADMISSION=OFF", "PRODUCTION=OFF"):
+        if boundary not in merge_scope:
+            raise ValueError(f"merge-only switch must retain {boundary}")
     return ids
+
+
+
+def evaluate_merge_readiness(*, owner_approved: bool, pr_open: bool, draft: bool,
+                             mergeable_state: str, exact_head_match: bool,
+                             required_checks_pass: bool,
+                             independent_review_satisfied: bool) -> tuple[str, tuple[str, ...]]:
+    """Owner approval authorizes merge intent, never bypasses GitHub's review/check gates."""
+    missing: list[str] = []
+    if not owner_approved:
+        missing.append("OWNER_MERGE_APPROVAL")
+    if not pr_open:
+        missing.append("PR_NOT_OPEN")
+    if draft:
+        missing.append("PR_STILL_DRAFT")
+    if mergeable_state != "clean":
+        missing.append("GITHUB_MERGEABLE_STATE_NOT_CLEAN")
+    if not exact_head_match:
+        missing.append("APPROVED_HEAD_MOVED_OR_MISMATCHED")
+    if not required_checks_pass:
+        missing.append("REQUIRED_CHECKS_NOT_PASS")
+    if not independent_review_satisfied:
+        missing.append("REQUIRED_INDEPENDENT_REVIEW_MISSING")
+    return ("MERGE_ALLOWED" if not missing else "BLOCKED", tuple(missing))
 
 
 def evaluate_artifact_gate(*, upload_succeeded: bool, artifact_present: bool,
