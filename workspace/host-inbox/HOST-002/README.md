@@ -11,7 +11,13 @@
 - No access to MAIN, MASTER write, RAHM, Copy1, or Copy2.
 - No authority to change the common root, queue, Connection ID, shared switch, protected controls, or any canonical branch.
 
-## The only expected host output
+## Normal use — no task or PR required
+
+The host may simply read and use the public, sanitized architecture. No report, PR, code change, implementation, credential, or special setup is required for ordinary read-only use. The owner and Palang Yaar retain all project work, PL decisions, tests, triage, and MAIN growth.
+
+A report is optional and is needed only when the host independently notices a reproducible defect, limitation, or observation worth returning.
+
+## Optional host report
 
 The host may submit one evidence/report file from its own GitHub fork through a PR to Copy3. The allowed path is:
 
