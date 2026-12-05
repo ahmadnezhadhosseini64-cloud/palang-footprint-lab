@@ -31,3 +31,4 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 ## HOST-002 pre-arrival intake
 - [HOST-002 read-only fork proposal contract](workspace/host-inbox/HOST-002/README.md)
 - Palang Yaar performs the Host-1 pre-arrival simulation; the host gets no private access, credentials, direct write, merge, or promotion authority.
+- [Independent HOST-002 pre-arrival validation time](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-HOST-002-PREARRIVAL-SIM-20261205-001.md)
