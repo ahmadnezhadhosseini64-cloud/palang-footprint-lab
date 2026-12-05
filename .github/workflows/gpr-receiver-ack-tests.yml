@@ -1,0 +1,35 @@
+name: GPR Receiver ACK Verifier Tests
+
+on:
+  push:
+    branches:
+      - gpr/receiver-ack-setup-20261206
+    paths:
+      - .github/scripts/gpr_receiver_ack.py
+      - .github/scripts/test_gpr_receiver_ack.py
+      - .github/workflows/gpr-receiver-ack.yml
+      - .github/workflows/gpr-receiver-ack-tests.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/scripts/gpr_receiver_ack.py
+      - .github/scripts/test_gpr_receiver_ack.py
+      - .github/workflows/gpr-receiver-ack.yml
+      - .github/workflows/gpr-receiver-ack-tests.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verifier-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run receiver verifier positive and negative tests
+        run: python .github/scripts/test_gpr_receiver_ack.py
