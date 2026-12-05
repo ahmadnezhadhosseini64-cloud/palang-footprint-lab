@@ -23,14 +23,14 @@ jobs:
       GPR_DESTINATION_ROLE: "4"
     steps:
       - name: Checkout trusted base commit only
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           ref: ${{ github.event.pull_request.base.sha }}
-          fetch-depth: 0
-          persist-credentials: true
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
 
@@ -42,7 +42,7 @@ jobs:
           echo "ack_json=$ack_json" >> "$GITHUB_OUTPUT"
 
       - name: Publish idempotent destination ACK
-        uses: actions/github-script@v7
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea
         env:
           ACK_JSON: ${{ steps.verify.outputs.ack_json }}
         with:
