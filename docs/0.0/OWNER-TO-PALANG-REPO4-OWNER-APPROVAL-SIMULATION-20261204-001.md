@@ -85,3 +85,17 @@ No workflow or host may skip a stage, manufacture an ACK, or treat a green simul
 - Merge / promotion / production: **OFF**.
 
 This record is a proposal and test artifact under the existing 0.0 root. It does not alter protected default branches or grant access.
+
+## 8A. HOST-002 pre-arrival simulation — Palang Yaar performs the Host-1 duty
+
+The owner's instruction to "be Host-1" means Palang Yaar must exercise the HOST-002 path before a real second host arrives. This is not a new identity and does not impersonate an external host.
+
+- HOST-002 receives only public, sanitized Copy3 read access.
+- Any contribution must come from the host's own GitHub fork as a PR; it is not added as a collaborator.
+- The only accepted host output path is `workspace/host-inbox/HOST-002/`, and only Markdown, JSON, or text evidence reports are permitted there.
+- No credentials, secrets, private RAHM/Copy2 access, MASTER write, MAIN access, Copy1 write, direct Copy3 write, live GPR or merge authority are given.
+- Palang Yaar inspects the exact fork diff before any execution, classifies it, performs bounded isolated tests, retains private evidence in RAHM, and prepares sanitized mirrors and the MAIN owner package.
+- Every HOST-002 proposal HEAD change requires a fresh audit. A host label is not authentication.
+- The deterministic model is `simulate_host2_intake()`; its regression tests are included in the existing route simulator suite.
+
+The current candidate is a pre-arrival simulation. Real HOST-002 fork submission, independent identity verification, negative access probes and cold-start recovery remain NOT VERIFIED.
