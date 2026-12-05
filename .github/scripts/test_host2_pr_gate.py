@@ -51,6 +51,7 @@ def validate(event, content=b"Sanitized proposal only."):
         [FILE],
         blob_lookup=lambda path: BLOB,
         content_lookup=lambda path: content,
+        authorized_task_ids={TASK},
     )
 
 
@@ -96,11 +97,18 @@ class Host2GateTests(unittest.TestCase):
             validate_host2_submission(
                 event, [FILE, "host2-contributions/" + TASK + "/extra.md"],
                 lambda path: BLOB, lambda path: b"safe",
+                authorized_task_ids={TASK},
             )
 
     def test_secret_material_is_rejected(self):
         with self.assertRaisesRegex(Host2GateError, "SECRET_PATTERN_DETECTED"):
             validate(make_event(), content=b"ghp_" + b"A" * 40)
+
+    def test_task_not_explicitly_authorized_by_owner_is_rejected(self):
+        event = make_event(task_id="host2-unassigned-002")
+        event["pull_request"]["head"]["ref"] = "host2/host2-unassigned-002"
+        with self.assertRaisesRegex(Host2GateError, "TASK_NOT_OWNER_AUTHORIZED"):
+            validate(event)
 
     def test_wrong_host2_branch_task_binding_is_rejected(self):
         event = make_event()

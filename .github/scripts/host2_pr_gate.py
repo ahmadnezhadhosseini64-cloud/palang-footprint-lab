@@ -74,6 +74,7 @@ def validate_host2_submission(
     changed_paths: list[str],
     blob_lookup: Callable[[str], str],
     content_lookup: Callable[[str], bytes],
+    authorized_task_ids: set[str] | None = None,
 ) -> dict:
     if not isinstance(event, dict):
         raise Host2GateError("GITHUB_EVENT_INVALID")
@@ -105,6 +106,8 @@ def validate_host2_submission(
     task_id = manifest.get("task_id")
     if not isinstance(task_id, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,40}", task_id):
         raise Host2GateError("HOST2_TASK_ID_INVALID")
+    if authorized_task_ids is None or task_id not in authorized_task_ids:
+        raise Host2GateError("HOST2_TASK_NOT_OWNER_AUTHORIZED")
     if head_ref != "host2/" + task_id:
         raise Host2GateError("HOST2_BRANCH_TASK_ID_MISMATCH")
     if manifest.get("scope") != "COPY3_LAB_ONLY":
@@ -190,6 +193,15 @@ def main() -> int:
         with open(os.environ["GITHUB_EVENT_PATH"], "r", encoding="utf-8") as handle:
             event = json.load(handle)
         pr = event["pull_request"]
+        with open("HOST-002/authorized-tasks.json", "r", encoding="utf-8") as handle:
+            task_policy = json.load(handle)
+        authorized_task_ids = task_policy.get("authorized_task_ids") if isinstance(task_policy, dict) else None
+        if (not isinstance(task_policy, dict) or task_policy.get("schema_version") != 1
+                or not isinstance(authorized_task_ids, list)
+                or any(not isinstance(item, str) or not re.fullmatch(r"[a-z0-9][a-z0-9-]{2,40}", item)
+                       for item in authorized_task_ids)
+                or len(set(authorized_task_ids)) != len(authorized_task_ids)):
+            raise Host2GateError("HOST2_OWNER_TASK_POLICY_INVALID")
         head_sha = pr["head"]["sha"]
         base_sha = pr["base"]["sha"]
         head_repo = pr["head"]["repo"]["full_name"]
@@ -206,7 +218,9 @@ def main() -> int:
         def content_lookup(path: str) -> bytes:
             return _git_output("show", head_sha + ":" + path)
 
-        receipt = validate_host2_submission(event, changed, blob_lookup, content_lookup)
+        receipt = validate_host2_submission(
+            event, changed, blob_lookup, content_lookup, set(authorized_task_ids)
+        )
         print(json.dumps(receipt, sort_keys=True, separators=(",", ":"), ensure_ascii=False))
         return 0
     except Exception as exc:
