@@ -1,7 +1,7 @@
 # Host 2 — Start Here
 
 1. Fork the public Copy3/Lab repository.
-2. Create a branch named `host2/<task-id>`, using the task ID assigned through the existing owner-controlled queue.
+2. Create a branch named `host2/<task-id>`, using the exact task ID assigned through the existing owner-controlled queue and present in `HOST-002/authorized-tasks.json`. No ID in that allowlist means no task is currently authorized; do not invent one.
 3. Put every changed file under `host2-contributions/<task-id>/`.
 4. Add tests and reproducible evidence. Include limitations and known failures.
 5. Open a pull request from your fork to the public lab's `main` branch.
