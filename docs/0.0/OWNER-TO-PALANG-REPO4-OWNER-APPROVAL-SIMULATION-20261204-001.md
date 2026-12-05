@@ -99,3 +99,11 @@ The owner's instruction to "be Host-1" means Palang Yaar must exercise the HOST-
 - The deterministic model is `simulate_host2_intake()`; its regression tests are included in the existing route simulator suite.
 
 The current candidate is a pre-arrival simulation. Real HOST-002 fork submission, independent identity verification, negative access probes and cold-start recovery remain NOT VERIFIED.
+
+## 8B. One mother repository — one owner-facing surface
+
+MAIN is the only canonical project-growth and owner-decision surface. Copy3 is the public proposal inbox; RAHM/Copy2 is the private PL execution and evidence lane; MASTER is a sanitized reference/rescue mirror. They are not independent mother projects and must not grow competing roots, queues or decision surfaces.
+
+The owner's normal interaction is simple: ask for the state of MAIN. Palang Yaar reads the lower lanes, audits exact SHAs and returns one consolidated owner package with blockers, evidence and the next required decision. The owner does not have to navigate PRs across four repositories or coordinate a host manually.
+
+HOST-002's only useful contribution is a bounded observation/report from its own fork. Palang Yaar handles all triage, tests, privacy review, PL work, RAHM evidence, MASTER sanitization and MAIN candidate preparation. The host cannot perform or approve those transitions.
