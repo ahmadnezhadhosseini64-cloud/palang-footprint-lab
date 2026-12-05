@@ -17,7 +17,7 @@ The processing-time capture and its UTC/Asia-Tehran pair are in the companion [t
 | Owner numbering | Existing role | Existing proposal |
 |---:|---|---|
 | 4 | Copy3 / public sanitized idea surface | [PR #7](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/7) |
-| 3 | Private RAHM / Copy2 execution and evidence lane | [PR #13](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/13) |
+| 3 | Private RAHM / Copy2 execution and evidence lane | [PR #13]([private RAHM evidence reference withheld]) |
 | 2 | MASTER / sanitized reference and rescue mirror | [PR #10](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint-master/pull/10) |
 | 1 | MAIN / operational mother and owner-review boundary | [PR #235](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/235) |
 
@@ -27,14 +27,14 @@ Forward proposal/evidence route: **4 → 3 → 2 → 1**. Return route for revie
 
 - MAIN default branch HEAD read: `603c2eb431bf26965dd9fda02712541d7c2367b5`.
 - Copy3 PR #7 head: `f4a1210302a4c9e85c42e9fa777f82e9bdf77da0`.
-- RAHM PR #13 head: `7a1cb8db3afef826e31a441dc2fffec64e93a8de`.
+- private RAHM proposal head: `7a1cb8db3afef826e31a441dc2fffec64e93a8de`.
 - MASTER PR #10 head: `09d6d77508a445987b7c28b79900e2b25b85736f`.
 - MAIN PR #235 head: `bafc9c8e510be6940a3aa1efa4a412ab9553054c`.
 - All four PRs were observed OPEN / DRAFT / UNMERGED at this snapshot. These are proposal heads, not default-branch integration.
 
 ## 4. Task-engine findings — distinguish the layers
 
-The live RAHM PR #13 source file `04-COPY-LANES/COPY2-SAFE-TEST/05-AI-COGNITION/task_engine.py` was fetched at blob `713a7477e0999d04b3257251bfa080f78f9df93a`.
+The live private RAHM proposal source file `PRIVATE_RAHM_LEDGER_PATH` was fetched at blob `713a7477e0999d04b3257251bfa080f78f9df93a`.
 
 **Verified present**
 - deterministic intake fingerprint and NEW / CORRECTION / SUPERSEDES / DUPLICATE classification;
@@ -53,7 +53,7 @@ Therefore a green validation suite is not equivalent to task execution. Intake d
 
 ## 5. Exact-head test evidence
 
-- RAHM task-engine workflow: [run 47388412343](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47388412343).
+- RAHM task-engine workflow: [run [private receipt identifier withheld]]([private RAHM evidence reference withheld]).
 - Exact source/tested SHA: `7a1cb8db3afef826e31a441dc2fffec64e93a8de`.
 - Main suite: 205/205 PASS.
 - Clean-workspace repeat: 205/205 PASS.
@@ -64,11 +64,11 @@ Therefore a green validation suite is not equivalent to task execution. Intake d
 The owner correction was added only to the existing private Copy2 candidate branch:
 - Intake ID: `OWNER-TASK-ENGINE-HAMMER-20261204-001`.
 - Parent task: `INTAKE-OWNER-ICEBERG-BIDIRECTIONAL-20261204-001`.
-- Source file: `04-COPY-LANES/COPY2-SAFE-TEST/05-AI-COGNITION/intake/inbox/OWNER-TASK-ENGINE-HAMMER-20261204-001.json`.
+- Source file: `PRIVATE_RAHM_LEDGER_PATH`.
 - Commit: `7a1cb8db3afef826e31a441dc2fffec64e93a8de`.
 - File blob: `5930f4d0db2947f06229519f66f89b457ac69654`.
 - Branch read-back matched the exact file/blob. The correction links to the existing task; it creates no new root, queue or task family.
-- Private PL persistence run [47388412322](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47388412322) was PENDING behind run [47387149218](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47387149218), whose interaction-worker step was still IN_PROGRESS at the audit snapshot. No correction event/task-revision ledger read-back is claimed until that workflow finishes.
+- Private PL persistence run [[private receipt identifier withheld]]([private RAHM evidence reference withheld]) was PENDING behind run [[private receipt identifier withheld]]([private RAHM evidence reference withheld]), whose interaction-worker step was still IN_PROGRESS at the audit snapshot. No correction event/task-revision ledger read-back is claimed until that workflow finishes.
 
 ## 7. A/B/C scheduler distinction
 
@@ -80,7 +80,7 @@ The existing A/B/C automations were read back as enabled, daily flexible targets
 2. Implement a bounded, allowlisted task lifecycle/worker in the same RAHM Copy2 proposal lane and same NEXT-051 queue; do not execute arbitrary owner text as shell commands.
 3. Add positive, negative, retry/idempotency, exact-SHA and clean-workspace tests; prove the task moves through explicit states and produces an immutable result receipt.
 4. Verify workflow completion and independently fetch the exact event, task, execution and delivery records. Keep user ACK separate from SENT.
-5. Mirror only sanitized learning through existing Copy3 PR #7 → RAHM PR #13 → MASTER PR #10 → MAIN PR #235; verify exact source/destination blob equality and each stage's own CI/read-back.
+5. Mirror only sanitized learning through existing Copy3 PR #7 → private RAHM proposal → MASTER PR #10 → MAIN PR #235; verify exact source/destination blob equality and each stage's own CI/read-back.
 6. Keep live GPR/CL, production ON, independent Host 2, MAIN artifact publication, merge/promotion and owner acceptance OPEN until each has its own evidence.
 
 ## 9. Authority and closure
