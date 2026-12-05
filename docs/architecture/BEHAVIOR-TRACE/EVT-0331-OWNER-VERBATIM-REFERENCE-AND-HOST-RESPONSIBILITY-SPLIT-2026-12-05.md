@@ -25,3 +25,9 @@ The forward information path remains 4 → 3 → 2 → 1; the return evidence pa
 Preserve complete available interaction source before analysis: exact IN and OUT are different records; summaries and CI receipts are not substitutes. Append interpretation only after independent source read-back. This is a candidate rule, not a globally validated behavioral model.
 
 The complete reference is held in private MAIN/RAHM locations identified by the stable reference ID above. Public mirrors intentionally do not reproduce the raw source.
+
+
+## Sanitized time binding pointer
+
+- Independent sanitized time binding: [TIME-BINDING-EVT-0331](TIME-BINDING-EVT-0331-OWNER-VERBATIM-REFERENCE-2026-12-05.md).
+- Full exact owner source and private IN/OUT remain in the private MAIN/RAHM lanes; this public mirror does not reproduce them.
