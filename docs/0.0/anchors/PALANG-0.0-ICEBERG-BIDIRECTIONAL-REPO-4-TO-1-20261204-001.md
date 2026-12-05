@@ -112,3 +112,23 @@ For this operation, Palang Yaar performs the first-pass Host-1 function: observe
 ## 10. Closure boundary
 
 This point is a living child of the existing Golden Blooming Point and POINT-0/GOLDEN. Registration and CI in proposal branches are not live two-way transfer, production ON, PR merge, host admission or owner acceptance. Keep the point OPEN / OWNER_REVIEW until each required gate has its own exact evidence and the owner decides.
+
+
+## 11. Owner-approved role split and latest source-preservation event — EVT-0331
+
+This point remains a child of the existing Golden Blooming Point. No root, queue, bridge, host identity or Connection ID is created.
+
+- 1 / MAIN: private mother and single owner-facing status/decision surface.
+- 2 / MASTER: sanitized invariant reference, reusable learning and rescue/cold-start mirror.
+- 3 / RAHM-Copy2: private execution, exact IN/OUT custody, PL triage, testing, evidence and recovery.
+- 4 / Copy3: public sanitized architecture reading and optional proposal intake. Ordinary Host-2 use requires no report, PR, code or credentials.
+- Palang Yaar: technical lead and Host-1 first-pass role; performs lower-lane audit, testing and owner-package preparation.
+- Owner alone retains architecture, scope, merge, promotion and production authority.
+
+Forward information: `4 → 3 → 2 → 1`. Return evidence/learning: `1 → 2 → 3 → 4`. Information can return; authority cannot. The same existing Connection ID and sole NEXT-051 remain unchanged.
+
+Sanitized role/event reference:
+- [EVT-0331](../../architecture/BEHAVIOR-TRACE/EVT-0331-OWNER-VERBATIM-REFERENCE-AND-HOST-RESPONSIBILITY-SPLIT-2026-12-05.md)
+- [TIME-BINDING-EVT-0331](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0331-OWNER-VERBATIM-REFERENCE-2026-12-05.md)
+
+The complete owner source and private IN/OUT records remain in private MAIN/RAHM. This public mirror intentionally contains only the sanitized role model. The event and time-binding are proposal-branch records, not default-branch integration or live GPR proof.
