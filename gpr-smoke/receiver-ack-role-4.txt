@@ -1,0 +1,5 @@
+PALANG GPR receiver ACK smoke test
+destination_role=4
+source_role=3
+This is a synthetic, non-production receiver-only verification fixture.
+No owner-private payload is present.
