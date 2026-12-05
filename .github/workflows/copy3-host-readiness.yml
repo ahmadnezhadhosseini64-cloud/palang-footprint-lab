@@ -1,0 +1,69 @@
+name: Copy3 Host Readiness Candidate Gate
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: copy3-host-readiness-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  exact-copy3-candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact proposal head without persisting credentials
+        uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Assert exact HEAD and Copy3 scope
+        shell: bash
+        env:
+          EXPECTED_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "${GITHUB_REPOSITORY}" = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
+          echo "COPY3_EXACT_HEAD=$EXPECTED_HEAD"
+      - name: Enforce fork-host proposal-only path
+        if: github.event.pull_request.head.repo.fork == true
+        shell: bash
+        env:
+          BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags "https://github.com/${BASE_REPO}.git" "${BASE_SHA}" --depth=1
+          git diff --name-only "${BASE_SHA}" "${HEAD_SHA}" > changed-files.txt
+          test -s changed-files.txt
+          while IFS= read -r path; do
+            case "${path}" in
+              workspace/host-inbox/HOST-002/*.md|workspace/host-inbox/HOST-002/*.json|workspace/host-inbox/HOST-002/*.txt) ;;
+              *) echo "HOST-002 path denied: ${path}" >&2; exit 1 ;;
+            esac
+          done < changed-files.txt
+          echo "HOST-002_FORK_SCOPE=PASS"
+      - name: Set up Python
+        uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
+        with:
+          python-version: "3.12"
+      - name: Run Copy3 architecture and host-intake tests
+        run: |
+          python -m unittest discover -s tests -p 'test_copy3_host_readiness.py' -v
+          python -m unittest discover -s tests -p 'test_owner_approval_route_simulator.py' -v
+          python tools/validate_copy3_host_readiness.py
+      - name: Confirm no automatic promotion
+        run: |
+          grep -q "The owner alone decides" docs/architecture/COPY3-OPEN-PROPOSAL-INTAKE-AND-PALANG-FIRST-TRIAGE-001.md
+          echo "AUTO_MERGE=DISABLED"
+          echo "LIVE_PUBLISHER_EFFECT=NOT_VERIFIED"
