@@ -1,0 +1,35 @@
+name: Host 2 Gate Unit Tests
+
+on:
+  push:
+    branches:
+      - host2/entry-gate-20261206
+    paths:
+      - .github/scripts/host2_pr_gate.py
+      - .github/scripts/test_host2_pr_gate.py
+      - .github/workflows/host2-pr-gate.yml
+      - .github/workflows/host2-gate-tests.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - .github/scripts/host2_pr_gate.py
+      - .github/scripts/test_host2_pr_gate.py
+      - .github/workflows/host2-pr-gate.yml
+      - .github/workflows/host2-gate-tests.yml
+
+permissions:
+  contents: read
+
+jobs:
+  host2-gate-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Host 2 negative and positive tests
+        run: python .github/scripts/test_host2_pr_gate.py
