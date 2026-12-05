@@ -109,3 +109,9 @@ The owner's normal interaction is simple: ask for the state of MAIN. Palang Yaar
 HOST-002's only useful contribution is a bounded observation/report from its own fork. Palang Yaar handles all triage, tests, privacy review, PL work, RAHM evidence, MASTER sanitization and MAIN candidate preparation. The host cannot perform or approve those transitions.
 
 Independent time binding: [TIME-BINDING-HOST-002-PREARRIVAL-SIM-20261205-001](../architecture/BEHAVIOR-TRACE/TIME-BINDING-HOST-002-PREARRIVAL-SIM-20261205-001.md). The bound run validates the simulator at its recorded exact source SHA only; it is not a real HOST-002 admission event.
+
+## 8C. Passive HOST-002 use — no contribution required
+
+Ordinary HOST-002 use means reading and using the public, sanitized Copy3 architecture. No account permission beyond public reading, no PR, no report, no code, no implementation and no credentials are required. The host may do nothing except use the published architecture. The owner and Palang Yaar retain all work and decision responsibilities.
+
+Only when the host voluntarily reports a reproducible defect or observation does the optional fork-only text-report path apply. Palang Yaar owns all subsequent PL triage, testing, private evidence handling, sanitization and MAIN candidate preparation.
