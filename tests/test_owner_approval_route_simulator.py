@@ -109,5 +109,80 @@ class OwnerApprovalRouteSimulatorTests(unittest.TestCase):
         self.assertEqual(result["merge"], "OFF")
 
 
+
+class Host2PreArrivalSimulatorTests(unittest.TestCase):
+    def make_host2(self, **overrides):
+        args = {
+            "host_code": "HOST-002",
+            "public_repo": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+            "target_repo": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+            "fork_repo": "external-host/palang-footprint-lab",
+            "head_sha": "a" * 40,
+            "changed_files": ["workspace/host-inbox/HOST-002/observation.md"],
+        }
+        args.update(overrides)
+        from tools.owner_approval_route_simulator import simulate_host2_intake
+        return simulate_host2_intake(**args)
+
+    def test_host2_uses_public_copy3_and_own_fork_only(self):
+        result = self.make_host2()
+        self.assertEqual(result["status"], "READY_FOR_PALANG_FIRST_PASS")
+        self.assertEqual(result["next_actor"], "PALANG-YAAR")
+        self.assertEqual(result["host_code"], "HOST-002")
+        self.assertEqual(result["identity_status"], "UNAUTHENTICATED_LABEL_ONLY")
+        self.assertIn("PUBLIC_COPY3_READ", result["permitted_capabilities"])
+        self.assertIn("OWN_FORK_WRITE", result["permitted_capabilities"])
+        self.assertIn("RAHM_ACCESS", result["denied_capabilities"])
+        self.assertIn("MAIN_ACCESS", result["denied_capabilities"])
+        self.assertEqual(result["merge"], "OFF")
+        self.assertEqual(result["production"], "OFF")
+
+    def test_wrong_repository_is_rejected(self):
+        result = self.make_host2(target_repo="ahmadnezhadhosseini64-cloud/future-ai-palang-footprint")
+        self.assertEqual(result["status"], "BLOCKED_WRONG_REPOSITORY")
+
+    def test_host_cannot_submit_from_the_canonical_repo(self):
+        result = self.make_host2(fork_repo="ahmadnezhadhosseini64-cloud/palang-footprint-lab")
+        self.assertEqual(result["status"], "BLOCKED_NOT_EXTERNAL_FORK")
+
+    def test_fork_origin_must_be_verified_by_github_event(self):
+        result = self.make_host2(github_fork_verified=False)
+        self.assertEqual(result["status"], "BLOCKED_NOT_EXTERNAL_FORK")
+
+    def test_invalid_exact_head_is_rejected(self):
+        result = self.make_host2(head_sha="short")
+        self.assertEqual(result["status"], "BLOCKED_INVALID_EXACT_HEAD")
+
+    def test_host_can_only_submit_text_in_its_inbox(self):
+        for path in ("README.md", ".github/workflows/evil.yml",
+                     "workspace/host-inbox/HOST-002/change.py",
+                     "workspace/host-inbox/HOST-001/other.md"):
+            with self.subTest(path=path):
+                result = self.make_host2(changed_files=[path])
+                self.assertEqual(result["status"], "BLOCKED_PATH_SCOPE")
+
+    def test_path_traversal_is_rejected(self):
+        result = self.make_host2(changed_files=["workspace/host-inbox/HOST-002/../other.md"])
+        self.assertEqual(result["status"], "BLOCKED_PATH_TRAVERSAL")
+
+    def test_private_payload_is_rejected(self):
+        result = self.make_host2(contains_private_payload=True)
+        self.assertEqual(result["status"], "BLOCKED_PRIVATE_PAYLOAD")
+
+    def test_host_cannot_receive_credentials_or_execution_authority(self):
+        for flag in ("credentials_granted", "direct_write_requested",
+                     "live_gpr_requested", "owner_authority_claimed"):
+            with self.subTest(flag=flag):
+                result = self.make_host2(**{flag: True})
+                self.assertEqual(result["status"], "BLOCKED_PRIVILEGE_ESCALATION")
+
+    def test_empty_submission_does_not_enter_triage(self):
+        result = self.make_host2(changed_files=[])
+        self.assertEqual(result["status"], "BLOCKED_EMPTY_PROPOSAL")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
