@@ -9,6 +9,7 @@ This is the public, bounded entry point for the first independent Host 2.
 - Private-repository access: not granted
 - Automatic merge or promotion: disabled
 - Independent host identity/admission: not yet completed
+- Owner-authorized task IDs: none currently allowlisted; no submission can pass until the owner assigns a bounded task under NEXT-051 and its exact ID is added to `authorized-tasks.json`
 - Owner approval: required for every accepted contribution
 
 A successful automated gate means only **structurally valid for human review**. It does not mean the contribution is trusted, accepted, merged, promoted, or connected to private project systems.
