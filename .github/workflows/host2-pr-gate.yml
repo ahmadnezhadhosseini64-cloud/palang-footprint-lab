@@ -1,0 +1,35 @@
+name: Host 2 Fork Submission Gate
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: host2-fork-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  validate-fork-submission:
+    if: >-
+      github.event.pull_request.head.repo.full_name != github.repository &&
+      startsWith(github.event.pull_request.head.ref, 'host2/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted Copy3 base commit only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate fork submission without executing contributor code
+        run: python .github/scripts/host2_pr_gate.py
