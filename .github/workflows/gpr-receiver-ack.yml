@@ -1,0 +1,78 @@
+name: GPR Destination Receiver ACK
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+concurrency:
+  group: gpr-receiver-ack-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  verify-and-ack:
+    if: >-
+      startsWith(github.event.pull_request.head.ref, 'palang-gpr/') &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      GPR_DESTINATION_ROLE: "4"
+    steps:
+      - name: Checkout trusted base commit only
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify exact PR head, manifest and destination blobs
+        id: verify
+        run: |
+          set -euo pipefail
+          ack_json="$(python .github/scripts/gpr_receiver_ack.py)"
+          echo "ack_json=$ack_json" >> "$GITHUB_OUTPUT"
+
+      - name: Publish idempotent destination ACK
+        uses: actions/github-script@v7
+        env:
+          ACK_JSON: ${{ steps.verify.outputs.ack_json }}
+        with:
+          script: |
+            const marker = "PALANG-GPR-RECEIVER-ACK-V1\n";
+            const ack = JSON.parse(process.env.ACK_JSON);
+            const body = marker + JSON.stringify(ack);
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100
+            });
+            const matching = comments.filter(comment => {
+              if (!comment.body || !comment.body.startsWith(marker)) return false;
+              try {
+                const prior = JSON.parse(comment.body.slice(marker.length));
+                return prior.destination_head_sha === ack.destination_head_sha;
+              } catch {
+                return false;
+              }
+            });
+            if (matching.length > 1) {
+              throw new Error("DUPLICATE_RECEIVER_ACK_FOR_HEAD");
+            }
+            if (matching.length === 1) {
+              if (matching[0].body !== body) {
+                throw new Error("RECEIVER_ACK_IMMUTABLE_CONFLICT");
+              }
+              core.info("RECEIVER_ACK_ALREADY_PRESENT_AND_EXACT");
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              core.info("RECEIVER_ACK_CREATED");
+            }
