@@ -42,6 +42,7 @@ def make_event(direction="OUT", source_role=4, destination_role=3,
         "repository": {"full_name": DESTINATION},
         "pull_request": {
             "number": 17,
+            "user": {"login": "ahmadnezhadhosseini64-cloud"},
             "body": body,
             "head": {
                 "repo": {"full_name": DESTINATION},
@@ -81,6 +82,12 @@ class ReceiverAckTests(unittest.TestCase):
     def test_non_adjacent_hop_is_rejected(self):
         event = make_event(source_role=4, destination_role=1)
         with self.assertRaisesRegex(ReceiverAckError, "NON_ADJACENT_REPOSITORY_HOP"):
+            self.build(event)
+
+    def test_non_owner_authored_pr_is_rejected(self):
+        event = make_event()
+        event["pull_request"]["user"]["login"] = "untrusted-contributor"
+        with self.assertRaisesRegex(ReceiverAckError, "PR_AUTHOR_NOT_OWNER"):
             self.build(event)
 
     def test_private_payload_class_is_rejected(self):

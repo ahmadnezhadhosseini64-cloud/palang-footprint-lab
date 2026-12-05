@@ -14,6 +14,7 @@ import subprocess
 import sys
 from typing import Callable
 
+OWNER_LOGIN = "ahmadnezhadhosseini64-cloud"
 CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001"
 OUT_EDGES = {(4, 3), (3, 2), (2, 1)}
 IN_EDGES = {(1, 2), (2, 3), (3, 4)}
@@ -85,6 +86,8 @@ def build_receiver_ack(
     base = pr.get("base", {})
     if head.get("repo", {}).get("full_name") != repository:
         raise ReceiverAckError("CROSS_REPOSITORY_HEAD_NOT_ALLOWED")
+    if pr.get("user", {}).get("login") != OWNER_LOGIN:
+        raise ReceiverAckError("PR_AUTHOR_NOT_OWNER")
     manifest, raw_manifest = _manifest_from_body(pr.get("body", ""))
     direction = manifest.get("direction")
     if direction == "OUT":
@@ -95,14 +98,19 @@ def build_receiver_ack(
         branch_prefix = "palang-gpr/in/"
     else:
         raise ReceiverAckError("INVALID_DIRECTION")
+    if manifest.get("schema_version") != 1:
+        raise ReceiverAckError("MANIFEST_SCHEMA_VERSION_INVALID")
     source_role = manifest.get("source_role")
+    manifest_destination_role = manifest.get("destination_role")
     if isinstance(source_role, bool) or not isinstance(source_role, int):
         raise ReceiverAckError("SOURCE_ROLE_INVALID")
     if isinstance(destination_role, bool) or not isinstance(destination_role, int):
         raise ReceiverAckError("DESTINATION_ROLE_INVALID")
+    if isinstance(manifest_destination_role, bool) or not isinstance(manifest_destination_role, int):
+        raise ReceiverAckError("MANIFEST_DESTINATION_ROLE_INVALID")
     if (source_role, destination_role) not in allowed_edges:
         raise ReceiverAckError("NON_ADJACENT_REPOSITORY_HOP")
-    if manifest.get("destination_role") != destination_role:
+    if manifest_destination_role != destination_role:
         raise ReceiverAckError("DESTINATION_ROLE_MISMATCH")
     if manifest.get("destination_repo") != repository:
         raise ReceiverAckError("DESTINATION_REPOSITORY_MISMATCH")
@@ -122,6 +130,8 @@ def build_receiver_ack(
         raise ReceiverAckError("DESTINATION_HEAD_SHA_MISMATCH")
     if base.get("sha") != manifest.get("destination_base_sha"):
         raise ReceiverAckError("DESTINATION_BASE_SHA_MISMATCH")
+    if not re.fullmatch(r"[0-9a-f]{40}", manifest.get("destination_base_sha", "")):
+        raise ReceiverAckError("INVALID_DESTINATION_BASE_SHA")
     if not re.fullmatch(r"[0-9a-f]{40}", manifest.get("source_sha", "")):
         raise ReceiverAckError("INVALID_SOURCE_SHA")
     if not isinstance(manifest.get("files"), list) or not manifest["files"]:
