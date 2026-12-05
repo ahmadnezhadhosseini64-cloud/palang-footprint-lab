@@ -97,6 +97,7 @@ class Host2GateTests(unittest.TestCase):
             validate_host2_submission(
                 event, [FILE, "host2-contributions/" + TASK + "/extra.md"],
                 lambda path: BLOB, lambda path: b"safe",
+                authorized_task_ids={TASK},
             )
 
     def test_secret_material_is_rejected(self):
