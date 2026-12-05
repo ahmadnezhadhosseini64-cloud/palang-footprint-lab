@@ -200,3 +200,31 @@ def simulate_host2_intake(
         "next_actor": "PALANG-YAAR",
         "next_action": "Inspect the exact fork diff, classify it in PL, and run only bounded isolated tests before any private or canonical transfer.",
     }
+
+def simulate_host2_public_use(*, host_code: str, public_repo: str) -> dict[str, Any]:
+    """Allow passive use of public Copy3 architecture without requiring a PR or report.
+
+    The host_code is a routing label, not authentication. Public read access needs
+    no credentials, write permission, contribution, or owner action.
+    """
+    if host_code != "HOST-002":
+        return {"status": "BLOCKED_HOST_SCOPE", "reason": "The simulated lane is reserved for the owner-designated HOST-002 label."}
+    if public_repo != PUBLIC_COPY3_REPO:
+        return {"status": "BLOCKED_WRONG_REPOSITORY", "reason": "Public architecture consumption is limited to sanitized Copy3."}
+    return {
+        "status": "PUBLIC_READ_ONLY_USE_ALLOWED",
+        "host_code": "HOST-002",
+        "identity_status": "NOT_REQUIRED_FOR_PUBLIC_READ",
+        "repository": PUBLIC_COPY3_REPO,
+        "report_required": False,
+        "contribution_required": False,
+        "credentials_required": False,
+        "write_access": False,
+        "private_access": False,
+        "permitted_capabilities": ["READ_PUBLIC_SANITIZED_ARCHITECTURE"],
+        "denied_capabilities": ["COPY3_WRITE", "MAIN_ACCESS", "MASTER_WRITE", "RAHM_ACCESS",
+                                "COPY1_WRITE", "COPY2_ACCESS", "SECRETS", "LIVE_GPR",
+                                "MERGE", "PROMOTION"],
+        "next_actor": "PALANG-YAAR",
+        "next_action": "No host action is required. Palang Yaar continues to monitor authorized proposal and evidence lanes.",
+    }
