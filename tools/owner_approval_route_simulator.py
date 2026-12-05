@@ -128,3 +128,75 @@ def simulate_owner_decision(package: dict[str, Any], *, actor: str, decision: st
             "production": "OFF",
         }
     return {"status": "BLOCKED_UNKNOWN_OWNER_DECISION"}
+
+# Host-2 pre-arrival simulation — proposal-only boundary
+PUBLIC_COPY3_REPO = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
+HOST2_ALLOWED_PREFIX = "workspace/host-inbox/HOST-002/"
+REPO_SLUG = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
+
+
+def simulate_host2_intake(
+    *,
+    host_code: str,
+    public_repo: str,
+    target_repo: str,
+    fork_repo: str,
+    head_sha: str,
+    changed_files: list[str],
+    github_fork_verified: bool = True,
+    contains_private_payload: bool = False,
+    credentials_granted: bool = False,
+    direct_write_requested: bool = False,
+    live_gpr_requested: bool = False,
+    owner_authority_claimed: bool = False,
+) -> dict[str, Any]:
+    """Model the only permitted HOST-002 entry: public read + own-fork text proposal.
+
+    This is a deterministic policy simulation, not GitHub identity authentication,
+    a permission probe, or proof that an external host has actually connected.
+    """
+    if host_code != "HOST-002":
+        return {"status": "BLOCKED_HOST_SCOPE", "reason": "Only the owner-assigned HOST-002 lane is modeled here."}
+    if public_repo != PUBLIC_COPY3_REPO or target_repo != PUBLIC_COPY3_REPO:
+        return {"status": "BLOCKED_WRONG_REPOSITORY", "reason": "The host may use only the public Copy3 repository as its source and PR target."}
+    if not github_fork_verified or not REPO_SLUG.fullmatch(fork_repo or "") or fork_repo == PUBLIC_COPY3_REPO:
+        return {"status": "BLOCKED_NOT_EXTERNAL_FORK", "reason": "The proposal must originate from the host's own GitHub fork; no Copy3 collaborator write is granted."}
+    if not _sha(head_sha):
+        return {"status": "BLOCKED_INVALID_EXACT_HEAD", "reason": "The host proposal must bind to a full 40-character source SHA."}
+    if not changed_files:
+        return {"status": "BLOCKED_EMPTY_PROPOSAL", "reason": "A proposal must include a bounded report file."}
+    for path in changed_files:
+        normalized = (path or "").replace("\\", "/")
+        parts = normalized.split("/")
+        if normalized.startswith("/") or ".." in parts:
+            return {"status": "BLOCKED_PATH_TRAVERSAL", "reason": "Absolute and traversal paths are rejected."}
+        if not normalized.startswith(HOST2_ALLOWED_PREFIX) or not normalized.endswith((".md", ".json", ".txt")):
+            return {"status": "BLOCKED_PATH_SCOPE", "reason": "HOST-002 may submit text evidence only under the dedicated inbox path."}
+    if contains_private_payload:
+        return {"status": "BLOCKED_PRIVATE_PAYLOAD", "reason": "Raw owner IN/OUT, private receipts, secrets and private ledger data must not enter public Copy3."}
+    if credentials_granted or direct_write_requested or live_gpr_requested or owner_authority_claimed:
+        return {"status": "BLOCKED_PRIVILEGE_ESCALATION", "reason": "HOST-002 receives no credentials, direct repository write, live GPR or owner/promotion authority."}
+
+    return {
+        "status": "READY_FOR_PALANG_FIRST_PASS",
+        "host_code": "HOST-002",
+        "identity_status": "UNAUTHENTICATED_LABEL_ONLY",
+        "source_repo": PUBLIC_COPY3_REPO,
+        "target_repo": PUBLIC_COPY3_REPO,
+        "fork_repo": fork_repo,
+        "head_sha": head_sha,
+        "changed_files": sorted(changed_files),
+        "permitted_capabilities": ["PUBLIC_COPY3_READ", "OWN_FORK_WRITE", "SUBMIT_COPY3_PROPOSAL_PR"],
+        "denied_capabilities": ["MAIN_ACCESS", "MASTER_WRITE", "RAHM_ACCESS", "COPY1_WRITE", "COPY2_ACCESS",
+                                "SECRETS", "COPY3_DIRECT_WRITE", "LIVE_GPR", "MERGE", "PROMOTION"],
+        "host_code_execution": "NOT_RUN",
+        "private_payload_exported": False,
+        "new_root_created": False,
+        "new_queue_created": False,
+        "new_connection_created": False,
+        "merge": "OFF",
+        "promotion": "OFF",
+        "production": "OFF",
+        "next_actor": "PALANG-YAAR",
+        "next_action": "Inspect the exact fork diff, classify it in PL, and run only bounded isolated tests before any private or canonical transfer.",
+    }
