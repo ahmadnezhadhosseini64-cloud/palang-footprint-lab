@@ -19,3 +19,7 @@ A successful automated gate means only **structurally valid for human review**. 
 Read [the contribution contract](CONTRIBUTION-CONTRACT.md) and [the submission steps](START-HERE.md). Use the PR template and submit from a fork.
 
 The only allowed work surface is this public lab. The owner and Palang-Yaar retain all authority over the private evidence layer, canonical repositories, shared connection switch, and promotion decisions.
+
+## Architecture continuity
+
+This entry remains subordinate to the active [Architecture Maturity Point](../docs/0.0/anchors/PALANG-0.0-ARCHITECTURE-MATURITY-20261206-001.md), under the existing POINT-0/GOLDEN root and sole NEXT-051 queue. No new root, queue, or connection is created here.
