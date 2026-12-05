@@ -181,5 +181,39 @@ class Host2PreArrivalSimulatorTests(unittest.TestCase):
         self.assertEqual(result["status"], "BLOCKED_EMPTY_PROPOSAL")
 
 
+
+class Host2ReadOnlyUseTests(unittest.TestCase):
+    def test_host2_can_consume_public_architecture_without_a_report(self):
+        from tools.owner_approval_route_simulator import simulate_host2_public_use
+        result = simulate_host2_public_use(
+            host_code="HOST-002",
+            public_repo="ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+        )
+        self.assertEqual(result["status"], "PUBLIC_READ_ONLY_USE_ALLOWED")
+        self.assertFalse(result["report_required"])
+        self.assertFalse(result["contribution_required"])
+        self.assertFalse(result["credentials_required"])
+        self.assertFalse(result["write_access"])
+        self.assertFalse(result["private_access"])
+        self.assertIn("READ_PUBLIC_SANITIZED_ARCHITECTURE", result["permitted_capabilities"])
+        self.assertEqual(result["next_actor"], "PALANG-YAAR")
+
+    def test_public_read_only_use_rejects_another_repository(self):
+        from tools.owner_approval_route_simulator import simulate_host2_public_use
+        result = simulate_host2_public_use(
+            host_code="HOST-002",
+            public_repo="ahmadnezhadhosseini64-cloud/future-ai-palang-footprint",
+        )
+        self.assertEqual(result["status"], "BLOCKED_WRONG_REPOSITORY")
+
+    def test_public_read_only_use_rejects_wrong_host_scope(self):
+        from tools.owner_approval_route_simulator import simulate_host2_public_use
+        result = simulate_host2_public_use(
+            host_code="HOST-003",
+            public_repo="ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+        )
+        self.assertEqual(result["status"], "BLOCKED_HOST_SCOPE")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
