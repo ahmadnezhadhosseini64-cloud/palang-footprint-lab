@@ -10,7 +10,7 @@
 
 روش کار ساده است:
 
-ابتدا متن فایل `CHATGPT-STARTER-PROMPT.md` را در گفتگوی ChatGPT خودت کپی کن تا مرز نقش میزبان و روش کار عمومی پلنگ روشن باشد. این متن فقط راهنمای عمومی است و هیچ دسترسی خصوصی یا اختیار مدیریتی ایجاد نمی‌کند.
+ابتدا [متن راه‌انداز ChatGPT](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/host2/mohammad-hassan-vaziri-chat-relay-20261206/HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md) را باز کن و در گفتگوی ChatGPT خودت کپی کن تا مرز نقش میزبان و روش کار عمومی پلنگ روشن باشد. این متن فقط راهنمای عمومی است و هیچ دسترسی خصوصی یا اختیار مدیریتی ایجاد نمی‌کند.
 
 ۱. معماری و راهنمای عمومی پلنگ را در اختیار داری و می‌توانی با آن کار کنی.
 
