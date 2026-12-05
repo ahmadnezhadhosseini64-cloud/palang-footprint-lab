@@ -137,9 +137,9 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 
 The first live review covered all seven open Copy3 PRs on their exact current head SHAs. Palang Yaar classified three positive candidates (#3, #5, #7), three duplicates (#1, #4, #6), and one bad/unsafe candidate (#2). The unsafe finding is preserved as a PL negative/adversarial test instead of being discarded.
 
-- [Seven-PR machine-readable triage receipt](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.json)
-- [Seven-PR triage summary](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.md)
-- [Exact-head RAHM CI: 115 tests PASS](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47087577820)
+- [Seven-PR machine-readable triage receipt](https://github.com/PRIVATE_RAHM_COPY2/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.json)
+- [Seven-PR triage summary](https://github.com/PRIVATE_RAHM_COPY2/blob/a2c8e300768fc214ba7521c21aa68c176e8f880d/evidence/COPY3-FIRST-PASS-TRIAGE-2026-12-03.md)
+- [Exact-head RAHM CI: 115 tests PASS]([private RAHM evidence reference withheld])
 
 PR #2's earlier 10-test CI passed but missed percent-encoded traversal strings accepted by its path validator; Palang preserved this as a negative security test. PR #3's exact-head 22 tests passed, while the actual independent fork-host workflow was SKIPPED. No independent second-host cold-start is claimed.
 
@@ -148,7 +148,7 @@ This receipt is evidence under the existing NEXT-051 and existing GPR connection
 
 ### PL extraction follow-up — PR #2 path guard (2026-12-03)
 
-Palang Yaar converted the encoded-path vulnerability found in Copy3 PR #2 into a hardened RAHM candidate, with seven focused regression tests. The exact extraction receipt is [COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/0eae1209aa38fc5f5090a99c5c5d9a17d1d12c13/evidence/COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json). The latest exact-head RAHM test receipt [47088169243](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47088169243) passed **122 tests** on SHA `a1dd39b0ac1699ae631783d7de506f13514c132e`. This remains a Copy2/RAHM candidate; it has not replaced the public Copy3 validator and has not been merged or promoted.
+Palang Yaar converted the encoded-path vulnerability found in Copy3 PR #2 into a hardened RAHM candidate, with seven focused regression tests. The exact extraction receipt is [COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json](https://github.com/PRIVATE_RAHM_COPY2/blob/0eae1209aa38fc5f5090a99c5c5d9a17d1d12c13/evidence/COPY3-PR2-PATH-GUARD-EXTRACTION-2026-12-03.json). The latest exact-head RAHM test receipt [[private receipt identifier withheld]]([private RAHM evidence reference withheld]) passed **122 tests** on SHA `a1dd39b0ac1699ae631783d7de506f13514c132e`. This remains a Copy2/RAHM candidate; it has not replaced the public Copy3 validator and has not been merged or promoted.
 
 
 ## Sanitized owner-message execution proposal — 2026-12-04
