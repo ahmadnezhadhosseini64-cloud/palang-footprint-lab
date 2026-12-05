@@ -27,3 +27,7 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 - [PALANG-0.0-TASK-ENGINE-HAMMER-AUDIT-20261204-001](docs/0.0/anchors/PALANG-0.0-TASK-ENGINE-HAMMER-AUDIT-20261204-001.md)
 - [Independent processing-time binding](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-PALANG-0.0-TASK-ENGINE-HAMMER-AUDIT-20261204-001.md)
 - Same POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR and Connection ID. This is an append-only child audit; task execution and delivery gates remain OPEN.
+
+## HOST-002 pre-arrival intake
+- [HOST-002 read-only fork proposal contract](workspace/host-inbox/HOST-002/README.md)
+- Palang Yaar performs the Host-1 pre-arrival simulation; the host gets no private access, credentials, direct write, merge, or promotion authority.
