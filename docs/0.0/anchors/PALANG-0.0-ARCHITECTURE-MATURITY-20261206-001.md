@@ -35,3 +35,22 @@ A real independent fork submission, scoped-path enforcement, secret/private-data
 GPR remains **OFF / NOT VERIFIED** until actual bidirectional transfer and all receiver-side evidence gates pass. No automatic merge or promotion is enabled.
 
 **Status:** Host-2 public entry contract only. No independent host is admitted by this file.
+
+
+## Append-only implementation and evidence update — 2026-12-06 (public-safe)
+
+### Merged and verified
+- Architecture Maturity Point is merged to Copy3 `main` as PR #15, merge `48cb13ce766f7241e34691bfb7908f4b8179f2e2`; public anchor blob `4f66d21b0064b553b2fd7539bcb3fda8b1a75ab1`.
+- Host-2 gate hardening is merged as PR #16, merge `0ac2506a5df707e2eaef75851887acf293897a61`. Positive/negative Host-2 gate unit tests passed on exact head `853cde134342da1cbee766a81e5e7760c374ff57`, run `47574687360`.
+- GPR verifier test action pins are merged as PR #17, merge `56bae260244ceeb96fb8b3573580135e06ec9238`; exact-head verifier tests passed on `a86f589ef916a2b2d6f3bf0ba19bec7a78eb4f3b`, run `47574887985`.
+- Third-party actions are pinned to verified immutable commits: checkout `11bd71901bbe5b1630ceea73d27597364c9af683`, setup-python `a26af69be951a213d495a4c3e4e4022e16d87065`, github-script `60a0d83039c74a4aee543508d2ffcb1c3799cdea`.
+- The Host-2 gate now requires an exact owner-authorized task ID from the trusted `HOST-002/authorized-tasks.json`. The current list is empty; no task is currently assigned.
+
+### Still open — no overclaim
+- No independent host identity has been admitted and no real fork submission has been exercised.
+- Same-repository PR test events did not start the `pull_request_target` workflows (startup_failure, no jobs). A real fork test remains required.
+- No task ID is allowlisted; do not invent one or begin a contribution without an owner-assigned task.
+- Live receiver-side transfer, destination read-back, idempotent retry and cold-start recovery remain unproven. The verifier/ACK workflow is not itself a transport service.
+- GPR remains `OFF / NOT VERIFIED`; automatic merge/promotion is disabled.
+
+**Status:** public Copy3 entry and unit-tested intake gate are prepared. This does not admit a host or grant access to private repositories.
