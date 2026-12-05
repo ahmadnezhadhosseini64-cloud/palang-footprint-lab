@@ -33,3 +33,12 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 - Palang Yaar performs the Host-1 pre-arrival simulation; the host gets no private access, credentials, direct write, merge, or promotion authority.
 - [Independent HOST-002 pre-arrival validation time](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-HOST-002-PREARRIVAL-SIM-20261205-001.md)
 - Ordinary HOST-002 use is passive: public read-only architecture use requires no PR or report. A text report from the host's own fork is optional, only for a discovered issue.
+
+
+## Current owner responsibility point — EVT-0331
+
+- [Public sanitized owner-reference index](docs/0.0/OWNER-REFERENCE/README.md).
+- [Sanitized EVT-0331](docs/architecture/BEHAVIOR-TRACE/EVT-0331-OWNER-VERBATIM-REFERENCE-AND-HOST-RESPONSIBILITY-SPLIT-2026-12-05.md).
+- [Sanitized independent time binding](docs/architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0331-OWNER-VERBATIM-REFERENCE-2026-12-05.md).
+
+Host-2 ordinary use is public read-only architecture use, with no report/PR/code/credentials required. Full owner IN/OUT and the complete owner reference remain private in MAIN/RAHM. This is a proposal-branch pointer, not default-branch merge or host admission.
