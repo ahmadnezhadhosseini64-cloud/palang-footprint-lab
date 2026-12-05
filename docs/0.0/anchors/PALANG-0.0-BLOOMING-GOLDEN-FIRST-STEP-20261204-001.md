@@ -85,7 +85,7 @@ The MASTER rescue mirror must make a cold reader able to:
 - Existing MAIN root/owner-delivery records and MASTER rescue simulation remain proposal-branch material until their own review and merge gates pass.
 - Live Publisher Effect/GPR transfer, production ON, independent receiver ACK, independent Host 2, and complete clean-host recovery are NOT VERIFIED.
 - MAIN Living Architecture Audit remains OPEN / NOT PASS while artifact upload is blocked by GitHub Actions storage quota.
-- Missing `PALANG_MAIN_READ_TOKEN` remains a blocker for live CL/GPR transport. Do not simulate receiver receipt or claim live transfer.
+- Missing `PRIVATE_READ_CREDENTIAL` remains a blocker for live CL/GPR transport. Do not simulate receiver receipt or claim live transfer.
 - No protected default branch is written, no PR is merged, no secret/permission/ruleset is changed, and no host is admitted by this point.
 
 ## 8. Owner continuation contract
@@ -114,7 +114,7 @@ This section stabilizes the operating role of the four existing repositories und
 | Order | Repository role | Existing PR | Binding responsibility |
 |---|---|---:|---|
 | 1 | **Copy3 — birth and exploration** | [PR #7](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/7) | Public, sanitized discovery, experiments, challenge cases and candidate births. It never receives private owner IN/OUT or credentials and has no promotion authority. |
-| 2 | **RAHM / Copy2 — womb and growth** | [PR #13](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/13) | Private intake, processing, task execution, immutable IN/OUT, delivery receipts, tests, corrections and recovery. Raw owner payload and private receipts stay here. |
+| 2 | **RAHM / Copy2 — womb and growth** | [PR #13]([private RAHM evidence reference withheld]) | Private intake, processing, task execution, immutable IN/OUT, delivery receipts, tests, corrections and recovery. Raw owner payload and private receipts stay here. |
 | 3 | **MASTER — mother document and training** | [PR #10](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint-master/pull/10) | Sanitized common reference, reusable learning, provenance, source/destination hashes, portable rescue package and independent cold-start instructions. It is not a second operational root. |
 | 4 | **MAIN — operational mother reference** | [PR #235](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/235) | Canonical operational pointer, append-only owner rescue/continuity record, index integration proposal and final owner-review boundary. MAIN is the mother reference; the owner alone accepts or promotes. |
 
@@ -131,7 +131,7 @@ This is a durable mission rule, **not a claim of autonomous background execution
 
 ### Artifact quota incident — cause and corrected audit delivery
 
-- MAIN Living Architecture Audit run: [47371007374](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/47371007374), commit `8ed23241b3e5e54aff9fd0dc0a6ef51ff96d6568`.
+- MAIN Living Architecture Audit run: [[private receipt identifier withheld]](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/actions/runs/[private receipt identifier withheld]), commit `8ed23241b3e5e54aff9fd0dc0a6ef51ff96d6568`.
 - Its structural, continuity, historical graph, timestamp, host-adapter, governance and test steps passed. The only failed step was `Upload inspectable audit evidence`.
 - The raw runner log reports: `Failed to CreateArtifact: Artifact storage quota has been hit. Unable to upload any new artifacts.` The run produced no artifact. This is a storage/billing gate, not a failed graph or test assertion.
 - The repository Artifacts listing reported `total_count=41103` at this read-back. The returned list is paginated; this is the reported count, not a full byte-size measurement.
@@ -140,4 +140,4 @@ This is a durable mission rule, **not a claim of autonomous background execution
 
 ### Current proposal state
 
-At this role-stabilization capture, Copy3 PR #7, RAHM PR #13, MASTER PR #10 and MAIN PR #235 are all OPEN / DRAFT / UNMERGED. No default branch is written, no PR is merged, no live GPR transfer or receiver ACK is asserted, and no independent Host 2 or owner acceptance is claimed.
+At this role-stabilization capture, Copy3 PR #7, private RAHM proposal, MASTER PR #10 and MAIN PR #235 are all OPEN / DRAFT / UNMERGED. No default branch is written, no PR is merged, no live GPR transfer or receiver ACK is asserted, and no independent Host 2 or owner acceptance is claimed.
