@@ -34,7 +34,7 @@ def make_event(**overrides):
         "repository": {"full_name": BASE_REPO},
         "pull_request": {
             "number": 7,
-            "body": "Host 2 proposal\\n\\n" + HOST2_MARKER + "\\n" + raw,
+            "body": "Host 2 proposal\n\n" + HOST2_MARKER + "\n" + raw,
             "head": {
                 "repo": {"full_name": FORK_REPO},
                 "ref": "host2/" + TASK,
