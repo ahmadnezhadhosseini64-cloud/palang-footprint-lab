@@ -22,6 +22,7 @@ jobs:
       - name: Checkout exact proposal head without persisting credentials
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8
         with:
+          repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Assert exact HEAD and Copy3 scope
@@ -33,6 +34,25 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
           test "${GITHUB_REPOSITORY}" = "ahmadnezhadhosseini64-cloud/palang-footprint-lab"
           echo "COPY3_EXACT_HEAD=$EXPECTED_HEAD"
+      - name: Enforce fork-host proposal-only path
+        if: github.event.pull_request.head.repo.fork == true
+        shell: bash
+        env:
+          BASE_REPO: ${{ github.event.pull_request.base.repo.full_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags "https://github.com/${BASE_REPO}.git" "${BASE_SHA}" --depth=1
+          git diff --name-only "${BASE_SHA}" "${HEAD_SHA}" > changed-files.txt
+          test -s changed-files.txt
+          while IFS= read -r path; do
+            case "${path}" in
+              workspace/host-inbox/HOST-002/*.md|workspace/host-inbox/HOST-002/*.json|workspace/host-inbox/HOST-002/*.txt) ;;
+              *) echo "HOST-002 path denied: ${path}" >&2; exit 1 ;;
+            esac
+          done < changed-files.txt
+          echo "HOST-002_FORK_SCOPE=PASS"
       - name: Set up Python
         uses: actions/setup-python@42375524e23c412d93fb67b49958b491fce71c38
         with:
