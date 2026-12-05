@@ -3,7 +3,7 @@
 - **Stable addendum ID:** `OWNER-PALANG-ACCESS-RECOVERY-0.0-20261204-001`
 - **Parent principle:** `PALANG-0.0-OWNER-DELIVERY-ONE-OWNER-TWO-PATHS-ONE-CONNECTION-20261204-001` — one owner, two independently authorized paths, one shared connection.
 - **Parent MAIN anchor:** [MAIN PR #235](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/pull/235)
-- **Private recovery checkpoint:** [RAHM PR #36](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/pull/36)
+- **Private recovery checkpoint:** [private RAHM proposal]([private RAHM evidence reference withheld])
 - **Canonical root:** `POINT-0/GOLDEN`
 - **Current chain:** `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`
 - **Existing shared Connection ID:** `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
@@ -106,8 +106,8 @@ This pin defines the common rule and the owner handoff contract. It does **not**
 
 The latest verified private RAHM workflow receipt available at this checkpoint is:
 
-- Workflow run: `47281823327` — [Private PL intake persistence](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/actions/runs/47281823327)
-- Run attempt: `2`; branch: `autonomy/pl-intake-durable-adapter-20261130`.
+- Workflow run: `[private receipt identifier withheld]` — [Private PL intake persistence]([private RAHM evidence reference withheld])
+- Run attempt: `2`; branch: `PRIVATE_RAHM_BRANCH`.
 - Workflow head commit: `675e5a85d4e26663c8a9dd6a868c58e8926039d0`.
 - Exact checked-out/tested source SHA: `0583ad0612810e1302a74aec8df34849c3481412`.
 - Clean-workspace test count: `220`; outcome: `success`.
@@ -142,7 +142,7 @@ This continuation is written only to the existing proposal branches and existing
 | Lane | Existing PR | Proposal branch |
 |---|---:|---|
 | MAIN | #234 | `pl/point-0-0-delivery-integrity-crosslink-20261203` |
-| RAHM / private Copy2 | #36 | `owner/offline-point-20261204-001` |
+| RAHM / private Copy2 | #36 | `PRIVATE_RAHM_BRANCH` |
 | MASTER | #10 | `proposal/point-0-0-common-root-20261202` |
 | Copy3 | #7 | `proposal/point-0-0-common-root-20261202` |
 
@@ -198,13 +198,13 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 
 - **Owner:** احمد نژادحسینی. Preserve the sole root `POINT-0/GOLDEN`, `CURRENT-145`, sole queue `NEXT-051`, and the existing connection ID `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`. No parallel root, queue, ledger, connection or automation was created.
 - **One consumed compensation only:** mission `COMP-POINT0-20261204-001`, source obligation `COMP-A-MISSED-20261203T203000`. The linked stage labels are `A.000001`, `B.000001`, `C.000001`; they are one mission and do not represent three quota uses.
-- **A.000001 — DONE WITH EVIDENCE / one quota USED:** added `build_compensation_sequence` to the authorized private Copy2 candidate. Code commit `82cea858766a47c1921378b0ef7f7df39482113f` (2026-12-04T09:41:46Z = 13:11:46 Tehran); test commit `3431e40cc0a9eea2fa0faaff4aa528d5bdc1be89`. Exact-head run `47309018832` on SHA `ff792f4d57b6334801a7fd073b2b378d563ad5dd` passed 149 tests and 149 clean-workspace tests. Live GitHub Actions API verification of the A quota receipt passed in run `47309742773` and was repeated in `47309790605`; the verifier reported five validated compensation receipts. Exactly one quota was consumed.
-- **B.000001 — DONE WITH EVIDENCE / zero additional quota:** live Actions API receipt-verification update commit `72b579152e03f36d8ed0cf12e6d26ea7aea2ff0e` (09:44:58Z = 13:14:58 Tehran). Exact-head run `47309461407` on SHA `d516741d5b6e1165d1b323b027835eae4d631879` passed 149 tests and 149 clean-workspace tests. B consumed zero quota.
+- **A.000001 — DONE WITH EVIDENCE / one quota USED:** added `build_compensation_sequence` to the authorized private Copy2 candidate. Code commit `82cea858766a47c1921378b0ef7f7df39482113f` (2026-12-04T09:41:46Z = 13:11:46 Tehran); test commit `3431e40cc0a9eea2fa0faaff4aa528d5bdc1be89`. Exact-head run `[private receipt identifier withheld]` on SHA `ff792f4d57b6334801a7fd073b2b378d563ad5dd` passed 149 tests and 149 clean-workspace tests. Live GitHub Actions API verification of the A quota receipt passed in run `[private receipt identifier withheld]` and was repeated in `[private receipt identifier withheld]`; the verifier reported five validated compensation receipts. Exactly one quota was consumed.
+- **B.000001 — DONE WITH EVIDENCE / zero additional quota:** live Actions API receipt-verification update commit `72b579152e03f36d8ed0cf12e6d26ea7aea2ff0e` (09:44:58Z = 13:14:58 Tehran). Exact-head run `[private receipt identifier withheld]` on SHA `d516741d5b6e1165d1b323b027835eae4d631879` passed 149 tests and 149 clean-workspace tests. B consumed zero quota.
 - **C.000001 — DEFERRED / zero quota:** read-only inspection at 09:46:23Z = 13:16:23 Tehran. B actually completed at 09:45:28Z = 13:15:28 Tehran; only 55 seconds had elapsed. The 60-minute gate first permits execution at 10:45:28Z = 14:15:28 Tehran, and only after B's durable receipt/read-back. No C executable validation or quota use is claimed.
 - **Known open backlog labels:** `A.000002` → `COMP-A-MISSED-20261204T000100` (old 00:01 A slot; A33 had quota_count=0); `B.000002` → `COMP-B-MISSED-20261203T060000` (old 06:00 B slot; its receipt says QUOTA UNUSED); `C.000002` → existing `COMP-C-2026-11-28` (OPEN, existing assignment `G-2026-11-29-0942` preserved). These assignments consume no quota and remain in the same NEXT-051 lineage. Other daily dates without durable exact receipts remain UNKNOWN/OPEN; do not infer completion or claim the entire 2026-11-27–2026-12-04 backlog is fully reconciled.
 - **Scheduler truth:** existing A/B/C automations remain enabled in their three occupied slots, with daily flexible targets A 20:30, B 21:30, C 22:30 Asia/Tehran. The requested one-time 13:10/13:11/13:12 targets were not all met exactly; no extra one-time triggers could be created at the three-task capacity limit. Actual work/inspection times are recorded above. Existing recurring schedules were preserved.
 - **Return boundary:** a separate compensation receipt is targeted for the same A lineage at 2026-12-05 00:01 Asia/Tehran. It is not a new scheduler task; the ordinary A 00:01 output is not modified, replaced, delayed or merged with it.
-- **Proposal and safety state:** the private RAHM/Copy2 candidate remains a proposal. No protected branch was written, no PR was merged/promoted, and production remains OFF. The latest exact-head task-engine validation confirmed at SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119` in run `47309790605`; later backlog inbox additions are separately subject to their own current-head CI and PL persistence.
+- **Proposal and safety state:** the private RAHM/Copy2 candidate remains a proposal. No protected branch was written, no PR was merged/promoted, and production remains OFF. The latest exact-head task-engine validation confirmed at SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119` in run `[private receipt identifier withheld]`; later backlog inbox additions are separately subject to their own current-head CI and PL persistence.
 - **Privacy:** detailed IN/OUT and private ledger receipts remain in RAHM. This cross-repository pointer contains only sanitized mission IDs, statuses, SHAs and workflow references.
 
 
@@ -212,9 +212,9 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 
 ## 15. Latest execution and persistence read-back — 2026-12-04
 
-- Private PL workflow run `47309790548` completed SUCCESS on checked-out SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119`: 225 tests and 225 clean-workspace tests passed; the A/B/C mission corrections were persisted to the existing private RAHM PR #3 ledger and independently read back; an authenticated workflow receipt was appended. Live CL transport/ACK/fresh-process recovery remained SKIPPED, not proven.
-- Latest Copy2 task-engine exact-head validation run `47310933532` completed SUCCESS on SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`: 149 tests and 149 clean-workspace tests passed; live Actions API verification reported five validated compensation receipts, including the single `A.000001` quota.
-- Backlog serials are now recorded in the same 2026-12-04 task-engine event stream: `A.000002` for the old A 00:01 slot, `B.000002` for the old B 06:00 slot, and `C.000002` for the existing open C28 obligation. The A/B inbox files are read back in the private Copy2 branch. They are **not yet claimed as task-appended**: the first PL persistence attempts rejected an unsupported explicit `relation: NEW`; that field was removed and the corrected intake is awaiting PL run `47310933649`. C28's existing assignment `G-2026-11-29-0942` remains unchanged.
+- Private PL workflow run `[private receipt identifier withheld]` completed SUCCESS on checked-out SHA `469eb8b69474175c8e3d86ef1dc198a1c771d119`: 225 tests and 225 clean-workspace tests passed; the A/B/C mission corrections were persisted to the existing private RAHM proposal ledger and independently read back; an authenticated workflow receipt was appended. Live CL transport/ACK/fresh-process recovery remained SKIPPED, not proven.
+- Latest Copy2 task-engine exact-head validation run `[private receipt identifier withheld]` completed SUCCESS on SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`: 149 tests and 149 clean-workspace tests passed; live Actions API verification reported five validated compensation receipts, including the single `A.000001` quota.
+- Backlog serials are now recorded in the same 2026-12-04 task-engine event stream: `A.000002` for the old A 00:01 slot, `B.000002` for the old B 06:00 slot, and `C.000002` for the existing open C28 obligation. The A/B inbox files are read back in the private Copy2 branch. They are **not yet claimed as task-appended**: the first PL persistence attempts rejected an unsupported explicit `relation: NEW`; that field was removed and the corrected intake is awaiting PL run `[private receipt identifier withheld]`. C28's existing assignment `G-2026-11-29-0942` remains unchanged.
 - The 2026-11-27 through 2026-12-04 backlog is only partially reconciled from durable evidence. Any dates without exact source receipts remain UNKNOWN/OPEN; no guessed daily quota or completion is allowed.
 - Current mission state remains: `A.000001 = USED (one quota)`; `B.000001 = DONE WITH EVIDENCE (zero quota)`; `C.000001 = DEFERRED (zero quota)`. C's earliest eligibility remains 14:15:28 Tehran, subject to B's durable read-back.
 - The separate return receipt is still targeted at 2026-12-05 00:01 Tehran. It is not a new scheduled trigger and does not alter the ordinary A 00:01 output.
@@ -225,11 +225,11 @@ No default branch is modified. No PR is merged by this update. Each lane must be
 
 ## 16. Backlog task append — independent private-ledger read-back (2026-12-04)
 
-- PL intake run `47310933649` checked out exact SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`. Its owner-inbox persistence step completed SUCCESS; the A/B backlog records below were appended to the existing private shared mission queue and independently read back.
+- PL intake run `[private receipt identifier withheld]` checked out exact SHA `1088d8820574e0ca3c61aae3e4a818a477e06d37`. Its owner-inbox persistence step completed SUCCESS; the A/B backlog records below were appended to the existing private shared mission queue and independently read back.
 - `A.000002` → `COMP-A-MISSED-20261204T000100`, task `INTAKE-COMP-A-MISSED-20261204T000100`, status OPEN / NEXT_AVAILABLE. This is the old A 00:01 slot with `quota_count=0`; it is not the 20:30 slot and does not change the ordinary 2026-12-05 00:01 output.
 - `B.000002` → `COMP-B-MISSED-20261203T060000`, task `INTAKE-COMP-B-MISSED-20261203T060000`, status OPEN / NEXT_AVAILABLE. Its prior B receipt explicitly says QUOTA UNUSED.
 - Both tasks use the existing shared mission queue `PALANG-SHARED-MISSION` under `POINT-0/GOLDEN`; no parallel queue was created. `NEXT-051` remains the existing logical next pointer.
 - `C.000002` remains linked to existing open obligation `COMP-C-2026-11-28`; its assignment `G-2026-11-29-0942` is preserved, with no duplicate task and no quota use.
 - These three backlog assignments consume zero additional quota. The only quota used in this instruction remains `A.000001` for `COMP-A-MISSED-20261203T203000`.
-- At the time of this append, PL run `47310933649` was still completing the separate IN/OUT receipt step; live CL transport/ACK/fresh-process recovery remains unproven. Do not infer owner-device delivery.
+- At the time of this append, PL run `[private receipt identifier withheld]` was still completing the separate IN/OUT receipt step; live CL transport/ACK/fresh-process recovery remains unproven. Do not infer owner-device delivery.
 - Other dates without durable exact receipts remain UNKNOWN/OPEN; the entire 2026-11-27–2026-12-04 backlog is not claimed fully reconciled. Production remains OFF; merge/promotion remains OFF.
