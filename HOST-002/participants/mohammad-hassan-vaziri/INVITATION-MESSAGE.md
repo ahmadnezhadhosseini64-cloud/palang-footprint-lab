@@ -14,7 +14,7 @@
 ابتدا متن راه‌انداز زیر را در گفتگوی ChatGPT خودت کپی کن:
 
 **راهنمای شروع میزبان مستقل:**  
-https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/host2/mohammad-hassan-vaziri-chat-relay-20261206/HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md
+https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/main/HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md
 
 ## روش کار ساده است
 
