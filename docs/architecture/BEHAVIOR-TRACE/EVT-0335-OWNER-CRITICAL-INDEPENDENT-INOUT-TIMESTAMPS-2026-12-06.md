@@ -10,7 +10,7 @@
 - ASSISTANT-OUT event ID: `PALANG-ASSISTANT-OUT-20261206-001`
 - Existing Connection ID: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
 - Owner: Ahmad Nezhad Hosseini
-- State: OPEN — owner-critical architecture defect under remediation
+- State: OPEN — owner-critical architecture/runtime defect under remediation
 - PL receipt: [MAIN Issue #218 comment 7462051560](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/218#issuecomment-7462051560)
 - Independent time binding: [TIME-BINDING-EVT-0335](./TIME-BINDING-EVT-0335-INOUT-INDEPENDENT-TIMESTAMPS-2026-12-06.md)
 
@@ -26,55 +26,24 @@ Therefore the failure is the gap between a governing rule, an actual host-side p
 
 ## Mandatory per-event timestamp contract
 
-Every individual IN and OUT must have:
-- distinct `event_id`, event type, `interaction_id`, `goal_id`, parent-event link and the existing Connection ID;
-- a mandatory `captured_at_utc` / `generated_at_utc` value for that event, with source, precision and timezone derivation;
-- original source-message time as a separate field, which may be UNKNOWN / UNAVAILABLE when the platform does not expose it;
-- separate repository-received, commit, read-back and delivery-ACK times; none may silently substitute for another;
-- exact payload custody or a private secure reference, content digest, destination status and read-back result.
+Every individual IN and OUT must have distinct event IDs, event type, interaction_id, goal_id, parent-event link and the existing Connection ID; a mandatory captured/generated UTC timestamp with source and precision; original source-message time as a separate field (UNKNOWN if unavailable); separate repository-received, commit, read-back and delivery-ACK times; secure payload custody or reference; content digest; destination status; and read-back result.
 
-For a USER-IN:
-- preserve the actual client-supplied timestamp only when a reliable source provides it;
-- if unavailable, keep `source_message_time_utc=UNKNOWN`, and immediately populate a distinct `assistant_pl_captured_at_utc` from the current offset-aware assistant/PL clock;
-- the capture timestamp is not represented as the user's original send time.
+For USER-IN, if source/client time is unavailable, preserve UNKNOWN and populate assistant/PL capture time from an offset-aware clock. For ASSISTANT-OUT, sample a separate generation time; never reuse IN time. Capture/generation time is not a substitute for source send time, commit time or delivery ACK.
 
-For an ASSISTANT-OUT:
-- capture a distinct assistant-generation timestamp from the assistant/PL clock for that output;
-- separately record actual delivery/render acknowledgement only when the platform returns a verifiable ACK; otherwise state UNKNOWN / NOT AVAILABLE;
-- never reuse the IN timestamp as the OUT timestamp.
+## Current interaction evidence — manual private RAHM capture
 
-If a current-time source is unavailable, use the assistant runtime's own available clock and label that source and precision. No IN or OUT may be left without a capture/generation timestamp. If no clock can be read at all, the event must be explicitly BLOCKED and not represented as registered.
-
-## Current interaction evidence
-
-- USER-IN source/client send time: UNKNOWN / not exposed to this assistant.
-- USER-IN assistant-side capture time: `2026-12-06T21:24:39+03:30` / `2026-12-06T17:54:39Z`.
-- Source: independent offset-aware current-time service queried during this assistant execution; precision one second.
-- ASSISTANT-OUT generation time: to be separately captured and appended before final response delivery.
-- Raw complete IN and OUT: private RAHM/Copy2 ledger only; public/reference mirrors contain no raw owner text.
-
-## PL execution and acceptance
-
-PL task: `PL-INTAKE-20261206-001-INOUT-TIMESTAMP` — OPEN / RUNNING.
-
-1. Preserve raw USER-IN and ASSISTANT-OUT as distinct private RAHM/Copy2 files.
-2. Give each a distinct event ID and independently captured timestamp.
-3. Bind both to the same goal_id, interaction_id, parent link and existing Connection ID.
-4. Commit the sanitized event/time/policy/0.0 pointer under the Mother proposal branch and synchronize matching sanitized addenda to MASTER, Copy2 and Copy3/Lab.
-5. Obtain exact commit SHA and file blob SHA from each destination.
-6. Independently fetch each file and compare the read-back content.
-7. Record each destination result separately. Do not mark the task complete until the evidence gates pass.
+- USER-IN: `PALANG-USER-IN-20261206-001`; original source/client time UNKNOWN; assistant/PL capture `2026-12-06T21:24:39+03:30` / `2026-12-06T17:54:39Z`.
+- ASSISTANT-OUT: `PALANG-ASSISTANT-OUT-20261206-001`; independent assistant generation `2026-12-06T21:36:21+03:30` / `2026-12-06T18:06:21Z`.
+- Both complete raw payloads were manually committed as separate files in the private RAHM/Copy2 evidence branch and independently fetched back. The sanitized repositories do not contain the raw owner input/output.
+- Pair read-back capture: `2026-12-06T21:37:35+03:30` / `2026-12-06T18:07:35Z`.
+- Delivery/render ACK: UNKNOWN / not returned by the host.
 
 ## Failure-safe behavior
 
-- Missing original client time is not a reason to omit the event: use the assistant/PL capture time and clearly retain the original time as UNKNOWN.
-- Missing durable storage is not a reason to omit the event: retain a timestamped `CAPTURED-IN-SESSION / DURABLE-WRITE-PENDING` record in the existing PL task and expose the exact missing destination.
-- A write failure, unavailable connector, missing ACK, missing read-back or content mismatch leaves the item OPEN / BLOCKED; it cannot be described as complete.
-- Retries use the same event and idempotency identity; they may not silently duplicate, overwrite or discard the record.
-- Each next user interaction during this task is a separate IN/OUT pair linked to this same goal until the owner closes or changes it.
+A missing original client time is not a reason to omit the event: use assistant/PL capture time and clearly retain source-time UNKNOWN. A missing durable destination leaves timestamped CAPTURED-IN-SESSION / DURABLE-WRITE-PENDING in the existing NEXT-051 task. A write failure, unavailable connector, missing ACK, missing read-back or mismatch leaves the item OPEN / BLOCKED. Retries reuse the same event/idempotency identity.
 
 ## Runtime proof boundary
 
-This repository action can register architecture, private evidence and proposal commits. It cannot itself attach a live producer to ChatGPT or guarantee that future messages are automatically intercepted. The currently inspected Mother adapter is not connected to this assistant runtime; its GitHub repository write path remains unimplemented; the direct legacy worker is disabled. A genuinely automatic future path requires an owner-controlled supported integration/host producer, private RAHM destination, authentication, durable queue, retry/idempotency, exact per-event receipts and fresh-session restart/read-back tests. Until those runtime gates pass, do not claim universal live automatic capture.
+This repository action manually registers one interaction. It does not attach a live producer to ChatGPT or guarantee that future messages are automatically intercepted. The currently inspected Mother adapter is not connected to this assistant runtime; its GitHub repository write path remains unimplemented; the legacy direct worker is disabled. A genuinely automatic future path requires an owner-controlled supported producer, private RAHM destination, authentication, durable queue, retry/idempotency, exact per-event receipts and fresh-session restart/read-back tests. Until those runtime gates pass, do not claim universal live automatic capture.
 
-State: architecture and per-event registration proposal OPEN until all destination read-backs and runtime acceptance are completed. No direct write to protected main, no merge, no GPR activation and no host admission are implied.
+No direct write to protected main, no merge, no GPR activation and no host admission are implied by this event.
