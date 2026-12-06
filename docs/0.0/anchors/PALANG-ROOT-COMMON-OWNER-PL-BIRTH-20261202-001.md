@@ -148,3 +148,16 @@ Canonical child model: [POINT-STAR outage/reconnect + external-agent boundary](.
 - Both directions require independent exact-SHA positive and negative tests, ACK/idempotency, interruption/recovery, forbidden-write checks, and read-back before paired operational acceptance.
 - The same contract/event/time-binding files are mirrored on the existing MAIN #231, MASTER #10, RAHM #33, and Copy3 #6 proposal branches. This is branch-level proposal transfer, not four-default-branch synchronization, merge, or live GPR transfer.
 - Ordered 0.0 execution sequence is defined in the contract and remains under the single NEXT-051 queue. Production switch and live OUT/IN remain NOT VERIFIED; no new host is admitted.
+
+
+## 11. EVT-0335 — independent timestamp for every IN and OUT (owner-directed 2026-12-06)
+
+- 0.0 point: [PALANG-0.0-INDEPENDENT-INOUT-TIMESTAMP-20261206-001](PALANG-0.0-INDEPENDENT-INOUT-TIMESTAMP-20261206-001.md).
+- Event: [EVT-0335](../../architecture/BEHAVIOR-TRACE/EVT-0335-OWNER-CRITICAL-INDEPENDENT-INOUT-TIMESTAMPS-2026-12-06.md).
+- Independent time binding: [TIME-BINDING-EVT-0335](../../architecture/BEHAVIOR-TRACE/TIME-BINDING-EVT-0335-INOUT-INDEPENDENT-TIMESTAMPS-2026-12-06.md).
+- Existing parent: `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR → PALANG-0.0-ARCHITECTURE-MATURITY-20261206-001`.
+- Existing Connection ID remains `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`; bounded Goal ID: `PALANG-GOAL-INTERACTION-TIMESTAMP-20261206-001`.
+- Every USER-IN and ASSISTANT-OUT is its own event, with a distinct ID and independently captured UTC timestamp. If original client time is unavailable, preserve UNKNOWN and populate the assistant/PL capture or generation timestamp with source and precision.
+- Raw verbatim IN/OUT stay private in RAHM/Copy2. These public/reference mirrors carry sanitized rules and pointers only.
+- Live ChatGPT producer, automatic capture, durable receiver ACK, retry/restart recovery and independent read-back remain separate proof gates; GPR remains OFF / NOT VERIFIED.
+- Additive child only; no new root, queue or Connection ID.
