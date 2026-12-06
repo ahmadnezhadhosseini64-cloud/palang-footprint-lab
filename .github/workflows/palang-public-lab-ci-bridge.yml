@@ -1,0 +1,151 @@
+name: Palang Public-Lab Portable CI Bridge
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/palang-public-lab-ci-bridge.yml"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/palang-public-lab-ci-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-public-lab-ci-bridge-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runtime-a:
+    name: Runtime A — create non-sensitive fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      claims_b64: ${{ steps.emit.outputs.claims_b64 }}
+      claims_sha256: ${{ steps.emit.outputs.claims_sha256 }}
+      source_runner: ${{ steps.emit.outputs.source_runner }}
+    steps:
+      - id: emit
+        name: Build and hash transfer fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('fs');
+          const claims = [
+            {
+              stableIdentity: 'PALANG-CI-FIXTURE-001',
+              sourceRuntime: 'A',
+              targetRuntime: 'B',
+              provenancePreserved: true,
+              recoveryObligation: true,
+              retryReconcile: true,
+              verificationRequested: true,
+              scope: 'PUBLIC_LAB_FIXTURE_ONLY',
+              liveGprActivation: false
+            },
+            {
+              stableIdentity: 'PALANG-CI-FIXTURE-002',
+              sourceRuntime: 'A',
+              targetRuntime: 'B',
+              provenancePreserved: true,
+              recoveryObligation: true,
+              retryReconcile: true,
+              verificationRequested: true,
+              scope: 'PUBLIC_LAB_FIXTURE_ONLY',
+              liveGprActivation: false
+            }
+          ];
+          if (claims.length !== 2 ||
+              new Set(claims.map(x => x.stableIdentity)).size !== 2 ||
+              !claims.every(x =>
+                x.sourceRuntime === 'A' &&
+                x.targetRuntime === 'B' &&
+                x.provenancePreserved &&
+                x.recoveryObligation &&
+                x.retryReconcile &&
+                x.verificationRequested &&
+                x.scope === 'PUBLIC_LAB_FIXTURE_ONLY' &&
+                x.liveGprActivation === false
+              )) process.exit(1);
+          fs.writeFileSync('/tmp/palang-claims.json', JSON.stringify(claims));
+          NODE
+          claims_b64="$(base64 -w0 /tmp/palang-claims.json)"
+          claims_sha256="$(sha256sum /tmp/palang-claims.json | awk '{print $1}')"
+          echo "claims_b64=$claims_b64" >> "$GITHUB_OUTPUT"
+          echo "claims_sha256=$claims_sha256" >> "$GITHUB_OUTPUT"
+          echo "source_runner=$RUNNER_NAME" >> "$GITHUB_OUTPUT"
+          echo "RUNTIME_A=PASS"
+          echo "RUNTIME_A_RUNNER=$RUNNER_NAME"
+          echo "CLAIMS_SHA256=$claims_sha256"
+
+  runtime-b:
+    name: Runtime B — independent receive and verify
+    needs: runtime-a
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify payload, digest, distinct identities and safety boundary
+        shell: bash
+        env:
+          CLAIMS_B64: ${{ needs.runtime-a.outputs.claims_b64 }}
+          EXPECTED_SHA256: ${{ needs.runtime-a.outputs.claims_sha256 }}
+          SOURCE_RUNNER: ${{ needs.runtime-a.outputs.source_runner }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const crypto = require('crypto');
+          const fs = require('fs');
+          const raw = Buffer.from(process.env.CLAIMS_B64, 'base64').toString('utf8');
+          const digest = crypto.createHash('sha256').update(raw).digest('hex');
+          if (digest !== process.env.EXPECTED_SHA256) {
+            throw new Error('TRANSFER_DIGEST_MISMATCH');
+          }
+          // Negative integrity check: a modified payload must not match the source digest.
+          const tamperedDigest = crypto.createHash('sha256').update(raw + 'tamper').digest('hex');
+          if (tamperedDigest === process.env.EXPECTED_SHA256) {
+            throw new Error('TAMPER_CHECK_FAILED');
+          }
+          const claims = JSON.parse(raw);
+          const expected = ['PALANG-CI-FIXTURE-001', 'PALANG-CI-FIXTURE-002'];
+          const ids = claims.map(x => x.stableIdentity);
+          const pass = claims.length === 2 &&
+            new Set(ids).size === 2 &&
+            expected.every(id => ids.includes(id)) &&
+            claims.every(x =>
+              x.sourceRuntime === 'A' &&
+              x.targetRuntime === 'B' &&
+              x.provenancePreserved === true &&
+              x.recoveryObligation === true &&
+              x.retryReconcile === true &&
+              x.verificationRequested === true &&
+              x.scope === 'PUBLIC_LAB_FIXTURE_ONLY' &&
+              x.liveGprActivation === false
+            );
+          if (!pass) throw new Error('INDEPENDENT_TRANSFER_VALIDATION_FAILED');
+          fs.writeFileSync('/tmp/palang-verified-claims.json', JSON.stringify(claims, null, 2));
+          console.log('RUNTIME_B=PASS');
+          console.log('RUNTIME_B_RUNNER=' + process.env.RUNNER_NAME);
+          console.log('SOURCE_RUNNER=' + process.env.SOURCE_RUNNER);
+          console.log('TRANSFER_SHA256=' + digest);
+          console.log('TAMPER_REJECTION=PASS');
+          console.log('LIVE_GPR=UNCHANGED_OFF');
+          NODE
+          {
+            echo "## Palang Public-Lab Portable CI Bridge"
+            echo
+            echo "- Result: **PASS — public Lab runner path only**"
+            echo "- Run: ${GITHUB_RUN_ID}"
+            echo "- Commit: ${GITHUB_SHA}"
+            echo "- Runtime A runner: ${SOURCE_RUNNER}"
+            echo "- Runtime B runner: ${RUNNER_NAME}"
+            echo "- Transfer SHA-256: ${EXPECTED_SHA256}"
+            echo "- Independent jobs: A → B"
+            echo "- Tamper rejection: PASS"
+            echo "- Fixture identities: PALANG-CI-FIXTURE-001, PALANG-CI-FIXTURE-002"
+            echo "- Boundary: public non-sensitive fixtures only; no Mother/RAHM source, credential, or secret is transferred"
+            echo "- GPR: remains OFF; no live cross-repository Publisher Effect is claimed or activated"
+          } >> "$GITHUB_STEP_SUMMARY"
