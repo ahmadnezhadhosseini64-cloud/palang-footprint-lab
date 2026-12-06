@@ -20,3 +20,8 @@ A passing gate is structural validation only. It does not grant private access, 
 - This public lab contains the sanitized contract only; raw owner IN/OUT content and private evidence remain outside Copy3.
 - External hosts may propose tests in the lab but receive no authority to read/write MAIN, RAHM or MASTER, create PL records, merge, or promote.
 - Automatic per-turn capture remains OPEN / NOT VERIFIED until a permitted runtime collector is independently proven.
+
+
+## Shared point — independent IN/OUT timestamps
+
+[POINT-IO-TIME-20261206-001](docs/0.0/anchors/PALANG-0.0-POINT-IO-TIME-20261206-001.md) is a child point under the existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → GPR lineage. It is mirrored with the same sanitized point identity and contract across MAIN, RAHM, MASTER and Copy3/Lab. Raw owner IN/OUT payload is not copied here.
