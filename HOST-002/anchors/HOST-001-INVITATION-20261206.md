@@ -34,3 +34,13 @@ This is a continuation anchor under the existing POINT-0/GOLDEN → CURRENT-145 
 The public repository is visible as a whole. The named folder organizes the host's workspace but does not technically restrict read access to that folder alone. No private repository access or GitHub write permission is granted by this invitation.
 
 Future invitation edits, host reply, first test, proposal intake, and read-back evidence should be attached to this anchor. Do not mark host admission complete until consent and a real test have been received and verified.
+
+
+## Host marker generation refinement — 2026-12-06
+
+- The invitation and starter prompt now instruct ChatGPT itself to generate two non-sensitive tracking markers.
+- Stable Host marker format: `PALANG-HOST-002-<12 HEX>`; it remains stable within the Host-2 conversation.
+- First experiment marker format: `PALANG-EXP-001-<12 HEX>`; each later experiment receives a separate marker.
+- The contributor does not have to invent or choose these strings.
+- Markers are not authentication, proof of identity, cryptographic secrets, or GitHub permissions. Global uniqueness is not guaranteed until the owner checks the registry for collisions.
+- Host consent, actual delivery of invitation, first real-world test and admission remain OPEN / NOT VERIFIED.
