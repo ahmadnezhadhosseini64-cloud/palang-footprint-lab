@@ -1,29 +1,36 @@
-# TIME-BINDING-EVT-0335 — independent IN and OUT timestamps
+# TIME-BINDING-EVT-0335 — separate independent timestamps for owner IN and assistant OUT
 
 - Event: `EVT-0335`
-- Goal: `PALANG-GOAL-INTERACTION-TIMESTAMP-20261206-001`
-- Interaction: `PALANG-INTERACTION-20261206-001`
-- 0.0 point: `PALANG-0.0-INDEPENDENT-INOUT-TIMESTAMP-20261206-001`
-- Parent: `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR`
+- Goal ID: `PALANG-GOAL-INTERACTION-TIMESTAMP-20261206-001`
+- Interaction ID: `PALANG-INTERACTION-20261206-001`
+- USER-IN event ID: `PALANG-USER-IN-20261206-001`
+- ASSISTANT-OUT event ID: `PALANG-ASSISTANT-OUT-20261206-001`
+- Parent: `POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → existing GPR → PALANG-0.0-ARCHITECTURE-MATURITY-20261206-001`
 - Existing Connection ID: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
 
-## USER-IN
+## USER-IN time binding
 
-- Original client-send timestamp: UNKNOWN / not exposed.
-- Assistant/PL capture: `2026-12-06T21:24:39+03:30`.
-- UTC: `2026-12-06T17:54:39Z`.
+- Original owner/client-send timestamp: UNKNOWN / not exposed by the current chat interface to the assistant.
+- Assistant/PL capture timestamp: `2026-12-06T21:24:39+03:30`.
+- UTC equivalent: `2026-12-06T17:54:39Z`.
 - Source: independent offset-aware current-time service queried during this assistant execution.
-- Precision: 1 second.
-- Meaning: assistant-side capture time, not the original client-send time.
+- Precision: one second.
+- Meaning: assistant-side capture/processing time for the owner IN; not an asserted client-send timestamp.
 
-## ASSISTANT-OUT
+## ASSISTANT-OUT time binding
 
-- Generation/capture timestamp: PENDING independent time-source query before final delivery.
-- Delivery/render ACK: UNKNOWN until a verifiable host ACK is returned.
-- OUT timestamp must be sampled independently; never copy the IN timestamp.
+- Assistant generation/capture timestamp: PENDING — must be queried independently after repository write/read-back and before final response delivery.
+- UTC equivalent: PENDING.
+- Source: independent offset-aware current-time service at the time of output generation.
+- Delivery/render acknowledgement timestamp: UNKNOWN / not returned by the host.
+- The OUT timestamp must be independent from the IN timestamp; never copy or reuse the IN value.
 
-## Repository operations
+## Repository time bindings
 
-- MAIN PL Issue #218 comment ID `7462051560` was created and fetched back; connector did not expose a created_at timestamp. Its time is therefore not inferred from the capture time.
-- Commit and per-file read-back times are separate records and must come from actual provider metadata/read operations.
-- Original message time, assistant capture time, repository commit time and read-back time are distinct.
+- MAIN PL Issue #218 comment ID: `7462051560`; exact connector read-back succeeded. Its normalized comment payload did not expose `created_at`; do not infer it from the capture time.
+- Mother, MASTER, RAHM/Copy2 and Copy3 commit timestamps and per-file read-back timestamps are separate fields; use only returned provider metadata or independently queried times.
+- GitHub registration time is not the original user message time and does not replace the assistant/PL capture/generation time.
+
+## Standing rule
+
+Every IN and every OUT must have a distinct event ID and a non-empty event capture/generation timestamp. If the original message timestamp cannot be read, use the assistant/PL clock as the fallback capture time, declare the source and precision, and preserve the original source-time field as UNKNOWN. Never leave time blank and never fabricate an original message time.
