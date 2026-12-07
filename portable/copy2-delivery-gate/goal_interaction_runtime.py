@@ -397,7 +397,11 @@ class GoalInteractionLedger:
         existing = [r for r in self._all(INTERACTION_IN_REVISION)
                     if r.get("revision_id") == revision_id]
         if existing:
-            if len(existing) != 1 or any(existing[0].get(key) != value for key, value in record.items()):
+            comparable = {
+                key: value for key, value in record.items()
+                if key not in {"schema_version", "project_root", "queue"}
+            }
+            if len(existing) != 1 or any(existing[0].get(key) != value for key, value in comparable.items()):
                 raise PLIntakeLedgerError("input revision identity conflict")
             latest = self.read_latest_input(interaction_id)
             if latest.get("text") != text or latest.get("text_sha256") != digest(text):
