@@ -1,6 +1,12 @@
 name: Copy2 Candidate Portable Regression
 
 on:
+  push:
+    branches:
+      - foundation/out-delivery-state-machine-20261207-001
+    paths:
+      - "portable/copy2-delivery-gate/**"
+      - ".github/workflows/copy2-candidate-portable-regression.yml"
   pull_request:
     branches: [main]
     paths:
@@ -21,10 +27,21 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Checkout candidate Lab snapshot (pinned)
+      - name: Checkout exact candidate Lab source SHA (pinned)
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Assert tested source SHA
+        shell: bash
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD^{commit})"
+          test "$actual" = "$EXPECTED_SOURCE_SHA"
+          echo "TESTED_SOURCE_SHA=$actual"
 
       - name: Set up Python (pinned)
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
@@ -51,7 +68,7 @@ jobs:
             echo "## Copy2 Candidate Portable Regression"
             echo
             echo "- Lab commit: ${GITHUB_SHA}"
-            echo "- Private Copy2 source candidate: 65038e9645e970d78308699dac1f73094c743b17"
+            echo "- Private Copy2 source candidate: c123660b9e9a6a3c8a75671a59870a6278fde870"
             echo "- Core files: Git blob IDs verified before tests"
             echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
             echo "- No private raw IN/OUT payloads or credentials copied"
