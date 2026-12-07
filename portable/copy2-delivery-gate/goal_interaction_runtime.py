@@ -538,7 +538,9 @@ class GoalInteractionLedger:
             "role": "ASSISTANT", "turn_index": previous["turn_index"],
             "text": text, "text_sha256": digest(text), "reason": reason,
         }
-        ref = self._append(OUT_REVISION, "event_id", record)
+        # OUT revisions are durably identified by revision_id. event_id is
+        # retained as the semantic output-event identifier, not the ledger key.
+        ref = self._append(OUT_REVISION, "revision_id", record)
         if self._one(OUT_REVISION, "event_id", event_id) != record:
             raise PLIntakeLedgerError("OUT revision exact read-back mismatch")
         updated = self.read_latest_output(interaction_id)
