@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_candidate_commit": "3457e04ba7e212dd06a9b0cebd12ec9769045985",
+  "source_candidate_commit": "2869c9cff5c5a13f1562414e5dcc6b77fcb26664",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
   "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
   "exact_core_blobs": [
@@ -35,17 +35,17 @@
     },
     {
       "file": "test_goal_interaction_worker.py",
-      "source_git_blob_sha": "f3835c4c90531044d12819fdfcae68ccc61a792b",
+      "source_git_blob_sha": "cb679897b5b3dab086a0ca7122d042ecfc8e465a",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     },
     {
       "file": "test_goal_interaction_runtime.py",
-      "source_git_blob_sha": "15ff3558801e8fe27eea386f50ca41338e66287a",
+      "source_git_blob_sha": "72f03233c358c1a60376ba422921d84da555b595",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     },
     {
       "file": "test_reference_custody_runtime.py",
-      "source_git_blob_sha": "8f7963fcf40549e877aaa0afadd55a0f6afa9df3",
+      "source_git_blob_sha": "271f0ed8a16385c808eaac09a6447346250bd453",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     }
   ]
