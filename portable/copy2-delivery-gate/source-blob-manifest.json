@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_candidate_commit": "3ed8acb9addcbec731eb67dfe977500db4567ee2",
+  "source_candidate_commit": "04f6949016c0c7b9f49c435f9005bf54b7155d92",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
   "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
   "exact_core_blobs": [
