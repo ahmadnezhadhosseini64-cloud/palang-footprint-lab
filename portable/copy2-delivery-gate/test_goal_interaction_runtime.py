@@ -31,8 +31,6 @@ class FakeGitHub:
         raise AssertionError(method)
 
 
-class GoalInteractionTests(unittest.TestCase):
-
 class SyntheticTransportLedger(GoalInteractionLedger):
     """Test-only adapter; never used by the production worker."""
 
