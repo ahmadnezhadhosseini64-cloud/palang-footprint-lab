@@ -217,14 +217,14 @@ class VerbatimCustodyTests(unittest.TestCase):
 
         reference_comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(REFERENCE_MARKER + "\\n")
-            and json.loads(c["body"].split("\\n", 1)[1]).get("event_id") == "IN-CONTRACT-LOCK"
+            if c["body"].startswith(REFERENCE_MARKER + "\n")
+            and json.loads(c["body"].split("\n", 1)[1]).get("event_id") == "IN-CONTRACT-LOCK"
         )
         original_reference_body = reference_comment["body"]
-        reference = json.loads(original_reference_body.split("\\n", 1)[1])
+        reference = json.loads(original_reference_body.split("\n", 1)[1])
         reference["connection_id"] = "PALANG-CONNECTION-OTHER"
         tampered = _seal(reference)
-        reference_comment["body"] = REFERENCE_MARKER + "\\n" + json.dumps(tampered, ensure_ascii=False)
+        reference_comment["body"] = REFERENCE_MARKER + "\n" + json.dumps(tampered, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/connection anchor mismatch"):
             self.custody.read_reference("IN-CONTRACT-LOCK")
 
@@ -236,13 +236,13 @@ class VerbatimCustodyTests(unittest.TestCase):
 
         working_comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(WORKING_MARKER + "\\n")
-            and json.loads(c["body"].split("\\n", 1)[1]).get("source_event_id") == "IN-CONTRACT-WORKING"
+            if c["body"].startswith(WORKING_MARKER + "\n")
+            and json.loads(c["body"].split("\n", 1)[1]).get("source_event_id") == "IN-CONTRACT-WORKING"
         )
-        working = json.loads(working_comment["body"].split("\\n", 1)[1])
+        working = json.loads(working_comment["body"].split("\n", 1)[1])
         working["queue"] = "NEXT-999"
         tampered_working = _seal(working)
-        working_comment["body"] = WORKING_MARKER + "\\n" + json.dumps(tampered_working, ensure_ascii=False)
+        working_comment["body"] = WORKING_MARKER + "\n" + json.dumps(tampered_working, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "working-copy contract/version/connection anchor mismatch"):
             self.custody.read_working_copies("IN-CONTRACT-WORKING")
 
