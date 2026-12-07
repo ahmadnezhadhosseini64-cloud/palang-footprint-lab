@@ -69,7 +69,7 @@ jobs:
             echo "## Copy2 Candidate Portable Regression"
             echo
             echo "- Lab commit: ${GITHUB_SHA}"
-            echo "- Private Copy2 source candidate: 3ed8acb9addcbec731eb67dfe977500db4567ee2"
+            echo "- Private Copy2 source candidate: 04f6949016c0c7b9f49c435f9005bf54b7155d92"
             echo "- Core files: Git blob IDs verified before tests"
             echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
             echo "- No private raw IN/OUT payloads or credentials copied"
