@@ -2,7 +2,7 @@
 
 This folder is a public, synthetic-only test lane for the private Copy2 candidate.
 
-- Candidate source commit (private Copy2): `804e4fa9d4024b457d1dbc8850eb2bee7ad6e45e`
+- Candidate source commit (private Copy2): `48e2b8e605cfa52057dd0a85b69948ad37e5f129`
 - The three core custody/delivery runtime files listed in `source-blob-manifest.json` are byte-identical to their source Git blob IDs. The workflow verifies this using `git hash-object` before running tests. Supporting task-engine/adapter files use a synthetic public locator in place of the private Copy2 repository path; their logic is unchanged.
 - The adapter and test harness contain fake in-memory GitHub requests only. Private repository locator strings are replaced with a synthetic Lab fixture locator.
 - No real owner input/output text, raw interaction events, private ledger comments, tokens or credentials are included.
