@@ -131,8 +131,9 @@ def _ensure_delivery(ledger: GoalInteractionLedger, record: dict[str, Any]) -> d
     # from the complete immutable delivery chain, never only its last row.
     transport_handoff_proven = any(
         row.get("event") in {"SEND", "RETRY"}
-        and row.get("schema_version", 1) >= 2
-        and bool(row.get("transport_receipt_id"))
+        and row.get("schema_version", 1) >= 3
+        and row.get("_delivery_contract_verified") is True
+        and row.get("_transport_receipt_verified") is True
         for row in history
     )
     exposed_status = status
@@ -218,13 +219,13 @@ def _retry_user_reported_missing_delivery(
     """Retry the exact previously reported-missing OUT after adapter confirmation."""
     required = (
         "delivery_id", "goal_id", "interaction_id", "out_event_id",
-        "payload_sha256", "reported_missing_by_event_id", "transport_receipt_id",
+        "payload_sha256", "reported_missing_by_event_id", "transport_receipt",
     )
     missing = [key for key in required if key not in recovery]
     if missing:
         raise PLIntakeLedgerError("transport retry fields missing: " + ",".join(missing))
-    if not isinstance(recovery["transport_receipt_id"], str) or not recovery["transport_receipt_id"].strip():
-        raise PLIntakeLedgerError("transport retry requires a real adapter receipt")
+    if not isinstance(recovery["transport_receipt"], dict):
+        raise PLIntakeLedgerError("transport retry requires a structured real-adapter receipt")
     history = ledger.read_delivery(recovery["delivery_id"])
     retry_event_id = recovery["delivery_id"] + ":RETRY:" + recovery["reported_missing_by_event_id"]
     existing = [row for row in history if row.get("event_id") == retry_event_id]
@@ -234,7 +235,8 @@ def _retry_user_reported_missing_delivery(
             or row.get("status") != "SENT"
             or row.get("out_event_id") != recovery["out_event_id"]
             or row.get("payload_sha256") != recovery["payload_sha256"]
-            or row.get("transport_receipt_id") != recovery["transport_receipt_id"]):
+            or row.get("transport_receipt_id") != recovery["transport_receipt"].get("receipt_id")
+            or row.get("_transport_receipt_verified") is not True):
             raise PLIntakeLedgerError("delivery retry replay conflicts with its original payload")
         latest = history[-1]
         if latest.get("status") not in {"SENT", "ACKED"}:
@@ -245,7 +247,7 @@ def _retry_user_reported_missing_delivery(
             "event_ref": "EXACT_RETRY_ALREADY_PRESENT",
             "retry_event_id": retry_event_id,
             "transport_handoff_proven": True,
-            "transport_receipt_id": recovery["transport_receipt_id"],
+            "transport_receipt_id": recovery["transport_receipt"].get("receipt_id"),
             "user_visible_delivery_proven": latest["status"] == "ACKED",
             "idempotent": True,
         }
@@ -260,7 +262,7 @@ def _retry_user_reported_missing_delivery(
         interaction_id=recovery["interaction_id"],
         event="RETRY",
         payload_sha256=recovery["payload_sha256"],
-        transport_receipt_id=recovery["transport_receipt_id"],
+        transport_receipt=recovery["transport_receipt"],
         out_event_id=recovery["out_event_id"],
     )
     verified = ledger.read_delivery(recovery["delivery_id"])
@@ -268,14 +270,15 @@ def _retry_user_reported_missing_delivery(
         or verified[-1].get("status") != "SENT"
         or verified[-1].get("payload_sha256") != recovery["payload_sha256"]
         or verified[-1].get("out_event_id") != recovery["out_event_id"]
-        or verified[-1].get("transport_receipt_id") != recovery["transport_receipt_id"]
+        or verified[-1].get("transport_receipt_id") != recovery["transport_receipt"].get("receipt_id")
+        or verified[-1].get("_transport_receipt_verified") is not True
         or verified[-1].get("user_visible_delivery_proven") is not False):
         raise PLIntakeLedgerError("exact retry failed independent read-back")
     return {
         **result,
         "retry_event_id": retry_event_id,
         "transport_handoff_proven": True,
-        "transport_receipt_id": recovery["transport_receipt_id"],
+        "transport_receipt_id": recovery["transport_receipt"].get("receipt_id"),
         "user_visible_delivery_proven": False,
         "idempotent": False,
     }
