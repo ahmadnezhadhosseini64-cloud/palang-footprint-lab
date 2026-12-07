@@ -7,6 +7,10 @@ Public entry laboratory for Palang Footprint architecture, isolated AI host expe
 The public proposal-lane continuation is recorded in [PALANG-0.0-ARCHITECTURE-DEFICIENCY-CONTINUATION.md](docs/0.0/anchors/PALANG-0.0-ARCHITECTURE-DEFICIENCY-CONTINUATION.md). This is a sanitized intake pointer only; live GPR remains OFF / NOT VERIFIED, and Copy3 grants no private or promotion authority.
 
 
+## Foundational OUT delivery contract
+
+The shared four-repository contract is [PALANG-OUT-DELIVERY-STATE-MACHINE-SANITIZED-20261207](docs/0.0/anchors/PALANG-OUT-DELIVERY-STATE-MACHINE-SANITIZED-20261207.md). It fixes the order from independent IN capture through exact OUT read-back, sealed transport, real adapter receipt and later user ACK. Public Lab carries only this sanitized policy and synthetic tests; GPR remains OFF.
+
 ## Copy2 delivery-gate portable regression
 
 The public Lab now carries a sanitized, synthetic-only regression snapshot for the private Copy2 delivery gate: [portable/copy2-delivery-gate](portable/copy2-delivery-gate/README.md). Its workflow verifies that the core runtime files match the private candidate's Git blob IDs before running the Python regression suite. It contains no real owner IN/OUT payloads, private ledger comments, tokens or credentials. A PASS is portable code/test evidence only; it is not live ChatGPT transport, visible-delivery, user-ACK or GPR proof. GPR remains OFF.
