@@ -17,6 +17,12 @@ from goal_interaction_runtime import GoalInteractionLedger, PLIntakeLedgerError
 
 REFERENCE_MARKER = "PALANG-PL-VERBATIM-EVENT-REFERENCE-V1"
 WORKING_MARKER = "PALANG-PL-VERBATIM-EVENT-WORKING-V1"
+CUSTODY_CONTRACT_ID = "PALANG-VERBATIM-CUSTODY-20261206-001"
+DELIVERY_CONTRACT_ID = "PALANG-OUT-DELIVERY-STATE-MACHINE-20261207-001"
+CONTRACT_VERSION = 1
+PROJECT_ROOT = "POINT-0/GOLDEN"
+PROJECT_QUEUE = "NEXT-051"
+CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001"
 TEHRAN = ZoneInfo("Asia/Tehran")
 EVENT_TYPES = {"IN", "OUT"}
 
@@ -92,8 +98,18 @@ def _seal(record: dict[str, Any]) -> dict[str, Any]:
 def _verify_seal(record: dict[str, Any], label: str) -> None:
     if not isinstance(record, dict) or record.get("integrity_sha256") != _integrity(record):
         raise PLIntakeLedgerError(f"{label} integrity mismatch")
-    if record.get("project_root") != "POINT-0/GOLDEN" or record.get("queue") != "NEXT-051":
+    if record.get("project_root") != PROJECT_ROOT or record.get("queue") != PROJECT_QUEUE:
         raise PLIntakeLedgerError(f"{label} root/queue mismatch")
+    schema_version = record.get("schema_version", 1)
+    if schema_version >= 2:
+        if (
+            record.get("contract_id") != CUSTODY_CONTRACT_ID
+            or record.get("contract_version") != CONTRACT_VERSION
+            or record.get("delivery_contract_id") != DELIVERY_CONTRACT_ID
+            or record.get("delivery_contract_version") != CONTRACT_VERSION
+            or record.get("connection_id") != CONNECTION_ID
+        ):
+            raise PLIntakeLedgerError(f"{label} contract/version/connection anchor mismatch")
     if record.get("event_type") not in EVENT_TYPES or record.get("event_id") is None:
         raise PLIntakeLedgerError(f"{label} event identity/type invalid")
     if not isinstance(record.get("text"), str) or not record["text"]:
@@ -228,8 +244,16 @@ class VerbatimCustody:
             )
             if capture_utc != row["captured_at_utc"] or capture_tehran != row["captured_at_tehran"]:
                 raise PLIntakeLedgerError("working-copy capture timestamp pair mismatch")
-            if row.get("project_root") != "POINT-0/GOLDEN" or row.get("queue") != "NEXT-051":
+            if row.get("project_root") != PROJECT_ROOT or row.get("queue") != PROJECT_QUEUE:
                 raise PLIntakeLedgerError("working-copy root/queue mismatch")
+            if row.get("schema_version", 1) >= 2 and (
+                row.get("contract_id") != CUSTODY_CONTRACT_ID
+                or row.get("contract_version") != CONTRACT_VERSION
+                or row.get("delivery_contract_id") != DELIVERY_CONTRACT_ID
+                or row.get("delivery_contract_version") != CONTRACT_VERSION
+                or row.get("connection_id") != CONNECTION_ID
+            ):
+                raise PLIntakeLedgerError("working-copy contract/version/connection anchor mismatch")
             previous_id = row["working_copy_id"]
         return rows
 
@@ -244,9 +268,14 @@ class VerbatimCustody:
         captured_utc, captured_tehran = _now_pair(self.clock)
         working_id = f"{event_id}:WORK:v1"
         working = _seal({
-            "schema_version": 1,
-            "project_root": "POINT-0/GOLDEN",
-            "queue": "NEXT-051",
+            "schema_version": 2,
+            "contract_id": CUSTODY_CONTRACT_ID,
+            "contract_version": CONTRACT_VERSION,
+            "delivery_contract_id": DELIVERY_CONTRACT_ID,
+            "delivery_contract_version": CONTRACT_VERSION,
+            "connection_id": CONNECTION_ID,
+            "project_root": PROJECT_ROOT,
+            "queue": PROJECT_QUEUE,
             "source_event_id": event_id,
             "source_reference_integrity_sha256": reference["integrity_sha256"],
             "working_copy_id": working_id,
@@ -339,9 +368,14 @@ class VerbatimCustody:
         if previous and captured_utc < previous["captured_at_utc"]:
             raise PLIntakeLedgerError("capture clock moved backwards; event not appended")
         reference = _seal({
-            "schema_version": 1,
-            "project_root": "POINT-0/GOLDEN",
-            "queue": "NEXT-051",
+            "schema_version": 2,
+            "contract_id": CUSTODY_CONTRACT_ID,
+            "contract_version": CONTRACT_VERSION,
+            "delivery_contract_id": DELIVERY_CONTRACT_ID,
+            "delivery_contract_version": CONTRACT_VERSION,
+            "connection_id": CONNECTION_ID,
+            "project_root": PROJECT_ROOT,
+            "queue": PROJECT_QUEUE,
             "event_id": event_id,
             "event_type": event_type,
             "role": "USER" if event_type == "IN" else "ASSISTANT",
@@ -430,9 +464,14 @@ class VerbatimCustody:
         working_id = f"{event_id}:WORK:v{version}"
         captured_utc, captured_tehran = _now_pair(self.clock)
         working = _seal({
-            "schema_version": 1,
-            "project_root": "POINT-0/GOLDEN",
-            "queue": "NEXT-051",
+            "schema_version": 2,
+            "contract_id": CUSTODY_CONTRACT_ID,
+            "contract_version": CONTRACT_VERSION,
+            "delivery_contract_id": DELIVERY_CONTRACT_ID,
+            "delivery_contract_version": CONTRACT_VERSION,
+            "connection_id": CONNECTION_ID,
+            "project_root": PROJECT_ROOT,
+            "queue": PROJECT_QUEUE,
             "source_event_id": event_id,
             "source_reference_integrity_sha256": reference["integrity_sha256"],
             "working_copy_id": working_id,
