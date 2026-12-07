@@ -209,34 +209,44 @@ class VerbatimCustodyTests(unittest.TestCase):
             self.custody.read_working_copies("IN-WORK-TAMPER")
 
     def test_contract_version_root_queue_and_connection_drift_is_rejected_after_resealing(self):
-        # First isolate and test the working-copy lane.
+        # Create both source records before any corruption. The verifier is
+        # deliberately fail-closed across the complete ledger; once a reference
+        # is corrupted, no subsequent append should be possible until restored.
+        self.capture_in("IN-CONTRACT-LOCK")
         self.capture_in("IN-CONTRACT-WORKING")
-        working_comment = next(
+
+        reference_comments = [
+            c for c in self.fake.comments
+            if c["body"].startswith(REFERENCE_MARKER + "\n")
+        ]
+        self.assertEqual(len(reference_comments), 2)
+        reference_comment = reference_comments[0]
+        original_reference_body = reference_comment["body"]
+        reference = json.loads(original_reference_body.split("\n", 1)[1])
+        reference["connection_id"] = "PALANG-CONNECTION-OTHER"
+        tampered = _seal(reference)
+        reference_comment["body"] = REFERENCE_MARKER + "\n" + json.dumps(tampered, ensure_ascii=False)
+        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/connection anchor mismatch"):
+            self.custody.read_reference("IN-CONTRACT-LOCK")
+
+        # Restore the reference after the negative assertion so the independent
+        # working-copy guard can be reached without the earlier corruption
+        # masking its result.
+        reference_comment["body"] = original_reference_body
+        self.assertEqual(self.custody.read_reference("IN-CONTRACT-LOCK")["event_id"], "IN-CONTRACT-LOCK")
+
+        working_comments = [
             c for c in self.fake.comments
             if c["body"].startswith(WORKING_MARKER + "\n")
-            and json.loads(c["body"].split("\n", 1)[1]).get("source_event_id") == "IN-CONTRACT-WORKING"
-        )
+        ]
+        self.assertEqual(len(working_comments), 2)
+        working_comment = working_comments[-1]
         working = json.loads(working_comment["body"].split("\n", 1)[1])
         working["queue"] = "NEXT-999"
         tampered_working = _seal(working)
         working_comment["body"] = WORKING_MARKER + "\n" + json.dumps(tampered_working, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "working-copy contract/version/connection anchor mismatch"):
             self.custody.read_working_copies("IN-CONTRACT-WORKING")
-
-        # Then test the immutable-reference lane last: once an immutable event
-        # is deliberately altered, subsequent reads/writes must halt the chain.
-        self.capture_in("IN-CONTRACT-LOCK")
-        reference_comment = next(
-            c for c in self.fake.comments
-            if c["body"].startswith(REFERENCE_MARKER + "\n")
-            and json.loads(c["body"].split("\n", 1)[1]).get("event_id") == "IN-CONTRACT-LOCK"
-        )
-        reference = json.loads(reference_comment["body"].split("\n", 1)[1])
-        reference["connection_id"] = "PALANG-CONNECTION-OTHER"
-        tampered = _seal(reference)
-        reference_comment["body"] = REFERENCE_MARKER + "\n" + json.dumps(tampered, ensure_ascii=False)
-        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/connection anchor mismatch"):
-            self.custody.read_reference("IN-CONTRACT-LOCK")
 
     def test_source_time_mismatch_is_rejected_not_silently_recorded(self):
         with self.assertRaisesRegex(PLIntakeLedgerError, "source Tehran timestamp does not match UTC"):
