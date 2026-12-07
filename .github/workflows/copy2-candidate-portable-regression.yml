@@ -18,7 +18,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: copy2-portable-regression-${{ github.ref }}
+  # Push and pull_request checks for the same SHA must not cancel each other.
+  group: copy2-portable-regression-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 jobs:
