@@ -15,10 +15,6 @@
     {
       "file": "reference_custody_runtime.py",
       "git_blob_sha": "08db0c2da32138c0325c0ba30a75807830c8f12a"
-    },
-    {
-      "file": "task_engine.py",
-      "git_blob_sha": "713a7477e0999d04b3257251bfa080f78f9df93a"
     }
   ],
   "sanitized_harness_files": [
@@ -41,6 +37,11 @@
       "file": "test_reference_custody_runtime.py",
       "source_git_blob_sha": "e7bb04dfa123b6e86977df13b11a75b0a98c627a",
       "change": "sanitized any private repository locator string only"
+    },
+    {
+      "file": "task_engine.py",
+      "source_git_blob_sha": "713a7477e0999d04b3257251bfa080f78f9df93a",
+      "change": "replaced the private Copy2 repository locator string with a public synthetic fixture locator; logic and tests otherwise unchanged"
     }
   ]
 }
