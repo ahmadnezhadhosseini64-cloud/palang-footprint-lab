@@ -41,7 +41,7 @@ jobs:
 
       - name: Run event-custody and delivery-gate regression suite
         working-directory: portable/copy2-delivery-gate
-        run: python -m unittest -v test_goal_interaction_worker test_reference_custody_runtime
+        run: python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
 
       - name: Publish verification boundary
         if: always()
@@ -51,7 +51,7 @@ jobs:
             echo "## Copy2 Candidate Portable Regression"
             echo
             echo "- Lab commit: ${GITHUB_SHA}"
-            echo "- Private Copy2 source candidate: f5be8e30f77036ccf377ea88b4ed8f142eb57916"
+            echo "- Private Copy2 source candidate: 65038e9645e970d78308699dac1f73094c743b17"
             echo "- Core files: Git blob IDs verified before tests"
             echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
             echo "- No private raw IN/OUT payloads or credentials copied"
