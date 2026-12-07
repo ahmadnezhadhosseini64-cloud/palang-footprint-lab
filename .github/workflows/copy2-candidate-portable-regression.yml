@@ -6,6 +6,12 @@ on:
     paths:
       - "portable/copy2-delivery-gate/**"
       - ".github/workflows/copy2-candidate-portable-regression.yml"
+  push:
+    branches:
+      - foundation/out-delivery-state-machine-20261207-001
+    paths:
+      - "portable/copy2-delivery-gate/**"
+      - ".github/workflows/copy2-candidate-portable-regression.yml"
   workflow_dispatch:
 
 permissions:
