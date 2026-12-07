@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_candidate_commit": "48e2b8e605cfa52057dd0a85b69948ad37e5f129",
+  "source_candidate_commit": "ec6314c62a9968f208b3e2d5a21f8fd6659085a5",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
   "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
   "exact_core_blobs": [
@@ -40,7 +40,7 @@
     },
     {
       "file": "test_goal_interaction_runtime.py",
-      "source_git_blob_sha": "b3e7861606f4e6114c3311edc265525e261744c9",
+      "source_git_blob_sha": "41984a3eef48b308b5451b065ae2d2c80ab714f7",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     },
     {
