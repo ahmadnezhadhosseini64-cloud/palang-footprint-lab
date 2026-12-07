@@ -348,11 +348,11 @@ class GoalInteractionTests(unittest.TestCase):
         self.ledger.append_delivery_event(**common, event="SEAL", event_id="LOCK-SEAL")
         marker_comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(DELIVERY + "\\n")
+            if c["body"].startswith(DELIVERY + "\n")
         )
-        record = __import__("json").loads(marker_comment["body"].split("\\n", 1)[1])
+        record = __import__("json").loads(marker_comment["body"].split("\n", 1)[1])
         record["connection_id"] = "PALANG-CONNECTION-WRONG"
-        marker_comment["body"] = DELIVERY + "\\n" + __import__("json").dumps(record, ensure_ascii=False)
+        marker_comment["body"] = DELIVERY + "\n" + __import__("json").dumps(record, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "contract/root/queue/connection anchor mismatch"):
             self.ledger.read_delivery("DELIVERY-CONTRACT-LOCK")
 
@@ -368,12 +368,12 @@ class GoalInteractionTests(unittest.TestCase):
         self.ledger.append_delivery_event(**common2, event="PREPARE", event_id="ORDER-PREP")
         order_comment = [
             c for c in self.fake.comments
-            if c["body"].startswith(DELIVERY + "\\n")
-            and __import__("json").loads(c["body"].split("\\n", 1)[1]).get("delivery_id") == "DELIVERY-TRANSITION-LOCK"
+            if c["body"].startswith(DELIVERY + "\n")
+            and __import__("json").loads(c["body"].split("\n", 1)[1]).get("delivery_id") == "DELIVERY-TRANSITION-LOCK"
         ][0]
-        order_record = __import__("json").loads(order_comment["body"].split("\\n", 1)[1])
+        order_record = __import__("json").loads(order_comment["body"].split("\n", 1)[1])
         order_record["status"] = "SENT"
-        order_comment["body"] = DELIVERY + "\\n" + __import__("json").dumps(order_record, ensure_ascii=False)
+        order_comment["body"] = DELIVERY + "\n" + __import__("json").dumps(order_record, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "state-machine transition mismatch"):
             self.ledger.read_delivery("DELIVERY-TRANSITION-LOCK")
 
