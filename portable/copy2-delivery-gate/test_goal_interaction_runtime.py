@@ -335,6 +335,29 @@ class GoalInteractionTests(unittest.TestCase):
         states = [r for r, _ in self.base._records(GOAL_STATE)]
         self.assertEqual([x["state"] for x in states], ["CLOSED_REOPENABLE", "REOPENED"])
         self.assertEqual(states[-1]["source_event_id"], "INT-AFTER-CLOSE:IN")
+    def test_every_new_goal_and_interaction_record_is_contract_bound_and_drift_fails_closed(self):
+        self.add_pair()
+        goal = self.ledger._one(GOAL, "goal_id", "GOAL-001")
+        interaction_in = self.ledger._one(INTERACTION, "event_id", "INT-001:IN")
+        for record in (goal, interaction_in):
+            self.assertEqual(record["contract_id"], "PALANG-OUT-DELIVERY-STATE-MACHINE-20261207-001")
+            self.assertEqual(record["contract_version"], 1)
+            self.assertEqual(record["project_root"], "POINT-0/GOLDEN")
+            self.assertEqual(record["queue"], "NEXT-051")
+            self.assertEqual(record["connection_id"], "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001")
+            self.assertEqual(len(record["contract_anchor_sha256"]), 64)
+
+        comment = next(
+            c for c in self.fake.comments
+            if c["body"].startswith(INTERACTION + "\\n")
+            and __import__("json").loads(c["body"].split("\\n", 1)[1]).get("event_id") == "INT-001:IN"
+        )
+        stored = __import__("json").loads(comment["body"].split("\\n", 1)[1])
+        stored["connection_id"] = "PALANG-CONNECTION-DRIFT"
+        comment["body"] = INTERACTION + "\\n" + __import__("json").dumps(stored, ensure_ascii=False)
+        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/root/queue/connection anchor mismatch"):
+            self.ledger.read_pair("INT-001")
+
     def test_delivery_contract_connection_root_and_transition_drift_fail_readback(self):
         self.add_pair()
         pair = self.ledger.read_pair("INT-001")
