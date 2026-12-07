@@ -65,11 +65,12 @@ CONTRACT_ANCHOR_FIELDS = (
 )
 
 
-def _contract_anchor_digest(marker: str, key: str, record: dict[str, Any]) -> str:
+def _contract_anchor_digest(marker: str, record: dict[str, Any]) -> str:
+    key = record.get("contract_anchor_key")
     payload = {
         "marker": marker,
         "record_key": key,
-        "record_identity": record.get(key),
+        "record_identity": record.get("contract_anchor_identity"),
         "contract_id": record.get("contract_id"),
         "contract_version": record.get("contract_version"),
         "connection_id": record.get("connection_id"),
@@ -79,7 +80,7 @@ def _contract_anchor_digest(marker: str, key: str, record: dict[str, Any]) -> st
     return digest(_canonical_json(payload))
 
 
-def _validate_contract_anchor(marker: str, key: str, record: dict[str, Any]) -> None:
+def _validate_contract_anchor(marker: str, record: dict[str, Any]) -> None:
     if marker not in BOUND_MARKERS or record.get("schema_version", 1) < 2:
         return
     expected = {
@@ -94,8 +95,12 @@ def _validate_contract_anchor(marker: str, key: str, record: dict[str, Any]) -> 
             raise PLIntakeLedgerError(
                 f"{marker} contract/version/root/queue/connection anchor mismatch at {field}"
             )
+    key = record.get("contract_anchor_key")
+    identity = record.get("contract_anchor_identity")
+    if (not isinstance(key, str) or not key or record.get(key) != identity):
+        raise PLIntakeLedgerError(f"{marker} contract anchor identity mismatch")
     observed = record.get("contract_anchor_sha256")
-    if not isinstance(observed, str) or observed != _contract_anchor_digest(marker, key, record):
+    if not isinstance(observed, str) or observed != _contract_anchor_digest(marker, record):
         raise PLIntakeLedgerError(f"{marker} contract anchor fingerprint mismatch")
 
 
@@ -152,7 +157,13 @@ class GoalInteractionLedger:
                         f"refusing PL write with mismatched contract anchor: {field}"
                     )
                 record[field] = value
-            fingerprint = _contract_anchor_digest(marker, key, record)
+            if record.get("contract_anchor_key") not in (None, key):
+                raise PLIntakeLedgerError("refusing PL write with mismatched contract anchor key")
+            if record.get("contract_anchor_identity") not in (None, record.get(key)):
+                raise PLIntakeLedgerError("refusing PL write with mismatched contract anchor identity")
+            record["contract_anchor_key"] = key
+            record["contract_anchor_identity"] = record.get(key)
+            fingerprint = _contract_anchor_digest(marker, record)
             supplied_fingerprint = record.get("contract_anchor_sha256")
             if supplied_fingerprint is not None and supplied_fingerprint != fingerprint:
                 raise PLIntakeLedgerError("refusing PL write with mismatched contract fingerprint")
@@ -168,20 +179,8 @@ class GoalInteractionLedger:
     def _all(self, marker: str) -> list[dict[str, Any]]:
         rows = [value for value, _ in self.ledger._records(marker)]
         if marker in BOUND_MARKERS:
-            key_by_marker = {
-                GOAL: "goal_id",
-                INTERACTION: "event_id",
-                INTERACTION_IN_REVISION: "revision_id",
-                INTERACTION_AMENDMENT: "amendment_id",
-                INTERACTION_OUT_REVISION: "revision_id",
-                ASSESSMENT: "assessment_id",
-                GOAL_STATE: "state_event_id",
-                GOAL_AMENDMENT: "amendment_id",
-                DELIVERY: "event_id",
-            }
-            key = key_by_marker[marker]
             for row in rows:
-                _validate_contract_anchor(marker, key, row)
+                _validate_contract_anchor(marker, row)
         return rows
 
     def _one(self, marker: str, key: str, identity: str) -> dict[str, Any]:
@@ -398,7 +397,7 @@ class GoalInteractionLedger:
         existing = [r for r in self._all(INTERACTION_IN_REVISION)
                     if r.get("revision_id") == revision_id]
         if existing:
-            if len(existing) != 1 or existing[0] != record:
+            if len(existing) != 1 or any(existing[0].get(key) != value for key, value in record.items()):
                 raise PLIntakeLedgerError("input revision identity conflict")
             latest = self.read_latest_input(interaction_id)
             if latest.get("text") != text or latest.get("text_sha256") != digest(text):
