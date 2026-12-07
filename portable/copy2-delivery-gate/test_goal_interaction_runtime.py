@@ -376,7 +376,7 @@ class GoalInteractionTests(unittest.TestCase):
         record = __import__("json").loads(marker_comment["body"].split("\n", 1)[1])
         record["connection_id"] = "PALANG-CONNECTION-WRONG"
         marker_comment["body"] = DELIVERY + "\n" + __import__("json").dumps(record, ensure_ascii=False)
-        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/root/queue/connection anchor mismatch"):
+        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/root/queue/connection anchor mismatch"):
             self.ledger.read_delivery("DELIVERY-CONTRACT-LOCK")
 
         # A separate delivery proves legal transition order is checked independently.
