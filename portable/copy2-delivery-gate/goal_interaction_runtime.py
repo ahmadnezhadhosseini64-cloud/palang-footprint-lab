@@ -6,7 +6,10 @@ repository, queue, root, connection, or second persistence store is created.
 from __future__ import annotations
 
 import hashlib
-from typing import Any
+import json
+from datetime import datetime, timezone
+from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 from pl_intake_runtime import PLGitHubIntakeLedger, PLIntakeLedgerError
 from task_engine import validate_intake_time_pair
@@ -21,6 +24,26 @@ ASSESSMENT = "PALANG-PL-GOAL-ASSESSMENT-V1"
 GOAL_STATE = "PALANG-PL-GOAL-STATE-V1"
 GOAL_AMENDMENT = "PALANG-PL-GOAL-EXACT-INPUT-AMENDMENT-V1"
 DELIVERY = "PALANG-PL-DELIVERY-V1"
+DELIVERY_CONTRACT_ID = "PALANG-OUT-DELIVERY-STATE-MACHINE-20261207-001"
+DELIVERY_CONTRACT_VERSION = 1
+PROJECT_ROOT = "POINT-0/GOLDEN"
+PROJECT_QUEUE = "NEXT-051"
+CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001"
+TEHRAN = ZoneInfo("Asia/Tehran")
+
+
+def _capture_time_pair() -> tuple[str, str]:
+    """Capture one aware UTC instant and derive Tehran from that same instant."""
+    instant = datetime.now(timezone.utc)
+    return (
+        instant.isoformat(timespec="microseconds").replace("+00:00", "Z"),
+        instant.astimezone(TEHRAN).isoformat(timespec="microseconds"),
+    )
+
+
+def _canonical_json(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
 
 DELIVERY_TRANSITIONS = {
     "PREPARE": (None, "PREPARED"),
@@ -55,8 +78,16 @@ def _validate_time(utc: str, tehran: str) -> None:
 class GoalInteractionLedger:
     """Typed records within the one existing append-only private RAHM ledger."""
 
-    def __init__(self, ledger: PLGitHubIntakeLedger | None = None):
+    def __init__(
+        self, ledger: PLGitHubIntakeLedger | None = None, *,
+        transport_receipt_verifier: Callable[[dict[str, Any]], bool] | None = None,
+    ):
         self.ledger = ledger or PLGitHubIntakeLedger()
+        if transport_receipt_verifier is not None and not callable(transport_receipt_verifier):
+            raise PLIntakeLedgerError("transport_receipt_verifier must be callable")
+        # No default verifier exists. In production, SEND/RETRY stay disabled
+        # until a real host transport adapter supplies a verifiable receipt.
+        self.transport_receipt_verifier = transport_receipt_verifier
 
     def _append(self, marker: str, key: str, record: dict[str, Any]) -> str:
         return self.ledger._append(marker, key, record)
@@ -626,7 +657,7 @@ class GoalInteractionLedger:
         interaction_id: str, event: str,
         payload_sha256: str | None = None,
         acknowledgement_event_id: str | None = None,
-        transport_receipt_id: str | None = None,
+        transport_receipt: dict[str, Any] | None = None,
         out_event_id: str | None = None,
         reported_missing_by_event_id: str | None = None,
         occurred_at_utc: str = "UNKNOWN", occurred_at_tehran: str = "UNKNOWN",
@@ -651,14 +682,51 @@ class GoalInteractionLedger:
             raise PLIntakeLedgerError("delivery event_id required")
         if event not in DELIVERY_TRANSITIONS:
             raise PLIntakeLedgerError("unknown delivery event")
-        if event in {"SEND", "RETRY"}:
-            if not isinstance(transport_receipt_id, str) or not transport_receipt_id.strip():
-                raise PLIntakeLedgerError(
-                    f"{event} requires a non-empty receipt from the actual transport adapter"
-                )
-        elif transport_receipt_id is not None:
-            raise PLIntakeLedgerError("only SEND/RETRY may carry a transport receipt")
         exact_digest = selected_out["text_sha256"]
+        if event in {"SEND", "RETRY"}:
+            if self.transport_receipt_verifier is None:
+                raise PLIntakeLedgerError(
+                    f"{event} blocked: no real host transport receipt verifier is registered"
+                )
+            if not isinstance(transport_receipt, dict):
+                raise PLIntakeLedgerError(
+                    f"{event} requires a structured receipt returned by the real transport adapter"
+                )
+            required_receipt_fields = (
+                "receipt_id", "adapter_id", "disposition", "out_event_id",
+                "payload_sha256", "accepted_at_utc", "accepted_at_tehran", "attestation",
+            )
+            missing_receipt_fields = [
+                key for key in required_receipt_fields
+                if key not in transport_receipt
+                or not isinstance(transport_receipt.get(key), str)
+                or not transport_receipt.get(key, "").strip()
+            ]
+            if missing_receipt_fields:
+                raise PLIntakeLedgerError(
+                    "transport receipt fields missing: " + ",".join(missing_receipt_fields)
+                )
+            if transport_receipt["disposition"] != "ACCEPTED":
+                raise PLIntakeLedgerError("transport adapter receipt is not ACCEPTED")
+            if (transport_receipt["out_event_id"] != target_out
+                or transport_receipt["payload_sha256"] != exact_digest):
+                raise PLIntakeLedgerError(
+                    "transport receipt does not bind to the exact OUT event and payload SHA-256"
+                )
+            _validate_time(
+                transport_receipt["accepted_at_utc"],
+                transport_receipt["accepted_at_tehran"],
+            )
+            if transport_receipt["accepted_at_utc"] == "UNKNOWN":
+                raise PLIntakeLedgerError("transport adapter receipt requires its own accepted timestamp")
+            try:
+                verified_receipt = bool(self.transport_receipt_verifier(dict(transport_receipt)))
+            except Exception as exc:
+                raise PLIntakeLedgerError(f"transport receipt verifier failed: {exc}") from exc
+            if not verified_receipt:
+                raise PLIntakeLedgerError("transport adapter receipt signature/authority was not verified")
+        elif transport_receipt is not None:
+            raise PLIntakeLedgerError("only SEND/RETRY may carry a transport receipt")
         if payload_sha256 is not None and payload_sha256 != exact_digest:
             raise PLIntakeLedgerError("delivery payload digest differs from exact OUT")
         payload_sha256 = exact_digest
@@ -669,6 +737,14 @@ class GoalInteractionLedger:
         except ValueError as exc:
             raise PLIntakeLedgerError("delivery payload digest must be hexadecimal") from exc
         _validate_time(occurred_at_utc, occurred_at_tehran)
+        if event in {"SEND", "RETRY"}:
+            accepted_utc = transport_receipt["accepted_at_utc"]
+            accepted_tehran = transport_receipt["accepted_at_tehran"]
+            if occurred_at_utc == "UNKNOWN" and occurred_at_tehran == "UNKNOWN":
+                occurred_at_utc, occurred_at_tehran = accepted_utc, accepted_tehran
+            elif (occurred_at_utc != accepted_utc or occurred_at_tehran != accepted_tehran):
+                raise PLIntakeLedgerError("delivery occurred-at time differs from the adapter receipt")
+        captured_at_utc, captured_at_tehran = _capture_time_pair()
         history = [r for r in self._all(DELIVERY) if r.get("delivery_id") == delivery_id]
         if history:
             for prior in history:
@@ -718,19 +794,31 @@ class GoalInteractionLedger:
                     "idempotent": True, "event_ref": None,
                     "out_event_id": target_out}
 
+        receipt_fingerprint = (
+            digest(_canonical_json(transport_receipt)) if transport_receipt is not None else None
+        )
         record = {
-            "schema_version": 2, "project_root": "POINT-0/GOLDEN",
-            "queue": "NEXT-051", "delivery_id": delivery_id,
+            "schema_version": 3,
+            "contract_id": DELIVERY_CONTRACT_ID,
+            "contract_version": DELIVERY_CONTRACT_VERSION,
+            "connection_id": CONNECTION_ID,
+            "project_root": PROJECT_ROOT,
+            "queue": PROJECT_QUEUE,
+            "delivery_id": delivery_id,
             "event_id": event_id, "goal_id": goal_id,
             "interaction_id": interaction_id,
             "out_event_id": target_out,
             "payload_sha256": payload_sha256,
             "event": event, "previous_event_id": previous_event_id,
             "previous_status": current, "status": next_status,
-            "transport_receipt_id": transport_receipt_id,
+            "transport_receipt": dict(transport_receipt) if transport_receipt is not None else None,
+            "transport_receipt_id": transport_receipt["receipt_id"] if transport_receipt is not None else None,
+            "transport_receipt_sha256": receipt_fingerprint,
             "acknowledgement_event_id": acknowledgement_event_id,
             "reported_missing_by_event_id": reported_missing_by_event_id,
             "user_visible_delivery_proven": event == "ACK",
+            "captured_at_utc": captured_at_utc,
+            "captured_at_tehran": captured_at_tehran,
             "occurred_at_utc": occurred_at_utc,
             "occurred_at_tehran": occurred_at_tehran,
         }
@@ -748,31 +836,125 @@ class GoalInteractionLedger:
             raise PLIntakeLedgerError(f"delivery not found: {delivery_id}")
         previous = None
         status = None
+        verified_rows: list[dict[str, Any]] = []
+        seen_event_ids: set[str] = set()
         for record in records:
+            if record.get("event_id") in seen_event_ids:
+                raise PLIntakeLedgerError("duplicate delivery event ID")
+            seen_event_ids.add(record.get("event_id"))
+            if record.get("delivery_id") != delivery_id:
+                raise PLIntakeLedgerError("delivery ID changed within its event chain")
             if record.get("previous_event_id") != previous or record.get("previous_status") != status:
                 raise PLIntakeLedgerError("delivery event chain mismatch")
-            # Schema v1 SEND rows are historical and may have been produced by
-            # the old worker without a real adapter receipt. Preserve them, but
-            # never treat them as transport-proven. New schema v2 rows are strict.
-            if record.get("schema_version", 1) >= 2:
-                if record.get("event") in {"SEND", "RETRY"}:
-                    if not record.get("transport_receipt_id"):
-                        raise PLIntakeLedgerError("transport handoff record lacks adapter receipt")
-                elif record.get("transport_receipt_id") is not None:
-                    raise PLIntakeLedgerError("non-send event contains a transport receipt")
-            if record.get("event") == "ACK":
-                evidence_id = record.get("acknowledgement_event_id")
-                evidence = self._one(INTERACTION, "event_id", evidence_id) if evidence_id else None
-                delivered_out = self._read_output_event(
+
+            version = record.get("schema_version", 1)
+            receipt_verified = False
+            if version >= 3:
+                if (record.get("contract_id") != DELIVERY_CONTRACT_ID
+                    or record.get("contract_version") != DELIVERY_CONTRACT_VERSION
+                    or record.get("connection_id") != CONNECTION_ID
+                    or record.get("project_root") != PROJECT_ROOT
+                    or record.get("queue") != PROJECT_QUEUE):
+                    raise PLIntakeLedgerError(
+                        "delivery contract/root/queue/connection anchor mismatch"
+                    )
+                event = record.get("event")
+                if event not in DELIVERY_TRANSITIONS:
+                    raise PLIntakeLedgerError("unknown delivery event in read-back")
+                allowed_from, expected_status = DELIVERY_TRANSITIONS[event]
+                if isinstance(allowed_from, tuple):
+                    transition_allowed = status in allowed_from
+                else:
+                    transition_allowed = status == allowed_from
+                if not transition_allowed or record.get("status") != expected_status:
+                    raise PLIntakeLedgerError("delivery state-machine transition mismatch")
+                if status == "ACKED":
+                    raise PLIntakeLedgerError("no event may follow a terminal ACKED state")
+
+                captured_utc = record.get("captured_at_utc")
+                captured_tehran = record.get("captured_at_tehran")
+                if not captured_utc or not captured_tehran or captured_utc == "UNKNOWN":
+                    raise PLIntakeLedgerError("delivery capture time is mandatory")
+                _validate_time(captured_utc, captured_tehran)
+                out = self._read_output_event(
                     record.get("interaction_id", ""), record.get("out_event_id", "")
                 )
-                if (not evidence or evidence.get("role") != "USER"
-                    or evidence.get("goal_id") != record.get("goal_id")
-                    or evidence.get("turn_index", 0) <= delivered_out.get("turn_index", 0)):
-                    raise PLIntakeLedgerError("delivery ACK lacks later user-IN proof")
+                if (out.get("goal_id") != record.get("goal_id")
+                    or out.get("text_sha256") != record.get("payload_sha256")):
+                    raise PLIntakeLedgerError("delivery payload does not match the immutable OUT reference")
+
+                if event in {"SEND", "RETRY"}:
+                    receipt = record.get("transport_receipt")
+                    required_receipt_fields = (
+                        "receipt_id", "adapter_id", "disposition", "out_event_id",
+                        "payload_sha256", "accepted_at_utc", "accepted_at_tehran", "attestation",
+                    )
+                    if (not isinstance(receipt, dict)
+                        or any(not isinstance(receipt.get(key), str) or not receipt.get(key, "").strip()
+                               for key in required_receipt_fields)
+                        or receipt.get("disposition") != "ACCEPTED"
+                        or receipt.get("out_event_id") != record.get("out_event_id")
+                        or receipt.get("payload_sha256") != record.get("payload_sha256")
+                        or receipt.get("receipt_id") != record.get("transport_receipt_id")):
+                        raise PLIntakeLedgerError("transport receipt is incomplete or bound to another OUT")
+                    _validate_time(receipt["accepted_at_utc"], receipt["accepted_at_tehran"])
+                    fingerprint = digest(_canonical_json(receipt))
+                    if fingerprint != record.get("transport_receipt_sha256"):
+                        raise PLIntakeLedgerError("transport receipt fingerprint mismatch")
+                    if (record.get("occurred_at_utc") != receipt.get("accepted_at_utc")
+                        or record.get("occurred_at_tehran") != receipt.get("accepted_at_tehran")):
+                        raise PLIntakeLedgerError("transport event time differs from adapter receipt")
+                    if self.transport_receipt_verifier is not None:
+                        try:
+                            receipt_verified = bool(self.transport_receipt_verifier(dict(receipt)))
+                        except Exception as exc:
+                            raise PLIntakeLedgerError(f"transport receipt read-back verifier failed: {exc}") from exc
+                        if not receipt_verified:
+                            raise PLIntakeLedgerError("transport receipt failed independent verification")
+                    # Without a trusted verifier on this runtime, retain the receipt
+                    # but do not expose the historical SENT state as verified.
+                elif (record.get("transport_receipt") is not None
+                    or record.get("transport_receipt_id") is not None
+                    or record.get("transport_receipt_sha256") is not None):
+                    raise PLIntakeLedgerError("non-send delivery event contains transport receipt data")
+
+                if event == "ACK":
+                    evidence_id = record.get("acknowledgement_event_id")
+                    evidence = self._one(INTERACTION, "event_id", evidence_id) if evidence_id else None
+                    if (not evidence or evidence.get("role") != "USER"
+                        or evidence.get("goal_id") != record.get("goal_id")
+                        or evidence.get("turn_index", 0) <= out.get("turn_index", 0)):
+                        raise PLIntakeLedgerError("delivery ACK lacks later user-IN proof")
+                elif record.get("acknowledgement_event_id") is not None:
+                    raise PLIntakeLedgerError("non-ACK delivery event has ACK evidence")
+
+                if event == "TIMEOUT":
+                    report_id = record.get("reported_missing_by_event_id")
+                    report = self._one(INTERACTION, "event_id", report_id) if report_id else None
+                    if (not report or report.get("role") != "USER"
+                        or report.get("goal_id") != record.get("goal_id")
+                        or report.get("turn_index", 0) <= out.get("turn_index", 0)):
+                        raise PLIntakeLedgerError("delivery TIMEOUT lacks later user-IN missing evidence")
+                elif record.get("reported_missing_by_event_id") is not None:
+                    raise PLIntakeLedgerError("non-TIMEOUT delivery event has missing-delivery evidence")
+
+            else:
+                # Historical schema v1/v2 entries remain preserved. A string
+                # receipt or SENT label from these versions is not independently
+                # trusted as proof of real transport.
+                if version >= 2:
+                    if record.get("event") in {"SEND", "RETRY"}:
+                        receipt_verified = False
+                    elif record.get("transport_receipt_id") is not None:
+                        raise PLIntakeLedgerError("legacy non-send event contains a transport receipt")
+
+            view = dict(record)
+            view["_transport_receipt_verified"] = receipt_verified
+            view["_delivery_contract_verified"] = version >= 3
+            verified_rows.append(view)
             previous = record["event_id"]
             status = record["status"]
-        return records
+        return verified_rows
 
     def append_assessment(
         self, *, assessment_id: str, goal_id: str, interaction_id: str,
