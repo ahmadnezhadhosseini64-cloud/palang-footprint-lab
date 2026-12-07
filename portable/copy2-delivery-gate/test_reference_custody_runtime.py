@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pl_intake_runtime import PLGitHubIntakeLedger, PLIntakeLedgerError
 from goal_interaction_runtime import GoalInteractionLedger
-from reference_custody_runtime import VerbatimCustody, REFERENCE_MARKER, WORKING_MARKER
+from reference_custody_runtime import VerbatimCustody, REFERENCE_MARKER, WORKING_MARKER, _seal
 from goal_interaction_worker import process_record
 
 
@@ -206,6 +206,32 @@ class VerbatimCustodyTests(unittest.TestCase):
         comment["body"] = WORKING_MARKER + "\n" + json.dumps(record, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "working copy integrity mismatch"):
             self.custody.read_working_copies("IN-WORK-TAMPER")
+
+    def test_contract_version_root_queue_and_connection_drift_is_rejected_after_resealing(self):
+        self.capture_in("IN-CONTRACT-LOCK")
+        reference_comment = next(
+            c for c in self.fake.comments
+            if c["body"].startswith(REFERENCE_MARKER + "\\n")
+        )
+        reference = json.loads(reference_comment["body"].split("\\n", 1)[1])
+        reference["connection_id"] = "PALANG-CONNECTION-OTHER"
+        tampered = _seal(reference)
+        reference_comment["body"] = REFERENCE_MARKER + "\\n" + json.dumps(tampered, ensure_ascii=False)
+        with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/connection anchor mismatch"):
+            self.custody.read_reference("IN-CONTRACT-LOCK")
+
+        # Verify the same guard applies independently to the editable working-copy lane.
+        self.capture_in("IN-CONTRACT-WORKING")
+        working_comment = next(
+            c for c in self.fake.comments
+            if c["body"].startswith(WORKING_MARKER + "\\n")
+        )
+        working = json.loads(working_comment["body"].split("\\n", 1)[1])
+        working["queue"] = "NEXT-999"
+        tampered_working = _seal(working)
+        working_comment["body"] = WORKING_MARKER + "\\n" + json.dumps(tampered_working, ensure_ascii=False)
+        with self.assertRaisesRegex(PLIntakeLedgerError, "working-copy contract/version/connection anchor mismatch"):
+            self.custody.read_working_copies("IN-CONTRACT-WORKING")
 
     def test_source_time_mismatch_is_rejected_not_silently_recorded(self):
         with self.assertRaisesRegex(PLIntakeLedgerError, "source Tehran timestamp does not match UTC"):
