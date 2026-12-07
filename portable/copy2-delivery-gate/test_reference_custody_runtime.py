@@ -211,12 +211,12 @@ class VerbatimCustodyTests(unittest.TestCase):
         self.capture_in("IN-CONTRACT-LOCK")
         reference_comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(REFERENCE_MARKER + "\\n")
+            if c["body"].startswith(REFERENCE_MARKER + "\n")
         )
-        reference = json.loads(reference_comment["body"].split("\\n", 1)[1])
+        reference = json.loads(reference_comment["body"].split("\n", 1)[1])
         reference["connection_id"] = "PALANG-CONNECTION-OTHER"
         tampered = _seal(reference)
-        reference_comment["body"] = REFERENCE_MARKER + "\\n" + json.dumps(tampered, ensure_ascii=False)
+        reference_comment["body"] = REFERENCE_MARKER + "\n" + json.dumps(tampered, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/connection anchor mismatch"):
             self.custody.read_reference("IN-CONTRACT-LOCK")
 
@@ -224,12 +224,12 @@ class VerbatimCustodyTests(unittest.TestCase):
         self.capture_in("IN-CONTRACT-WORKING")
         working_comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(WORKING_MARKER + "\\n")
+            if c["body"].startswith(WORKING_MARKER + "\n")
         )
-        working = json.loads(working_comment["body"].split("\\n", 1)[1])
+        working = json.loads(working_comment["body"].split("\n", 1)[1])
         working["queue"] = "NEXT-999"
         tampered_working = _seal(working)
-        working_comment["body"] = WORKING_MARKER + "\\n" + json.dumps(tampered_working, ensure_ascii=False)
+        working_comment["body"] = WORKING_MARKER + "\n" + json.dumps(tampered_working, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "working-copy contract/version/connection anchor mismatch"):
             self.custody.read_working_copies("IN-CONTRACT-WORKING")
 
