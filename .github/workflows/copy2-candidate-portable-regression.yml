@@ -1,0 +1,60 @@
+name: Copy2 Candidate Portable Regression
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "portable/copy2-delivery-gate/**"
+      - ".github/workflows/copy2-candidate-portable-regression.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copy2-portable-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable-regression:
+    name: Byte-identical source + synthetic regression suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout candidate Lab snapshot (pinned)
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+
+      - name: Set up Python (pinned)
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Verify the exact private Copy2 core-file blobs
+        working-directory: portable/copy2-delivery-gate
+        run: python verify_source_blobs.py
+
+      - name: Compile exact runtime candidate files
+        working-directory: portable/copy2-delivery-gate
+        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py
+
+      - name: Run event-custody and delivery-gate regression suite
+        working-directory: portable/copy2-delivery-gate
+        run: python -m unittest -v test_goal_interaction_worker test_reference_custody_runtime
+
+      - name: Publish verification boundary
+        if: always()
+        shell: bash
+        run: |
+          {
+            echo "## Copy2 Candidate Portable Regression"
+            echo
+            echo "- Lab commit: ${GITHUB_SHA}"
+            echo "- Private Copy2 source candidate: f5be8e30f77036ccf377ea88b4ed8f142eb57916"
+            echo "- Core files: Git blob IDs verified before tests"
+            echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
+            echo "- No private raw IN/OUT payloads or credentials copied"
+            echo "- This is not a live ChatGPT transport, delivery, ACK, or GPR activation proof"
+            echo "- GPR remains OFF"
+          } >> "$GITHUB_STEP_SUMMARY"
