@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "source_candidate_commit": "0274359858b8d4cd08511a81682f0a578f2d233f",
+  "source_candidate_commit": "c123660b9e9a6a3c8a75671a59870a6278fde870",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
   "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
   "exact_core_blobs": [
@@ -45,7 +45,7 @@
     },
     {
       "file": "test_reference_custody_runtime.py",
-      "source_git_blob_sha": "fa7652bd140a0b906429a143834e502e5dd5815a",
+      "source_git_blob_sha": "4ef709adb8b22040afd565baae30744170ff2ef1",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     }
   ]
