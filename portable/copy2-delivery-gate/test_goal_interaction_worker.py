@@ -35,8 +35,6 @@ class FakeGitHub:
         raise AssertionError(method)
 
 
-class GoalInteractionWorkerTests(unittest.TestCase):
-
 class SyntheticTransportLedger(GoalInteractionLedger):
     """Test-only fake transport adapter; never connected to a live sender."""
 
