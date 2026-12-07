@@ -349,12 +349,12 @@ class GoalInteractionTests(unittest.TestCase):
 
         comment = next(
             c for c in self.fake.comments
-            if c["body"].startswith(INTERACTION + "\\n")
-            and __import__("json").loads(c["body"].split("\\n", 1)[1]).get("event_id") == "INT-001:IN"
+            if c["body"].startswith(INTERACTION + "\n")
+            and __import__("json").loads(c["body"].split("\n", 1)[1]).get("event_id") == "INT-001:IN"
         )
-        stored = __import__("json").loads(comment["body"].split("\\n", 1)[1])
+        stored = __import__("json").loads(comment["body"].split("\n", 1)[1])
         stored["connection_id"] = "PALANG-CONNECTION-DRIFT"
-        comment["body"] = INTERACTION + "\\n" + __import__("json").dumps(stored, ensure_ascii=False)
+        comment["body"] = INTERACTION + "\n" + __import__("json").dumps(stored, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/root/queue/connection anchor mismatch"):
             self.ledger.read_pair("INT-001")
 
