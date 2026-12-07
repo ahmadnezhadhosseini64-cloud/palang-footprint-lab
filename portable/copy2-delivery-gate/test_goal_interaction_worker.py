@@ -36,10 +36,46 @@ class FakeGitHub:
 
 
 class GoalInteractionWorkerTests(unittest.TestCase):
+
+class SyntheticTransportLedger(GoalInteractionLedger):
+    """Test-only fake transport adapter; never connected to a live sender."""
+
+    def __init__(self, ledger):
+        super().__init__(ledger, transport_receipt_verifier=self.verify_synthetic_receipt)
+
+    @staticmethod
+    def verify_synthetic_receipt(receipt):
+        return (
+            receipt.get("adapter_id") == "TEST-ONLY-SYNTHETIC"
+            and receipt.get("attestation") == "SYNTHETIC-TEST-FIXTURE"
+            and receipt.get("disposition") == "ACCEPTED"
+        )
+
+    def append_delivery_event(self, **kwargs):
+        event = kwargs.get("event")
+        if event in {"SEND", "RETRY"} and not isinstance(kwargs.get("transport_receipt"), dict):
+            supplied_id = kwargs.pop("transport_receipt_id", None)
+            interaction_id = kwargs["interaction_id"]
+            out_event_id = kwargs.get("out_event_id") or self.read_latest_output(interaction_id)["event_id"]
+            out = self._read_output_event(interaction_id, out_event_id)
+            kwargs["transport_receipt"] = {
+                "receipt_id": supplied_id or f"TEST-TRANSPORT:{kwargs['event_id']}",
+                "adapter_id": "TEST-ONLY-SYNTHETIC",
+                "disposition": "ACCEPTED",
+                "out_event_id": out_event_id,
+                "payload_sha256": out["text_sha256"],
+                "accepted_at_utc": "2026-12-07T10:00:00Z",
+                "accepted_at_tehran": "2026-12-07T13:30:00+03:30",
+                "attestation": "SYNTHETIC-TEST-FIXTURE",
+            }
+        return super().append_delivery_event(**kwargs)
+
+
+class GoalInteractionWorkerTests(unittest.TestCase):
     def setUp(self):
         self.fake = FakeGitHub()
         self.base = PLGitHubIntakeLedger(token="test-token", requester=self.fake)
-        self.ledger = GoalInteractionLedger(self.base)
+        self.ledger = SyntheticTransportLedger(self.base)
         self.criteria = [
             {"criterion_id": "G1", "description": "exact input/output"},
             {"criterion_id": "G2", "description": "multi-turn continuity"},
@@ -394,8 +430,9 @@ class GoalInteractionWorkerTests(unittest.TestCase):
         result = process_record(self.record(), self.ledger)
         pair = self.ledger.read_pair("INT-004")
         self.assertEqual(result["delivery"]["status"], "SEALED")
-        with self.assertRaisesRegex(PLIntakeLedgerError, "actual transport adapter"):
-            self.ledger.append_delivery_event(
+        production_ledger = GoalInteractionLedger(self.base)
+        with self.assertRaisesRegex(PLIntakeLedgerError, "no real host transport receipt verifier"):
+            production_ledger.append_delivery_event(
                 delivery_id="DEL-INT-004",
                 event_id="DEL-INT-004:SEND-WITHOUT-RECEIPT",
                 goal_id="GOAL-001",
