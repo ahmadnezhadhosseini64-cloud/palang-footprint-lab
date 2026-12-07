@@ -56,6 +56,47 @@ DELIVERY_TRANSITIONS = {
 
 CRITERION_STATES = {"MET", "MISSING", "CONTRADICTED", "UNKNOWN"}
 ACCEPTANCE_STATES = {"UNCONFIRMED", "ACCEPTED", "CORRECTION_REQUESTED", "REJECTED"}
+BOUND_MARKERS = {
+    GOAL, INTERACTION, INTERACTION_IN_REVISION, INTERACTION_AMENDMENT,
+    INTERACTION_OUT_REVISION, ASSESSMENT, GOAL_STATE, GOAL_AMENDMENT, DELIVERY,
+}
+CONTRACT_ANCHOR_FIELDS = (
+    "contract_id", "contract_version", "connection_id", "project_root", "queue",
+)
+
+
+def _contract_anchor_digest(marker: str, key: str, record: dict[str, Any]) -> str:
+    payload = {
+        "marker": marker,
+        "record_key": key,
+        "record_identity": record.get(key),
+        "contract_id": record.get("contract_id"),
+        "contract_version": record.get("contract_version"),
+        "connection_id": record.get("connection_id"),
+        "project_root": record.get("project_root"),
+        "queue": record.get("queue"),
+    }
+    return digest(_canonical_json(payload))
+
+
+def _validate_contract_anchor(marker: str, key: str, record: dict[str, Any]) -> None:
+    if marker not in BOUND_MARKERS or record.get("schema_version", 1) < 2:
+        return
+    expected = {
+        "contract_id": DELIVERY_CONTRACT_ID,
+        "contract_version": DELIVERY_CONTRACT_VERSION,
+        "connection_id": CONNECTION_ID,
+        "project_root": PROJECT_ROOT,
+        "queue": PROJECT_QUEUE,
+    }
+    for field, value in expected.items():
+        if record.get(field) != value:
+            raise PLIntakeLedgerError(
+                f"{marker} contract/version/root/queue/connection anchor mismatch at {field}"
+            )
+    observed = record.get("contract_anchor_sha256")
+    if not isinstance(observed, str) or observed != _contract_anchor_digest(marker, key, record):
+        raise PLIntakeLedgerError(f"{marker} contract anchor fingerprint mismatch")
 
 
 def digest(text: str) -> str:
@@ -90,10 +131,58 @@ class GoalInteractionLedger:
         self.transport_receipt_verifier = transport_receipt_verifier
 
     def _append(self, marker: str, key: str, record: dict[str, Any]) -> str:
-        return self.ledger._append(marker, key, record)
+        if marker in BOUND_MARKERS:
+            if not isinstance(record, dict):
+                raise PLIntakeLedgerError("typed PL record must be a mapping")
+            schema_version = record.get("schema_version", 1)
+            if isinstance(schema_version, bool) or not isinstance(schema_version, int):
+                raise PLIntakeLedgerError("typed PL record schema_version must be an integer")
+            record["schema_version"] = max(2, schema_version)
+            expected = {
+                "contract_id": DELIVERY_CONTRACT_ID,
+                "contract_version": DELIVERY_CONTRACT_VERSION,
+                "connection_id": CONNECTION_ID,
+                "project_root": PROJECT_ROOT,
+                "queue": PROJECT_QUEUE,
+            }
+            for field, value in expected.items():
+                supplied = record.get(field)
+                if supplied is not None and supplied != value:
+                    raise PLIntakeLedgerError(
+                        f"refusing PL write with mismatched contract anchor: {field}"
+                    )
+                record[field] = value
+            fingerprint = _contract_anchor_digest(marker, key, record)
+            supplied_fingerprint = record.get("contract_anchor_sha256")
+            if supplied_fingerprint is not None and supplied_fingerprint != fingerprint:
+                raise PLIntakeLedgerError("refusing PL write with mismatched contract fingerprint")
+            record["contract_anchor_sha256"] = fingerprint
+
+        ref = self.ledger._append(marker, key, record)
+        if marker in BOUND_MARKERS:
+            observed = self._one(marker, key, str(record.get(key, "")))
+            if observed != record:
+                raise PLIntakeLedgerError(f"{marker} immediate durable read-back mismatch")
+        return ref
 
     def _all(self, marker: str) -> list[dict[str, Any]]:
-        return [value for value, _ in self.ledger._records(marker)]
+        rows = [value for value, _ in self.ledger._records(marker)]
+        if marker in BOUND_MARKERS:
+            key_by_marker = {
+                GOAL: "goal_id",
+                INTERACTION: "event_id",
+                INTERACTION_IN_REVISION: "revision_id",
+                INTERACTION_AMENDMENT: "amendment_id",
+                INTERACTION_OUT_REVISION: "revision_id",
+                ASSESSMENT: "assessment_id",
+                GOAL_STATE: "state_event_id",
+                GOAL_AMENDMENT: "amendment_id",
+                DELIVERY: "event_id",
+            }
+            key = key_by_marker[marker]
+            for row in rows:
+                _validate_contract_anchor(marker, key, row)
+        return rows
 
     def _one(self, marker: str, key: str, identity: str) -> dict[str, Any]:
         matches = [r for r in self._all(marker) if r.get(key) == identity]
