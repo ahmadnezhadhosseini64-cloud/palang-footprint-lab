@@ -51,8 +51,8 @@ class SyntheticTransportLedger(GoalInteractionLedger):
 
     def append_delivery_event(self, **kwargs):
         event = kwargs.get("event")
+        supplied_id = kwargs.pop("transport_receipt_id", None)
         if event in {"SEND", "RETRY"} and not isinstance(kwargs.get("transport_receipt"), dict):
-            supplied_id = kwargs.pop("transport_receipt_id", None)
             interaction_id = kwargs["interaction_id"]
             out_event_id = kwargs.get("out_event_id") or self.read_latest_output(interaction_id)["event_id"]
             out = self._read_output_event(interaction_id, out_event_id)
