@@ -373,11 +373,16 @@ class GoalInteractionTests(unittest.TestCase):
             c for c in self.fake.comments
             if c["body"].startswith(DELIVERY + "\n")
         )
+        original_marker_body = marker_comment["body"]
         record = __import__("json").loads(marker_comment["body"].split("\n", 1)[1])
         record["connection_id"] = "PALANG-CONNECTION-WRONG"
         marker_comment["body"] = DELIVERY + "\n" + __import__("json").dumps(record, ensure_ascii=False)
         with self.assertRaisesRegex(PLIntakeLedgerError, "contract/version/root/queue/connection anchor mismatch"):
             self.ledger.read_delivery("DELIVERY-CONTRACT-LOCK")
+        # Restore the fixture after the negative assertion so later transitions
+        # can run against an intact synthetic ledger.
+        marker_comment["body"] = original_marker_body
+        self.assertEqual(self.ledger.read_delivery("DELIVERY-CONTRACT-LOCK")[-1]["status"], "SEALED")
 
         # A separate delivery proves legal transition order is checked independently.
         self.add_pair("INT-002", 2, "INT-001", "ورودی دوم", "خروجی دوم")
