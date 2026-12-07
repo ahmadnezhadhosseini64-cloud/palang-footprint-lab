@@ -1,47 +1,52 @@
 {
-  "schema_version": 1,
-  "source_candidate_commit": "f5be8e30f77036ccf377ea88b4ed8f142eb57916",
+  "schema_version": 2,
+  "source_candidate_commit": "65038e9645e970d78308699dac1f73094c743b17",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
-  "note": "No private event payloads, credentials, repository comments, or real owner IN/OUT text are included. Core runtime source files below are byte-identical to the private candidate; only fake adapter endpoint strings in the adapter/test harness are sanitized.",
+  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
   "exact_core_blobs": [
     {
       "file": "goal_interaction_runtime.py",
-      "git_blob_sha": "5aa50cb505532525736e91be74f35630984bb71e"
+      "git_blob_sha": "9eeb59e6409528e45356bb620d1866e50ae0c901"
     },
     {
       "file": "goal_interaction_worker.py",
-      "git_blob_sha": "b5d7df10f48fb3518402f1c3b989d460dd8e988c"
+      "git_blob_sha": "315e6645e33a3939dcaa8d67b38df31108510af0"
     },
     {
       "file": "reference_custody_runtime.py",
-      "git_blob_sha": "08db0c2da32138c0325c0ba30a75807830c8f12a"
+      "git_blob_sha": "f7fbc8b90ef95deebb497a4659392e3359e8c57e"
     }
   ],
   "sanitized_harness_files": [
     {
+      "file": "task_engine.py",
+      "source_git_blob_sha": "713a7477e0999d04b3257251bfa080f78f9df93a",
+      "change": "replaced private Copy2 repository locator with a public synthetic fixture locator; logic retained"
+    },
+    {
       "file": "pl_intake_runtime.py",
       "source_git_blob_sha": "4697a7b2766def34c9effdc5d1e2731e5934d5fc",
-      "change": "replaced private repository locator string with a public synthetic fixture locator"
+      "change": "portable fake-provider harness; contains no private event payload"
     },
     {
       "file": "cl_runtime.py",
       "source_git_blob_sha": "24bbcc14af49ad29c131144dc6135868de090cc3",
-      "change": "replaced private repository locator string with a public synthetic fixture locator"
+      "change": "replaced private Copy2 repository locator with public synthetic fixture locator"
     },
     {
       "file": "test_goal_interaction_worker.py",
-      "source_git_blob_sha": "773e496b8b2f4a3ad3e3bf1432b0293593150d07",
-      "change": "replaced mocked API URL's private repository name; all test logic and synthetic fixtures retained"
+      "source_git_blob_sha": "e4e6df4985a2de25115c6a4245ddb88a44a59ca2",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
+    },
+    {
+      "file": "test_goal_interaction_runtime.py",
+      "source_git_blob_sha": "85e89679a1a114436cb7616673d22a2cdb124dcb",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     },
     {
       "file": "test_reference_custody_runtime.py",
-      "source_git_blob_sha": "e7bb04dfa123b6e86977df13b11a75b0a98c627a",
-      "change": "sanitized any private repository locator string only"
-    },
-    {
-      "file": "task_engine.py",
-      "source_git_blob_sha": "713a7477e0999d04b3257251bfa080f78f9df93a",
-      "change": "replaced the private Copy2 repository locator string with a public synthetic fixture locator; logic and tests otherwise unchanged"
+      "source_git_blob_sha": "8f7963fcf40549e877aaa0afadd55a0f6afa9df3",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
     }
   ]
 }
