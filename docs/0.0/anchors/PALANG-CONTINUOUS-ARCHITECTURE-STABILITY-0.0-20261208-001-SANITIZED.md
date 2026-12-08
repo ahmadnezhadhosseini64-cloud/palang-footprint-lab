@@ -81,3 +81,12 @@ Each candidate must be classified as: (a) already superseded by merged main, (b)
 - Payload SHA-256: `363abb1d4722016d50ef5e623df5680f13d1c4f2ca7c81369ed0ba00338a2242`.
 - Full OUT and independent time binding are in owner Library/private RAHM; this public Lab receipt contains only sanitized metadata.
 - Four-main birth and final-receipt merges are recorded above. GPR, automatic capture, ACK, background monitoring and original binary Git-blob replication remain open.
+
+
+## Append-only correction — canonical Mother merge receipts confirmed
+
+Earlier sections marked Mother PR #307 and/or #308 as pending because those sections were authored before GitHub returned the merge result. The placeholders are superseded by these verified results:
+
+- Mother PR #307 (final four-main closure receipt for EVT-0385) **MERGED** at `9e20cedf74b617b11a4de80d97c194c4647fd1eb`.
+- Mother PR #308 (canonical assistant OUT EVT-0386) **MERGED** at `103fe6cc5db7830aa2267ea91603ab29e819d816`.
+- This correction is append-only; no earlier history is erased. The canonical Mother main now contains both merge receipts.
