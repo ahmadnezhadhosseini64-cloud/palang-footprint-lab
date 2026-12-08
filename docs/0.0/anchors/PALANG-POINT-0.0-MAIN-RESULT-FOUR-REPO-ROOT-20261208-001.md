@@ -54,7 +54,7 @@ with fresh main-branch read-back at every stage. A stage is not complete merely 
 ## 5. Status at creation
 
 - Mother/main PRs #312, #313 and #314: merged and previously read back.
-- This new four-repository propagation: open until ordered PR merges and read-back.
+- This new four-repository propagation: COMPLETE WITH MERGE RECEIPTS AND MAIN READ-BACK.
 - ZIP byte-level verification and extracted tests: NOT YET VERIFIED.
 - Independent host acceptance / cold restart recovery: NOT RUN.
 - Live GPR transport, receiver ACK and automatic chat capture: NOT CLAIMED.
@@ -77,7 +77,7 @@ After each merge, the anchor was fetched from that repository's default `main` b
 
 ## Receipt return route
 
-The Mother/main merge receipt is now being propagated in reverse through MASTER → RAHM → Copy3/Lab → Mother/main. This second pass is required to close the requested round-trip; the first pass alone is not the final four-repository closure.
+The Mother/main merge receipt is now being propagated in reverse through MASTER → RAHM → Copy3/Lab → Mother/main. The return route is complete: MASTER → RAHM → Copy3/Lab → Mother/main, with a separate merge receipt and main read-back at every stage.
 
 
 ## Return-route merge receipts — Mother → MASTER → RAHM → Lab → Mother
@@ -87,4 +87,26 @@ The Mother/main merge receipt is now being propagated in reverse through MASTER 
 - Copy3/Lab PR #45; merge SHA `aac1f406a024feaeb3210a24713ca0f4de2345bf`.
 - Mother/main PR #316; merge SHA `2799b1fcee3254f889dce9424a1267a133cdaee2`.
 
-This completes the return propagation through MASTER, private RAHM and Lab, then back to Mother. Each PR was merged and the anchor was read back from main at the corresponding stage. The following final receipt pass records these exact receipts in all four anchors.
+This completes the return propagation through MASTER, private RAHM and Lab, then back to Mother. Each PR was merged and the anchor was read back from main at the corresponding stage. The final receipt propagation pass was completed in all four anchors and README indexes.
+
+
+## Final receipt propagation pass — verified on main
+
+- Copy3/Lab PR #46; merge SHA `66fba6aec6e92bd7f7551d2dd9325967ecb6d8ce`.
+- RAHM/Copy2 PR #85; merge SHA `c75c9d714426135395c4e5cdbe8cfea09cae1578`.
+- MASTER PR #57; merge SHA `784338777e92c39597b2104ecb8331e281f1c1a2`.
+- Mother/main PR #317; merge SHA `d16a2f877677d41e57349e751171270f695bb217`.
+
+Each receipt was propagated by a separate PR, merged in route order Copy3/Lab → RAHM → MASTER → Mother, and the stable ID plus README pin were read back from every repository's main. This final pass carries the completed return-route receipts into the canonical Mother record.
+
+## Final status
+
+- Four-repository forward route Copy3/Lab → RAHM → MASTER → Mother: COMPLETE WITH MERGE RECEIPTS AND MAIN READ-BACK.
+- Return route Mother → MASTER → RAHM → Copy3/Lab → Mother: COMPLETE WITH MERGE RECEIPTS AND MAIN READ-BACK.
+- Final receipt propagation into all four anchors and README pins: COMPLETE WITH MERGE RECEIPTS AND MAIN READ-BACK.
+- Canonical final Mother main commit for this propagation: PR #317, `d16a2f877677d41e57349e751171270f695bb217`.
+- Package ZIP byte-level verification and extracted tests: OPEN / NOT YET VERIFIED.
+- Independent host acceptance / cold restart recovery: NOT RUN.
+- GPR live transport, receiver ACK, automatic chat capture and persistent background execution: NOT CLAIMED.
+
+The 0.0 point is registered as a child anchor under the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain. No protected root or queue was rewritten.
