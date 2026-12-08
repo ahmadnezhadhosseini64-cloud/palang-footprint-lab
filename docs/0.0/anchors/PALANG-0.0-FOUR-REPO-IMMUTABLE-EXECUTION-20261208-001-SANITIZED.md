@@ -48,3 +48,10 @@ GPR remains **OFF / NOT VERIFIED**. Live two-way transport, receiver ACK, destin
 The owner-controlled original PNG was materialized read-only from its Library source and fingerprinted. SHA-256 `6cef33d6e6bfaeca6b5f1ccedd2d190c26aa03f1ca5fe832181d6ab12f32184`; 2,563,462 bytes; PNG; 1536 × 1024. It matches the canonical Mother manifest. No image transformation or write-back occurred.
 
 This proves exact bytes in owner Library custody only. The original binary is not yet stored and read back as a Git blob in all four repositories. The separate WebP remains a comparison specimen, not a replacement. GPR remains OFF / NOT VERIFIED. Private raw IN/OUT and Library identifiers remain excluded from this mirror.
+
+
+## Append-only independent clean-workspace repeat — EVT-0382
+
+Copy3 run `48013962420` on exact candidate `6fffa5eacdd28a2e192e2bf05e93d86f30b5a60c` completed two separate public hosted-runner jobs. The primary job passed 9/9 synthetic tests and compile; the independent clean-workspace job repeated the same 9/9 tests and compile successfully. Copy3 PR #34 merged at `2340cbd19aef81acf8c6eb174d4ad36657540ba1`.
+
+This is reproducibility evidence for synthetic fixtures only. It does not prove original-binary transfer or live GPR. Raw IN/OUT remains private to RAHM.
