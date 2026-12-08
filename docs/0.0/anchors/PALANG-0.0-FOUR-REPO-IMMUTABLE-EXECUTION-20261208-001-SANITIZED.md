@@ -65,3 +65,12 @@ This is reproducibility evidence for synthetic fixtures only. It does not prove 
 - Scope is bounded by the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain and existing connection; no new root, queue or connection is created. Protected-branch rules and external approvals remain in force; no bypass or false merge claim is permitted.
 - This grants execution authority within available connected tools and sessions. It does not create background monitoring or automatic ChatGPT capture. Live GPR, delivery ACK and user-visible ACK remain unverified until separately evidenced.
 - Status: owner IN captured in Library; this sanitized Lab receipt is proposed for PR promotion and requires merge/read-back evidence.
+
+
+## Sanitized assistant OUT receipt — EVT-0384 (2026-12-08)
+
+- Assistant OUT `EVT-0384` is stored in owner Library and private RAHM with an independent time binding. Full OUT text and raw payload are not copied to public Lab.
+- Custody time: `2026-12-08T08:39:24Z / 2026-12-08T12:09:24+03:30`. Payload SHA-256: `ed9eaf1a8c8c01cf311491efd1bbc509e45d4b02b93f452cd639b0a1ad1ef398`.
+- RAHM private PR #76 merged at `6041c26d3b328503eb33cd011cb10ed0b9cf8e89`; it carries the verbatim OUT, independent time binding and README index.
+- Related owner IN `EVT-0383` completed its ordered promotion: Lab PR #36, RAHM PR #75, MASTER PR #47, Mother PR #304; all four are merged and their receipts are recorded in the Mother canonical anchor.
+- Assistant UI emission time and user-visible ACK remain UNKNOWN / NOT EXPOSED. GPR remains OFF / NOT VERIFIED. No background monitoring or automatic capture is claimed.
