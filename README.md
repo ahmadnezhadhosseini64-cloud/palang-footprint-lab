@@ -25,3 +25,8 @@ A passing gate is structural validation only. It does not grant private access, 
 - Canonical policy: `PALANG-ASSET-IDENTITY-LOCK-20261208-001` under the existing `POINT-0/GOLDEN → CURRENT-145 → NEXT-051` chain and shared Connection ID.
 - Sanitized policy: `docs/0.0/proposals/2026-12-08-immutable-media-chat-ledger-contract.md`.
 - Public synthetic tests: `scripts/asset_identity_verify.py` and `tests/test_asset_identity_verify.py`; free public-runner workflow.
+
+
+## Four-repository immutable execution receipt
+
+- [Sanitized 0.0 execution receipt](docs/0.0/anchors/PALANG-0.0-FOUR-REPO-IMMUTABLE-EXECUTION-20261208-001-SANITIZED.md) records merged promotion receipts, public synthetic tests, private event-custody boundary and remaining open gates.
