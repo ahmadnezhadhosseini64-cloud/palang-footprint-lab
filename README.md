@@ -18,3 +18,10 @@ A passing gate is structural validation only. It does not grant private access, 
 - [PALANG-GATEWAY-COMPLETION-ANCHOR-COPY3-SANITIZED-20261207](docs/0.0/anchors/PALANG-GATEWAY-COMPLETION-ANCHOR-COPY3-SANITIZED-20261207.md).
 - Copy3 remains a public, fork/PR-only intake lane. No private conversation payloads, MAIN/RAHM access, credentials or promotion authority are exposed.
 - This is a sanitized pointer to the existing common root, not proof of live GPR or repository synchronization.
+
+
+## Immutable image identity lock — 2026-12-08
+
+- Canonical policy: `PALANG-ASSET-IDENTITY-LOCK-20261208-001` under the existing `POINT-0/GOLDEN → CURRENT-145 → NEXT-051` chain and shared Connection ID.
+- Sanitized policy: `docs/0.0/proposals/2026-12-08-immutable-media-chat-ledger-contract.md`.
+- Public synthetic tests: `scripts/asset_identity_verify.py` and `tests/test_asset_identity_verify.py`; free public-runner workflow.
