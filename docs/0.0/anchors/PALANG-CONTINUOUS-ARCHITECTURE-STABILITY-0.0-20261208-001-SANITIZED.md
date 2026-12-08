@@ -62,3 +62,13 @@ Each candidate must be classified as: (a) already superseded by merged main, (b)
 - Owner IN captured in Library with independent custody time and payload digest.
 - This sanitized Lab anchor is the first proposed repository manifestation of the new birth point; its PR/merge/read-back must be recorded before this stage is complete.
 - Status: **BIRTH EVENT RECORDED / STABILITY BASELINE PROPAGATION IN PROGRESS**.
+
+
+## Final ordered propagation receipt — EVT-0385 birth anchor
+
+- Copy3/Lab birth anchor PR #38 merged at `99201f8a03b15c34c439c3ff849822d069a6579d`.
+- Private RAHM birth record PR #77 merged at `bdddaacd672712028bb900d9aedf8dff3638696e`.
+- Sanitized MASTER mirror PR #49 merged at `728e64e3d053fc5fa6b2e2202c07f74ffd00221a`.
+- Canonical Mother anchor PR #306 merged at `edb883a189d98cde86ec6814820737ead66a09fe`.
+- This is the ordered route Copy3 → RAHM → MASTER → Mother. Main read-back of all four anchor files and README indexes was completed after the four merges.
+- The birth point is established as an initial forward-maintained stability checkpoint, not a production-complete runtime. GPR, automatic capture, ACK, background monitoring and original binary Git-blob replication remain open.
