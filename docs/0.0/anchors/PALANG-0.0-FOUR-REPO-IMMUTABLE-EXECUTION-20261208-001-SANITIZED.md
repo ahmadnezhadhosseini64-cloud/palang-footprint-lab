@@ -41,3 +41,10 @@ The current interaction has separate private IN/OUT custody events `EVT-0379` an
 The sanitized policy document was initially added to MASTER main through a direct Contents API commit before its Reference Index pointer was promoted by PR #42. No private payload, owner binary, credentials or Library identifiers were exposed. This was a route deviation from PR-only promotion and is disclosed in the Mother canonical anchor.
 
 GPR remains **OFF / NOT VERIFIED**. Live two-way transport, receiver ACK, destination read-back across live endpoints, interruption recovery, ChatGPT producer capture and user-visible ACK remain open. No new root, queue or Connection ID is created.
+
+
+## Append-only canonical source read-back — EVT-0381
+
+The owner-controlled original PNG was materialized read-only from its Library source and fingerprinted. SHA-256 `6cef33d6e6bfaeca6b5f1ccedd2d190c26aa03f1ca5fe832181d6ab12f32184`; 2,563,462 bytes; PNG; 1536 × 1024. It matches the canonical Mother manifest. No image transformation or write-back occurred.
+
+This proves exact bytes in owner Library custody only. The original binary is not yet stored and read back as a Git blob in all four repositories. The separate WebP remains a comparison specimen, not a replacement. GPR remains OFF / NOT VERIFIED. Private raw IN/OUT and Library identifiers remain excluded from this mirror.
