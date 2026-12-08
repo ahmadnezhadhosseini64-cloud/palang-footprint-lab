@@ -55,3 +55,13 @@ This proves exact bytes in owner Library custody only. The original binary is no
 Copy3 run `48013962420` on exact candidate `6fffa5eacdd28a2e192e2bf05e93d86f30b5a60c` completed two separate public hosted-runner jobs. The primary job passed 9/9 synthetic tests and compile; the independent clean-workspace job repeated the same 9/9 tests and compile successfully. Copy3 PR #34 merged at `2340cbd19aef81acf8c6eb174d4ad36657540ba1`.
 
 This is reproducibility evidence for synthetic fixtures only. It does not prove original-binary transfer or live GPR. Raw IN/OUT remains private to RAHM.
+
+
+## Owner authority and continuation receipt — EVT-0383 (2026-12-08)
+
+- Owner IN `EVT-0383` authorizes Palang-Yaar to carry out routine technical investigation, implementation, testing, evidence capture, Library custody and PR-based propagation across the four designated repositories, following the ordered route Copy3/Lab → private RAHM → sanitized MASTER → canonical Mother.
+- The full owner payload is retained only in owner Library custody and private RAHM. This public Lab receipt contains no verbatim owner text, private Library identifiers or secrets.
+- Independent custody time: `2026-12-08T08:35:51Z / 2026-12-08T12:05:51+03:30`. Payload SHA-256: `381dec1249850ce18abc48b001ad925bbcfe1242889328d1f18c79088329e203`.
+- Scope is bounded by the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain and existing connection; no new root, queue or connection is created. Protected-branch rules and external approvals remain in force; no bypass or false merge claim is permitted.
+- This grants execution authority within available connected tools and sessions. It does not create background monitoring or automatic ChatGPT capture. Live GPR, delivery ACK and user-visible ACK remain unverified until separately evidenced.
+- Status: owner IN captured in Library; this sanitized Lab receipt is proposed for PR promotion and requires merge/read-back evidence.
