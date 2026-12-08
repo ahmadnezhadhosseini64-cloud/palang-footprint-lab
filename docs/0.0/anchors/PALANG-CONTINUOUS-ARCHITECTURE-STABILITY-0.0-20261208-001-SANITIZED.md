@@ -72,3 +72,12 @@ Each candidate must be classified as: (a) already superseded by merged main, (b)
 - Canonical Mother anchor PR #306 merged at `edb883a189d98cde86ec6814820737ead66a09fe`.
 - This is the ordered route Copy3 → RAHM → MASTER → Mother. Main read-back of all four anchor files and README indexes was completed after the four merges.
 - The birth point is established as an initial forward-maintained stability checkpoint, not a production-complete runtime. GPR, automatic capture, ACK, background monitoring and original binary Git-blob replication remain open.
+
+
+## Sanitized assistant OUT — EVT-0386
+
+- Assistant OUT event: `EVT-0386`; related owner IN: `EVT-0385`.
+- Independent custody time: `2026-12-08T08:55:31.730155Z / 2026-12-08T09:55:31.730155+01:00` (Europe/Berlin).
+- Payload SHA-256: `363abb1d4722016d50ef5e623df5680f13d1c4f2ca7c81369ed0ba00338a2242`.
+- Full OUT and independent time binding are in owner Library/private RAHM; this public Lab receipt contains only sanitized metadata.
+- Four-main birth and final-receipt merges are recorded above. GPR, automatic capture, ACK, background monitoring and original binary Git-blob replication remain open.
