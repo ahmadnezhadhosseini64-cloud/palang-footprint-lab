@@ -20,11 +20,16 @@
 - Copy3/Lab PR #49 merged; merge SHA ecbeb10c8301cf2d5ee8ebf978a523e6bd79d12a.
 - RAHM PR #88 merged; merge SHA e125699f35aee2bbbeb8a02e46bced1d9defb3b5.
 - MASTER PR #60 merged; merge SHA 9954a7fc7faa52c8af8731a344b8a60550b21aa8; read-back blob SHA 093a8449bd6bd24c57718944be0d368a90cf2fac.
-- Mother is recording this final return receipt on its canonical main branch in this PR.
+
+## Canonical Mother closure receipt — final source for the last propagation pass
+
+- Mother PR #320 merged; merge SHA 17fd4a137f7d85afa89bf33845e4281ad2e22c55.
+- Mother main anchor read-back: `docs/0.0/anchors/PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001.md`; blob SHA 202c76fa487dcbbed1a059bf03e624f7df51b1c0.
+- This exact Mother receipt is now being propagated in order MASTER → private RAHM → Copy3/Lab. The final return receipt will then be recorded on Mother.
 
 ## Governance and limits
 
 - No GOLDEN, CURRENT-145, or NEXT-051 rewrite; no parallel root or queue.
-- Documentation-only anchor propagation; no tests are claimed.
+- Documentation-only anchor propagation; no tests are claimed by this receipt.
 - GPR live two-way transport, receiver ACK, external host acceptance, and restart recovery remain NOT VERIFIED / NOT RUN.
 - The three package digests 015924…, 6cb016…, and 082314… remain distinct; no false equivalence is introduced.
