@@ -1,0 +1,64 @@
+# PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001-SANITIZED
+
+- Stable ID: `PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001`
+- Owner: احمد نژادحسینی
+- Assistant role: پلنگ‌یار, scoped to this owner-authorized continuity task
+- Event type: append-only MAIN-result registration and four-repository continuity binding
+- Recorded UTC: 2026-12-08T13:36:00Z
+- Recorded local (Asia/Tehran): 2026-12-08T17:06:00+03:30
+- Recorded local (Europe/Berlin): 2026-12-08T14:36:00+01:00
+- Parent chain: existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 → EVT-0385/EVT-0386 continuous-architecture 0.0 stability anchor
+- This is a child registration point, not a new root, queue, bridge, connection ID, or replacement for any protected anchor.
+
+## 1. Canonical Mother/main result being bound
+
+- PR #312 — owner connection / 0.0 anchor; merge SHA `8683faaebea7fa4b7a67f793680d623dde25a418`.
+- PR #313 — first package release-asset binding; merge SHA `571ea402206b98241951ec343337c48f4ef58e9b`.
+- PR #314 — factual status correction after PR #313; merge SHA `2356da931ba23445dc443af542b415eeb13f24e3`.
+
+Exact package binding record: `docs/0.0/anchors/PALANG-POINT-0.0-FIRST-PACKAGE-MAIN-BINDING-20261208-001.md`; main blob SHA `bb75010fcf52fb451e2aaf98786296862d83eb15`.
+
+Release metadata:
+- Tag: `haif-latest-verified`
+- Asset: `haif-gpt6-starter-v0.3.0-0plus-bootstrap-clean.zip`
+- Asset ID: `777276355`; size: `272688` bytes
+- GitHub-reported digest: `sha256:0823141628db6d62fc6a5d320f8ca0c291f941bca446286f894e75a299a811f5`
+- Release URL: https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/releases/tag/haif-latest-verified
+
+## 2. Package identity discrepancy — explicitly preserved
+
+Three existing receipts report different digests and must not be conflated:
+- Library receipt `HAIF_PACKAGE_RECEIPT_0.4.3.json`: `0159244a0f58c1ab6c2cecf495d95fd1a4947bebe528e7673b7e58d33aabf816`, 238656 bytes.
+- Source-snapshot receipt on commit `0ffd5120930e2a8cc69b3dae666b16280677655b`: `6cb016339822274586187b01e7fde74ec6623594167be2196d71c1d3959e0d38`.
+- Latest Release asset metadata: `0823141628db6d62fc6a5d320f8ca0c291f941bca446286f894e75a299a811f5`, 272688 bytes.
+
+This registration binds only the exact GitHub Release asset metadata to the Mother/main result. It does NOT claim that the ZIP bytes were downloaded, extracted, independently rehashed, or tested in this operation. Byte-level verification remains open.
+
+## 3. Four-repository route and return to Mother
+
+Required ordered route:
+`Copy3/Lab → private RAHM/Copy2 → sanitized MASTER → canonical Mother/main`.
+
+After the Mother merge, propagate its exact final merge receipt back through:
+`MASTER → RAHM/Copy2 → Copy3/Lab → Mother/main`,
+with fresh main-branch read-back at every stage. A stage is not complete merely because a PR was opened or a file was written to a branch.
+
+## 4. Privacy and role boundaries
+
+- Raw owner payloads and private Library identifiers remain in owner Library/private RAHM.
+- Lab and MASTER contain only sanitized registration metadata.
+- RAHM remains private evidence/validation custody; it does not grant hosts write access to Mother or MASTER.
+- Promotion is through PRs and exact merge receipts; no direct protected-main write.
+- This registration does not rewrite POINT-0/GOLDEN, CURRENT-145, NEXT-051, or EVT-0385/EVT-0386.
+
+## 5. Status at creation
+
+- Mother/main PRs #312, #313 and #314: merged and previously read back.
+- This new four-repository propagation: open until ordered PR merges and read-back.
+- ZIP byte-level verification and extracted tests: NOT YET VERIFIED.
+- Independent host acceptance / cold restart recovery: NOT RUN.
+- Live GPR transport, receiver ACK and automatic chat capture: NOT CLAIMED.
+
+## 6. Continuation and closure rule
+
+Continue from this exact child point and its recorded Mother merge receipts. Keep NEXT-051 as the sole queue. Resolve the package digest discrepancy by byte-level evidence, not by choosing a preferred receipt. Mark each repository stage complete only with PR number, merge SHA, main read-back and matching stable ID. The final path must return to Mother/main.

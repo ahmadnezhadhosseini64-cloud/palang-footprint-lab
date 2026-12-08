@@ -46,3 +46,8 @@ A passing gate is structural validation only. It does not grant private access, 
 ## Final continuity audit — EVT-0387
 
 - Sanitized final assistant OUT metadata is appended to the [continuous architecture 0.0 anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`). Full OUT and its time binding remain in Library/private RAHM.
+
+
+## POINT-0.0 MAIN result registration
+
+- [PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001-SANITIZED](docs/0.0/anchors/PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001.md) — append-only child anchor binding the 2026-12-08 Mother/main package result to the four-repository route.
