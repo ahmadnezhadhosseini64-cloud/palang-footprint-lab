@@ -62,3 +62,19 @@ with fresh main-branch read-back at every stage. A stage is not complete merely 
 ## 6. Continuation and closure rule
 
 Continue from this exact child point and its recorded Mother merge receipts. Keep NEXT-051 as the sole queue. Resolve the package digest discrepancy by byte-level evidence, not by choosing a preferred receipt. Mark each repository stage complete only with PR number, merge SHA, main read-back and matching stable ID. The final path must return to Mother/main.
+
+
+## First-pass four-repository merge receipts — verified
+
+Ordered promotion: Copy3/Lab → private RAHM/Copy2 → sanitized MASTER → canonical Mother/main.
+
+- Copy3/Lab PR #44; merge SHA `1ba5ab322709960b4b2fa6bad34fc53cfb734d2d`.
+- RAHM/Copy2 PR #83; merge SHA `a959ee0d7a1543871730dd1f3ca47287a1ed6e2c`.
+- MASTER PR #55; merge SHA `39a62d3f991531c33e3e9740c45a2a6167f137c2`.
+- Mother/main PR #315; merge SHA `73fed00f1500fa17ba334a0ebcaf705802f31b32`.
+
+After each merge, the anchor was fetched from that repository's default `main` branch and its stable ID confirmed. The README index pin was also read back in all four repositories.
+
+## Receipt return route
+
+The Mother/main merge receipt is now being propagated in reverse through MASTER → RAHM → Copy3/Lab → Mother/main. This second pass is required to close the requested round-trip; the first pass alone is not the final four-repository closure.
