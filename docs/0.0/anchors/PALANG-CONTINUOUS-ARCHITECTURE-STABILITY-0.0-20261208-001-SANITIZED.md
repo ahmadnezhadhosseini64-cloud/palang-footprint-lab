@@ -90,3 +90,13 @@ Earlier sections marked Mother PR #307 and/or #308 as pending because those sect
 - Mother PR #307 (final four-main closure receipt for EVT-0385) **MERGED** at `9e20cedf74b617b11a4de80d97c194c4647fd1eb`.
 - Mother PR #308 (canonical assistant OUT EVT-0386) **MERGED** at `103fe6cc5db7830aa2267ea91603ab29e819d816`.
 - This correction is append-only; no earlier history is erased. The canonical Mother main now contains both merge receipts.
+
+
+## Final audit assistant OUT — EVT-0387
+
+- Event `EVT-0387` is the final assistant OUT for the correction and main read-back of the 0.0 continuity birth point; related owner IN is `EVT-0385`.
+- Independent custody time: `2026-12-08T09:01:26.503617Z / 2026-12-08T10:01:26.503617+01:00` (Europe/Berlin).
+- Payload SHA-256: `78bac0d2cad017aa36cb519c0af6583d245922766e55d8ab18b867d86dd42a8c`.
+- Correction receipts: Lab #41 `3c347410f50ef71611905ae57027a5340f0dd0ed`; RAHM #80 `00df5541369f8d9886f22f299c016b4e34a1529c`; MASTER #52 `f34a542f9ff70d00e05cde69ff21805483b429de`; Mother #309 `648de0822575a446a0ce59537f8439c28fadc1c8`.
+- Full OUT and independent time binding are stored in Library/private RAHM; this public Lab record is sanitized.
+- GPR/ACK, automatic capture, background monitoring and original binary Git-blob replication remain open.
