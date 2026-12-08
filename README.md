@@ -36,3 +36,8 @@ A passing gate is structural validation only. It does not grant private access, 
 
 - [Sanitized birth/stability anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`) records owner event EVT-0385, the forward-only excavation rule, the four-repository promotion route, stability criteria and explicit open gates.
 - It is a child of the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain; no parallel root or queue is created.
+
+
+## Latest continuity assistant OUT — EVT-0386
+
+- Sanitized assistant OUT metadata is appended to the [continuous architecture 0.0 anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`). Full OUT and time binding remain private in Library/RAHM.
