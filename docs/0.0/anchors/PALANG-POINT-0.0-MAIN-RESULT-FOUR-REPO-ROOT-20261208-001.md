@@ -78,3 +78,13 @@ After each merge, the anchor was fetched from that repository's default `main` b
 ## Receipt return route
 
 The Mother/main merge receipt is now being propagated in reverse through MASTER → RAHM → Copy3/Lab → Mother/main. This second pass is required to close the requested round-trip; the first pass alone is not the final four-repository closure.
+
+
+## Return-route merge receipts — Mother → MASTER → RAHM → Lab → Mother
+
+- MASTER PR #56; merge SHA `8bf8410c9d9a488a0ab742fb7415bd78c390ee32`.
+- RAHM/Copy2 PR #84; merge SHA `35adba33f29a454d525b3d0e972c887c620086c8`.
+- Copy3/Lab PR #45; merge SHA `aac1f406a024feaeb3210a24713ca0f4de2345bf`.
+- Mother/main PR #316; merge SHA `2799b1fcee3254f889dce9424a1267a133cdaee2`.
+
+This completes the return propagation through MASTER, private RAHM and Lab, then back to Mother. Each PR was merged and the anchor was read back from main at the corresponding stage. The following final receipt pass records these exact receipts in all four anchors.
