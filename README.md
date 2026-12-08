@@ -41,3 +41,8 @@ A passing gate is structural validation only. It does not grant private access, 
 ## Latest continuity assistant OUT — EVT-0386
 
 - Sanitized assistant OUT metadata is appended to the [continuous architecture 0.0 anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`). Full OUT and time binding remain private in Library/RAHM.
+
+
+## Final continuity audit — EVT-0387
+
+- Sanitized final assistant OUT metadata is appended to the [continuous architecture 0.0 anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`). Full OUT and its time binding remain in Library/private RAHM.
