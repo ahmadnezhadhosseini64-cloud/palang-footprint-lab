@@ -30,3 +30,9 @@ A passing gate is structural validation only. It does not grant private access, 
 ## Four-repository immutable execution receipt
 
 - [Sanitized 0.0 execution receipt](docs/0.0/anchors/PALANG-0.0-FOUR-REPO-IMMUTABLE-EXECUTION-20261208-001-SANITIZED.md) records merged promotion receipts, public synthetic tests, private event-custody boundary and remaining open gates.
+
+
+## Continuous architecture 0.0 — birth and stability anchor
+
+- [Sanitized birth/stability anchor](`docs/0.0/anchors/PALANG-CONTINUOUS-ARCHITECTURE-STABILITY-0.0-20261208-001-SANITIZED.md`) records owner event EVT-0385, the forward-only excavation rule, the four-repository promotion route, stability criteria and explicit open gates.
+- It is a child of the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain; no parallel root or queue is created.
