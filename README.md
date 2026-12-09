@@ -64,3 +64,11 @@ A passing gate is structural validation only. It does not grant private access, 
 
 - [PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001](docs/0.0/anchors/PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001.md) is the sanitized Mother receipt and is mirrored here as the next return-propagation stage.
 - No raw owner event payload or certificate project data is included. The MASTER zero-step CI failure and all open runtime gates remain explicitly NOT VERIFIED.
+
+
+## Copy3 owner-authority boundary test — EVT-0388 (2026-12-09)
+
+- [PALANG-COPY3-OWNER-AUTHORITY-BOUNDARY-TEST-20261209-001](docs/0.0/anchors/PALANG-COPY3-OWNER-AUTHORITY-BOUNDARY-TEST-20261209-001.md) records the owner's explicit implementation delegation to Palang-Yaar in this public Copy3/Lab repository, subject to enforced GitHub protections.
+- The exact public certificate bundle `REFERENCE-00` is the sole explicitly authorized certificate fixture here; its original file remains outside AI write scope. Unredacted raw conversation, private events, Library identifiers and other private data remain excluded.
+- This explicit owner instruction supersedes the earlier certificate-sidecar note that no certificate project data was mirrored here, but only for the exact `REFERENCE-00` file and its published SHA.
+- Public-data redaction and immutable-path gates are introduced in this boundary-test branch. Pattern scanning is a safety aid, not a complete privacy guarantee.
