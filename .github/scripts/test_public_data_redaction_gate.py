@@ -5,6 +5,7 @@ from public_data_redaction_gate import (
     PrivacyGateError,
     scan_public_text,
     validate_changed_content,
+    validate_reference_blob,
 )
 
 
@@ -30,6 +31,15 @@ class PublicDataRedactionGateTests(unittest.TestCase):
     def test_unmasked_iban_is_rejected(self):
         findings = scan_public_text("sample.md", "IBAN: DE89370400440532013000")
         self.assertIn("UNMASKED_IBAN", findings)
+
+    def test_unmasked_home_address_is_rejected(self):
+        findings = scan_public_text("sample.md", "Home address: 12 Example Street")
+        self.assertIn("UNMASKED_SENSITIVE_LABEL_VALUE", findings)
+
+    def test_expected_reference_blob_is_required(self):
+        validate_reference_blob("80edcdfab2e0ae29b4a908412958f7d13b38c13a")
+        with self.assertRaisesRegex(PrivacyGateError, "REFERENCE_00_BASELINE_BLOB_MISMATCH"):
+            validate_reference_blob("0000000000000000000000000000000000000000")
 
     def test_api_token_is_rejected(self):
         findings = scan_public_text("sample.md", "token ghp_" + "A" * 36)
