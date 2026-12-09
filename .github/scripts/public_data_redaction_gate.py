@@ -43,7 +43,9 @@ SENSITIVE_LABEL_RE = re.compile(
     r"personal\s*email|email|پست\s*الکترونیکی|"
     r"passport|گذرنامه|شماره\s*(?:حساب|کارت)|"
     r"bank\s*(?:account|card)|"
-    r"home\s*address|residential\s*address|آدرس\s*منزل|نشانی\s*منزل)"
+    r"home\s*address|residential\s*address|private\s*address|"
+    r"آدرس\s*منزل|نشانی\s*منزل|نشانی\s*محل\s*سکونت|"
+    r"date\s*of\s*birth|birth\s*date|تاریخ\s*تولد)"
 )
 LONG_NUMBER_RE = re.compile(r"(?<!\d)\d{6,}(?!\d)")
 
@@ -76,13 +78,20 @@ def scan_public_text(path: str, text: str) -> list[str]:
         if "****" in line:
             continue
         for match in SENSITIVE_LABEL_RE.finditer(line):
-            value = line[match.end():]
-            # Dotted placeholders and empty values are not personal data.
-            if LONG_NUMBER_RE.search(value) or EMAIL_RE.search(value):
-                findings.append("UNMASKED_SENSITIVE_LABEL_VALUE")
-                break
+            value = line[match.end():].strip()
+            value = re.sub(r"^[\\s:：=,;|/-]+", "", value)
+            # Explicit **** masking and long dotted placeholders are accepted.
+            if not value or value.startswith("****") or re.match(r"^(?:\\.{4,}|…{2,})", value):
+                continue
+            findings.append("UNMASKED_SENSITIVE_LABEL_VALUE")
+            break
 
     return sorted(set(findings))
+
+
+def validate_reference_blob(actual_blob: str) -> None:
+    if actual_blob != EXPECTED_REFERENCE_BLOB:
+        raise PrivacyGateError("REFERENCE_00_BASELINE_BLOB_MISMATCH")
 
 
 def validate_changed_content(changed_paths: list[str], contents: dict[str, bytes]) -> dict:
@@ -140,6 +149,8 @@ def main() -> int:
         fetch_url = "https://github.com/" + head_repo + ".git"
         _git("fetch", "--no-tags", "--depth=1", fetch_url, head_sha)
         _git("cat-file", "-e", head_sha + "^{commit}")
+        base_reference_blob = _git("rev-parse", base_sha + ":" + IMMUTABLE_REFERENCE_PATH).decode().strip()
+        validate_reference_blob(base_reference_blob)
         changed = _git("diff", "--name-only", "--diff-filter=ACMRT", base_sha, head_sha).decode().splitlines()
         all_changed = _git("diff", "--name-only", base_sha, head_sha).decode().splitlines()
 
