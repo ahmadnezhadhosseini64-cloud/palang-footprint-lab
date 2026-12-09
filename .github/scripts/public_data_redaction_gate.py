@@ -75,13 +75,11 @@ def scan_public_text(path: str, text: str) -> list[str]:
         findings.append("POSSIBLE_SECRET_OR_TOKEN")
 
     for line in normalized.splitlines():
-        if "****" in line:
-            continue
         for match in SENSITIVE_LABEL_RE.finditer(line):
             value = line[match.end():].strip()
-            value = re.sub(r"^[\\s:：=,;|/-]+", "", value)
+            value = re.sub(r"^[\s:：=,;|/-]+", "", value)
             # Explicit **** masking and long dotted placeholders are accepted.
-            if not value or value.startswith("****") or re.match(r"^(?:\\.{4,}|…{2,})", value):
+            if not value or value.startswith("****") or re.match(r"^(?:\.{4,}|…{2,})", value):
                 continue
             findings.append("UNMASKED_SENSITIVE_LABEL_VALUE")
             break
