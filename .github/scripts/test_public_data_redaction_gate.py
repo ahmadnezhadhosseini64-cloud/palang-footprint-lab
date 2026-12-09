@@ -36,6 +36,10 @@ class PublicDataRedactionGateTests(unittest.TestCase):
         findings = scan_public_text("sample.md", "Home address: 12 Example Street")
         self.assertIn("UNMASKED_SENSITIVE_LABEL_VALUE", findings)
 
+    def test_masked_id_does_not_hide_unmasked_address_on_same_line(self):
+        findings = scan_public_text("sample.md", "National ID: ****; Home address: Berlin Mitte")
+        self.assertIn("UNMASKED_SENSITIVE_LABEL_VALUE", findings)
+
     def test_expected_reference_blob_is_required(self):
         validate_reference_blob("80edcdfab2e0ae29b4a908412958f7d13b38c13a")
         with self.assertRaisesRegex(PrivacyGateError, "REFERENCE_00_BASELINE_BLOB_MISMATCH"):
