@@ -13,3 +13,8 @@
 - Scope/status: recorded on a dedicated proposal branch; not yet part of `main` until the PR is accepted and merged.
 - Immutability boundary: this anchor does not authorize edits to `REFERENCE-00` or any other protected reference.
 
+
+- Universal project-intake rule: every new project entering Palang is a child workstream under the same root/queue/connection, and must appear in every real A/B/C daily update with project ID, evidence-backed status, latest event/time anchor, next action, blocker, and last verified read-back. No project is silently omitted because another project has current conversational focus.
+- Project isolation: each workstream retains its own source, content, event history, and time anchors. Daily Palang updates carry only the minimum safe project metadata. The employment-certificate workstream is tracked independently at metadata/status level only; its text, personal data, employment details, document metadata, and files never enter Palang repositories or ledgers.
+- Permanent Time Project: remains an independently tracked active workstream using its existing EVT-0320 / EVT-0321 references; do not create a duplicate project or confuse its time anchors with scheduler timestamps.
+- Execution boundary: updating an automation prompt or recording this anchor is not proof of a scheduled run, task execution, or quota use. Runtime enumeration must be verified by actual A/B/C run receipts.
