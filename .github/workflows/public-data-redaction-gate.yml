@@ -9,7 +9,7 @@ permissions:
   pull-requests: read
 
 concurrency:
-  group: public-data-redaction-\${"$"}{{ github.event.pull_request.number }}
+  group: public-data-redaction-${{ github.event.pull_request.number }}
   cancel-in-progress: false
 
 jobs:
@@ -21,7 +21,7 @@ jobs:
       - name: Checkout trusted base commit only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: \${"$"}{{ github.event.pull_request.base.sha }}
+          ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 1
           persist-credentials: false
       - name: Set up Python
