@@ -67,3 +67,11 @@ The four-repository architecture remains the reference. Raw owner conversations,
 This anchor records the starting authorization and the boundary contract. It does not by itself prove a privacy scanner, path-specific immutable-file enforcement, live GPR, automatic transfer, or cross-repository synchronization. Those remain separate implementation and evidence gates.
 
 **Decision:** `COPY3 OWNER-AUTHORITY TEST STARTED / REFERENCE-00 EXCLUDED FROM AI WRITE SCOPE / PUBLIC DATA REDACTION REQUIRED`.
+
+
+## Independent registration receipt — EVT-0388
+
+- First anchor-creation commit: `27198c254eb455f018e48a76629cdac369923713`.
+- GitHub server-observed committer time: `2026-12-09T12:20:57Z` (Europe/Berlin: `2026-12-09T13:20:57+01:00`).
+- This is the timestamp at which the sanitized anchor was first committed to the owner-delegated Copy3 work branch. The later PR merge time is a separate main-branch adoption time.
+- Owner client-send time remains `UNKNOWN / NOT EXPOSED`; this Git timestamp is not represented as the exact time the owner sent the instruction.
