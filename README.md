@@ -51,3 +51,10 @@ A passing gate is structural validation only. It does not grant private access, 
 ## POINT-0.0 MAIN result registration
 
 - [PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001-SANITIZED](docs/0.0/anchors/PALANG-POINT-0.0-MAIN-RESULT-FOUR-REPO-ROOT-20261208-001.md) — append-only child anchor binding the 2026-12-08 Mother/main package result to the four-repository route.
+
+## PALANG RESUME POINT — 2026-12-09
+
+- [PALANG-RESUME-POINT-20261209-CERTIFICATE-SIDECAR-001](docs/0.0/anchors/PALANG-RESUME-POINT-20261209-CERTIFICATE-SIDECAR-001.md) is the append-only return cursor under POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051.
+- Parent 0.0 anchor blob `b34b2d1e3f386bb89a75a55af2d1e7dad78cb6f0` is present and byte-identical across the four default-main branches; its legacy embedded status wording is preserved and clarified by this child record.
+- A/B/C remain the existing enabled daily engines (20:30 / 21:30 / 22:30 Tehran). C's ≥60-minute gate after B's actual qualifying completion is unchanged.
+- Raw user IN/OUT and Library event payloads remain private; no certificate project data is mirrored here. GPR stays OFF / NOT VERIFIED.
