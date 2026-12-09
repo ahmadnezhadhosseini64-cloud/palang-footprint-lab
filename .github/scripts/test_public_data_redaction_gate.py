@@ -37,11 +37,11 @@ class PublicDataRedactionGateTests(unittest.TestCase):
 
     def test_public_certificate_placeholders_do_not_trigger(self):
         text = (
-            "نام و نام خانوادگی: احمد نژادحسینی\\n"
-            "کد ملی: ............................\\n"
-            "Official Email: ....................\\n"
-            "Telephone: ....................\\n"
-            "شماره پرسنلی: ۱۴۰۰\\n"
+            "نام و نام خانوادگی: احمد نژادحسینی\n"
+            "کد ملی: ............................\n"
+            "Official Email: ....................\n"
+            "Telephone: ....................\n"
+            "شماره پرسنلی: ۱۴۰۰\n"
         )
         self.assertEqual(scan_public_text("REFERENCE-00-fixture.md", text), [])
 
@@ -52,7 +52,7 @@ class PublicDataRedactionGateTests(unittest.TestCase):
     def test_safe_successor_file_is_accepted(self):
         result = validate_changed_content(
             ["certificate/REVISION-01.md"],
-            {"certificate/REVISION-01.md": "کد ملی: ****\\n".encode("utf-8")},
+            {"certificate/REVISION-01.md": "کد ملی: ****\n".encode("utf-8")},
         )
         self.assertEqual(result["status"], "PUBLIC_DATA_REDACTION_GATE_PASS")
         self.assertTrue(result["immutable_reference_unchanged"])
