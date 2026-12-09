@@ -58,3 +58,9 @@ A passing gate is structural validation only. It does not grant private access, 
 - Parent 0.0 anchor blob `b34b2d1e3f386bb89a75a55af2d1e7dad78cb6f0` is present and byte-identical across the four default-main branches; its legacy embedded status wording is preserved and clarified by this child record.
 - A/B/C remain the existing enabled daily engines (20:30 / 21:30 / 22:30 Tehran). C's ≥60-minute gate after B's actual qualifying completion is unchanged.
 - Raw user IN/OUT and Library event payloads remain private; no certificate project data is mirrored here. GPR stays OFF / NOT VERIFIED.
+
+
+## PALANG RESUME POINT — Mother forward receipt
+
+- [PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001](docs/0.0/anchors/PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001.md) is the sanitized Mother receipt and is mirrored here as the next return-propagation stage.
+- No raw owner event payload or certificate project data is included. The MASTER zero-step CI failure and all open runtime gates remain explicitly NOT VERIFIED.
