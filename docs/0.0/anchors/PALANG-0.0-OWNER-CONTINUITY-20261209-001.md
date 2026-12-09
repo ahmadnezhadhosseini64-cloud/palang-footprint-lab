@@ -88,3 +88,24 @@ This point may be marked DONE only when the relevant result has:
 ## 7. Non-destructive continuation rule
 
 Append, do not overwrite. Preserve all earlier receipts, PRs, failed runs, and unresolved obligations. A later correction or successful repair adds a new event and read-back; it does not erase the earlier evidence. No protected MAIN/MASTER/RAHM/COPY3 default-branch write, merge, or promotion is claimed by this proposal.
+
+
+---
+
+## APPEND-ONLY STATUS CORRECTION — FOUR-REPOSITORY READ-BACK — 2026-12-09
+
+This section supersedes the earlier status line for current-state interpretation only. The original header and all historical text above are intentionally preserved as written at proposal creation time; they are not rewritten or deleted.
+
+- Original header status: `ADDITIVE PROPOSAL — NOT MERGED` — historical wording at drafting time.
+- Current verified status: `MERGED / PRESENT ON DEFAULT BRANCH / EXACT BLOB READ-BACK VERIFIED` in all four repositories listed below.
+- Canonical anchor path: `docs/0.0/anchors/PALANG-0.0-OWNER-CONTINUITY-20261209-001.md`
+- Exact original shared Blob SHA-1 read independently from all four default branches before this append: `b34b2d1e3f386bb89a75a55af2d1e7dad78cb6f0`.
+- Merge commit receipts: Mother `6a07e6b4c275d86d1f2222ec87e5b4d3f731c117`; MASTER `20dcb7c941d1edd93d89cb0040657305f1595146`; private RAHM `e84e9eaca55f422121b4a055224d29c4f7be70b4`; Copy3/Lab `50f08584d41ace7af1d0512e83483181dceac535`.
+- This correction is append-only. It does not rewrite the prior proposal, alter POINT-0/GOLDEN, CURRENT-145, NEXT-051, or the existing Connection ID.
+- This correction does not activate GPR, perform a transfer, grant ACK, or authorize a promotion.
+- Event anchor: `EVT-PALANG-0.0-HEADER-STATUS-CORRECTION-20261209-001`.
+- Independent time anchor: `TIME-PALANG-0.0-HEADER-STATUS-CORRECTION-20261209-001`.
+- Captured instant UTC: `2026-12-09T10:27:35Z`; Tehran (same instant): `2026-12-09T13:57:35.000+03:30`.
+- Time provenance: tool-execution capture time; not the owner's original message time.
+- After this append, all four PRs must independently read back the resulting identical new Blob SHA before this correction is marked complete.
+
