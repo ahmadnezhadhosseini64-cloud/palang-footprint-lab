@@ -1,5 +1,8 @@
 name: Palang hosted-runner diagnostic probe
 on:
+  push:
+    branches:
+      - main
   pull_request:
     branches:
       - main
