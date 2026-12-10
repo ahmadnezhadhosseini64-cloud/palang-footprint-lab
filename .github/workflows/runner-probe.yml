@@ -1,8 +1,8 @@
 name: Palang hosted-runner diagnostic probe
 on:
-  push:
+  pull_request:
     branches:
-      - diagnostics/runner-probe-20261210
+      - main
 permissions:
   contents: read
 jobs:
