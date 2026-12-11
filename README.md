@@ -68,8 +68,9 @@ A passing gate is structural validation only. It does not grant private access, 
 
 ## Daily task-engine model — public synthetic CI
 
-- [Portable lifecycle model and safety boundary](task_engine_model/README.md).
-- Public implementation: `task_engine_model/task_lifecycle.py`; synthetic test double only, no production ledger or executor adapter.
-- Tests: `tests/test_public_task_lifecycle.py` (14 lifecycle tests).
-- CI: `.github/workflows/task-engine-model-ci.yml`; exact-source SHA check plus normal and clean-snapshot test runs on a GitHub-hosted public runner.
-- This model does not import owner payloads or create A/B/C work. An unspecified slot remains unassigned; production integration remains separate.
+- [Public daily task-engine model and safety boundary](task_engine_model/README.md).
+- Portable lifecycle model: `task_engine_model/task_lifecycle.py`; scheduler/slot model: `task_engine_model/daily_scheduler.py`.
+- Tests: 30 total — 14 lifecycle + 16 scheduler/slot tests.
+- Exact public hosted CI: run `48710353700`, job `149731802215`, tested HEAD `7561dcc1dd719588893325f2f0b3e3d37d7f913d`; normal and clean-snapshot runs both report 30/30 PASS.
+- No owner interaction payloads, production ledger adapter or credentials are included. Slot schedules are validated separately from task assignment; an unassigned B/C slot creates neither a task nor compensation.
+- This is a tested public reference model, not production activation. Private RAHM integration, real worker dispatch, delivery/ACK and GPR remain separate and unverified.
