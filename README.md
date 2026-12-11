@@ -64,3 +64,12 @@ A passing gate is structural validation only. It does not grant private access, 
 
 - [PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001](docs/0.0/anchors/PALANG-RESUME-POINT-20261209-FOUR-REPO-FORWARD-RECEIPT-001.md) is the sanitized Mother receipt and is mirrored here as the next return-propagation stage.
 - No raw owner event payload or certificate project data is included. The MASTER zero-step CI failure and all open runtime gates remain explicitly NOT VERIFIED.
+
+
+## Daily task-engine model — public synthetic CI
+
+- [Portable lifecycle model and safety boundary](task_engine_model/README.md).
+- Public implementation: `task_engine_model/task_lifecycle.py`; synthetic test double only, no production ledger or executor adapter.
+- Tests: `tests/test_public_task_lifecycle.py` (14 lifecycle tests).
+- CI: `.github/workflows/task-engine-model-ci.yml`; exact-source SHA check plus normal and clean-snapshot test runs on a GitHub-hosted public runner.
+- This model does not import owner payloads or create A/B/C work. An unspecified slot remains unassigned; production integration remains separate.
