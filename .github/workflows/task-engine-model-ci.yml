@@ -48,7 +48,7 @@ jobs:
           python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
 
       - name: Run public scheduler and lifecycle model tests
-        run: python -m unittest discover -s tests -p "test_public_task_lifecycle.py" -v
+        run: python -m unittest discover -s tests -p "test_public_*.py" -v
 
       - name: Repeat from clean source snapshot
         shell: bash
@@ -58,11 +58,11 @@ jobs:
           set -euo pipefail
           clean="$RUNNER_TEMP/palang-daily-task-engine-clean"
           mkdir -p "$clean"
-          git archive "$EXPECTED_SOURCE_SHA" task_engine_model tests/test_public_*.py | tar -x -C "$clean"
+          git archive "$EXPECTED_SOURCE_SHA" task_engine_model tests | tar -x -C "$clean"
           (
             cd "$clean"
             python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
-            python -m unittest discover -s tests -p "test_public_task_lifecycle.py" -v
+            python -m unittest discover -s tests -p "test_public_*.py" -v
           )
           echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
           echo "CLEAN_WORKSPACE=PASS"
