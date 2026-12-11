@@ -1,0 +1,161 @@
+import unittest
+
+from daily_scheduler import (
+    DailySchedulerError, build_slot_snapshot, classify_slot,
+    compensation_obligations, quota_used, validate_c_after_b_completion,
+    validate_schedule, validate_scheduler_capacity,
+)
+
+SHA = "a" * 40
+
+
+def schedule():
+    return [
+        {"slot_id": "A-001", "role": "A", "scheduled_local": "2026-12-11T10:00:00+03:30",
+         "timezone": "Asia/Tehran", "scheduler_backed": True},
+        {"slot_id": "B-001", "role": "B", "scheduled_local": "2026-12-11T12:00:00+03:30",
+         "timezone": "Asia/Tehran", "scheduler_backed": True},
+        {"slot_id": "C-001", "role": "C", "scheduled_local": "2026-12-11T22:59:00+03:30",
+         "timezone": "Asia/Tehran", "scheduler_backed": True},
+    ]
+
+
+def b_receipt():
+    return {
+        "role": "B",
+        "status": "DONE_WITH_EVIDENCE",
+        "source_sha": SHA,
+        "tested_sha": SHA,
+        "completed_at_utc": "2026-12-11T08:00:00Z",
+        "readback_verified": True,
+        "tests": [{"status": "PASS", "tested_sha": SHA, "count": 14}],
+        "clean_workspace": {"status": "PASS", "tested_sha": SHA, "count": 14},
+    }
+
+
+def completed_evidence():
+    return {
+        "source_sha": SHA,
+        "tested_sha": SHA,
+        "ci_conclusion": "success",
+        "readback_verified": True,
+        "tests": [{"status": "PASS", "tested_sha": SHA, "count": 14}],
+        "clean_workspace": {"status": "PASS", "tested_sha": SHA, "count": 14},
+    }
+
+
+class DailySchedulerTests(unittest.TestCase):
+    def test_schedule_accepts_configured_abc_without_assigning_tasks(self):
+        rows = schedule()
+        self.assertTrue(validate_schedule(rows))
+        self.assertEqual(validate_scheduler_capacity(rows), 3)
+        snapshots = build_slot_snapshot(rows)
+        self.assertEqual([x["assignment_state"] for x in snapshots],
+                         ["UNASSIGNED", "UNASSIGNED", "UNASSIGNED"])
+        self.assertTrue(all(x["task_id"] is None for x in snapshots))
+        self.assertTrue(all(x["mission_queue"] == "NEXT-051" for x in snapshots))
+
+    def test_only_explicit_owner_assignment_creates_assigned_slot_projection(self):
+        snapshots = build_slot_snapshot(schedule(), {"A": "TASK-A-001"})
+        self.assertEqual(snapshots[0]["task_id"], "TASK-A-001")
+        self.assertEqual(snapshots[0]["assignment_state"], "ASSIGNED")
+        self.assertEqual(snapshots[1]["assignment_state"], "UNASSIGNED")
+        self.assertEqual(snapshots[2]["assignment_state"], "UNASSIGNED")
+
+    def test_unknown_role_assignment_is_rejected(self):
+        with self.assertRaises(DailySchedulerError):
+            build_slot_snapshot(schedule(), {"D": "TASK-D-001"})
+
+    def test_duplicate_task_assignment_is_rejected(self):
+        with self.assertRaises(DailySchedulerError):
+            build_slot_snapshot(schedule(), {"A": "TASK-001", "B": "TASK-001"})
+
+    def test_schedule_spacing_and_timezone_are_fail_closed(self):
+        bad = schedule()
+        bad[1]["scheduled_local"] = "2026-12-11T10:30:00+03:30"
+        with self.assertRaisesRegex(DailySchedulerError, "spacing"):
+            validate_schedule(bad)
+        bad = schedule()
+        bad[0]["timezone"] = "UTC"
+        with self.assertRaisesRegex(DailySchedulerError, "Asia/Tehran"):
+            validate_schedule(bad)
+
+    def test_scheduler_capacity_and_role_uniqueness_are_enforced(self):
+        rows = schedule()
+        rows.append({"slot_id": "A-002", "role": "A", "scheduled_local": "2026-12-12T10:00:00+03:30",
+                     "timezone": "Asia/Tehran", "scheduler_backed": True})
+        with self.assertRaises(DailySchedulerError):
+            validate_scheduler_capacity(rows)
+
+    def test_scheduler_completion_without_evidence_does_not_consume_quota(self):
+        slot = {"slot_id": "A-001", "role": "A", "task_id": "TASK-A-001", "status": "COMPLETED"}
+        self.assertFalse(quota_used(slot))
+        self.assertEqual(classify_slot(slot), "UNUSED_REPORT_OR_UNVERIFIED")
+
+    def test_exact_source_ci_and_clean_readback_are_required_for_quota(self):
+        slot = {"slot_id": "A-001", "role": "A", "task_id": "TASK-A-001",
+                "status": "COMPLETED", "evidence": completed_evidence()}
+        self.assertTrue(quota_used(slot))
+        slot["evidence"]["tested_sha"] = "b" * 40
+        self.assertFalse(quota_used(slot))
+
+    def test_failed_assigned_slot_creates_one_open_zero_quota_compensation(self):
+        rows = [
+            {"slot_id": "A-001", "role": "A", "task_id": "TASK-A-001", "status": "FAILED"},
+            {"slot_id": "B-001", "role": "B", "task_id": None, "status": "MISSED"},
+        ]
+        obligations = compensation_obligations(rows)
+        self.assertEqual(len(obligations), 1)
+        self.assertEqual(obligations[0]["obligation_id"], "COMP-A-001")
+        self.assertEqual(obligations[0]["status"], "OPEN")
+        self.assertEqual(obligations[0]["quota_count"], 0)
+        self.assertEqual(obligations[0]["quota_state"], "UNUSED")
+
+    def test_unassigned_b_or_c_does_not_create_compensation(self):
+        rows = [{"slot_id": "C-001", "role": "C", "task_id": None, "status": "MISSED"}]
+        self.assertEqual(compensation_obligations(rows), [])
+        self.assertEqual(classify_slot(rows[0]), "UNASSIGNED")
+
+    def test_duplicate_slot_ids_are_rejected(self):
+        rows = [
+            {"slot_id": "A-001", "task_id": "TASK-1", "status": "FAILED"},
+            {"slot_id": "A-001", "task_id": "TASK-2", "status": "FAILED"},
+        ]
+        with self.assertRaises(DailySchedulerError):
+            compensation_obligations(rows)
+
+    def test_c_defers_without_a_verified_b_receipt(self):
+        result = validate_c_after_b_completion(None, "2026-12-11T10:00:00Z")
+        self.assertEqual(result["decision"], "DEFERRED")
+        self.assertFalse(result["quota_allowed"])
+
+    def test_c_defers_when_b_source_test_sha_or_readback_is_wrong(self):
+        receipt = b_receipt()
+        receipt["tested_sha"] = "b" * 40
+        result = validate_c_after_b_completion(receipt, "2026-12-11T10:00:00Z")
+        self.assertEqual(result["decision"], "DEFERRED")
+        receipt = b_receipt()
+        receipt["readback_verified"] = False
+        self.assertEqual(validate_c_after_b_completion(receipt, "2026-12-11T10:00:00Z")["decision"], "DEFERRED")
+
+    def test_c_requires_full_sixty_minutes_after_actual_b_completion(self):
+        receipt = b_receipt()
+        early = validate_c_after_b_completion(receipt, "2026-12-11T08:59:59Z")
+        self.assertEqual(early["decision"], "DEFERRED")
+        self.assertAlmostEqual(early["remaining_minutes"], 1 / 60)
+        allowed = validate_c_after_b_completion(receipt, "2026-12-11T09:00:00Z")
+        self.assertEqual(allowed["decision"], "ALLOW")
+        self.assertTrue(allowed["quota_allowed"])
+        self.assertEqual(allowed["elapsed_minutes"], 60)
+
+    def test_c_cannot_run_on_nominal_slot_time_if_b_has_no_execution_receipt(self):
+        result = validate_c_after_b_completion(None, "2026-12-11T19:29:00Z")
+        self.assertEqual(result["decision"], "DEFERRED")
+
+    def test_c_gap_cannot_be_weakened(self):
+        with self.assertRaises(DailySchedulerError):
+            validate_c_after_b_completion(b_receipt(), "2026-12-11T09:00:00Z", 30)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
