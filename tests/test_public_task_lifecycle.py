@@ -108,6 +108,8 @@ class TaskLifecycleTests(unittest.TestCase):
     def test_illegal_transition_fails_closed(self):
         self.engine.create(self.task, SHA)
         with self.assertRaisesRegex(TaskLifecycleError, "illegal task transition"):
+            self.engine.transition(self.task["task_id"], "RUNNING", SHA, "RUNNER", "skip required claim")
+        with self.assertRaisesRegex(TaskLifecycleError, "SUCCEEDED requires"):
             self.engine.transition(self.task["task_id"], "SUCCEEDED", SHA, "RUNNER", "skip execution")
         self.assertEqual(len(self.ledger.rows), 1)
 
