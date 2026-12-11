@@ -1,6 +1,6 @@
 # Public daily task-engine model
 
-This is the **public, synthetic reference model** for the existing Palang daily-task lifecycle. It is intentionally separated from the production execution adapter and evidence ledger.
+This is the **public, synthetic reference model** for the existing Palang daily task engine. It covers scheduler-slot validation, explicit assignment projection, compensation rules, C-after-B evidence gating, and the task lifecycle. It is intentionally separated from the production execution adapter and evidence ledger.
 
 ## What this model validates
 
@@ -17,7 +17,7 @@ This is the **public, synthetic reference model** for the existing Palang daily-
 
 - No owner interaction payloads, production ledger adapter, credentials, secrets, or live GitHub transport.
 - No arbitrary shell or owner-text execution. `execute_bounded` accepts an injected executor; the public tests use only synthetic fixture executors.
-- No real A/B/C task assignment, scheduler polling, hosted automation, or private queue import. Slot schedules remain owner-configured entry points. An unassigned B or C slot does not create a task.
+- No automatic task assignment, live scheduler polling, hosted automation, or production queue import. Slot schedules remain owner-configured entry points. Only explicit task IDs appear as assignments; an unassigned B or C slot does not create a task or compensation.
 - No real delivery, GPR activation, receiver ACK, quota consumption, merge, or promotion claim.
 
 ## Run locally
