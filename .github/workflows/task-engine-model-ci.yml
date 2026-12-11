@@ -1,0 +1,70 @@
+name: Public daily task-engine model CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "task_engine_model/**"
+      - "tests/test_public_*.py"
+      - ".github/workflows/task-engine-model-ci.yml"
+      - "README.md"
+  push:
+    branches:
+      - model/daily-task-engine-public-ci-20261211-001
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-task-engine-model-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  model-tests:
+    name: Portable lifecycle model (synthetic ledger)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact tested source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Verify tested SHA and compile
+        shell: bash
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD^{commit})"
+          test "$actual" = "$EXPECTED_SOURCE_SHA"
+          echo "TESTED_SOURCE_SHA=$actual"
+          python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
+
+      - name: Run public scheduler and lifecycle model tests
+        run: python -m unittest discover -s tests -p "test_public_*.py" -v
+
+      - name: Repeat from clean source snapshot
+        shell: bash
+        env:
+          EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          clean="$RUNNER_TEMP/palang-daily-task-engine-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED_SOURCE_SHA" task_engine_model tests | tar -x -C "$clean"
+          (
+            cd "$clean"
+            python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
+            python -m unittest discover -s tests -p "test_public_*.py" -v
+          )
+          echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
+          echo "CLEAN_WORKSPACE=PASS"
+          echo "PRODUCTION_LEDGER=NOT_INCLUDED"
+          echo "LIVE_GPR=OFF_NOT_TESTED"
