@@ -124,7 +124,7 @@ if __name__ == "__main__":
 class CompensationDispatchPlanModelTests(unittest.TestCase):
     def test_only_linked_open_compensation_in_next051_is_selected(self):
         plan = build_compensation_dispatch_plan([
-            {"compensation_id": "COMP-A-2026-12-07-001",
+            {"compensation_id": "COMP-A-2026-12-07-001", "role": "A",
              "task_id": "INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001",
              "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0},
             {"compensation_id": "COMP-C-2026-11-28",
@@ -151,14 +151,14 @@ class CompensationDispatchPlanModelTests(unittest.TestCase):
         self.assertEqual(plan["rows"][0]["dispatch_state"], "OPEN_UNLINKED_NO_TASK_ID")
 
     def test_duplicate_compensation_id_fails_closed(self):
-        row = {"compensation_id": "COMP-A", "task_id": "TASK-A",
+        row = {"compensation_id": "COMP-A", "role": "A", "task_id": "TASK-A",
                "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0}
         with self.assertRaises(ModelError):
             build_compensation_dispatch_plan([row, row], ["TASK-A"], "A", "NEXT-051")
 
     def test_wrong_queue_never_dispatches(self):
         plan = build_compensation_dispatch_plan([
-            {"compensation_id": "COMP-A", "task_id": "TASK-A",
+            {"compensation_id": "COMP-A", "role": "A", "task_id": "TASK-A",
              "mission_queue": "OTHER-QUEUE", "status": "OPEN", "quota_count": 0}
         ], ["TASK-A"], "A", "NEXT-051")
         self.assertIsNone(plan["selected"])
