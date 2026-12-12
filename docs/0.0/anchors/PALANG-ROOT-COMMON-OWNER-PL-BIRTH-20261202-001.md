@@ -76,3 +76,21 @@ This is a public synthetic test only. It proves neither private RAHM execution n
 - One existing POINT-0/GOLDEN root, one CURRENT-145 continuation, one NEXT-051 queue, and the existing Connection ID remain authoritative.
 - Point detail: [PALANG-0.0-DAILY-ENGINE-QUOTA-RUNNER-20261212-001](PALANG-0.0-DAILY-ENGINE-QUOTA-RUNNER-20261212-001.md)
 - The point is role-bound: MOTHER canonical; RAHM private implementation/evidence; MASTER sanitized mirror; LAB synthetic-only.
+
+## POINT-0 public daily-engine mirror — owner correction C=22:59 — PALANG-LAB-POINT0-DAILY-ENGINE-2259-OVERRIDE-20261212-001
+
+- event_id: `PALANG-LAB-POINT0-DAILY-ENGINE-2259-OVERRIDE-20261212-001`
+- record_kind: `PUBLIC_SYNTHETIC_ROOT_PHASE_SCHEDULE_OVERRIDE`
+- occurred_at_utc: `2026-12-12T17:28:59Z`
+- occurred_at_tehran: `2026-12-12T20:58:59+03:30`
+- timezone: `Asia/Tehran`
+- parent_event_id: `PALANG-LAB-PHASE-SCHEDULE-AND-TEST-BATCH-CORRECTION-20261212-001`
+- detail receipt: [PALANG-LAB-POINT0-DAILY-ENGINE-2259-OVERRIDE-20261212-001](../../architecture/BEHAVIOR-TRACE/PALANG-LAB-POINT0-DAILY-ENGINE-2259-OVERRIDE-20261212-001.md)
+
+**Current owner-approved cycle:** C 22:59 → A 00:01 → B 06:00 → next-day C 22:59, Asia/Tehran. This additive correction supersedes the older C=16:00 public mirror note for current work; historical notes remain unchanged. These are flexible phase targets, not a guarantee of exact-minute scheduling.
+
+The same three A/B/C entry points continue one task and the sole NEXT-051 queue. Six core synthetic validation packs remain two per phase; optional extension to nine depends on evidenced capacity. Pack counts do not represent quota. Public model PASS is synthetic evidence only and cannot prove private RAHM Runner execution, live delivery, ACK, quota consumption or GPR.
+
+The public synthetic model already encodes C=22:59 and its regression test asserts A=00:01, B=06:00, C=22:59. Latest public proof: LAB PR #79 merged at `375322b3fff38bc2071ccec9adc2fcf107764ee3`; exact tested source `7952f8bed3e2c601df1e93f4813f0166b93b310b`; run `49002993037` passed 54 tests normally and the same 54 tests from a clean source snapshot; hosted runner probe `49002993135` passed. This remains synthetic-only.
+
+LAB remains the public sanitized test lane. Use synthetic fixtures only: no raw owner text, private event payloads, private comments, real private task/compensation identifiers, credentials or production adapter source.
