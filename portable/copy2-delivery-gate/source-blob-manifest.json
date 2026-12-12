@@ -1,0 +1,70 @@
+{
+  "schema_version": 2,
+  "source_candidate_commit": "04f6949016c0c7b9f49c435f9005bf54b7155d92",
+  "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
+  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials, or live owner task/compensation/receipt IDs are included. Three custody runtime files are byte-identical to their source Git blob IDs. The task-engine snapshot is sanitized: private repository locator and all live mission/task/compensation/receipt identifiers are replaced with synthetic fixtures; the resulting public Git blob is pinned below.",
+  "exact_core_blobs": [
+    {
+      "file": "goal_interaction_runtime.py",
+      "git_blob_sha": "d9045307cf68438b7f6151e543665086a82e1aa3"
+    },
+    {
+      "file": "goal_interaction_worker.py",
+      "git_blob_sha": "315e6645e33a3939dcaa8d67b38df31108510af0"
+    },
+    {
+      "file": "reference_custody_runtime.py",
+      "git_blob_sha": "f7fbc8b90ef95deebb497a4659392e3359e8c57e"
+    }
+  ],
+  "sanitized_harness_files": [
+    {
+      "file": "task_engine.py",
+      "source_git_blob_sha": "6020763e50185dfbc1b5904be339e7c104aec47c",
+      "change": "current private Copy2 task_engine.py snapshot with only private repository locator and owner-specific mission/task/compensation/receipt identifiers replaced by synthetic Lab-only values",
+      "public_sanitized_git_blob_sha": "a16671263bfa8883f8fb017292136d413ae9ca40"
+    },
+    {
+      "file": "pl_intake_runtime.py",
+      "source_git_blob_sha": "4697a7b2766def34c9effdc5d1e2731e5934d5fc",
+      "change": "portable fake-provider harness; contains no private event payload"
+    },
+    {
+      "file": "cl_runtime.py",
+      "source_git_blob_sha": "24bbcc14af49ad29c131144dc6135868de090cc3",
+      "change": "replaced private Copy2 repository locator with public synthetic fixture locator"
+    },
+    {
+      "file": "test_goal_interaction_worker.py",
+      "source_git_blob_sha": "cb679897b5b3dab086a0ca7122d042ecfc8e465a",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
+    },
+    {
+      "file": "test_goal_interaction_runtime.py",
+      "source_git_blob_sha": "8da150335ca1d3e8721c02007bd53533625ace19",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
+    },
+    {
+      "file": "test_reference_custody_runtime.py",
+      "source_git_blob_sha": "4ef709adb8b22040afd565baae30744170ff2ef1",
+      "change": "replaced private mock GitHub URL with public synthetic fixture locator"
+    }
+  ],
+  "synthetic_regression_files": [
+    {
+      "file": "daily_engine_model.py",
+      "git_blob_sha": "febec0e91df714d7f4ca2d54450e981113703ca7",
+      "scope": "synthetic reference model"
+    },
+    {
+      "file": "test_daily_engine_model.py",
+      "git_blob_sha": "d0b5639e110e67f9f1cfb7248ae403a769253eee",
+      "scope": "synthetic regression tests"
+    },
+    {
+      "file": "test_task_engine_daily_mission.py",
+      "git_blob_sha": "23cbd2f2d60973e83c083d24d5db6d91d7be8de3",
+      "scope": "tests for sanitized current Copy2 task_engine.py implementation; synthetic IDs only"
+    }
+  ]
+}
