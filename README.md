@@ -87,3 +87,11 @@ A passing gate is structural validation only. It does not grant private access, 
 - Exact public hosted CI: run `48710353700`, job `149731802215`, tested HEAD `7561dcc1dd719588893325f2f0b3e3d37d7f913d`; normal and clean-snapshot runs both report 30/30 PASS.
 - No owner interaction payloads, production ledger adapter or credentials are included. Slot schedules are validated separately from task assignment; an unassigned B/C slot creates neither a task nor compensation.
 - This is a tested public reference model, not production activation. Private RAHM integration, real worker dispatch, delivery/ACK and GPR remain separate and unverified.
+
+
+## Six-pack daily task-engine validation model (synthetic only)
+
+- Current flexible Tehran phase targets: A 00:01, B 06:00, C 16:00 (temporary owner target; may be adjusted).
+- The existing three A/B/C entry points are unchanged. The default plan has six validation packs (two per phase); the same model can project up to nine (three per phase) without extra automations, tasks, queues or compensation IDs.
+- Public synthetic CI: [PR #77](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/77), merge `cb36798acc7161ae856f0d649067d604f876c08a`, tested SHA `a9eee7bbdfdf312dd4c687cbc91785dbbdce02b8`; 54 normal + 54 clean-snapshot tests passed.
+- Synthetic pack results are separate from compensation quota. They do not prove private RAHM execution, delivery, receiver/owner ACK or GPR.
