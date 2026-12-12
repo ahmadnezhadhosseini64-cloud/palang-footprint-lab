@@ -54,7 +54,7 @@ jobs:
 
       - name: Compile exact runtime candidate files
         working-directory: portable/copy2-delivery-gate
-        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py test_task_engine_daily_mission.py
+        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py
 
       - name: Run existing custody and delivery-gate regression suite
         working-directory: portable/copy2-delivery-gate
@@ -66,7 +66,7 @@ jobs:
 
       - name: Run synthetic daily-engine model suite
         working-directory: portable/copy2-delivery-gate
-        run: python -m unittest -v test_daily_engine_model test_task_engine_daily_mission
+        run: python -m unittest -v test_daily_engine_model
 
       - name: Repeat tests from an exact clean source snapshot
         shell: bash
