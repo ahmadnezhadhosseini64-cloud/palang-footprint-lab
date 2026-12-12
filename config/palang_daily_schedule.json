@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261212-001",
+  "timezone": "Asia/Tehran",
+  "phases": [
+    {
+      "role": "A",
+      "time": "00:01",
+      "phase": "RECONCILE_AND_PREPARE"
+    },
+    {
+      "role": "B",
+      "time": "06:00",
+      "phase": "IMPLEMENT_AND_VALIDATE"
+    },
+    {
+      "role": "C",
+      "time": "22:59",
+      "phase": "INDEPENDENT_READBACK_AND_GATE"
+    }
+  ],
+  "handoff": {
+    "C_to_A": "NEXT_LOCAL_DATE",
+    "A_to_B": "SAME_LOCAL_DATE",
+    "B_to_C": "SAME_LOCAL_DATE"
+  },
+  "policy": {
+    "scheduler_entries": 3,
+    "one_existing_task": true,
+    "sole_queue": "NEXT-051",
+    "minimum_c_after_b_minutes": 60
+  }
+}
