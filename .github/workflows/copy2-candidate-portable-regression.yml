@@ -81,7 +81,7 @@ jobs:
           python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py
           python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
           python -m unittest -v test_task_engine_daily_mission
-          python -m unittest -v test_daily_engine_model test_task_engine_daily_mission
+          python -m unittest -v test_daily_engine_model
           echo "CLEAN_SNAPSHOT_SOURCE_SHA=$EXPECTED_SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish verification boundary
