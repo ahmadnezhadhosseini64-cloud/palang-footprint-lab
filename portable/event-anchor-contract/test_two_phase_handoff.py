@@ -6,8 +6,15 @@ from two_phase_handoff import SCHEDULE, simulate_two_phases
 class TwoPhaseHandoffSimulationTests(unittest.TestCase):
     def test_next_two_tehran_slots_are_c_then_a(self):
         self.assertEqual(SCHEDULE["C"].isoformat(), "2026-12-12T22:59:00+03:30")
-        self.assertEqual(SCHEDULE["A"].isoformat(), "2026-12-13T08:00:00+03:30")
-        self.assertEqual(SCHEDULE["B"].isoformat(), "2026-12-13T12:00:00+03:30")
+        self.assertEqual(SCHEDULE["A"].isoformat(), "2026-12-13T00:01:00+03:30")
+        self.assertEqual(SCHEDULE["B"].isoformat(), "2026-12-13T06:00:00+03:30")
+
+    def test_owner_shifted_cycle_keeps_c_then_a_then_b_with_independent_targets(self):
+        c, a, b = SCHEDULE["C"], SCHEDULE["A"], SCHEDULE["B"]
+        self.assertLess(c, a)
+        self.assertLess(a, b)
+        self.assertEqual((a - c).total_seconds(), 62 * 60)
+        self.assertEqual((b - a).total_seconds(), 5 * 60 * 60 + 59 * 60)
 
     def test_c_holds_when_private_b_is_not_verified(self):
         result = simulate_two_phases(b_status="NOT_VERIFIED")

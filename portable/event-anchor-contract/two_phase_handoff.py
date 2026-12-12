@@ -12,8 +12,8 @@ UTC = timezone.utc
 
 SCHEDULE = {
     "C": datetime(2026, 12, 12, 22, 59, tzinfo=TEHRAN),
-    "A": datetime(2026, 12, 13, 8, 0, tzinfo=TEHRAN),
-    "B": datetime(2026, 12, 13, 12, 0, tzinfo=TEHRAN),
+    "A": datetime(2026, 12, 13, 0, 1, tzinfo=TEHRAN),
+    "B": datetime(2026, 12, 13, 6, 0, tzinfo=TEHRAN),
 }
 SIMULATION_ID = "SIM-PALANG-NEXT-TWO-PHASES-20261212-001"
 SIM_COMPENSATION = {
