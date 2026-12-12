@@ -224,7 +224,7 @@ DAILY_MISSION_CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKE
 DAILY_MISSION_STAGES = (
     ("A", "00:01", "RECONCILE_AND_PREPARE"),
     ("B", "06:00", "IMPLEMENT_AND_VALIDATE"),
-    ("C", "22:59", "INDEPENDENT_READBACK_AND_GATE"),
+    ("C", "16:00", "INDEPENDENT_READBACK_AND_GATE"),
 )
 
 
@@ -258,6 +258,8 @@ def build_daily_mission_schedule(service_date, existing_task_id, existing_compen
             "scheduler_backed": True,
             "existing_task_id": existing_task_id,
             "existing_compensation_id": existing_compensation_id,
+            "compensation_claim_id": existing_compensation_id if role == "A" else None,
+            "compensation_claim_state": "OPEN" if role == "A" else "NOT_APPLICABLE",
             "task_created": False,
             "compensation_created": False,
             "quota_count": 0,
@@ -278,6 +280,163 @@ def build_daily_mission_schedule(service_date, existing_task_id, existing_compen
         "quota_count": 0,
         "quota_state": "UNUSED",
     }
+
+
+
+# Nine portable, synthetic test packs can run through the three existing A/B/C
+# scheduler entry points. Six are the default daily target; packs 7-9 are
+# optional extensions when the existing run capacity supports them.
+DAILY_TEST_PACKS = (
+    ("ANCHOR_EVENT_CONTRACT", "A", "Synthetic IN/OUT event integrity"),
+    ("COMPENSATION_INVENTORY", "A", "Synthetic open/used/unverified obligation reconciliation"),
+    ("TASK_ENGINE_REGRESSION", "B", "Task assignment, idempotency, quota and compensation regressions"),
+    ("DAILY_MISSION_MODEL", "B", "A00:01/B06:00/C16:00 schedule and same-task handoff"),
+    ("CLEAN_WORKSPACE_REPLAY", "C", "Repeat the exact source from a clean archive snapshot"),
+    ("FOUR_REPO_PARITY_GATE", "C", "Role-safe Mother/RAHM/MASTER/LAB pointer parity"),
+    ("INTAKE_REPLAY_IDEMPOTENCY", "A", "Synthetic intake replay and duplicate rejection"),
+    ("RUNNER_BOOTSTRAP_STATE", "B", "Read-only runner state comparison; no blind retries"),
+    ("DELIVERY_ACK_GPR_SEPARATION", "C", "Synthetic delivery, receiver ACK, owner ACK and GPR gates"),
+)
+DAILY_TEST_BATCH_DEFAULT = 6
+DAILY_TEST_BATCH_MAX = len(DAILY_TEST_PACKS)
+
+
+def build_daily_test_batch_plan(service_date, max_packs=DAILY_TEST_BATCH_DEFAULT):
+    """Plan 5-9 synthetic validation packs without creating tasks or automations."""
+    if not isinstance(service_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", service_date):
+        raise DailySchedulerError("service_date must use YYYY-MM-DD")
+    try:
+        datetime.fromisoformat(service_date)
+    except ValueError as exc:
+        raise DailySchedulerError("service_date is not a real calendar date") from exc
+    if isinstance(max_packs, bool) or not isinstance(max_packs, int) or not 1 <= max_packs <= DAILY_TEST_BATCH_MAX:
+        raise DailySchedulerError("daily test pack limit must be between 1 and 9")
+
+    selected = DAILY_TEST_PACKS[:max_packs]
+    packs = [{
+        "pack_id": pack_id,
+        "phase_role": role,
+        "test_scope": scope,
+        "status": "NOT_RUN",
+        "quota_eligible": False,
+    } for pack_id, role, scope in selected]
+    distribution = {role: sum(1 for pack in packs if pack["phase_role"] == role)
+                    for role in ("A", "B", "C")}
+    return {
+        "plan_id": f"PALANG-LAB-SYNTHETIC-TEST-BATCH-{service_date.replace('-', '')}",
+        "service_date": service_date,
+        "project_root": ROOT,
+        "mission_queue": QUEUE,
+        "connection_id": DAILY_MISSION_CONNECTION_ID,
+        "scheduler_entry_points": SCHEDULER_LIMIT,
+        "packs_per_day": len(packs),
+        "phase_distribution": distribution,
+        "maximum_pack_count": DAILY_TEST_BATCH_MAX,
+        "packs": packs,
+        "new_tasks_created": 0,
+        "new_compensations_created": 0,
+        "new_automations_created": 0,
+        "quota_count": 0,
+        "quota_state": "SYNTHETIC_PLAN_ONLY",
+    }
+
+
+def summarize_daily_test_batch(plan, outcomes):
+    """Count explicit synthetic pack outcomes without treating tests as quota."""
+    if not isinstance(plan, dict) or not isinstance(plan.get("packs"), list):
+        raise DailySchedulerError("daily test batch plan is malformed")
+    planned = {row.get("pack_id") for row in plan["packs"] if isinstance(row, dict)}
+    if len(planned) != len(plan["packs"]) or None in planned:
+        raise DailySchedulerError("daily test plan has missing or duplicate pack IDs")
+    if not isinstance(outcomes, list):
+        raise DailySchedulerError("daily test outcomes must be a list")
+    seen = set()
+    counts = {"PASS": 0, "FAIL": 0, "BLOCKED": 0, "NOT_RUN": 0}
+    total_tests = 0
+    for result in outcomes:
+        if not isinstance(result, dict):
+            raise DailySchedulerError("daily test outcome must be an object")
+        pack_id, status = result.get("pack_id"), result.get("status")
+        if pack_id not in planned or pack_id in seen:
+            raise DailySchedulerError("outcome pack ID is unknown or duplicated")
+        if status not in counts:
+            raise DailySchedulerError("unsupported daily test outcome status")
+        seen.add(pack_id)
+        test_count = result.get("test_count", 0)
+        if isinstance(test_count, bool) or not isinstance(test_count, int) or test_count < 0:
+            raise DailySchedulerError("test_count must be a non-negative integer")
+        if status == "PASS":
+            source_sha, tested_sha = result.get("source_sha"), result.get("tested_sha")
+            if test_count < 1 or not isinstance(source_sha, str) or not SHA_RE.fullmatch(source_sha) or tested_sha != source_sha:
+                raise DailySchedulerError("PASS needs a positive test count and exact source/test SHA")
+        counts[status] += 1
+        total_tests += test_count
+    return {
+        "plan_id": plan.get("plan_id"),
+        "planned_packs": len(planned),
+        "reported_packs": len(seen),
+        "passed_packs": counts["PASS"],
+        "failed_packs": counts["FAIL"],
+        "blocked_packs": counts["BLOCKED"],
+        "not_run_packs": counts["NOT_RUN"],
+        "pending_packs": len(planned) - len(seen),
+        "test_count": total_tests,
+        "quota_count": 0,
+        "compensation_consumed": False,
+        "new_tasks_created": 0,
+        "new_compensations_created": 0,
+        "new_automations_created": 0,
+    }
+
+
+def summarize_synthetic_compensation_inventory(receipts):
+    """Synthetic-only inventory projection; never writes or consumes a quota."""
+    if not isinstance(receipts, list):
+        raise DailySchedulerError("compensation receipts must be a list")
+    seen = set()
+    result = {
+        "known_records": 0,
+        "current_queue_open_verified": 0,
+        "current_queue_open_unverified": 0,
+        "other_queue_open": 0,
+        "historical_used": 0,
+        "claimable_by_phase": {"A": 0, "B": 0, "C": 0},
+        "quota_count": 0,
+        "new_compensations_created": 0,
+    }
+    for row in receipts:
+        if not isinstance(row, dict):
+            raise DailySchedulerError("compensation row must be an object")
+        comp_id = row.get("compensation_id")
+        if not isinstance(comp_id, str) or not comp_id.strip() or comp_id in seen:
+            raise DailySchedulerError("compensation ID missing or duplicated")
+        seen.add(comp_id)
+        result["known_records"] += 1
+        status = row.get("status")
+        if status == "USED":
+            result["historical_used"] += 1
+            continue
+        if status not in {"OPEN", "OPEN_UNVERIFIED"}:
+            continue
+        if row.get("sole_queue") != QUEUE:
+            result["other_queue_open"] += 1
+            continue
+        task_id = row.get("task_id")
+        role = row.get("role")
+        verified = (
+            status == "OPEN" and isinstance(task_id, str) and bool(task_id.strip())
+            and role in ROLES and row.get("quota_count") == 0
+            and not isinstance(row.get("quota_count"), bool)
+            and row.get("source_receipt_verified") is True
+            and row.get("readback_verified") is True
+        )
+        if verified:
+            result["current_queue_open_verified"] += 1
+            result["claimable_by_phase"][role] += 1
+        else:
+            result["current_queue_open_unverified"] += 1
+    result["confirmed_available_for_current_queue"] = result["current_queue_open_verified"]
+    return result
 
 
 def validate_c_after_b_completion(b_receipt, c_started_at_utc,

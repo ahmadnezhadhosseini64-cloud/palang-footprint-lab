@@ -36,8 +36,17 @@ The synthetic scheduler model now demonstrates a compact three-phase mission usi
 
 - A — 00:01 Asia/Tehran: reconcile the existing queue and prepare the same task.
 - B — 06:00 Asia/Tehran: implement and validate the same task.
-- C — 22:59 Asia/Tehran: independently read back B and apply the C release gate.
+- C — 16:00 Asia/Tehran (temporary owner target): independently read back B and apply the C release gate.
 
 These are flexible daily target times for three scheduler phases around one existing task reference, not three new tasks. The exact actual run time remains whatever each execution receipt records. The projection creates neither a task nor a compensation. Compensation is generated only for an explicitly assigned task; a missed/unassigned trigger creates nothing. An existing OPEN compensation is carried forward by obligation ID and source task ID and is never duplicated or silently closed. The C gate still requires B's actual qualifying completion plus at least 60 full minutes.
 
 The public tests use synthetic task and compensation identifiers only. They contain no owner IN/OUT payload, private ledger material, credential, or production adapter. Public CI proves only this portable reference model, not private RAHM production execution or live delivery/ACK.
+
+
+## Six-pack daily validation batch
+
+The current owner target is A 00:01, B 06:00, C 16:00 Asia/Tehran. C 16:00 is a temporary flexible target and may be adjusted by a later owner instruction. Three existing scheduler entry points remain unchanged.
+
+The portable model now plans six validation packs by default (two per A/B/C phase) and can project up to nine packs (three per phase) without creating more automations, tasks, queues, or compensations. The packs cover the anchor-event contract, compensation inventory, task-engine regression, daily mission model, clean-workspace replay, and four-repository role-safe parity. Optional packs cover intake idempotency, read-only runner-bootstrap diagnostics, and delivery/ACK/GPR separation.
+
+A batch plan is a test plan, not an execution receipt. Only explicit outcomes count as PASS/FAIL/BLOCKED/NOT_RUN. Test-pack counts are distinct from daily compensation quota. The model's synthetic compensation inventory counts only linked and verified NEXT-051 items; unverified, historical-used, and other-queue items remain separate. No synthetic test or schedule trigger consumes a production quota or claims a live result.
