@@ -2,7 +2,7 @@
   "schema_version": 2,
   "source_candidate_commit": "04f6949016c0c7b9f49c435f9005bf54b7155d92",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
-  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Supporting adapter/test files replace only the private repository locator string with a synthetic public fixture locator.",
+  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Task-engine and test fixtures use synthetic public locators and synthetic-only IDs; no real private task or compensation IDs are included.",
   "exact_core_blobs": [
     {
       "file": "goal_interaction_runtime.py",
@@ -20,8 +20,8 @@
   "sanitized_harness_files": [
     {
       "file": "task_engine.py",
-      "source_git_blob_sha": "713a7477e0999d04b3257251bfa080f78f9df93a",
-      "change": "replaced private Copy2 repository locator with a public synthetic fixture locator; logic retained"
+      "source_git_blob_sha": "6020763e50185dfbc1b5904be339e7c104aec47c",
+      "change": "replaced private repository locator and real task/compensation/mission identifiers in historical fixture rows with synthetic Lab-only IDs; logic retained for portable model use"
     },
     {
       "file": "pl_intake_runtime.py",
