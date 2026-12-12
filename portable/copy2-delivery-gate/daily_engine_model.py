@@ -159,6 +159,70 @@ class DeliveryMachine:
         self.status = "ACKED"
 
 
+def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
+                                     queue_id: str = "NEXT-051") -> dict:
+    """Select one linked OPEN compensation; quarantine stale/unlinked records.
+
+    Read-model only. No task, compensation, lease, ledger write or quota is
+    created. Exactly one existing NEXT-051 item may be selected at a time.
+    """
+    if not isinstance(obligations, list) or not isinstance(existing_task_ids, list):
+        raise ModelError("obligations and existing task IDs must be lists")
+    if not isinstance(queue_id, str) or not queue_id.strip():
+        raise ModelError("sole queue ID is required")
+    known = set()
+    for task_id in existing_task_ids:
+        if not isinstance(task_id, str) or not task_id.strip():
+            raise ModelError("existing task IDs must be explicit non-empty strings")
+        known.add(task_id)
+    rows, ready, seen = [], [], set()
+    for row in obligations:
+        if not isinstance(row, dict):
+            raise ModelError("compensation row must be an object")
+        cid = row.get("compensation_id") or row.get("obligation_id")
+        if not isinstance(cid, str) or not cid.strip() or cid in seen:
+            raise ModelError("compensation ID missing or duplicated")
+        seen.add(cid)
+        status = row.get("status")
+        task_id = row.get("source_task_id") or row.get("task_id")
+        source_queue = row.get("sole_queue") or row.get("mission_queue") or row.get("queue")
+        quota = row.get("quota_count", 0)
+        if isinstance(quota, bool) or not isinstance(quota, int) or quota < 0:
+            raise ModelError("quota_count must be a non-negative integer")
+        if status in {"USED", "CLOSED", "RESOLVED"}:
+            state = "HISTORICAL_NOT_DISPATCHABLE"
+        elif status != "OPEN":
+            state = "STATUS_NOT_OPEN_OR_UNVERIFIED"
+        elif quota != 0:
+            state = "OPEN_QUOTA_CONFLICT"
+        elif not isinstance(task_id, str) or not task_id.strip():
+            state = "OPEN_UNLINKED_NO_TASK_ID"
+        elif task_id not in known:
+            state = "OPEN_TASK_NOT_IN_EXISTING_QUEUE"
+        elif source_queue != queue_id:
+            state = "OPEN_QUEUE_NOT_VERIFIED"
+        else:
+            state = "READY"
+            ready.append((cid, task_id))
+        rows.append({"compensation_id": cid, "task_id": task_id,
+                     "source_queue": source_queue, "status": status,
+                     "quota_count": quota, "dispatch_state": state})
+    selected = None
+    if ready:
+        cid, task_id = ready[0]
+        selected = {"compensation_id": cid, "task_id": task_id,
+                    "queue_id": queue_id,
+                    "dispatch_policy": "ONE_AT_A_TIME_EXISTING_TASK_ONLY",
+                    "task_created": False, "compensation_created": False,
+                    "quota_count": 0}
+        for row in rows:
+            if row["dispatch_state"] == "READY" and row["compensation_id"] != cid:
+                row["dispatch_state"] = "READY_QUEUED_BEHIND_SELECTED"
+    return {"queue_id": queue_id, "selected": selected, "rows": rows,
+            "new_tasks_created": 0, "new_compensations_created": 0,
+            "quota_count": 0}
+
+
 def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | None = None) -> dict:
     """Exercise all three phase projections without executing production work."""
     phases = [
