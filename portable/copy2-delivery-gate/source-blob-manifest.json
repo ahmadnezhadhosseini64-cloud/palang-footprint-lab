@@ -68,12 +68,12 @@
     },
     {
       "file": "evidence_anchor_contract.py",
-      "git_blob_sha": "532cab773bd221674ba695e9ebf292780b13f5d6",
+      "git_blob_sha": "f46ff81cc093231ac1ab136c089ef36563266add",
       "scope": "generic IN OUT append-only timestamp and payload-hash contract; no owner-specific identifiers"
     },
     {
       "file": "test_evidence_anchor_contract.py",
-      "git_blob_sha": "c84879d1a2b7078d9668a9cbfc19176758e40ddd",
+      "git_blob_sha": "fca605f67bf59f488124b68daadd8ec5fb8a8c9c",
       "scope": "synthetic-only tests for independent IN OUT timestamps, exact parent links, receipts, ACK and corrections"
     }
   ]
