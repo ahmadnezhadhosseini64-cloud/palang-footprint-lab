@@ -21,8 +21,8 @@
     {
       "file": "task_engine.py",
       "source_git_blob_sha": "6020763e50185dfbc1b5904be339e7c104aec47c",
-      "change": "replaced private repository locator and real task/compensation/mission identifiers in historical fixture rows with synthetic Lab-only IDs; logic retained for portable model use",
-      "public_sanitized_git_blob_sha": "ff2d6636ff2ab180fe7495a9a6d717adcce64fdb"
+      "change": "current private Copy2 task_engine.py snapshot with only private repository locator and owner-specific mission/task/compensation/receipt identifiers replaced by synthetic Lab-only values",
+      "public_sanitized_git_blob_sha": "a16671263bfa8883f8fb017292136d413ae9ca40"
     },
     {
       "file": "pl_intake_runtime.py",
