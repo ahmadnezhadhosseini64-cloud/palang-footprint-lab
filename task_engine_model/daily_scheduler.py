@@ -1,5 +1,7 @@
 """Portable scheduling and slot reconciliation model for the single daily mission."""
 from datetime import datetime, timezone
+from pathlib import Path
+import json
 from zoneinfo import ZoneInfo
 import re
 
@@ -221,14 +223,54 @@ def reconcile_compensation_obligations(slots, existing_obligations):
 
 
 DAILY_MISSION_CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001"
-DAILY_MISSION_STAGES = (
-    ("A", "00:01", "RECONCILE_AND_PREPARE"),
-    ("B", "06:00", "IMPLEMENT_AND_VALIDATE"),
-    ("C", "22:59", "INDEPENDENT_READBACK_AND_GATE"),
-)
+DEFAULT_DAILY_SCHEDULE_PATH = Path(__file__).resolve().parents[1] / "config" / "palang_daily_schedule.json"
 
 
-def build_daily_mission_schedule(service_date, existing_task_id, existing_compensation_id):
+def load_daily_mission_schedule_config(config=None):
+    """Read the single canonical schedule file, or validate an explicit test override."""
+    if config is None:
+        try:
+            with DEFAULT_DAILY_SCHEDULE_PATH.open("r", encoding="utf-8") as handle:
+                config = json.load(handle)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise DailySchedulerError("canonical daily schedule config is unavailable or invalid") from exc
+    if not isinstance(config, dict) or config.get("schema_version") != 1:
+        raise DailySchedulerError("daily schedule schema_version must be 1")
+    revision, timezone_name, phases = (
+        config.get("schedule_revision"), config.get("timezone"), config.get("phases")
+    )
+    if not isinstance(revision, str) or not revision.strip():
+        raise DailySchedulerError("schedule_revision is required")
+    if not isinstance(timezone_name, str) or not timezone_name.strip():
+        raise DailySchedulerError("schedule timezone is required")
+    try:
+        ZoneInfo(timezone_name)
+    except Exception as exc:
+        raise DailySchedulerError("schedule timezone is not a valid IANA zone") from exc
+    if not isinstance(phases, list) or [x.get("role") if isinstance(x, dict) else None for x in phases] != ["A", "B", "C"]:
+        raise DailySchedulerError("schedule must define roles A, B and C exactly once and in order")
+    previous_minutes, normalized = -1, []
+    for row in phases:
+        clock, phase = row.get("time"), row.get("phase")
+        if not isinstance(clock, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", clock):
+            raise DailySchedulerError("phase time must use strict 24-hour HH:MM format")
+        if not isinstance(phase, str) or not phase.strip():
+            raise DailySchedulerError("each phase requires a non-empty phase name")
+        hour, minute = map(int, clock.split(":"))
+        current_minutes = hour * 60 + minute
+        if current_minutes <= previous_minutes:
+            raise DailySchedulerError("A/B/C times must be strictly increasing in local-day order")
+        previous_minutes = current_minutes
+        normalized.append((row["role"], clock, phase))
+    return {"schedule_revision": revision, "timezone": timezone_name, "phases": normalized}
+
+
+DAILY_MISSION_CONFIG = load_daily_mission_schedule_config()
+DAILY_MISSION_STAGES = tuple(DAILY_MISSION_CONFIG["phases"])
+
+
+def build_daily_mission_schedule(service_date, existing_task_id, existing_compensation_id,
+                                 schedule_config=None, existing_compensation_role="A"):
     """Build a synthetic three-phase projection for one existing task/compensation.
 
     Stage rows are scheduler triggers only. They are not new task records,
@@ -245,21 +287,25 @@ def build_daily_mission_schedule(service_date, existing_task_id, existing_compen
     if not isinstance(existing_compensation_id, str) or not existing_compensation_id.strip():
         raise DailySchedulerError("existing compensation ID is required")
 
+    config = load_daily_mission_schedule_config(schedule_config)
+    if existing_compensation_role not in ROLES:
+        raise DailySchedulerError("existing compensation role must be A/B/C")
     stages = []
-    for role, clock_text, phase in DAILY_MISSION_STAGES:
+    for role, clock_text, phase in config["phases"]:
         slot_id = f"{role}-{service_date}-{clock_text.replace(':', '')}"
         stages.append({
             "slot_id": slot_id,
             "task_id": slot_id,
             "role": role,
             "phase": phase,
-            "scheduled_local": f"{service_date}T{clock_text}:00+03:30",
-            "timezone": "Asia/Tehran",
+            "scheduled_local": datetime.fromisoformat(f"{service_date}T{clock_text}:00").replace(tzinfo=ZoneInfo(config["timezone"])).isoformat(),
+            "timezone": config["timezone"],
+            "schedule_revision": config["schedule_revision"],
             "scheduler_backed": True,
             "existing_task_id": existing_task_id,
             "existing_compensation_id": existing_compensation_id,
-            "compensation_claim_id": existing_compensation_id if role == "A" else None,
-            "compensation_claim_state": "OPEN" if role == "A" else "NOT_APPLICABLE",
+            "compensation_claim_id": existing_compensation_id if role == existing_compensation_role else None,
+            "compensation_claim_state": "OPEN" if role == existing_compensation_role else "NOT_APPLICABLE",
             "task_created": False,
             "compensation_created": False,
             "quota_count": 0,
@@ -271,7 +317,8 @@ def build_daily_mission_schedule(service_date, existing_task_id, existing_compen
         "mission_queue": QUEUE,
         "connection_id": DAILY_MISSION_CONNECTION_ID,
         "service_date": service_date,
-        "timezone": "Asia/Tehran",
+        "timezone": config["timezone"],
+        "schedule_revision": config["schedule_revision"],
         "existing_task_id": existing_task_id,
         "existing_compensation_id": existing_compensation_id,
         "stages": stages,
