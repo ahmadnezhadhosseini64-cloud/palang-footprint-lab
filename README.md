@@ -1,3 +1,8 @@
+## Current common-root reconciliation — 2026-12-12
+
+- Sanitized shared role/lineage companion: [PALANG common-root reconciliation](docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md).
+- LAB remains public synthetic/sanitized-only. No raw owner IN/OUT, private ledger, credentials or production adapter belongs here.
+
 # palang-footprint-lab
 Public entry laboratory for Palang Footprint architecture, isolated AI host experiments, and controlled contribution proposals.
 
