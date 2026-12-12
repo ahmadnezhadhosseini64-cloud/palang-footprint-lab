@@ -9,7 +9,10 @@ from __future__ import annotations
 
 from datetime import datetime
 import hashlib
+import json
+from pathlib import Path
 import re
+from zoneinfo import ZoneInfo
 
 SHA_RE = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
 ROLES = ("A", "B", "C")
@@ -18,6 +21,54 @@ MIN_C_GAP_SECONDS = 60 * 60
 
 class ModelError(ValueError):
     """Raised when a synthetic state transition violates the contract."""
+
+
+DEFAULT_SCHEDULE_PATH = Path(__file__).resolve().parents[2] / "config" / "palang_daily_schedule.json"
+
+
+def load_daily_schedule(schedule_config: dict | None = None) -> dict:
+    """Load and validate the one shared A/B/C schedule configuration."""
+    if schedule_config is None:
+        try:
+            with DEFAULT_SCHEDULE_PATH.open("r", encoding="utf-8") as handle:
+                schedule_config = json.load(handle)
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ModelError("canonical daily schedule config is unavailable or invalid") from exc
+    if not isinstance(schedule_config, dict) or schedule_config.get("schema_version") != 1:
+        raise ModelError("daily schedule schema_version must be 1")
+    revision = schedule_config.get("schedule_revision")
+    timezone_name = schedule_config.get("timezone")
+    phases = schedule_config.get("phases")
+    if not isinstance(revision, str) or not revision.strip():
+        raise ModelError("schedule_revision is required")
+    if not isinstance(timezone_name, str) or not timezone_name.strip():
+        raise ModelError("schedule timezone is required")
+    try:
+        ZoneInfo(timezone_name)
+    except Exception as exc:
+        raise ModelError("schedule timezone is not a valid IANA zone") from exc
+    if not isinstance(phases, list) or [row.get("role") if isinstance(row, dict) else None for row in phases] != list(ROLES):
+        raise ModelError("schedule must define roles A, B and C exactly once and in order")
+    previous_minutes = -1
+    normalized = []
+    for row in phases:
+        phase_name, clock = row.get("phase"), row.get("time")
+        if not isinstance(phase_name, str) or not phase_name.strip():
+            raise ModelError("each phase requires a non-empty phase name")
+        if not isinstance(clock, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", clock):
+            raise ModelError("phase time must use strict 24-hour HH:MM format")
+        hour, minute = map(int, clock.split(":"))
+        minutes = hour * 60 + minute
+        if minutes <= previous_minutes:
+            raise ModelError("A/B/C times must be strictly increasing in local-day order")
+        previous_minutes = minutes
+        normalized.append({"role": row["role"], "phase": phase_name, "time": clock})
+    return {
+        "schema_version": 1,
+        "schedule_revision": revision,
+        "timezone": timezone_name,
+        "phases": normalized,
+    }
 
 
 def parse_utc(value: str) -> datetime:
@@ -229,8 +280,10 @@ def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
             "quota_count": 0}
 
 
-def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | None = None) -> dict:
-    """Exercise the existing A/B/C projection without creating production IDs."""
+def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | None = None,
+                         schedule_config: dict | None = None) -> dict:
+    """Project one existing task using the shared, changeable A/B/C schedule."""
+    config = load_daily_schedule(schedule_config)
     compensation = reconcile_compensation(
         existing_compensation, task_id=task_id, slot_id="A-2026-12-13",
         failed_or_unverified=False,
@@ -238,12 +291,10 @@ def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | N
     if compensation is not None and compensation.get("role") not in ROLES:
         raise ModelError("existing compensation source role must be A/B/C")
     phases = [
-        {"role": "A", "phase": "RECONCILE", "task_id": task_id,
-         "scheduled_time": "08:00", "timezone": "Asia/Tehran"},
-        {"role": "B", "phase": "IMPLEMENT_VALIDATE", "task_id": task_id,
-         "scheduled_time": "12:00", "timezone": "Asia/Tehran"},
-        {"role": "C", "phase": "INDEPENDENT_GATE", "task_id": task_id,
-         "scheduled_time": "22:59", "timezone": "Asia/Tehran"},
+        {"role": row["role"], "phase": row["phase"], "task_id": task_id,
+         "scheduled_time": row["time"], "timezone": config["timezone"],
+         "schedule_revision": config["schedule_revision"]}
+        for row in config["phases"]
     ]
     if tuple(x["role"] for x in phases) != ROLES:
         raise ModelError("A/B/C phase sequence is invalid")
@@ -253,6 +304,7 @@ def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | N
         phase["compensation_claim_state"] = compensation.get("status") if owns_compensation else "NOT_APPLICABLE"
     return {
         "mode": "SYNTHETIC_ONLY",
+        "schedule_revision": config["schedule_revision"],
         "task_created": False,
         "queue_created": False,
         "phases": phases,
