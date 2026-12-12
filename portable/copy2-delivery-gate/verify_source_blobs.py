@@ -13,4 +13,17 @@ for item in manifest["exact_core_blobs"]:
     if actual != expected:
         raise SystemExit(f"SOURCE_BLOB_MISMATCH {item['file']}: expected={expected} actual={actual}")
     print(f"SOURCE_BLOB_MATCH {item['file']} {actual}")
-print("PRIVATE_SOURCE_BLOB_VERIFICATION=PASS")
+for item in manifest.get("sanitized_harness_files", []):
+    expected = item.get("public_sanitized_git_blob_sha")
+    if not expected:
+        continue
+    path = root / item["file"]
+    actual = subprocess.check_output(["git", "hash-object", str(path)], text=True).strip()
+    if actual != expected:
+        raise SystemExit(
+            f"PUBLIC_SANITIZED_BLOB_MISMATCH {item['file']}: "
+            f"expected={expected} actual={actual}"
+        )
+    print(f"PUBLIC_SANITIZED_BLOB_MATCH {item['file']} {actual}")
+
+print("SOURCE_BLOB_VERIFICATION=PASS")
