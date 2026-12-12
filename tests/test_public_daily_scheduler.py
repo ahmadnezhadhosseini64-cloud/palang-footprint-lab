@@ -165,6 +165,10 @@ class DailySchedulerTests(unittest.TestCase):
 
 
 class DailyMissionProjectionTests(unittest.TestCase):
+    def test_owner_approved_daily_phase_times_are_c0001_a0001_b0600(self):
+        from daily_scheduler import DAILY_MISSION_STAGES
+        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
+
     def test_existing_open_compensation_is_carried_without_duplicate(self):
         existing = {
             "obligation_id": "COMP-SYNTHETIC-001",
@@ -204,9 +208,9 @@ class DailyMissionProjectionTests(unittest.TestCase):
         )
         self.assertEqual([x["role"] for x in mission["stages"]], ["A", "B", "C"])
         self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
-            "2026-12-12T12:00:00+03:30",
-            "2026-12-12T13:00:00+03:30",
-            "2026-12-12T20:00:00+03:30",
+            "2026-12-12T00:01:00+03:30",
+            "2026-12-12T06:00:00+03:30",
+            "2026-12-12T22:59:00+03:30",
         ])
         self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
                          {"TASK-SYNTHETIC-001"})
@@ -225,7 +229,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         rows = build_daily_mission_schedule(
             "2026-12-12", "TASK-SYNTHETIC-001", "COMP-SYNTHETIC-001"
         )["stages"]
-        rows[1]["scheduled_local"] = "2026-12-12T12:59:00+03:30"
+        rows[1]["scheduled_local"] = "2026-12-12T00:30:00+03:30"
         with self.assertRaisesRegex(DailySchedulerError, "spacing"):
             validate_schedule(rows)
 

@@ -5,13 +5,18 @@ on:
     branches: [main]
     paths:
       - "portable/copy2-delivery-gate/**"
+      - "task_engine_model/**"
+      - "tests/test_public_daily_scheduler.py"
       - ".github/workflows/task-engine-model-ci.yml"
   push:
     branches:
       - foundation/out-delivery-state-machine-20261207-001
       - fix/daily-model-ci-portable-path-20261212
+      - simulation/align-daily-scheduler-targets-20261212
     paths:
       - "portable/copy2-delivery-gate/**"
+      - "task_engine_model/**"
+      - "tests/test_public_daily_scheduler.py"
       - ".github/workflows/task-engine-model-ci.yml"
 
 permissions:
@@ -49,8 +54,9 @@ jobs:
           echo "TESTED_SOURCE_SHA=$actual"
           if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
             python -m py_compile portable/copy2-delivery-gate/daily_engine_model.py portable/copy2-delivery-gate/test_daily_engine_model.py
-          else
-            echo "PORTABLE_DAILY_MODEL=NOT_PRESENT_ON_THIS_HEAD; TESTS_SKIPPED"
+          fi
+          if [ -f task_engine_model/daily_scheduler.py ]; then
+            python -m py_compile task_engine_model/daily_scheduler.py tests/test_public_daily_scheduler.py
           fi
 
       - name: Run normal synthetic daily-engine model tests
@@ -58,10 +64,10 @@ jobs:
         run: |
           set -euo pipefail
           if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
-            cd portable/copy2-delivery-gate
-            python -m unittest -v test_daily_engine_model
-          else
-            echo "Normal daily-engine model tests skipped: source directory is absent on this exact SHA."
+            (cd portable/copy2-delivery-gate && python -m unittest -v test_daily_engine_model)
+          fi
+          if [ -f task_engine_model/daily_scheduler.py ]; then
+            python -m unittest discover -s tests -p "test_public_daily_scheduler.py" -v
           fi
 
       - name: Repeat from clean source snapshot
@@ -70,20 +76,25 @@ jobs:
           EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
-            clean="$RUNNER_TEMP/palang-daily-model-clean"
-            mkdir -p "$clean"
-            git archive "$EXPECTED_SOURCE_SHA" portable/copy2-delivery-gate | tar -x -C "$clean"
+          clean="$RUNNER_TEMP/palang-daily-model-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED_SOURCE_SHA" portable/copy2-delivery-gate task_engine_model tests/test_public_daily_scheduler.py | tar -x -C "$clean"
+          if [ -f "$clean/portable/copy2-delivery-gate/daily_engine_model.py" ]; then
             (
               cd "$clean/portable/copy2-delivery-gate"
               python -m py_compile daily_engine_model.py test_daily_engine_model.py
               python -m unittest -v test_daily_engine_model
             )
-            echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
-            echo "CLEAN_WORKSPACE=PASS"
-          else
-            echo "Clean-workspace daily-engine tests skipped: source directory is absent on this exact SHA."
           fi
+          if [ -f "$clean/task_engine_model/daily_scheduler.py" ]; then
+            (
+              cd "$clean"
+              python -m py_compile task_engine_model/daily_scheduler.py tests/test_public_daily_scheduler.py
+              python -m unittest discover -s tests -p "test_public_daily_scheduler.py" -v
+            )
+          fi
+          echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
+          echo "CLEAN_WORKSPACE=PASS"
 
       - name: Publish scope boundary
         if: always()

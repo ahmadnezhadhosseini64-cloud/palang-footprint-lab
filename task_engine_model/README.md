@@ -34,10 +34,10 @@ The CI workflow runs this suite on GitHub-hosted public runners and repeats it f
 
 The synthetic scheduler model now demonstrates a compact three-phase mission using the existing daily entry points:
 
-- A — 12:00 Asia/Tehran: reconcile the existing queue and prepare the same task.
-- B — 13:00 Asia/Tehran: implement and validate the same task.
-- C — 20:00 Asia/Tehran: independently read back B and apply the C release gate.
+- A — 00:01 Asia/Tehran: reconcile the existing queue and prepare the same task.
+- B — 06:00 Asia/Tehran: implement and validate the same task.
+- C — 22:59 Asia/Tehran: independently read back B and apply the C release gate.
 
-These are three scheduler phases around one existing task reference, not three new tasks. The projection creates neither a task nor a compensation. Compensation is generated only for an explicitly assigned task; a missed/unassigned trigger creates nothing. An existing OPEN compensation is carried forward by obligation ID and source task ID and is never duplicated or silently closed. The C gate still requires B's actual qualifying completion plus at least 60 full minutes.
+These are flexible daily target times for three scheduler phases around one existing task reference, not three new tasks. The exact actual run time remains whatever each execution receipt records. The projection creates neither a task nor a compensation. Compensation is generated only for an explicitly assigned task; a missed/unassigned trigger creates nothing. An existing OPEN compensation is carried forward by obligation ID and source task ID and is never duplicated or silently closed. The C gate still requires B's actual qualifying completion plus at least 60 full minutes.
 
 The public tests use synthetic task and compensation identifiers only. They contain no owner IN/OUT payload, private ledger material, credential, or production adapter. Public CI proves only this portable reference model, not private RAHM production execution or live delivery/ACK.
