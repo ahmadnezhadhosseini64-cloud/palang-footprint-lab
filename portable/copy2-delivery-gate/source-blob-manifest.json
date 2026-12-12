@@ -64,7 +64,7 @@
     {
       "file": "test_task_engine_daily_mission.py",
       "git_blob_sha": "23cbd2f2d60973e83c083d24d5db6d91d7be8de3",
-      "scope": "synthetic regression tests for sanitized current Copy2 task_engine.py; exact source-role dispatch and compensation mapping fixtures"
+      "scope": "tests for sanitized current Copy2 task_engine.py implementation; synthetic IDs only"
     }
   ]
 }
