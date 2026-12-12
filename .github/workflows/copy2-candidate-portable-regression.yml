@@ -48,23 +48,25 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify the exact private Copy2 core-file blobs
+      - name: Verify exact core and synthetic source blobs
         working-directory: portable/copy2-delivery-gate
         run: python verify_source_blobs.py
 
-      - name: Compile exact runtime candidate files
+      - name: Compile exact runtime and test sources
         working-directory: portable/copy2-delivery-gate
-        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py evidence_anchor_contract.py test_evidence_anchor_contract.py evidence_anchor_contract.py test_evidence_anchor_contract.py
+        run: |
+          set -euo pipefail
+          python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py evidence_anchor_contract.py test_evidence_anchor_contract.py
 
       - name: Run existing custody and delivery-gate regression suite
         working-directory: portable/copy2-delivery-gate
         run: python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
 
-      - name: Run sanitized private-candidate parity regression
+      - name: Run sanitized current task-engine parity suite
         working-directory: portable/copy2-delivery-gate
         run: python -m unittest -v test_task_engine_daily_mission
 
-      - name: Run synthetic independent IN/OUT evidence anchor suite
+      - name: Run independent IN OUT evidence anchor suite
         working-directory: portable/copy2-delivery-gate
         run: python -m unittest -v test_evidence_anchor_contract
 
@@ -72,7 +74,7 @@ jobs:
         working-directory: portable/copy2-delivery-gate
         run: python -m unittest -v test_daily_engine_model
 
-      - name: Repeat tests from an exact clean source snapshot
+      - name: Repeat compile and all suites from exact clean source snapshot
         shell: bash
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -82,28 +84,24 @@ jobs:
           mkdir -p "$clean_root"
           git archive "$EXPECTED_SOURCE_SHA" | tar -x -C "$clean_root"
           cd "$clean_root/portable/copy2-delivery-gate"
-          python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py
+          python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py evidence_anchor_contract.py test_evidence_anchor_contract.py
           python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
           python -m unittest -v test_task_engine_daily_mission
           python -m unittest -v test_evidence_anchor_contract
           python -m unittest -v test_daily_engine_model
           echo "CLEAN_SNAPSHOT_SOURCE_SHA=$EXPECTED_SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Publish verification boundary
+      - name: Publish strict verification boundary
         if: always()
         shell: bash
         run: |
           {
             echo "## Copy2 Candidate Portable Regression"
             echo
-            echo "- Lab commit: ${GITHUB_SHA}"
-            echo "- Private Copy2 source candidate: 04f6949016c0c7b9f49c435f9005bf54b7155d92"
-            echo "- Core files: Git blob IDs verified before tests"
-            echo "- Daily engine model: synthetic-only A/B/C, source-role compensation, 60-minute C gate and delivery/ACK separation"
-            echo "- IN/OUT evidence anchor contract: independent event IDs and timestamps, exact parent links, payload SHA-256, receipt/ACK/correction chain"
-            echo "- The same compile and both test suites are repeated from a clean git-archive snapshot of the exact PR head"
-            echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
-            echo "- No private raw IN/OUT payloads or credentials copied"
-            echo "- This is not a live ChatGPT transport, delivery, ACK, or GPR activation proof"
-            echo "- GPR remains OFF"
+            echo "- Tested Lab commit: ${GITHUB_SHA}"
+            echo "- Copy2 private reference remains sanitized; no real owner IN/OUT or private ledger content is included."
+            echo "- Base custody/delivery tests, current task-engine parity, independent IN/OUT anchor tests, and synthetic A/B/C model tests are run above."
+            echo "- Every suite is repeated from an exact clean git-archive snapshot."
+            echo "- Public synthetic/sanitized PASS is not private RAHM CI or live production execution."
+            echo "- Delivery, receiver ACK, owner ACK and GPR remain separate; GPR remains OFF."
           } >> "$GITHUB_STEP_SUMMARY"
