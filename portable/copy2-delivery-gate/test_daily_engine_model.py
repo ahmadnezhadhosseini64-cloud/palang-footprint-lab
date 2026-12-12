@@ -117,6 +117,62 @@ class DailyEngineModelTests(unittest.TestCase):
         self.assertEqual([x["role"] for x in result["phases"]], ["A", "B", "C"])
 
 
+
+    def test_tehran_daily_schedule_is_explicit_and_stable(self):
+        result = simulate_daily_cycle(task_id="SYNTH-TASK-001")
+        self.assertEqual(
+            [(p["role"], p["scheduled_time"], p["timezone"]) for p in result["phases"]],
+            [
+                ("A", "08:00", "Asia/Tehran"),
+                ("B", "12:00", "Asia/Tehran"),
+                ("C", "22:59", "Asia/Tehran"),
+            ],
+        )
+
+    def test_source_role_A_compensation_is_claimed_by_A_only(self):
+        compensation = {
+            "compensation_id": "SYNTH-COMP-A-001",
+            "role": "A",
+            "task_id": "SYNTH-TASK-001",
+            "status": "OPEN",
+            "quota_count": 0,
+            "quota_state": "UNUSED",
+        }
+        result = simulate_daily_cycle(
+            task_id="SYNTH-TASK-001",
+            existing_compensation=compensation,
+        )
+        self.assertEqual(
+            [p["compensation_claim_id"] for p in result["phases"]],
+            ["SYNTH-COMP-A-001", None, None],
+        )
+        self.assertEqual(
+            [p["compensation_claim_state"] for p in result["phases"]],
+            ["OPEN", "NOT_APPLICABLE", "NOT_APPLICABLE"],
+        )
+        self.assertEqual(result["quota_count"], 0)
+
+    def test_unverified_historical_C_compensation_is_quarantined(self):
+        plan = build_compensation_dispatch_plan(
+            [{
+                "compensation_id": "SYNTH-COMP-C-001",
+                "role": "C",
+                "task_id": "SYNTH-HISTORICAL-TASK-C",
+                "sole_queue": "NEXT-051",
+                "status": "OPEN_UNVERIFIED",
+                "quota_count": 0,
+            }],
+            ["SYNTH-HISTORICAL-TASK-C"],
+            "C",
+            "NEXT-051",
+        )
+        self.assertIsNone(plan["selected"])
+        self.assertEqual(
+            plan["rows"][0]["dispatch_state"],
+            "STATUS_NOT_OPEN_OR_UNVERIFIED",
+        )
+        self.assertEqual(plan["quota_count"], 0)
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -124,29 +180,29 @@ if __name__ == "__main__":
 class CompensationDispatchPlanModelTests(unittest.TestCase):
     def test_only_linked_open_compensation_in_next051_is_selected(self):
         plan = build_compensation_dispatch_plan([
-            {"compensation_id": "COMP-A-2026-12-07-001", "role": "A",
-             "task_id": "INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001",
+            {"compensation_id": "SYNTH-COMP-A-001", "role": "A",
+             "task_id": "SYNTH-TASK-001",
              "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0},
-            {"compensation_id": "COMP-C-2026-11-28",
+            {"compensation_id": "SYNTH-COMP-C-001",
              "status": "OPEN", "quota_count": 0},
-            {"compensation_id": "COMP-B-2026-11-28",
+            {"compensation_id": "SYNTH-COMP-B-001",
              "status": "USED", "quota_count": 0},
-            {"compensation_id": "COMP-A-MISSED-20261203T203000",
-             "task_id": "INTAKE-COMP-A-MISSED-20261203T203000",
+            {"compensation_id": "SYNTH-COMP-MISSED-001",
+             "task_id": "INTAKE-SYNTH-COMP-MISSED-001",
              "mission_queue": "PALANG-SHARED-MISSION", "status": "OPEN", "quota_count": 0},
-        ], ["INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001"], "A", "NEXT-051")
-        self.assertEqual(plan["selected"]["compensation_id"], "COMP-A-2026-12-07-001")
+        ], ["SYNTH-TASK-001"], "A", "NEXT-051")
+        self.assertEqual(plan["selected"]["compensation_id"], "SYNTH-COMP-A-001")
         states = {row["compensation_id"]: row["dispatch_state"] for row in plan["rows"]}
-        self.assertEqual(states["COMP-C-2026-11-28"], "OPEN_UNLINKED_NO_TASK_ID")
-        self.assertEqual(states["COMP-B-2026-11-28"], "HISTORICAL_NOT_DISPATCHABLE")
-        self.assertEqual(states["COMP-A-MISSED-20261203T203000"], "OPEN_TASK_NOT_IN_EXISTING_QUEUE")
+        self.assertEqual(states["SYNTH-COMP-C-001"], "OPEN_UNLINKED_NO_TASK_ID")
+        self.assertEqual(states["SYNTH-COMP-B-001"], "HISTORICAL_NOT_DISPATCHABLE")
+        self.assertEqual(states["SYNTH-COMP-MISSED-001"], "OPEN_TASK_NOT_IN_EXISTING_QUEUE")
         self.assertEqual(plan["new_tasks_created"], 0)
         self.assertEqual(plan["new_compensations_created"], 0)
 
     def test_open_compensation_without_task_is_not_dispatched(self):
         plan = build_compensation_dispatch_plan([
-            {"compensation_id": "COMP-C-2026-11-28", "status": "OPEN", "quota_count": 0}
-        ], ["INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001"], "A", "NEXT-051")
+            {"compensation_id": "SYNTH-COMP-C-001", "status": "OPEN", "quota_count": 0}
+        ], ["SYNTH-TASK-001"], "A", "NEXT-051")
         self.assertIsNone(plan["selected"])
         self.assertEqual(plan["rows"][0]["dispatch_state"], "OPEN_UNLINKED_NO_TASK_ID")
 
@@ -167,12 +223,12 @@ class CompensationDispatchPlanModelTests(unittest.TestCase):
 
 class CompensationRoleBindingTests(unittest.TestCase):
     def test_a_compensation_cannot_be_claimed_by_b_or_c(self):
-        row = {"compensation_id": "COMP-A-2026-12-07-001",
-               "role": "A", "task_id": "INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001",
+        row = {"compensation_id": "SYNTH-COMP-A-001",
+               "role": "A", "task_id": "SYNTH-TASK-001",
                "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0}
         for phase in ("B", "C"):
             plan = build_compensation_dispatch_plan(
-                [row], ["INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001"],
+                [row], ["SYNTH-TASK-001"],
                 phase, "NEXT-051")
             self.assertIsNone(plan["selected"])
             self.assertEqual(plan["rows"][0]["dispatch_state"], "OPEN_WRONG_SOURCE_ROLE")
@@ -182,12 +238,12 @@ class CompensationRoleBindingTests(unittest.TestCase):
             build_compensation_dispatch_plan([], [], None, "NEXT-051")
 
     def test_daily_cycle_claims_compensation_only_in_source_phase(self):
-        comp = {"compensation_id": "COMP-A-2026-12-07-001",
+        comp = {"compensation_id": "SYNTH-COMP-A-001",
                 "role": "A", "task_id": "SYNTH-TASK", "status": "OPEN",
                 "quota_count": 0}
         result = simulate_daily_cycle(task_id="SYNTH-TASK", existing_compensation=comp)
         self.assertEqual([x["compensation_claim_id"] for x in result["phases"]],
-                         ["COMP-A-2026-12-07-001", None, None])
+                         ["SYNTH-COMP-A-001", None, None])
         self.assertEqual([x["compensation_claim_state"] for x in result["phases"]],
                          ["OPEN", "NOT_APPLICABLE", "NOT_APPLICABLE"])
 
