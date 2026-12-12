@@ -54,7 +54,7 @@ jobs:
 
       - name: Compile exact runtime candidate files
         working-directory: portable/copy2-delivery-gate
-        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py
+        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py test_task_engine_daily_mission.py
 
       - name: Run existing custody and delivery-gate regression suite
         working-directory: portable/copy2-delivery-gate
@@ -62,7 +62,7 @@ jobs:
 
       - name: Run synthetic daily-engine model suite
         working-directory: portable/copy2-delivery-gate
-        run: python -m unittest -v test_daily_engine_model
+        run: python -m unittest -v test_daily_engine_model test_task_engine_daily_mission
 
       - name: Repeat tests from an exact clean source snapshot
         shell: bash
@@ -76,7 +76,7 @@ jobs:
           cd "$clean_root/portable/copy2-delivery-gate"
           python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py
           python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
-          python -m unittest -v test_daily_engine_model
+          python -m unittest -v test_daily_engine_model test_task_engine_daily_mission
           echo "CLEAN_SNAPSHOT_SOURCE_SHA=$EXPECTED_SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Publish verification boundary
