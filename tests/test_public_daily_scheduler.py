@@ -165,7 +165,7 @@ class DailySchedulerTests(unittest.TestCase):
 
 
 class DailyMissionProjectionTests(unittest.TestCase):
-    def test_owner_approved_daily_phase_times_are_c0001_a0001_b0600(self):
+    def test_owner_approved_daily_phase_times_are_a0001_b0600_c1600(self):
         from daily_scheduler import DAILY_MISSION_STAGES
         self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "16:00"])
 
@@ -210,7 +210,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
             "2026-12-12T00:01:00+03:30",
             "2026-12-12T06:00:00+03:30",
-            "2026-12-12T22:59:00+03:30",
+            "2026-12-12T16:00:00+03:30",
         ])
         self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
                          {"TASK-SYNTHETIC-001"})
