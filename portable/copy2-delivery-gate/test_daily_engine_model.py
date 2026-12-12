@@ -1,0 +1,120 @@
+import unittest
+
+from daily_engine_model import (
+    AppendOnlyLedger, DeliveryMachine, ModelError, c_gate,
+    qualifies_execution, reconcile_compensation, simulate_daily_cycle,
+)
+
+
+class DailyEngineModelTests(unittest.TestCase):
+    def good_b(self):
+        return {
+            "source_sha": "a" * 40,
+            "tested_sha": "a" * 40,
+            "ci_conclusion": "success",
+            "normal_test_count": 12,
+            "clean_test_count": 12,
+            "executed_result_id": "SYNTH-RESULT-001",
+            "private_receipt_readback": True,
+            "completed_at_utc": "2026-12-13T10:00:00Z",
+        }
+
+    def test_scheduler_only_does_not_qualify_execution(self):
+        self.assertFalse(qualifies_execution({"scheduler_status": "completed"}))
+
+    def test_exact_sha_and_both_test_suites_required(self):
+        b = self.good_b()
+        self.assertTrue(qualifies_execution(b))
+        b["tested_sha"] = "b" * 40
+        self.assertFalse(qualifies_execution(b))
+        b = self.good_b()
+        b["clean_test_count"] = 0
+        self.assertFalse(qualifies_execution(b))
+
+    def test_private_receipt_readback_required(self):
+        b = self.good_b()
+        b["private_receipt_readback"] = False
+        self.assertFalse(qualifies_execution(b))
+
+    def test_c_holds_without_b_evidence(self):
+        self.assertEqual(c_gate(None, "2026-12-13T12:00:00Z")["decision"], "HOLD")
+
+    def test_c_holds_before_sixty_minutes(self):
+        result = c_gate(self.good_b(), "2026-12-13T10:59:59Z")
+        self.assertEqual(result["decision"], "HOLD")
+        self.assertFalse(result["quota_allowed"])
+
+    def test_c_releases_after_sixty_minutes(self):
+        result = c_gate(self.good_b(), "2026-12-13T11:00:00Z")
+        self.assertEqual(result["decision"], "RELEASE")
+        self.assertTrue(result["quota_allowed"])
+
+    def test_existing_open_compensation_is_carried_without_duplication(self):
+        old = {"compensation_id": "SYNTH-COMP-A", "task_id": "SYNTH-TASK",
+               "status": "OPEN", "quota_count": 0, "quota_state": "UNUSED"}
+        self.assertEqual(reconcile_compensation(
+            old, task_id="SYNTH-TASK", slot_id="A", failed_or_unverified=True), old)
+
+    def test_unassigned_scheduler_slot_does_not_create_compensation(self):
+        self.assertIsNone(reconcile_compensation(
+            None, task_id=None, slot_id="A", failed_or_unverified=True))
+
+    def test_assigned_failed_slot_gets_one_zero_quota_compensation(self):
+        comp = reconcile_compensation(
+            None, task_id="SYNTH-TASK", slot_id="B", failed_or_unverified=True)
+        self.assertEqual(comp["status"], "OPEN")
+        self.assertEqual(comp["quota_count"], 0)
+
+    def test_conflicting_existing_compensation_fails_closed(self):
+        old = {"compensation_id": "SYNTH-COMP-A", "task_id": "OTHER",
+               "status": "OPEN", "quota_count": 0}
+        with self.assertRaises(ModelError):
+            reconcile_compensation(old, task_id="SYNTH-TASK", slot_id="A",
+                                   failed_or_unverified=True)
+
+    def test_append_only_event_replay_is_idempotent(self):
+        ledger = AppendOnlyLedger()
+        first = ledger.append("SYNTH-EVENT-1", {"type": "IN", "text_sha": "a"})
+        second = ledger.append("SYNTH-EVENT-1", {"type": "IN", "text_sha": "a"})
+        self.assertEqual(first, second)
+        self.assertEqual(ledger.readback("SYNTH-EVENT-1")["type"], "IN")
+
+    def test_append_only_event_conflict_is_rejected(self):
+        ledger = AppendOnlyLedger()
+        ledger.append("SYNTH-EVENT-1", {"type": "IN", "text_sha": "a"})
+        with self.assertRaises(ModelError):
+            ledger.append("SYNTH-EVENT-1", {"type": "OUT", "text_sha": "b"})
+
+    def test_delivery_needs_seal_and_verified_transport_receipt(self):
+        machine = DeliveryMachine("c" * 64)
+        with self.assertRaises(ModelError):
+            machine.send({"adapter_id": "fake", "receipt_id": "r", "payload_sha256": "c" * 64})
+        machine.prepare()
+        machine.seal("c" * 64)
+        with self.assertRaises(ModelError):
+            machine.send({"adapter_id": "fake", "receipt_id": "r", "payload_sha256": "d" * 64})
+        machine.send({"adapter_id": "test-adapter", "receipt_id": "SYNTH-TRANSPORT-1",
+                      "payload_sha256": "c" * 64})
+        self.assertEqual(machine.status, "SENT")
+
+    def test_receiver_ack_is_separate_from_send(self):
+        machine = DeliveryMachine("c" * 64)
+        machine.prepare()
+        machine.seal("c" * 64)
+        machine.send({"adapter_id": "test-adapter", "receipt_id": "SYNTH-TRANSPORT-1",
+                      "payload_sha256": "c" * 64})
+        with self.assertRaises(ModelError):
+            DeliveryMachine("c" * 64).acknowledge("SYNTH-ACK")
+        machine.acknowledge("SYNTH-ACK")
+        self.assertEqual(machine.status, "ACKED")
+
+    def test_cycle_is_synthetic_and_does_not_consume_quota(self):
+        result = simulate_daily_cycle(task_id="SYNTH-TASK")
+        self.assertEqual(result["mode"], "SYNTHETIC_ONLY")
+        self.assertFalse(result["task_created"])
+        self.assertEqual(result["quota_count"], 0)
+        self.assertEqual([x["role"] for x in result["phases"]], ["A", "B", "C"])
+
+
+if __name__ == "__main__":
+    unittest.main()
