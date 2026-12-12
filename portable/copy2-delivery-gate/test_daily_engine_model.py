@@ -118,16 +118,47 @@ class DailyEngineModelTests(unittest.TestCase):
 
 
 
-    def test_tehran_daily_schedule_is_explicit_and_stable(self):
+    def test_tehran_daily_schedule_comes_from_shared_config(self):
         result = simulate_daily_cycle(task_id="SYNTH-TASK-001")
         self.assertEqual(
             [(p["role"], p["scheduled_time"], p["timezone"]) for p in result["phases"]],
             [
-                ("A", "08:00", "Asia/Tehran"),
-                ("B", "12:00", "Asia/Tehran"),
+                ("A", "00:01", "Asia/Tehran"),
+                ("B", "06:00", "Asia/Tehran"),
                 ("C", "22:59", "Asia/Tehran"),
             ],
         )
+        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261212-001")
+
+    def test_schedule_change_uses_only_the_supplied_config(self):
+        changed = {
+            "schema_version": 1,
+            "schedule_revision": "PALANG-DAILY-SCHEDULE-TEST-002",
+            "timezone": "Asia/Tehran",
+            "phases": [
+                {"role": "A", "time": "01:10", "phase": "RECONCILE_AND_PREPARE"},
+                {"role": "B", "time": "07:20", "phase": "IMPLEMENT_AND_VALIDATE"},
+                {"role": "C", "time": "23:15", "phase": "INDEPENDENT_READBACK_AND_GATE"},
+            ],
+        }
+        result = simulate_daily_cycle(task_id="SYNTH-TASK-002", schedule_config=changed)
+        self.assertEqual([p["scheduled_time"] for p in result["phases"]],
+                         ["01:10", "07:20", "23:15"])
+        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-TEST-002")
+
+    def test_schedule_rejects_duplicate_or_out_of_order_times(self):
+        changed = {
+            "schema_version": 1,
+            "schedule_revision": "BAD-SCHEDULE",
+            "timezone": "Asia/Tehran",
+            "phases": [
+                {"role": "A", "time": "06:00", "phase": "A"},
+                {"role": "B", "time": "06:00", "phase": "B"},
+                {"role": "C", "time": "22:59", "phase": "C"},
+            ],
+        }
+        with self.assertRaises(ModelError):
+            simulate_daily_cycle(task_id="SYNTH-TASK-003", schedule_config=changed)
 
     def test_source_role_A_compensation_is_claimed_by_A_only(self):
         compensation = {
