@@ -65,6 +65,16 @@
       "file": "test_task_engine_daily_mission.py",
       "git_blob_sha": "23cbd2f2d60973e83c083d24d5db6d91d7be8de3",
       "scope": "tests for sanitized current Copy2 task_engine.py implementation; synthetic IDs only"
+    },
+    {
+      "file": "evidence_anchor_contract.py",
+      "git_blob_sha": "532cab773bd221674ba695e9ebf292780b13f5d6",
+      "scope": "generic IN OUT append-only timestamp and payload-hash contract; no owner-specific identifiers"
+    },
+    {
+      "file": "test_evidence_anchor_contract.py",
+      "git_blob_sha": "c84879d1a2b7078d9668a9cbfc19176758e40ddd",
+      "scope": "synthetic-only tests for independent IN OUT timestamps, exact parent links, receipts, ACK and corrections"
     }
   ]
 }
