@@ -63,3 +63,16 @@ This is a public synthetic test only. It proves neither private RAHM execution n
 - The current public proof is [LAB PR #77](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/77), merge `cb36798acc7161ae856f0d649067d604f876c08a`, exact tested SHA `a9eee7bbdfdf312dd4c687cbc91785dbbdce02b8`, run `48984969331` / job `150666215706`: 54 normal tests and the same 54 clean-snapshot tests passed; the hosted runner probe passed.
 - This is a public synthetic model only; no raw owner text, real private task/compensation IDs, private receipts, credentials or production adapter source is mirrored here.
 - Detail receipt: `docs/architecture/BEHAVIOR-TRACE/PALANG-LAB-PHASE-SCHEDULE-AND-TEST-BATCH-CORRECTION-20261212-001.md`.
+
+
+## Child 0.0 engineering point — PALANG-0.0-DAILY-ENGINE-QUOTA-RUNNER-20261212-001
+
+- Repository-local event: `PALANG-LAB-0.0-ENGINE-QUOTA-RUNNER-POINT-20261212-001`
+- Capture UTC: `2026-12-12T17:24:33.479492Z`
+- Matching Asia/Tehran capture: `2026-12-12T20:54:33.479492+03:30`
+- Time basis: repository-side registration capture; not original owner message-send time.
+- Current owner-corrected phase cycle: **C 22:59 → A 00:01 → B 06:00 → C 22:59**, Asia/Tehran.
+- This latest child point supersedes every older C=16:00 schedule snapshot. Older records remain immutable history.
+- One existing POINT-0/GOLDEN root, one CURRENT-145 continuation, one NEXT-051 queue, and the existing Connection ID remain authoritative.
+- Point detail: [PALANG-0.0-DAILY-ENGINE-QUOTA-RUNNER-20261212-001](PALANG-0.0-DAILY-ENGINE-QUOTA-RUNNER-20261212-001.md)
+- The point is role-bound: MOTHER canonical; RAHM private implementation/evidence; MASTER sanitized mirror; LAB synthetic-only.
