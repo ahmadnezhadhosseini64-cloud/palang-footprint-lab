@@ -141,8 +141,25 @@ def fetch_actions_run(repository, run_id, token, opener=None):
     return payload
 
 
-def classify_slot(slot):
-    if quota_used(slot):
+def _live_ci_run_for_slot(slot, ci_runs_by_id):
+    """Return only an explicitly supplied live Actions API object for this slot."""
+    if not isinstance(ci_runs_by_id, dict):
+        return None
+    run_id = slot.get("ci_run_id") if isinstance(slot, dict) else None
+    if isinstance(run_id, bool) or not isinstance(run_id, int):
+        return None
+    return ci_runs_by_id.get(run_id)
+
+
+def classify_slot(slot, ci_runs_by_id=None):
+    if not isinstance(slot, dict):
+        raise TaskEngineError("slot must be an object")
+    task_id = slot.get("task_id")
+    if task_id is None or (isinstance(task_id, str) and not task_id.strip()):
+        return "UNASSIGNED"
+    if not isinstance(task_id, str):
+        raise TaskEngineError("assigned task_id must be a non-empty string")
+    if quota_used(slot, _live_ci_run_for_slot(slot, ci_runs_by_id)):
         return "USED"
     if slot.get("status") == "COMPLETED":
         return "UNUSED_REPORT_OR_UNVERIFIED"
@@ -150,28 +167,325 @@ def classify_slot(slot):
         return "UNUSED_COMPENSATION_REQUIRED"
     return "OPEN_UNVERIFIED"
 
-def compensation_obligations(slots):
+
+def compensation_obligations(slots, ci_runs_by_id=None):
+    """Project one zero-quota compensation per explicitly assigned failed slot.
+
+    A scheduler miss is not a task miss. Without an existing NEXT-051 task_id,
+    no task or compensation may be inferred or created.
+    """
+    if not isinstance(slots, list):
+        raise TaskEngineError("slots must be a list")
     seen, out = set(), []
     for slot in slots:
+        if not isinstance(slot, dict):
+            raise TaskEngineError("slot must be an object")
         sid = slot.get("slot_id")
-        if not sid or sid in seen:
+        if not isinstance(sid, str) or not sid.strip() or sid in seen:
             raise TaskEngineError("slot_id missing or duplicated")
         seen.add(sid)
-        if quota_used(slot):
+        task_id = slot.get("task_id")
+        if task_id is None or (isinstance(task_id, str) and not task_id.strip()):
+            continue
+        if not isinstance(task_id, str):
+            raise TaskEngineError("assigned task_id must be a non-empty string")
+        if quota_used(slot, _live_ci_run_for_slot(slot, ci_runs_by_id)):
             continue
         if slot.get("status") in FAILURES or slot.get("status") == "COMPLETED":
-            out.append({"obligation_id": "COMP-" + sid, "source_slot_id": sid,
-                        "role": slot.get("role"), "date": slot.get("date"),
-                        "reason": slot.get("failure_reason") or classify_slot(slot),
-                        "status": "OPEN"})
+            out.append({
+                "obligation_id": "COMP-" + sid,
+                "source_slot_id": sid,
+                "source_task_id": task_id,
+                "role": slot.get("role"),
+                "date": slot.get("date"),
+                "reason": slot.get("failure_reason") or classify_slot(slot, ci_runs_by_id),
+                "status": "OPEN",
+                "quota_count": 0,
+                "quota_state": "UNUSED",
+            })
     return out
+
+
+def reconcile_compensation_obligations(slots, existing_obligations, ci_runs_by_id=None):
+    """Carry forward existing obligations and deduplicate by ID/task.
+
+    This is a read-model projection only. It never writes a ledger, consumes
+    quota, closes a source obligation, or manufactures a second obligation for
+    a task that already has an OPEN compensation.
+    """
+    if not isinstance(existing_obligations, list):
+        raise TaskEngineError("existing obligations must be a list")
+    existing = []
+    seen_ids, open_task_ids = set(), set()
+    for row in existing_obligations:
+        if not isinstance(row, dict):
+            raise TaskEngineError("existing obligation must be an object")
+        obligation_id = row.get("obligation_id") or row.get("compensation_id")
+        if not isinstance(obligation_id, str) or not obligation_id.strip() or obligation_id in seen_ids:
+            raise TaskEngineError("existing obligation ID missing or duplicated")
+        seen_ids.add(obligation_id)
+        task_id = row.get("source_task_id") or row.get("task_id")
+        if task_id is not None and (not isinstance(task_id, str) or not task_id.strip()):
+            raise TaskEngineError("existing obligation task reference is malformed")
+        status = row.get("status")
+        if status == "OPEN":
+            quota_count = row.get("quota_count", 0)
+            if isinstance(quota_count, bool) or not isinstance(quota_count, int) or quota_count != 0:
+                raise TaskEngineError("OPEN compensation must retain quota_count=0")
+            if task_id:
+                if task_id in open_task_ids:
+                    raise TaskEngineError("multiple OPEN compensations point to the same task")
+                open_task_ids.add(task_id)
+        existing.append(dict(row))
+
+    projected = compensation_obligations(slots, ci_runs_by_id)
+    for candidate in projected:
+        if (candidate["obligation_id"] in seen_ids
+                or candidate["source_task_id"] in open_task_ids):
+            continue
+        existing.append(candidate)
+        seen_ids.add(candidate["obligation_id"])
+        open_task_ids.add(candidate["source_task_id"])
+    return existing
+
+
+def build_compensation_dispatch_plan(obligations, existing_task_ids, phase_role, queue_id="NEXT-051"):
+    """Select one previously recorded OPEN compensation for the existing sole queue.
+
+    This is a read-model dispatch plan only: it does not create tasks,
+    compensations, leases, ledger writes, or quota use. Items without an exact
+    existing task ID and queue binding remain visible but not dispatchable.
+    """
+    if not isinstance(obligations, list):
+        raise TaskEngineError("compensation obligations must be a list")
+    if not isinstance(existing_task_ids, (list, tuple, set)) or any(
+        not isinstance(task_id, str) or not task_id.strip() for task_id in existing_task_ids
+    ):
+        raise TaskEngineError("existing task IDs must be an explicit string collection")
+    if phase_role not in {"A", "B", "C"}:
+        raise TaskEngineError("an explicit A/B/C phase role is required")
+    if not isinstance(queue_id, str) or not queue_id.strip():
+        raise TaskEngineError("sole queue ID is required")
+
+    known_tasks = set(existing_task_ids)
+    seen_compensations = set()
+    rows = []
+    ready = []
+    for row in obligations:
+        if not isinstance(row, dict):
+            raise TaskEngineError("compensation row must be an object")
+        compensation_id = row.get("compensation_id") or row.get("obligation_id")
+        if not isinstance(compensation_id, str) or not compensation_id.strip():
+            raise TaskEngineError("compensation ID is required")
+        if compensation_id in seen_compensations:
+            raise TaskEngineError("duplicate compensation ID")
+        seen_compensations.add(compensation_id)
+
+        status = row.get("status")
+        task_id = row.get("source_task_id") or row.get("task_id")
+        source_queue = row.get("sole_queue") or row.get("mission_queue") or row.get("queue")
+        source_role = row.get("role")
+        quota_count = row.get("quota_count", 0)
+        if isinstance(quota_count, bool) or not isinstance(quota_count, int) or quota_count < 0:
+            raise TaskEngineError("compensation quota_count must be a non-negative integer")
+
+        if status in {"USED", "CLOSED", "RESOLVED"}:
+            state = "HISTORICAL_NOT_DISPATCHABLE"
+        elif status != "OPEN":
+            state = "STATUS_NOT_OPEN_OR_UNVERIFIED"
+        elif quota_count != 0:
+            state = "OPEN_QUOTA_CONFLICT"
+        elif not isinstance(task_id, str) or not task_id.strip():
+            state = "OPEN_UNLINKED_NO_TASK_ID"
+        elif task_id not in known_tasks:
+            state = "OPEN_TASK_NOT_IN_EXISTING_QUEUE"
+        elif source_role != phase_role:
+            state = "OPEN_WRONG_SOURCE_ROLE"
+        elif source_queue != queue_id:
+            state = "OPEN_QUEUE_NOT_VERIFIED"
+        else:
+            state = "READY"
+            ready.append((compensation_id, task_id))
+        rows.append({
+            "compensation_id": compensation_id,
+            "task_id": task_id,
+            "source_queue": source_queue,
+            "source_role": source_role,
+            "phase_role": phase_role,
+            "status": status,
+            "quota_count": quota_count,
+            "dispatch_state": state,
+        })
+
+    selected = None
+    if ready:
+        compensation_id, task_id = ready[0]
+        selected = {
+            "compensation_id": compensation_id,
+            "task_id": task_id,
+            "queue_id": queue_id,
+            "phase_role": phase_role,
+            "dispatch_policy": "ONE_AT_A_TIME_EXISTING_TASK_ONLY",
+            "task_created": False,
+            "compensation_created": False,
+            "quota_count": 0,
+        }
+        for row in rows:
+            if row["dispatch_state"] == "READY" and row["compensation_id"] != compensation_id:
+                row["dispatch_state"] = "READY_QUEUED_BEHIND_SELECTED"
+    return {
+        "queue_id": queue_id,
+        "selected": selected,
+        "rows": rows,
+        "new_tasks_created": 0,
+        "new_compensations_created": 0,
+        "quota_count": 0,
+    }
+
+
+CURRENT_DAILY_GOAL_ID = "SYNTH-MISSION-001"
+CURRENT_DAILY_TASK_ID = "SYNTH-TASK-001"
+CURRENT_DAILY_COMPENSATION_ID = "SYNTH-COMP-A-001"
+CURRENT_DAILY_PARENT_RECEIPT_ID = "SYNTH-PARENT-RECEIPT-001"
+CONNECTION_ID = "PALANG-SYNTHETIC-CONNECTION-001"
+DAILY_STAGE_TIMES = (("A", "08:00", "RECONCILE_AND_PREPARE"),
+                     ("B", "12:00", "IMPLEMENT_AND_VALIDATE"),
+                     ("C", "22:59", "INDEPENDENT_READBACK_AND_GATE"))
+
+
+def validate_existing_daily_compensation(receipt):
+    """Validate the one existing owner compensation; never create a replacement."""
+    required = (
+        "compensation_id", "role", "source_activation_id", "goal_id", "task_id",
+        "parent_receipt_id", "project_root", "current", "sole_queue",
+        "connection_id", "status", "quota_count",
+    )
+    if not isinstance(receipt, dict) or any(key not in receipt for key in required):
+        raise TaskEngineError("existing owner compensation receipt is incomplete")
+    expected = {
+        "compensation_id": CURRENT_DAILY_COMPENSATION_ID,
+        "role": "A",
+        "goal_id": CURRENT_DAILY_GOAL_ID,
+        "task_id": CURRENT_DAILY_TASK_ID,
+        "parent_receipt_id": CURRENT_DAILY_PARENT_RECEIPT_ID,
+        "project_root": "POINT-0/GOLDEN",
+        "current": "CURRENT-145",
+        "sole_queue": "NEXT-051",
+        "connection_id": CONNECTION_ID,
+        "status": "OPEN",
+        "quota_count": 0,
+    }
+    for key, value in expected.items():
+        if receipt.get(key) != value or (key == "quota_count" and isinstance(receipt.get(key), bool)):
+            raise TaskEngineError("existing owner compensation identity/state mismatch: " + key)
+    if not isinstance(receipt.get("source_activation_id"), str) or not receipt["source_activation_id"].strip():
+        raise TaskEngineError("existing compensation source activation is missing")
+    return dict(receipt)
+
+
+def validate_daily_mission_schedule(mission):
+    """Check three phase triggers around one existing task, not three new tasks."""
+    if not isinstance(mission, dict) or mission.get("project_root") != "POINT-0/GOLDEN" or mission.get("mission_queue") != "NEXT-051":
+        raise TaskEngineError("daily mission escaped the canonical root or sole queue")
+    if mission.get("connection_id") != CONNECTION_ID:
+        raise TaskEngineError("daily mission connection ID mismatch")
+    task_id = mission.get("existing_task_id")
+    compensation_id = mission.get("existing_compensation_id")
+    compensation_role = mission.get("compensation_role")
+    if (task_id != CURRENT_DAILY_TASK_ID or compensation_id != CURRENT_DAILY_COMPENSATION_ID
+            or compensation_role != "A"):
+        raise TaskEngineError("daily mission must resume the one existing task and its source-role compensation")
+    if mission.get("new_task_created") is not False or mission.get("new_compensation_created") is not False:
+        raise TaskEngineError("daily mission projection cannot create tasks or compensations")
+    slots = mission.get("stages")
+    if not isinstance(slots, list) or len(slots) != 3:
+        raise TaskEngineError("daily mission requires exactly the three existing A/B/C phases")
+    seen, moments = set(), []
+    for expected, slot in zip(DAILY_STAGE_TIMES, slots):
+        role, clock_text, phase = expected
+        if not isinstance(slot, dict):
+            raise TaskEngineError("daily phase must be an object")
+        if (slot.get("role") != role or slot.get("scheduled_time") != clock_text
+                or slot.get("phase") != phase or slot.get("existing_task_id") != task_id
+                or slot.get("compensation_claim_id") != (compensation_id if role == compensation_role else None)
+                or slot.get("compensation_claim_state") != ("OPEN" if role == compensation_role else "NOT_APPLICABLE")
+                or slot.get("task_created") is not False
+                or slot.get("compensation_created") is not False):
+            raise TaskEngineError("daily A/B/C phase identity or assignment mismatch")
+        slot_id = slot.get("slot_id")
+        if not isinstance(slot_id, str) or not slot_id.strip() or slot_id in seen:
+            raise TaskEngineError("daily phase slot_id missing or duplicated")
+        seen.add(slot_id)
+        instant = parse_dt(slot.get("scheduled_local", ""))
+        if slot.get("timezone") != "Asia/Tehran" or instant.utcoffset() != TEHRAN.utcoffset(instant):
+            raise TaskEngineError("daily phase must use Asia/Tehran")
+        moments.append(instant)
+    for left, right in zip(moments, moments[1:]):
+        if (right - left).total_seconds() < MIN_GAP_MINUTES * 60:
+            raise TaskEngineError("daily phase spacing must be at least 60 minutes")
+    return True
+
+
+def build_daily_mission_schedule(service_date, existing_compensation):
+    """Project A/B/C phases against the same existing NEXT-051 task/compensation.
+
+    This does not append a task, create a new obligation, reserve quota, or
+    declare an A/B/C phase complete. It merely maps the existing owner-authorized
+    task to the three existing daily automation entry points.
+    """
+    receipt = validate_existing_daily_compensation(existing_compensation)
+    if not isinstance(service_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", service_date):
+        raise TaskEngineError("service_date must use YYYY-MM-DD")
+    try:
+        date_value = datetime.strptime(service_date, "%Y-%m-%d").date()
+    except ValueError as exc:
+        raise TaskEngineError("service_date is not a real calendar date") from exc
+    stages = []
+    for role, clock_text, phase in DAILY_STAGE_TIMES:
+        scheduled = f"{service_date}T{clock_text}:00+03:30"
+        slot_id = f"{role}-{service_date}-{clock_text.replace(':', '')}"
+        stages.append({
+            "slot_id": slot_id,
+            "role": role,
+            "phase": phase,
+            "scheduled_time": clock_text,
+            "scheduled_local": scheduled,
+            "timezone": "Asia/Tehran",
+            "existing_task_id": receipt["task_id"],
+            "compensation_claim_id": receipt["compensation_id"] if role == receipt["role"] else None,
+            "compensation_claim_state": receipt["status"] if role == receipt["role"] else "NOT_APPLICABLE",
+            "task_created": False,
+            "compensation_created": False,
+            "quota_count": 0,
+            "quota_state": "UNUSED",
+        })
+    mission = {
+        "mission_id": CURRENT_DAILY_GOAL_ID,
+        "service_date": date_value.isoformat(),
+        "project_root": "POINT-0/GOLDEN",
+        "current": "CURRENT-145",
+        "mission_queue": "NEXT-051",
+        "stabilized_stop": "POINT-ESKAN",
+        "connection_id": CONNECTION_ID,
+        "existing_task_id": receipt["task_id"],
+        "existing_compensation_id": receipt["compensation_id"],
+        "compensation_role": receipt["role"],
+        "existing_compensation_status": receipt["status"],
+        "quota_count": 0,
+        "quota_state": "UNUSED",
+        "new_task_created": False,
+        "new_compensation_created": False,
+        "stages": stages,
+    }
+    validate_daily_mission_schedule(mission)
+    return mission
 
 
 def validate_c_after_b_completion(b_receipt, c_started_at_utc, min_gap_minutes=MIN_GAP_MINUTES):
     """Fail closed unless C starts 60+ minutes after a verified B completion.
 
-    This gate uses the B workflow's actual completed_at_utc, never the nominal
-    21:30/22:30 scheduler targets. An incomplete receipt returns DEFERRED.
+    This gate uses the B workflow's actual completed_at_utc, never a nominal
+    scheduler target. An incomplete receipt returns DEFERRED.
     """
     if not isinstance(min_gap_minutes, int) or isinstance(min_gap_minutes, bool) or min_gap_minutes < MIN_GAP_MINUTES:
         raise TaskEngineError("C-after-B minimum gap cannot be less than 60 minutes")
@@ -280,13 +594,13 @@ def validate_scheduler_capacity(entries, limit=MAX_SCHEDULED_AUTOMATIONS):
 def build_nov29_plan():
     """Three registered A/B/C triggers plus four named logical compensation slots."""
     rows = [
-        ("A","03:42","SYNTH-COMP-A-001",True),
+        ("A","03:42","SYNTH-COMP-A-HISTORICAL-001",True),
         ("B","04:42","SYNTH-DAILY-B-001",True),
         ("C","05:42","SYNTH-DAILY-C-001",True),
-        ("D","06:42","SYNTH-COMP-B-001",False),
-        ("E","07:42","SYNTH-COMP-C-001",False),
-        ("F","08:42","SYNTH-COMP-B-002",False),
-        ("G","09:42","SYNTH-COMP-C-002",False),
+        ("D","06:42","SYNTH-COMP-B-HISTORICAL-001",False),
+        ("E","07:42","SYNTH-COMP-C-HISTORICAL-001",False),
+        ("F","08:42","SYNTH-COMP-B-HISTORICAL-002",False),
+        ("G","09:42","SYNTH-COMP-C-HISTORICAL-002",False),
     ]
     entries = [{"task_id": f"{r}-2026-11-29-{t.replace(':','')}", "role": r,
                 "scheduled_local": f"2026-11-29T{t}:00+03:30",
