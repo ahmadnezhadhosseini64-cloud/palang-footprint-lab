@@ -47,3 +47,19 @@ This is a public synthetic test only. It proves neither private RAHM execution n
 - The phases continue one existing mission through the one existing queue; they do not create a second engine, task family, queue, ledger or compensation.
 - Every phase must consume the prior phase's exact OUTPUT/RECEIPT and produce its own independent INPUT, OUTPUT, RECEIPT and read-back where applicable. Each record has its own ID, UTC timestamp and matching Tehran timestamp, payload digest and parent link. Never merge IN/OUT, reuse times, or fabricate source-send time or ACK.
 - LAB remains the public synthetic-only lead for schedule simulation and tests; no raw owner text, real private task IDs, private receipts, or credentials are copied here.
+
+
+## Owner correction — active phase targets and six-pack daily validation — PALANG-LAB-PHASE-SCHEDULE-AND-TEST-BATCH-CORRECTION-20261212-001
+
+- Repository-local event ID: `PALANG-LAB-PHASE-SCHEDULE-AND-TEST-BATCH-CORRECTION-20261212-001`
+- Parent anchor: `PALANG-LAB-EVENT-ANCHOR-REGISTRATION-20261212-001`
+- Independent UTC: `2026-12-12T14:38:43.362338Z`
+- Matching Tehran: `2026-12-12T18:08:43.362338+03:30`
+- Corrected current schedule: A 00:01 → B 06:00 → C 16:00 → A next day; all Asia/Tehran.
+- C at 16:00 is a temporary flexible target and may be moved by a later owner instruction. The earlier C 22:59 sequence above is historical and superseded.
+- Keep the same three A/B/C scheduler entry points and same single mission/queue; do not create more tasks, queues, automations or compensations.
+- Default daily validation plan: six distinct synthetic packs, two per phase; optional extension to nine, three per phase, only when runner capacity is evidenced.
+- Validation packs are not task IDs and do not consume or create compensation quota. The LAB model remains synthetic-only.
+- The current public proof is [LAB PR #77](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/77), merge `cb36798acc7161ae856f0d649067d604f876c08a`, exact tested SHA `a9eee7bbdfdf312dd4c687cbc91785dbbdce02b8`, run `48984969331` / job `150666215706`: 54 normal tests and the same 54 clean-snapshot tests passed; the hosted runner probe passed.
+- This is a public synthetic model only; no raw owner text, real private task/compensation IDs, private receipts, credentials or production adapter source is mirrored here.
+- Detail receipt: `docs/architecture/BEHAVIOR-TRACE/PALANG-LAB-PHASE-SCHEDULE-AND-TEST-BATCH-CORRECTION-20261212-001.md`.
