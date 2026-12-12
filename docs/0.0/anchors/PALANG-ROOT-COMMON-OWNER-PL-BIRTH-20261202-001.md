@@ -26,3 +26,15 @@ No raw owner/assistant text, private event payload, private ledger comment, secr
 ## Runtime truth boundary
 
 A schema, policy or repository write does not prove that the live ChatGPT stream is connected. Automatic ingress/egress capture and GPR remain unverified until a supported live producer, durable write, exact digest, independent read-back and required acknowledgements pass.
+
+
+## Synthetic validation receipt — PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002
+
+- Event: `PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002`
+- Registration UTC: `2026-12-12T10:43:57.767Z`
+- Registration Tehran: `2026-12-12T14:13:57.767+03:30`
+- Model/tests: `portable/event-anchor-contract/`
+- Exact-head workflow: `.github/workflows/event-anchor-contract-tests.yml`
+- Detail: [PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002](../../architecture/BEHAVIOR-TRACE/PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002.md)
+
+This is a public synthetic test only. It proves neither private RAHM execution nor real-message capture, delivery, ACK or GPR.
