@@ -1,0 +1,59 @@
+name: Public Synthetic Event Anchor Contract
+on:
+  push:
+    branches:
+      - pl/verbatim-event-custody-20261206-001
+    paths:
+      - "portable/event-anchor-contract/**"
+      - ".github/workflows/event-anchor-contract-tests.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "portable/event-anchor-contract/**"
+      - ".github/workflows/event-anchor-contract-tests.yml"
+permissions:
+  contents: read
+jobs:
+  synthetic-event-anchor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact source SHA
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Assert tested source SHA
+        shell: bash
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          echo "TESTED_SOURCE_SHA=$EXPECTED"
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Compile synthetic contract
+        run: python -m py_compile portable/event-anchor-contract/event_anchor_contract.py portable/event-anchor-contract/test_event_anchor_contract.py
+      - name: Run normal synthetic contract tests
+        working-directory: portable/event-anchor-contract
+        run: python -m unittest -v test_event_anchor_contract.py
+      - name: Repeat from clean source snapshot
+        shell: bash
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          clean="$RUNNER_TEMP/event-anchor-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED" | tar -x -C "$clean"
+          cd "$clean/portable/event-anchor-contract"
+          python -m py_compile event_anchor_contract.py test_event_anchor_contract.py
+          python -m unittest -v test_event_anchor_contract.py
+          echo "CLEAN_SNAPSHOT_TESTED_SOURCE_SHA=$EXPECTED"
+          echo "CLEAN_SNAPSHOT=PASS"
+      - name: Publish public-only boundary
+        if: always()
+        run: echo "Synthetic IDs only; no private owner payload, private receipt or production ACK." >> "$GITHUB_STEP_SUMMARY"
