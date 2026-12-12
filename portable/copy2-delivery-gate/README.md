@@ -20,13 +20,13 @@ This folder is a public, synthetic-only test lane for the private Copy2 candidat
 - IN/OUT custody is append-only and idempotent on exact replay, while conflicting reuse is rejected;
 - delivery proceeds PREPARE → SEAL → verified transport SEND → separate receiver ACK.
 
-All IDs and payloads in this model are synthetic. It has no network access and cannot activate production work.
+All IDs and payloads in this model are synthetic. It has no network access and cannot activate production work.\n\n## Independent IN/OUT evidence anchor contract\n\n`evidence_anchor_contract.py` validates standalone append-only event records and complete ledger streams. Each record requires its own event ID, interaction ID, parent reference where applicable, independent UTC-Z and Tehran timestamps for the same instant, exact payload text and SHA-256. The stream validator enforces globally unique IDs/timestamps, strictly increasing append time, OUTPUT→INPUT linkage, RECEIPT/ACK parent constraints, and additive CORRECTION records. `test_evidence_anchor_contract.py` uses synthetic IDs and payloads only; it does not contain real owner input/output text or private ledger records.
 
 The public workflow runs:
 1. exact core-file blob verification against the private candidate's recorded blob IDs;
 2. Python bytecode compilation;
 3. the existing custody and delivery-gate regression suites with fake in-memory persistence;
-4. `test_daily_engine_model` for the synthetic A/B/C and compensation contract;
-5. `test_task_engine_daily_mission` against the sanitized current task-engine candidate, in both normal and clean-snapshot lanes.
+4. `test_daily_engine_model` for the synthetic A/B/C and compensation contract;\n5. `test_evidence_anchor_contract` for independent IN/OUT timestamps, exact parent links, receipts, ACK and corrections, in normal and clean-snapshot lanes;
+6. `test_task_engine_daily_mission` against the sanitized current task-engine candidate, in both normal and clean-snapshot lanes.
 
 A PASS proves only that these exact source files pass the included portable regression suite in the public Lab runner. It does **not** prove that the private GitHub Actions runner allocated, that a live ChatGPT-app transport adapter exists, or that a user-visible delivery/ACK occurred. GPR remains OFF.
