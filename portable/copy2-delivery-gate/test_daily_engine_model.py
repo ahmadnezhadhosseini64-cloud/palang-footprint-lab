@@ -2,7 +2,8 @@ import unittest
 
 from daily_engine_model import (
     AppendOnlyLedger, DeliveryMachine, ModelError, c_gate,
-    qualifies_execution, reconcile_compensation, simulate_daily_cycle,
+    build_compensation_dispatch_plan, qualifies_execution,
+    reconcile_compensation, simulate_daily_cycle,
 )
 
 
@@ -118,3 +119,47 @@ class DailyEngineModelTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CompensationDispatchPlanModelTests(unittest.TestCase):
+    def test_only_linked_open_compensation_in_next051_is_selected(self):
+        plan = build_compensation_dispatch_plan([
+            {"compensation_id": "COMP-A-2026-12-07-001",
+             "task_id": "INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001",
+             "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0},
+            {"compensation_id": "COMP-C-2026-11-28",
+             "status": "OPEN", "quota_count": 0},
+            {"compensation_id": "COMP-B-2026-11-28",
+             "status": "USED", "quota_count": 0},
+            {"compensation_id": "COMP-A-MISSED-20261203T203000",
+             "task_id": "INTAKE-COMP-A-MISSED-20261203T203000",
+             "mission_queue": "PALANG-SHARED-MISSION", "status": "OPEN", "quota_count": 0},
+        ], ["INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001"], "NEXT-051")
+        self.assertEqual(plan["selected"]["compensation_id"], "COMP-A-2026-12-07-001")
+        states = {row["compensation_id"]: row["dispatch_state"] for row in plan["rows"]}
+        self.assertEqual(states["COMP-C-2026-11-28"], "OPEN_UNLINKED_NO_TASK_ID")
+        self.assertEqual(states["COMP-B-2026-11-28"], "HISTORICAL_NOT_DISPATCHABLE")
+        self.assertEqual(states["COMP-A-MISSED-20261203T203000"], "OPEN_TASK_NOT_IN_EXISTING_QUEUE")
+        self.assertEqual(plan["new_tasks_created"], 0)
+        self.assertEqual(plan["new_compensations_created"], 0)
+
+    def test_open_compensation_without_task_is_not_dispatched(self):
+        plan = build_compensation_dispatch_plan([
+            {"compensation_id": "COMP-C-2026-11-28", "status": "OPEN", "quota_count": 0}
+        ], ["INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001"], "NEXT-051")
+        self.assertIsNone(plan["selected"])
+        self.assertEqual(plan["rows"][0]["dispatch_state"], "OPEN_UNLINKED_NO_TASK_ID")
+
+    def test_duplicate_compensation_id_fails_closed(self):
+        row = {"compensation_id": "COMP-A", "task_id": "TASK-A",
+               "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0}
+        with self.assertRaises(ModelError):
+            build_compensation_dispatch_plan([row, row], ["TASK-A"], "NEXT-051")
+
+    def test_wrong_queue_never_dispatches(self):
+        plan = build_compensation_dispatch_plan([
+            {"compensation_id": "COMP-A", "task_id": "TASK-A",
+             "mission_queue": "OTHER-QUEUE", "status": "OPEN", "quota_count": 0}
+        ], ["TASK-A"], "NEXT-051")
+        self.assertIsNone(plan["selected"])
+        self.assertEqual(plan["rows"][0]["dispatch_state"], "OPEN_QUEUE_NOT_VERIFIED")
