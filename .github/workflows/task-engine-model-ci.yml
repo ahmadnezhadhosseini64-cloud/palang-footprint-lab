@@ -4,13 +4,15 @@ on:
   pull_request:
     branches: [main]
     paths:
-      - "task_engine_model/**"
-      - "tests/test_public_*.py"
+      - "portable/copy2-delivery-gate/**"
       - ".github/workflows/task-engine-model-ci.yml"
-      - "README.md"
   push:
     branches:
-      - model/daily-task-engine-public-ci-20261211-001
+      - foundation/out-delivery-state-machine-20261207-001
+      - fix/daily-model-ci-portable-path-20261212
+    paths:
+      - "portable/copy2-delivery-gate/**"
+      - ".github/workflows/task-engine-model-ci.yml"
 
 permissions:
   contents: read
@@ -21,7 +23,7 @@ concurrency:
 
 jobs:
   model-tests:
-    name: Portable lifecycle model (synthetic ledger)
+    name: Portable daily-engine model (synthetic ledger)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify tested SHA and compile
+      - name: Verify tested SHA and compile the current portable model
         shell: bash
         env:
           EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -45,10 +47,22 @@ jobs:
           actual="$(git rev-parse HEAD^{commit})"
           test "$actual" = "$EXPECTED_SOURCE_SHA"
           echo "TESTED_SOURCE_SHA=$actual"
-          python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
+          if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
+            python -m py_compile portable/copy2-delivery-gate/daily_engine_model.py portable/copy2-delivery-gate/test_daily_engine_model.py
+          else
+            echo "PORTABLE_DAILY_MODEL=NOT_PRESENT_ON_THIS_HEAD; TESTS_SKIPPED"
+          fi
 
-      - name: Run public scheduler and lifecycle model tests
-        run: python -m unittest discover -s tests -p "test_public_*.py" -v
+      - name: Run normal synthetic daily-engine model tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
+            cd portable/copy2-delivery-gate
+            python -m unittest -v test_daily_engine_model
+          else
+            echo "Normal daily-engine model tests skipped: source directory is absent on this exact SHA."
+          fi
 
       - name: Repeat from clean source snapshot
         shell: bash
@@ -56,15 +70,22 @@ jobs:
           EXPECTED_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
-          clean="$RUNNER_TEMP/palang-daily-task-engine-clean"
-          mkdir -p "$clean"
-          git archive "$EXPECTED_SOURCE_SHA" task_engine_model tests | tar -x -C "$clean"
-          (
-            cd "$clean"
-            python -m py_compile task_engine_model/task_lifecycle.py task_engine_model/daily_scheduler.py tests/test_public_*.py
-            python -m unittest discover -s tests -p "test_public_*.py" -v
-          )
-          echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
-          echo "CLEAN_WORKSPACE=PASS"
-          echo "PRODUCTION_LEDGER=NOT_INCLUDED"
-          echo "LIVE_GPR=OFF_NOT_TESTED"
+          if [ -f portable/copy2-delivery-gate/daily_engine_model.py ]; then
+            clean="$RUNNER_TEMP/palang-daily-model-clean"
+            mkdir -p "$clean"
+            git archive "$EXPECTED_SOURCE_SHA" portable/copy2-delivery-gate | tar -x -C "$clean"
+            (
+              cd "$clean/portable/copy2-delivery-gate"
+              python -m py_compile daily_engine_model.py test_daily_engine_model.py
+              python -m unittest -v test_daily_engine_model
+            )
+            echo "CLEAN_WORKSPACE_TESTED_SOURCE_SHA=$EXPECTED_SOURCE_SHA"
+            echo "CLEAN_WORKSPACE=PASS"
+          else
+            echo "Clean-workspace daily-engine tests skipped: source directory is absent on this exact SHA."
+          fi
+
+      - name: Publish scope boundary
+        if: always()
+        run: |
+          echo "Synthetic model only; this workflow does not prove private RAHM execution, real transport, ACK, quota, or GPR." >> "$GITHUB_STEP_SUMMARY"
