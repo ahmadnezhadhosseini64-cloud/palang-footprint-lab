@@ -21,7 +21,7 @@ def schedule():
          "timezone": "Asia/Tehran", "scheduler_backed": True},
         {"slot_id": "B-001", "role": "B", "scheduled_local": "2026-12-11T12:00:00+03:30",
          "timezone": "Asia/Tehran", "scheduler_backed": True},
-        {"slot_id": "C-001", "role": "C", "scheduled_local": "2026-12-11T22:59:00+03:30",
+        {"slot_id": "C-001", "role": "C", "scheduled_local": "2026-12-11T16:00:00+03:30",
          "timezone": "Asia/Tehran", "scheduler_backed": True},
     ]
 
@@ -167,7 +167,7 @@ class DailySchedulerTests(unittest.TestCase):
 class DailyMissionProjectionTests(unittest.TestCase):
     def test_owner_approved_daily_phase_times_are_c0001_a0001_b0600(self):
         from daily_scheduler import DAILY_MISSION_STAGES
-        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
+        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "16:00"])
 
     def test_existing_open_compensation_is_carried_without_duplicate(self):
         existing = {
@@ -216,6 +216,10 @@ class DailyMissionProjectionTests(unittest.TestCase):
                          {"TASK-SYNTHETIC-001"})
         self.assertEqual({x["existing_compensation_id"] for x in mission["stages"]},
                          {"COMP-SYNTHETIC-001"})
+        self.assertEqual([x["compensation_claim_id"] for x in mission["stages"]],
+                         ["COMP-SYNTHETIC-001", None, None])
+        self.assertEqual([x["compensation_claim_state"] for x in mission["stages"]],
+                         ["OPEN", "NOT_APPLICABLE", "NOT_APPLICABLE"])
         self.assertEqual(mission["new_tasks_created"], 0)
         self.assertEqual(mission["new_compensations_created"], 0)
         self.assertEqual(mission["quota_count"], 0)
@@ -232,6 +236,93 @@ class DailyMissionProjectionTests(unittest.TestCase):
         rows[1]["scheduled_local"] = "2026-12-12T00:30:00+03:30"
         with self.assertRaisesRegex(DailySchedulerError, "spacing"):
             validate_schedule(rows)
+
+
+class DailyTestBatchTests(unittest.TestCase):
+    def test_six_core_packs_are_distributed_two_per_existing_abc_phase(self):
+        from daily_scheduler import build_daily_test_batch_plan
+        plan = build_daily_test_batch_plan("2026-12-13")
+        self.assertEqual(plan["packs_per_day"], 6)
+        self.assertEqual(plan["scheduler_entry_points"], 3)
+        self.assertEqual(plan["phase_distribution"], {"A": 2, "B": 2, "C": 2})
+        self.assertEqual(plan["quota_count"], 0)
+        self.assertEqual(plan["new_tasks_created"], 0)
+        self.assertEqual(plan["new_compensations_created"], 0)
+        self.assertEqual(plan["new_automations_created"], 0)
+
+    def test_daily_batch_scales_to_nine_without_extra_scheduler_entries(self):
+        from daily_scheduler import build_daily_test_batch_plan
+        plan = build_daily_test_batch_plan("2026-12-13", 9)
+        self.assertEqual(plan["packs_per_day"], 9)
+        self.assertEqual(plan["phase_distribution"], {"A": 3, "B": 3, "C": 3})
+        self.assertEqual(plan["scheduler_entry_points"], 3)
+        with self.assertRaises(DailySchedulerError):
+            build_daily_test_batch_plan("2026-12-13", 10)
+
+    def test_daily_batch_rejects_invalid_date_and_boolean_limit(self):
+        from daily_scheduler import build_daily_test_batch_plan
+        with self.assertRaises(DailySchedulerError):
+            build_daily_test_batch_plan("2026-02-30", 6)
+        with self.assertRaises(DailySchedulerError):
+            build_daily_test_batch_plan("2026-12-13", True)
+
+    def test_batch_summary_keeps_test_count_and_compensation_quota_separate(self):
+        from daily_scheduler import build_daily_test_batch_plan, summarize_daily_test_batch
+        plan = build_daily_test_batch_plan("2026-12-13")
+        outcomes = [
+            {"pack_id": plan["packs"][0]["pack_id"], "status": "PASS",
+             "test_count": 11, "source_sha": SHA, "tested_sha": SHA},
+            {"pack_id": plan["packs"][1]["pack_id"], "status": "BLOCKED", "test_count": 0},
+        ]
+        summary = summarize_daily_test_batch(plan, outcomes)
+        self.assertEqual(summary["passed_packs"], 1)
+        self.assertEqual(summary["blocked_packs"], 1)
+        self.assertEqual(summary["pending_packs"], 4)
+        self.assertEqual(summary["test_count"], 11)
+        self.assertEqual(summary["quota_count"], 0)
+        self.assertFalse(summary["compensation_consumed"])
+
+    def test_batch_summary_rejects_duplicate_and_wrong_sha_outcomes(self):
+        from daily_scheduler import build_daily_test_batch_plan, summarize_daily_test_batch
+        plan = build_daily_test_batch_plan("2026-12-13")
+        pack_id = plan["packs"][0]["pack_id"]
+        with self.assertRaises(DailySchedulerError):
+            summarize_daily_test_batch(plan, [
+                {"pack_id": pack_id, "status": "NOT_RUN"},
+                {"pack_id": pack_id, "status": "NOT_RUN"},
+            ])
+        with self.assertRaises(DailySchedulerError):
+            summarize_daily_test_batch(plan, [
+                {"pack_id": pack_id, "status": "PASS", "test_count": 1,
+                 "source_sha": SHA, "tested_sha": "b" * 40},
+            ])
+
+    def test_synthetic_compensation_inventory_counts_only_verified_current_queue(self):
+        from daily_scheduler import summarize_synthetic_compensation_inventory
+        rows = [
+            {"compensation_id": "COMP-A-SYNTH-001", "role": "A", "task_id": "TASK-SYNTH-001",
+             "sole_queue": "NEXT-051", "status": "OPEN", "quota_count": 0,
+             "source_receipt_verified": True, "readback_verified": True},
+            {"compensation_id": "COMP-C-SYNTH-001", "status": "OPEN_UNVERIFIED",
+             "sole_queue": "NEXT-051", "quota_count": 0},
+            {"compensation_id": "COMP-B-SYNTH-001", "status": "USED", "quota_count": 1},
+            {"compensation_id": "COMP-OTHER-QUEUE-001", "status": "OPEN",
+             "sole_queue": "PALANG-SHARED-MISSION", "quota_count": 0},
+        ]
+        result = summarize_synthetic_compensation_inventory(rows)
+        self.assertEqual(result["confirmed_available_for_current_queue"], 1)
+        self.assertEqual(result["claimable_by_phase"], {"A": 1, "B": 0, "C": 0})
+        self.assertEqual(result["current_queue_open_unverified"], 1)
+        self.assertEqual(result["historical_used"], 1)
+        self.assertEqual(result["other_queue_open"], 1)
+        self.assertEqual(result["quota_count"], 0)
+
+    def test_duplicate_synthetic_compensation_id_fails_closed(self):
+        from daily_scheduler import summarize_synthetic_compensation_inventory
+        row = {"compensation_id": "COMP-DUP", "status": "OPEN"}
+        with self.assertRaises(DailySchedulerError):
+            summarize_synthetic_compensation_inventory([row, dict(row)])
+
 
 
 if __name__ == "__main__":
