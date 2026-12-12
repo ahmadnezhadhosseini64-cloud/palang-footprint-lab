@@ -38,3 +38,12 @@ A schema, policy or repository write does not prove that the live ChatGPT stream
 - Detail: [PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002](../../architecture/BEHAVIOR-TRACE/PALANG-LAB-SYNTHETIC-EVENT-ANCHOR-TESTS-20261212-002.md)
 
 This is a public synthetic test only. It proves neither private RAHM execution nor real-message capture, delivery, ACK or GPR.
+
+
+## Owner-approved active phase targets — 2026-12-12
+
+- Cycle order: C at 22:59 → A at 00:01 → B at 06:00, all in Asia/Tehran.
+- These are flexible daily phase targets, not a promise of exact-minute scheduler dispatch. The actual run time must be taken from its own execution receipt.
+- The phases continue one existing mission through the one existing queue; they do not create a second engine, task family, queue, ledger or compensation.
+- Every phase must consume the prior phase's exact OUTPUT/RECEIPT and produce its own independent INPUT, OUTPUT, RECEIPT and read-back where applicable. Each record has its own ID, UTC timestamp and matching Tehran timestamp, payload digest and parent link. Never merge IN/OUT, reuse times, or fabricate source-send time or ACK.
+- LAB remains the public synthetic-only lead for schedule simulation and tests; no raw owner text, real private task IDs, private receipts, or credentials are copied here.
