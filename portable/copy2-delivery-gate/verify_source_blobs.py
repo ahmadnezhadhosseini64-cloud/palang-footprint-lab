@@ -26,4 +26,15 @@ for item in manifest.get("sanitized_harness_files", []):
         )
     print(f"PUBLIC_SANITIZED_BLOB_MATCH {item['file']} {actual}")
 
+for item in manifest.get("synthetic_regression_files", []):
+    path = root / item["file"]
+    actual = subprocess.check_output(["git", "hash-object", str(path)], text=True).strip()
+    expected = item["git_blob_sha"]
+    if actual != expected:
+        raise SystemExit(
+            f"SYNTHETIC_REGRESSION_BLOB_MISMATCH {item['file']}: "
+            f"expected={expected} actual={actual}"
+        )
+    print(f"SYNTHETIC_REGRESSION_BLOB_MATCH {item['file']} {actual}")
+
 print("SOURCE_BLOB_VERIFICATION=PASS")
