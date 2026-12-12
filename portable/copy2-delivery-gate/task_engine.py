@@ -280,18 +280,18 @@ def validate_scheduler_capacity(entries, limit=MAX_SCHEDULED_AUTOMATIONS):
 def build_nov29_plan():
     """Three registered A/B/C triggers plus four named logical compensation slots."""
     rows = [
-        ("A","03:42","COMP-A-2026-11-27",True),
-        ("B","04:42","DAILY-B-2026-11-29",True),
-        ("C","05:42","DAILY-C-2026-11-29",True),
-        ("D","06:42","COMP-B-2026-11-27",False),
-        ("E","07:42","COMP-C-2026-11-27",False),
-        ("F","08:42","COMP-B-2026-11-28",False),
-        ("G","09:42","COMP-C-2026-11-28",False),
+        ("A","03:42","SYNTH-COMP-A-001",True),
+        ("B","04:42","SYNTH-DAILY-B-001",True),
+        ("C","05:42","SYNTH-DAILY-C-001",True),
+        ("D","06:42","SYNTH-COMP-B-001",False),
+        ("E","07:42","SYNTH-COMP-C-001",False),
+        ("F","08:42","SYNTH-COMP-B-002",False),
+        ("G","09:42","SYNTH-COMP-C-002",False),
     ]
     entries = [{"task_id": f"{r}-2026-11-29-{t.replace(':','')}", "role": r,
                 "scheduled_local": f"2026-11-29T{t}:00+03:30",
                 "timezone": "Asia/Tehran",
-                "mission_id": "PALANG-SHARED-MISSION-2026-11-29",
+                "mission_id": "SYNTH-MISSION-001",
                 "purpose": p,
                 "scheduler_backed": registered,
                 "execution_mode": "AUTOMATION" if registered else "LOGICAL_QUEUE_ONLY"}
@@ -302,7 +302,7 @@ def build_nov29_plan():
 
 def handoff_state(slots, next_entries):
     return {"project_root": "POINT-0/GOLDEN",
-            "mission_id": "PALANG-SHARED-MISSION-2026-11-29",
+            "mission_id": "SYNTH-MISSION-001",
             "slots": [{"slot_id": s["slot_id"], "classification": classify_slot(s)} for s in slots],
             "open_compensations": compensation_obligations(slots),
             "next_task": next_entries[0] if next_entries else None,
@@ -656,7 +656,7 @@ def build_compensation_sequence(mission_id, source_obligation_id, quota_role,
         "schema_version": 1,
         "project_root": "POINT-0/GOLDEN",
         "queue": "NEXT-051",
-        "connection_id": "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001",
+        "connection_id": "PALANG-SYNTHETIC-CONNECTION-001",
         "mission_id": mission_id,
         "source_obligation_id": source_obligation_id,
         "quota_claim": {"role": quota_role, "units": 1,
