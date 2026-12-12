@@ -11,7 +11,7 @@ This folder is a public, synthetic-only test lane for the private Copy2 candidat
 
 `daily_engine_model.py` is a small executable reference model for the same architectural contract:
 - one synthetic task ID and one synthetic OPEN / zero-quota compensation carried across A/B/C;
-- explicit Tehran phase targets A 08:00, B 12:00, C 22:59;
+- one shared schedule source at `config/palang_daily_schedule.json`, currently synchronized to A 00:01, B 06:00, C 22:59 Asia/Tehran; both model implementations load the same revision and accept an explicit override for change tests;
 - a source-role claim is available only to the matching phase; an A-role compensation cannot be dispatched by B or C;
 - unverified historical compensations remain quarantined and are not dispatchable;
 - unassigned scheduler slots create neither a task nor a compensation;
