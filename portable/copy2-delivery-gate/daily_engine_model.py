@@ -160,7 +160,7 @@ class DeliveryMachine:
 
 
 def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
-                                     queue_id: str = "NEXT-051") -> dict:
+                                     phase_role: str, queue_id: str = "NEXT-051") -> dict:
     """Select one linked OPEN compensation; quarantine stale/unlinked records.
 
     Read-model only. No task, compensation, lease, ledger write or quota is
@@ -168,6 +168,8 @@ def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
     """
     if not isinstance(obligations, list) or not isinstance(existing_task_ids, list):
         raise ModelError("obligations and existing task IDs must be lists")
+    if phase_role not in ROLES:
+        raise ModelError("an explicit A/B/C phase role is required")
     if not isinstance(queue_id, str) or not queue_id.strip():
         raise ModelError("sole queue ID is required")
     known = set()
@@ -186,6 +188,7 @@ def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
         status = row.get("status")
         task_id = row.get("source_task_id") or row.get("task_id")
         source_queue = row.get("sole_queue") or row.get("mission_queue") or row.get("queue")
+        source_role = row.get("role")
         quota = row.get("quota_count", 0)
         if isinstance(quota, bool) or not isinstance(quota, int) or quota < 0:
             raise ModelError("quota_count must be a non-negative integer")
@@ -199,19 +202,22 @@ def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
             state = "OPEN_UNLINKED_NO_TASK_ID"
         elif task_id not in known:
             state = "OPEN_TASK_NOT_IN_EXISTING_QUEUE"
+        elif source_role != phase_role:
+            state = "OPEN_WRONG_SOURCE_ROLE"
         elif source_queue != queue_id:
             state = "OPEN_QUEUE_NOT_VERIFIED"
         else:
             state = "READY"
             ready.append((cid, task_id))
         rows.append({"compensation_id": cid, "task_id": task_id,
-                     "source_queue": source_queue, "status": status,
+                     "source_queue": source_queue, "source_role": source_role,
+                     "phase_role": phase_role, "status": status,
                      "quota_count": quota, "dispatch_state": state})
     selected = None
     if ready:
         cid, task_id = ready[0]
         selected = {"compensation_id": cid, "task_id": task_id,
-                    "queue_id": queue_id,
+                    "queue_id": queue_id, "phase_role": phase_role,
                     "dispatch_policy": "ONE_AT_A_TIME_EXISTING_TASK_ONLY",
                     "task_created": False, "compensation_created": False,
                     "quota_count": 0}
@@ -224,7 +230,13 @@ def build_compensation_dispatch_plan(obligations: list, existing_task_ids: list,
 
 
 def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | None = None) -> dict:
-    """Exercise all three phase projections without executing production work."""
+    """Exercise the existing A/B/C projection without creating production IDs."""
+    compensation = reconcile_compensation(
+        existing_compensation, task_id=task_id, slot_id="A-2026-12-13",
+        failed_or_unverified=False,
+    )
+    if compensation is not None and compensation.get("role") not in ROLES:
+        raise ModelError("existing compensation source role must be A/B/C")
     phases = [
         {"role": "A", "phase": "RECONCILE", "task_id": task_id},
         {"role": "B", "phase": "IMPLEMENT_VALIDATE", "task_id": task_id},
@@ -232,10 +244,10 @@ def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | N
     ]
     if tuple(x["role"] for x in phases) != ROLES:
         raise ModelError("A/B/C phase sequence is invalid")
-    compensation = reconcile_compensation(
-        existing_compensation, task_id=task_id, slot_id="A-2026-12-13",
-        failed_or_unverified=True,
-    )
+    for phase in phases:
+        owns_compensation = compensation is not None and phase["role"] == compensation["role"]
+        phase["compensation_claim_id"] = compensation.get("compensation_id") if owns_compensation else None
+        phase["compensation_claim_state"] = compensation.get("status") if owns_compensation else "NOT_APPLICABLE"
     return {
         "mode": "SYNTHETIC_ONLY",
         "task_created": False,
