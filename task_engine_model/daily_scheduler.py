@@ -234,7 +234,7 @@ def build_daily_mission_schedule(service_date, existing_task_id, existing_compen
     Stage rows are scheduler triggers only. They are not new task records,
     compensations, or quota-consuming executions.
     """
-    if not isinstance(service_date, str) or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", service_date):
+    if not isinstance(service_date, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", service_date):
         raise DailySchedulerError("service_date must use YYYY-MM-DD")
     try:
         datetime.fromisoformat(service_date)
