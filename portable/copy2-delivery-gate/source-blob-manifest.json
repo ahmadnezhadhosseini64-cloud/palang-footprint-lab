@@ -2,7 +2,7 @@
   "schema_version": 2,
   "source_candidate_commit": "04f6949016c0c7b9f49c435f9005bf54b7155d92",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
-  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials or secrets are included. Three core runtime files are byte-identical to their source Git blob IDs. Task-engine and test fixtures use synthetic public locators and synthetic-only IDs; no real private task or compensation IDs are included.",
+  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials, or live owner task/compensation/receipt IDs are included. Three custody runtime files are byte-identical to their source Git blob IDs. The task-engine snapshot is sanitized: private repository locator and all live mission/task/compensation/receipt identifiers are replaced with synthetic fixtures; the resulting public Git blob is pinned below.",
   "exact_core_blobs": [
     {
       "file": "goal_interaction_runtime.py",
@@ -21,7 +21,8 @@
     {
       "file": "task_engine.py",
       "source_git_blob_sha": "6020763e50185dfbc1b5904be339e7c104aec47c",
-      "change": "replaced private repository locator and real task/compensation/mission identifiers in historical fixture rows with synthetic Lab-only IDs; logic retained for portable model use"
+      "change": "replaced private repository locator and real task/compensation/mission identifiers in historical fixture rows with synthetic Lab-only IDs; logic retained for portable model use",
+      "public_sanitized_git_blob_sha": "ff2d6636ff2ab180fe7495a9a6d717adcce64fdb"
     },
     {
       "file": "pl_intake_runtime.py",
@@ -47,6 +48,23 @@
       "file": "test_reference_custody_runtime.py",
       "source_git_blob_sha": "4ef709adb8b22040afd565baae30744170ff2ef1",
       "change": "replaced private mock GitHub URL with public synthetic fixture locator"
+    }
+  ],
+  "synthetic_regression_files": [
+    {
+      "file": "daily_engine_model.py",
+      "git_blob_sha": "febec0e91df714d7f4ca2d54450e981113703ca7",
+      "scope": "synthetic reference model"
+    },
+    {
+      "file": "test_daily_engine_model.py",
+      "git_blob_sha": "d0b5639e110e67f9f1cfb7248ae403a769253eee",
+      "scope": "synthetic regression tests"
+    },
+    {
+      "file": "test_task_engine_daily_mission.py",
+      "git_blob_sha": "07636e76c808efabc86050de383f15b70762970e",
+      "scope": "synthetic tests for sanitized current candidate source"
     }
   ]
 }
