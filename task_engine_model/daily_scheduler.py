@@ -224,7 +224,7 @@ DAILY_MISSION_CONNECTION_ID = "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKE
 DAILY_MISSION_STAGES = (
     ("A", "00:01", "RECONCILE_AND_PREPARE"),
     ("B", "06:00", "IMPLEMENT_AND_VALIDATE"),
-    ("C", "16:00", "INDEPENDENT_READBACK_AND_GATE"),
+    ("C", "22:59", "INDEPENDENT_READBACK_AND_GATE"),
 )
 
 
@@ -290,7 +290,7 @@ DAILY_TEST_PACKS = (
     ("ANCHOR_EVENT_CONTRACT", "A", "Synthetic IN/OUT event integrity"),
     ("COMPENSATION_INVENTORY", "A", "Synthetic open/used/unverified obligation reconciliation"),
     ("TASK_ENGINE_REGRESSION", "B", "Task assignment, idempotency, quota and compensation regressions"),
-    ("DAILY_MISSION_MODEL", "B", "A00:01/B06:00/C16:00 schedule and same-task handoff"),
+    ("DAILY_MISSION_MODEL", "B", "A00:01/B06:00/C22:59 schedule and same-task handoff"),
     ("CLEAN_WORKSPACE_REPLAY", "C", "Repeat the exact source from a clean archive snapshot"),
     ("FOUR_REPO_PARITY_GATE", "C", "Role-safe Mother/RAHM/MASTER/LAB pointer parity"),
     ("INTAKE_REPLAY_IDEMPOTENCY", "A", "Synthetic intake replay and duplicate rejection"),

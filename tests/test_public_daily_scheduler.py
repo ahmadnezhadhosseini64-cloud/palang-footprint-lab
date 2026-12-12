@@ -21,7 +21,7 @@ def schedule():
          "timezone": "Asia/Tehran", "scheduler_backed": True},
         {"slot_id": "B-001", "role": "B", "scheduled_local": "2026-12-11T12:00:00+03:30",
          "timezone": "Asia/Tehran", "scheduler_backed": True},
-        {"slot_id": "C-001", "role": "C", "scheduled_local": "2026-12-11T16:00:00+03:30",
+        {"slot_id": "C-001", "role": "C", "scheduled_local": "2026-12-11T22:59:00+03:30",
          "timezone": "Asia/Tehran", "scheduler_backed": True},
     ]
 
@@ -165,9 +165,9 @@ class DailySchedulerTests(unittest.TestCase):
 
 
 class DailyMissionProjectionTests(unittest.TestCase):
-    def test_owner_approved_daily_phase_times_are_a0001_b0600_c1600(self):
+    def test_owner_approved_daily_phase_times_are_a0001_b0600_c2259(self):
         from daily_scheduler import DAILY_MISSION_STAGES
-        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "16:00"])
+        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
 
     def test_existing_open_compensation_is_carried_without_duplicate(self):
         existing = {
@@ -210,7 +210,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
             "2026-12-12T00:01:00+03:30",
             "2026-12-12T06:00:00+03:30",
-            "2026-12-12T16:00:00+03:30",
+            "2026-12-12T22:59:00+03:30",
         ])
         self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
                          {"TASK-SYNTHETIC-001"})
