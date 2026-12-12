@@ -4,6 +4,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - "config/**"
       - "portable/copy2-delivery-gate/**"
       - "task_engine_model/**"
       - "tests/test_public_daily_scheduler.py"
@@ -14,6 +15,7 @@ on:
       - fix/daily-model-ci-portable-path-20261212
       - simulation/align-daily-scheduler-targets-20261212
     paths:
+      - "config/**"
       - "portable/copy2-delivery-gate/**"
       - "task_engine_model/**"
       - "tests/test_public_daily_scheduler.py"
@@ -78,7 +80,7 @@ jobs:
           set -euo pipefail
           clean="$RUNNER_TEMP/palang-daily-model-clean"
           mkdir -p "$clean"
-          git archive "$EXPECTED_SOURCE_SHA" portable/copy2-delivery-gate task_engine_model tests/test_public_daily_scheduler.py | tar -x -C "$clean"
+          git archive "$EXPECTED_SOURCE_SHA" config portable/copy2-delivery-gate task_engine_model tests/test_public_daily_scheduler.py | tar -x -C "$clean"
           if [ -f "$clean/portable/copy2-delivery-gate/daily_engine_model.py" ]; then
             (
               cd "$clean/portable/copy2-delivery-gate"
