@@ -238,9 +238,12 @@ def simulate_daily_cycle(*, task_id: str | None, existing_compensation: dict | N
     if compensation is not None and compensation.get("role") not in ROLES:
         raise ModelError("existing compensation source role must be A/B/C")
     phases = [
-        {"role": "A", "phase": "RECONCILE", "task_id": task_id},
-        {"role": "B", "phase": "IMPLEMENT_VALIDATE", "task_id": task_id},
-        {"role": "C", "phase": "INDEPENDENT_GATE", "task_id": task_id},
+        {"role": "A", "phase": "RECONCILE", "task_id": task_id,
+         "scheduled_time": "08:00", "timezone": "Asia/Tehran"},
+        {"role": "B", "phase": "IMPLEMENT_VALIDATE", "task_id": task_id,
+         "scheduled_time": "12:00", "timezone": "Asia/Tehran"},
+        {"role": "C", "phase": "INDEPENDENT_GATE", "task_id": task_id,
+         "scheduled_time": "22:59", "timezone": "Asia/Tehran"},
     ]
     if tuple(x["role"] for x in phases) != ROLES:
         raise ModelError("A/B/C phase sequence is invalid")
