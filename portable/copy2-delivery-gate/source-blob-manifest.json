@@ -2,7 +2,7 @@
   "schema_version": 2,
   "source_candidate_commit": "04f6949016c0c7b9f49c435f9005bf54b7155d92",
   "source_repository_scope": "PRIVATE_COPY2_CANDIDATE_REFERENCE_ONLY",
-  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials, or live owner task/compensation/receipt IDs are included. Three custody runtime files are byte-identical to their source Git blob IDs. The task-engine snapshot is sanitized: private repository locator and all live mission/task/compensation/receipt identifiers are replaced with synthetic fixtures; the resulting public Git blob is pinned below.",
+  "note": "No private event payloads, real owner IN/OUT text, private ledger comments, credentials, or live owner task/compensation/receipt IDs are included. Three custody runtime files are byte-identical to their source Git blob IDs. The task-engine snapshot is sanitized. Synthetic daily model blobs are pinned to this PR's exact source revision; the canonical schedule JSON is a public synthetic configuration.",
   "exact_core_blobs": [
     {
       "file": "goal_interaction_runtime.py",
@@ -53,12 +53,12 @@
   "synthetic_regression_files": [
     {
       "file": "daily_engine_model.py",
-      "git_blob_sha": "febec0e91df714d7f4ca2d54450e981113703ca7",
+      "git_blob_sha": "598e7567bc0174e3e6033cd330bb1aada17a0230",
       "scope": "synthetic reference model"
     },
     {
       "file": "test_daily_engine_model.py",
-      "git_blob_sha": "d0b5639e110e67f9f1cfb7248ae403a769253eee",
+      "git_blob_sha": "c9bc49c89c788d79ba6c39c0a2e6b5b7f520761e",
       "scope": "synthetic regression tests"
     },
     {

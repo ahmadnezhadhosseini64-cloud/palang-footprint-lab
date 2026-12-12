@@ -9,7 +9,7 @@ from daily_scheduler import (
     DailySchedulerError, build_slot_snapshot, classify_slot,
     compensation_obligations, reconcile_compensation_obligations,
     build_daily_mission_schedule, quota_used, validate_c_after_b_completion,
-    validate_schedule, validate_scheduler_capacity,
+    validate_schedule, validate_scheduler_capacity, load_daily_mission_schedule_config,
 )
 
 SHA = "a" * 40
@@ -165,9 +165,42 @@ class DailySchedulerTests(unittest.TestCase):
 
 
 class DailyMissionProjectionTests(unittest.TestCase):
-    def test_owner_approved_daily_phase_times_are_a0001_b0600_c2259(self):
+    def test_daily_phase_times_load_from_the_one_shared_config(self):
         from daily_scheduler import DAILY_MISSION_STAGES
+        config = load_daily_mission_schedule_config()
         self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
+        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261212-001")
+
+    def test_schedule_override_changes_every_phase_without_stale_defaults(self):
+        custom = {
+            "schema_version": 1,
+            "schedule_revision": "PALANG-DAILY-SCHEDULE-TEST-002",
+            "timezone": "Asia/Tehran",
+            "phases": [
+                {"role": "A", "time": "01:10", "phase": "RECONCILE_AND_PREPARE"},
+                {"role": "B", "time": "07:20", "phase": "IMPLEMENT_AND_VALIDATE"},
+                {"role": "C", "time": "23:15", "phase": "INDEPENDENT_READBACK_AND_GATE"},
+            ],
+        }
+        mission = build_daily_mission_schedule(
+            "2026-12-13", "TASK-SYNTHETIC-002", "COMP-SYNTHETIC-002",
+            schedule_config=custom,
+        )
+        self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
+            "2026-12-13T01:10:00+03:30",
+            "2026-12-13T07:20:00+03:30",
+            "2026-12-13T23:15:00+03:30",
+        ])
+        self.assertEqual({x["schedule_revision"] for x in mission["stages"]},
+                         {"PALANG-DAILY-SCHEDULE-TEST-002"})
+
+    def test_compensation_claim_follows_its_source_role(self):
+        mission = build_daily_mission_schedule(
+            "2026-12-13", "TASK-SYNTHETIC-003", "COMP-SYNTHETIC-003",
+            existing_compensation_role="B",
+        )
+        self.assertEqual([x["compensation_claim_id"] for x in mission["stages"]],
+                         [None, "COMP-SYNTHETIC-003", None])
 
     def test_existing_open_compensation_is_carried_without_duplicate(self):
         existing = {

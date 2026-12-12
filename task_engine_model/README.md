@@ -45,7 +45,7 @@ The public tests use synthetic task and compensation identifiers only. They cont
 
 ## Six-pack daily validation batch
 
-The current owner target is A 00:01, B 06:00, C 16:00 Asia/Tehran. C 16:00 is a temporary flexible target and may be adjusted by a later owner instruction. Three existing scheduler entry points remain unchanged.
+The current A/B/C targets are loaded from the single canonical file `config/palang_daily_schedule.json`: A 00:01, B 06:00, C 22:59 Asia/Tehran. Change schedule values only in that file, then synchronize the three existing scheduler triggers as one revision. Model tests reject drift and stale values. The shared file is the only schedule data source for both model paths.
 
 The portable model now plans six validation packs by default (two per A/B/C phase) and can project up to nine packs (three per phase) without creating more automations, tasks, queues, or compensations. The packs cover the anchor-event contract, compensation inventory, task-engine regression, daily mission model, clean-workspace replay, and four-repository role-safe parity. Optional packs cover intake idempotency, read-only runner-bootstrap diagnostics, and delivery/ACK/GPR separation.
 
