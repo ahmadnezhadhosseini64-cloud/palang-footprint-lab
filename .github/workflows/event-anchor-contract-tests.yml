@@ -36,10 +36,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile synthetic contract
-        run: python -m py_compile portable/event-anchor-contract/event_anchor_contract.py portable/event-anchor-contract/test_event_anchor_contract.py
+        run: python -m py_compile portable/event-anchor-contract/event_anchor_contract.py portable/event-anchor-contract/test_event_anchor_contract.py portable/event-anchor-contract/two_phase_handoff.py portable/event-anchor-contract/test_two_phase_handoff.py
       - name: Run normal synthetic contract tests
         working-directory: portable/event-anchor-contract
-        run: python -m unittest -v test_event_anchor_contract.py
+        run: python -m unittest -v test_event_anchor_contract.py test_two_phase_handoff.py
       - name: Repeat from clean source snapshot
         shell: bash
         env:
@@ -50,8 +50,8 @@ jobs:
           mkdir -p "$clean"
           git archive "$EXPECTED" | tar -x -C "$clean"
           cd "$clean/portable/event-anchor-contract"
-          python -m py_compile event_anchor_contract.py test_event_anchor_contract.py
-          python -m unittest -v test_event_anchor_contract.py
+          python -m py_compile event_anchor_contract.py test_event_anchor_contract.py two_phase_handoff.py test_two_phase_handoff.py
+          python -m unittest -v test_event_anchor_contract.py test_two_phase_handoff.py
           echo "CLEAN_SNAPSHOT_TESTED_SOURCE_SHA=$EXPECTED"
           echo "CLEAN_SNAPSHOT=PASS"
       - name: Publish public-only boundary
