@@ -18,7 +18,6 @@ permissions:
   contents: read
 
 concurrency:
-  # Push and pull_request checks for the same SHA must not cancel each other.
   group: copy2-portable-regression-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
@@ -55,11 +54,15 @@ jobs:
 
       - name: Compile exact runtime candidate files
         working-directory: portable/copy2-delivery-gate
-        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py
+        run: python -m py_compile goal_interaction_runtime.py goal_interaction_worker.py reference_custody_runtime.py task_engine.py pl_intake_runtime.py cl_runtime.py daily_engine_model.py test_daily_engine_model.py
 
-      - name: Run event-custody and delivery-gate regression suite
+      - name: Run existing custody and delivery-gate regression suite
         working-directory: portable/copy2-delivery-gate
         run: python -m unittest -v test_goal_interaction_worker test_goal_interaction_runtime test_reference_custody_runtime
+
+      - name: Run synthetic daily-engine model suite
+        working-directory: portable/copy2-delivery-gate
+        run: python -m unittest -v test_daily_engine_model
 
       - name: Publish verification boundary
         if: always()
@@ -71,6 +74,7 @@ jobs:
             echo "- Lab commit: ${GITHUB_SHA}"
             echo "- Private Copy2 source candidate: 04f6949016c0c7b9f49c435f9005bf54b7155d92"
             echo "- Core files: Git blob IDs verified before tests"
+            echo "- Daily engine model: synthetic-only A/B/C, compensation, 60-minute C gate and delivery/ACK separation"
             echo "- Test lane: public Lab hosted runner; synthetic fake persistence only"
             echo "- No private raw IN/OUT payloads or credentials copied"
             echo "- This is not a live ChatGPT transport, delivery, ACK, or GPR activation proof"
