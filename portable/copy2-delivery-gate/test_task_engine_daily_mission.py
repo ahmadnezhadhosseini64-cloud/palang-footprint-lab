@@ -1,8 +1,4 @@
-"""Regression tests for the sanitized current Copy2 task-engine candidate.
-
-Only synthetic IDs are used. This file exercises the actual task_engine.py
-snapshot after private identifiers and repository locators were replaced.
-"""
+"""Synthetic tests against the sanitized current Copy2 task-engine snapshot."""
 import unittest
 
 from task_engine import (
@@ -20,6 +16,7 @@ from task_engine import (
     build_compensation_dispatch_plan,
 )
 
+
 COMPENSATION = {
     "compensation_id": CURRENT_DAILY_COMPENSATION_ID,
     "role": "A",
@@ -36,8 +33,8 @@ COMPENSATION = {
 }
 
 
-class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
-    def test_one_task_three_phases_and_fixed_tehran_schedule(self):
+class SanitizedCopy2TaskEngineTests(unittest.TestCase):
+    def test_one_existing_task_three_phase_schedule(self):
         mission = build_daily_mission_schedule("2026-12-13", COMPENSATION)
         self.assertEqual(
             [x["scheduled_time"] for x in mission["stages"]],
@@ -55,7 +52,7 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
         self.assertFalse(mission["new_compensation_created"])
         self.assertEqual(mission["quota_count"], 0)
 
-    def test_source_A_compensation_is_bound_to_A_only(self):
+    def test_A_source_compensation_is_bound_to_A_only(self):
         mission = build_daily_mission_schedule("2026-12-13", COMPENSATION)
         self.assertEqual(
             [x["compensation_claim_id"] for x in mission["stages"]],
@@ -66,7 +63,7 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
             ["OPEN", "NOT_APPLICABLE", "NOT_APPLICABLE"],
         )
 
-    def test_B_or_C_cannot_dispatch_A_compensation(self):
+    def test_B_or_C_cannot_claim_A_source_compensation(self):
         obligations = [{
             "compensation_id": CURRENT_DAILY_COMPENSATION_ID,
             "source_task_id": CURRENT_DAILY_TASK_ID,
@@ -88,7 +85,7 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
                 )
                 self.assertEqual(plan["quota_count"], 0)
 
-    def test_A_dispatch_requires_exact_existing_task_role_and_queue(self):
+    def test_A_dispatch_requires_existing_task_role_and_sole_queue(self):
         plan = build_compensation_dispatch_plan(
             [{
                 "compensation_id": CURRENT_DAILY_COMPENSATION_ID,
@@ -103,13 +100,16 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
             "A",
             "NEXT-051",
         )
-        self.assertEqual(plan["selected"]["compensation_id"], CURRENT_DAILY_COMPENSATION_ID)
+        self.assertEqual(
+            plan["selected"]["compensation_id"],
+            CURRENT_DAILY_COMPENSATION_ID,
+        )
         self.assertEqual(plan["selected"]["task_id"], CURRENT_DAILY_TASK_ID)
         self.assertFalse(plan["selected"]["task_created"])
         self.assertFalse(plan["selected"]["compensation_created"])
         self.assertEqual(plan["quota_count"], 0)
 
-    def test_unassigned_scheduler_trigger_does_not_create_compensation(self):
+    def test_unassigned_scheduler_trigger_creates_no_compensation(self):
         slot = {"slot_id": "B-UNASSIGNED", "role": "B", "status": "FAILED"}
         self.assertEqual(classify_slot(slot), "UNASSIGNED")
         self.assertEqual(compensation_obligations([slot]), [])
@@ -117,13 +117,15 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
     def test_existing_open_task_compensation_suppresses_duplicate(self):
         existing = [{
             "compensation_id": CURRENT_DAILY_COMPENSATION_ID,
+            "obligation_id": CURRENT_DAILY_COMPENSATION_ID,
             "source_task_id": CURRENT_DAILY_TASK_ID,
+            "task_id": CURRENT_DAILY_TASK_ID,
             "role": "A",
             "status": "OPEN",
             "quota_count": 0,
         }]
         failed_b = [{
-            "slot_id": "B-2026-12-13-1200",
+            "slot_id": "B-SYNTH-FAILED",
             "role": "B",
             "date": "2026-12-13",
             "status": "FAILED",
@@ -132,18 +134,23 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
         result = reconcile_compensation_obligations(failed_b, existing)
         self.assertEqual(len(result), 1)
         self.assertEqual(result[0]["compensation_id"], CURRENT_DAILY_COMPENSATION_ID)
+        self.assertEqual(result[0]["status"], "OPEN")
+        self.assertEqual(result[0]["quota_count"], 0)
 
     def test_unverified_historical_compensation_is_not_dispatchable(self):
-        rows = [{
-            "compensation_id": "SYNTH-COMP-HISTORICAL-C",
-            "source_task_id": "SYNTH-HISTORICAL-TASK",
-            "role": "C",
-            "sole_queue": "NEXT-051",
-            "status": "OPEN_UNVERIFIED",
-            "quota_count": 0,
-        }]
         plan = build_compensation_dispatch_plan(
-            rows, ["SYNTH-HISTORICAL-TASK"], "C", "NEXT-051"
+            [{
+                "compensation_id": "SYNTH-HISTORICAL-COMP-C",
+                "source_task_id": "SYNTH-HISTORICAL-TASK",
+                "task_id": "SYNTH-HISTORICAL-TASK",
+                "role": "C",
+                "sole_queue": "NEXT-051",
+                "status": "OPEN_UNVERIFIED",
+                "quota_count": 0,
+            }],
+            ["SYNTH-HISTORICAL-TASK"],
+            "C",
+            "NEXT-051",
         )
         self.assertIsNone(plan["selected"])
         self.assertEqual(
@@ -154,7 +161,7 @@ class SanitizedTaskEngineDailyMissionTests(unittest.TestCase):
     def test_wrong_queue_is_not_dispatchable(self):
         plan = build_compensation_dispatch_plan(
             [{
-                "compensation_id": "SYNTH-COMP-OTHER-QUEUE",
+                "compensation_id": "SYNTH-OTHER-QUEUE",
                 "source_task_id": CURRENT_DAILY_TASK_ID,
                 "task_id": CURRENT_DAILY_TASK_ID,
                 "role": "A",
