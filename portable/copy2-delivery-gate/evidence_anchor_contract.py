@@ -103,37 +103,37 @@ def validate_event_record(record, *, prior_event_ids=(), prior_utc_timestamps=()
 
 
 def validate_ledger(records):
-    """Validate a whole append-only IN/OUT/receipt/ACK/correction stream.
+    """Validate IDs, times and parent links without reordering history.
 
-    Every record must have a globally unique event_id and UTC instant.
-    Append order must be strictly chronological. OUTPUT must link to its
-    prior INPUT; RECEIPT, ACK and CORRECTION must link to an earlier record.
-    This is validation only: callers remain responsible for durable append
-    and independent read-back from the private ledger.
+    The physical ledger is append-only. A historical source event may be
+    captured later than a newer event, so unrelated rows are not sorted or
+    rejected solely because their occurrence timestamps are out of order.
+    IDs and UTC instants are still globally unique, and every child event
+    must have a timestamp later than its exact parent.
     """
     if not isinstance(records, list) or not records:
         raise EvidenceAnchorError("ledger must be a non-empty list")
     prior_ids = set()
     prior_times = set()
     prior_by_id = {}
-    last_utc = None
-    for index, record in enumerate(records):
+    for record in records:
         validate_event_record(
             record,
             prior_event_ids=prior_ids,
             prior_utc_timestamps=prior_times,
         )
         current_utc = _parse_utc_z(record["occurred_at_utc"])
-        if last_utc is not None and current_utc <= last_utc:
-            raise EvidenceAnchorError("append-only ledger timestamps must increase strictly")
         parent_id = record.get("parent_event_id")
         kind = record["record_kind"]
         if kind == "INPUT":
             if parent_id is not None and parent_id not in prior_by_id:
                 raise EvidenceAnchorError("INPUT parent must already exist or be null")
-        else:
-            if not isinstance(parent_id, str) or parent_id not in prior_by_id:
-                raise EvidenceAnchorError(kind + " must point to an earlier event anchor")
+        elif not isinstance(parent_id, str) or parent_id not in prior_by_id:
+            raise EvidenceAnchorError(kind + " must point to an earlier event anchor")
+        if parent_id is not None and parent_id in prior_by_id:
+            parent_utc = _parse_utc_z(prior_by_id[parent_id]["occurred_at_utc"])
+            if current_utc <= parent_utc:
+                raise EvidenceAnchorError("child event timestamp must be later than its parent")
         if kind == "OUTPUT":
             parent = prior_by_id[parent_id]
             if parent["record_kind"] != "INPUT":
@@ -149,12 +149,12 @@ def validate_ledger(records):
             if parent["record_kind"] not in {"OUTPUT", "INPUT"}:
                 raise EvidenceAnchorError("RECEIPT must point to the exact delivered record")
         if kind == "CORRECTION":
-            prior_by_id[parent_id]  # A correction is additive and points to its source.
+            prior_by_id[parent_id]
         prior_ids.add(record["event_id"])
         prior_times.add(record["occurred_at_utc"])
         prior_by_id[record["event_id"]] = record
-        last_utc = current_utc
     return True
+
 
 def validate_input_output_pair(input_event, output_event, *, prior_event_ids=(),
                                prior_utc_timestamps=()):

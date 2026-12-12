@@ -81,11 +81,23 @@ class EvidenceAnchorContractTests(unittest.TestCase):
         with self.assertRaises(EvidenceAnchorError):
             validate_event_record(duplicate, prior_utc_timestamps=[incoming["occurred_at_utc"]])
 
-    def test_ledger_requires_strictly_increasing_time(self):
-        incoming, outgoing, *_ = valid_stream()
-        reversed_pair = [outgoing, incoming]
+    def test_backfilled_source_event_preserves_append_order_but_children_follow_parent(self):
+        newer_source = event(
+            "INPUT", "IN-LATEST", "2026-12-12T10:00:20Z",
+            "2026-12-12T13:30:20+03:30", "LATER SOURCE CAPTURE",
+        )
+        late_registered_historical_source = event(
+            "INPUT", "IN-BACKFILL", "2026-12-12T10:00:15Z",
+            "2026-12-12T13:30:15+03:30", "OLDER SOURCE CAPTURE REGISTERED LATER",
+        )
+        self.assertTrue(validate_ledger([newer_source, late_registered_historical_source]))
+
+        backdated_child = event(
+            "OUTPUT", "OUT-BACKDATED", "2026-12-12T10:00:14Z",
+            "2026-12-12T13:30:14+03:30", "OUTPUT BEFORE ITS PARENT", "IN-LATEST",
+        )
         with self.assertRaises(EvidenceAnchorError):
-            validate_ledger(reversed_pair)
+            validate_ledger([newer_source, backdated_child])
 
     def test_output_must_link_to_exact_input(self):
         incoming, outgoing, *_ = valid_stream()
