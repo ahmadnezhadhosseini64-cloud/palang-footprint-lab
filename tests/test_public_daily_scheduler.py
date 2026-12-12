@@ -7,7 +7,8 @@ sys.path.insert(0, str(ROOT / "task_engine_model"))
 
 from daily_scheduler import (
     DailySchedulerError, build_slot_snapshot, classify_slot,
-    compensation_obligations, quota_used, validate_c_after_b_completion,
+    compensation_obligations, reconcile_compensation_obligations,
+    build_daily_mission_schedule, quota_used, validate_c_after_b_completion,
     validate_schedule, validate_scheduler_capacity,
 )
 
@@ -160,6 +161,73 @@ class DailySchedulerTests(unittest.TestCase):
     def test_c_gap_cannot_be_weakened(self):
         with self.assertRaises(DailySchedulerError):
             validate_c_after_b_completion(b_receipt(), "2026-12-11T09:00:00Z", 30)
+
+
+
+class DailyMissionProjectionTests(unittest.TestCase):
+    def test_existing_open_compensation_is_carried_without_duplicate(self):
+        existing = {
+            "obligation_id": "COMP-SYNTHETIC-001",
+            "source_task_id": "TASK-SYNTHETIC-001",
+            "status": "OPEN",
+            "quota_count": 0,
+            "quota_state": "UNUSED",
+        }
+        missed = {
+            "slot_id": "A-2026-12-12-1200",
+            "role": "A",
+            "task_id": "TASK-SYNTHETIC-001",
+            "status": "MISSED",
+        }
+        result = reconcile_compensation_obligations([missed], [existing])
+        self.assertEqual(len(result), 1)
+        self.assertEqual(result[0]["obligation_id"], "COMP-SYNTHETIC-001")
+        self.assertEqual(result[0]["status"], "OPEN")
+        self.assertEqual(result[0]["quota_count"], 0)
+
+    def test_assigned_failure_projects_once_but_unassigned_slot_projects_nothing(self):
+        rows = [
+            {"slot_id": "A-2026-12-12-1200", "role": "A",
+             "task_id": "TASK-SYNTHETIC-001", "status": "FAILED"},
+            {"slot_id": "B-2026-12-12-1300", "role": "B",
+             "task_id": None, "status": "MISSED"},
+        ]
+        projected = compensation_obligations(rows)
+        self.assertEqual(len(projected), 1)
+        self.assertEqual(projected[0]["source_task_id"], "TASK-SYNTHETIC-001")
+        self.assertEqual(projected[0]["quota_count"], 0)
+        self.assertEqual(classify_slot(rows[1]), "UNASSIGNED")
+
+    def test_daily_mission_maps_three_phases_to_one_existing_task_and_compensation(self):
+        mission = build_daily_mission_schedule(
+            "2026-12-12", "TASK-SYNTHETIC-001", "COMP-SYNTHETIC-001"
+        )
+        self.assertEqual([x["role"] for x in mission["stages"]], ["A", "B", "C"])
+        self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
+            "2026-12-12T12:00:00+03:30",
+            "2026-12-12T13:00:00+03:30",
+            "2026-12-12T20:00:00+03:30",
+        ])
+        self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
+                         {"TASK-SYNTHETIC-001"})
+        self.assertEqual({x["existing_compensation_id"] for x in mission["stages"]},
+                         {"COMP-SYNTHETIC-001"})
+        self.assertEqual(mission["new_tasks_created"], 0)
+        self.assertEqual(mission["new_compensations_created"], 0)
+        self.assertEqual(mission["quota_count"], 0)
+        self.assertEqual(validate_scheduler_capacity(mission["stages"]), 3)
+
+    def test_daily_mission_date_and_spacing_are_fail_closed(self):
+        with self.assertRaises(DailySchedulerError):
+            build_daily_mission_schedule("2026-02-30", "TASK-1", "COMP-1")
+        with self.assertRaises(DailySchedulerError):
+            build_daily_mission_schedule("2026-12-12", "", "COMP-1")
+        rows = build_daily_mission_schedule(
+            "2026-12-12", "TASK-SYNTHETIC-001", "COMP-SYNTHETIC-001"
+        )["stages"]
+        rows[1]["scheduled_local"] = "2026-12-12T12:59:00+03:30"
+        with self.assertRaisesRegex(DailySchedulerError, "spacing"):
+            validate_schedule(rows)
 
 
 if __name__ == "__main__":
