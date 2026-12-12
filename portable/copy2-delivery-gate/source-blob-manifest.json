@@ -63,8 +63,8 @@
     },
     {
       "file": "test_task_engine_daily_mission.py",
-      "git_blob_sha": "029dbbed715c08d17bf3bb544aba92f2d0b059a4",
-      "scope": "synthetic tests for sanitized current candidate source"
+      "git_blob_sha": "72e323b8b4f0cf31c53b626c16612b52e7f7cec8",
+      "scope": "tests for sanitized current Copy2 task_engine.py implementation; synthetic IDs only"
     }
   ]
 }
