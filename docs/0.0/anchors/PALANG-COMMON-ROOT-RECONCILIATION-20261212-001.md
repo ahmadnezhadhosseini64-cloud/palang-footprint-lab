@@ -78,3 +78,12 @@ Use the existing NEXT-051 and its already-recorded architecture/common-root main
 - **انجام‌شده با مدرک:** current repository visibility, four pre-change main SHAs, historical common-root divergence, and A/B/C run evidence captured above; this child file is the common byte-identical role/lineage companion once all four merges/read-backs pass.
 - **شدنی و در صف اجرا:** continue exact-head private validation if a runner becomes available; then bounded execution, RESULT and independent private read-back only for an explicitly assigned NEXT-051 task.
 - **وابسته به اقدام بیرونی:** private RAHM runner bootstrap/account diagnostics remain unresolved; the exact cause is UNKNOWN pending owner-side GitHub Settings/Billing/Support evidence.
+
+
+## PALANG CONTINUITY & RESUME PROTOCOL — v1.0.0 / 2026-12-14
+
+- Shared protocol: [PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001](PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md).
+- This is a versioned child under the existing POINT-0/GOLDEN → CURRENT-145 → sole NEXT-051 chain; it does not create another root, queue, task, ledger or automation.
+- The sole live operational cursor remains embedded in the existing private RAHM main JSONL event stream. Mother/MASTER pointers are discovery aids only; LAB receives protocol and synthetic/sanitized content only.
+- Every new session/phase must read the latest valid INPUT → OUTPUT → RECEIPT cursor, verify current RAHM main read-back, skip completed actions, resume unfinished gates, and report only changes since the prior cursor.
+- Promotion order remains LAB → RAHM → MASTER → Mother. This protocol copy is sanitized and must remain byte-identical across the four repositories.
