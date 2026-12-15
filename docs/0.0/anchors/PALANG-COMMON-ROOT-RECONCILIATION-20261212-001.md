@@ -92,7 +92,7 @@ Use the existing NEXT-051 and its already-recorded architecture/common-root main
 ## Additive four-repository custody pointer — EVT-0359 (2026-12-15)
 
 - Sanitized shared child pointer: `docs/0.0/anchors/PALANG-0.0-VERBATIM-CUSTODY-GAP-WATCH-20261215-001-SHARED.md`.
-- Its content is identical across Mother, RAHM and MASTER and is proposed here for LAB through this PR.
+- Its content is identical across Mother, RAHM and MASTER and is proposed for LAB through PR #87.
 - The pointer contains no raw owner prompt, assistant response, private PR comment body, credential or private payload.
 - Full-fidelity IN/OUT remains private in RAHM; the exact current interaction has an owner-authorized private Mother mirror. MASTER and public LAB receive sanitized architecture metadata only.
 - Interaction-029 non-verbatim input gap and one historical open IN remain OPEN; no false closure.
