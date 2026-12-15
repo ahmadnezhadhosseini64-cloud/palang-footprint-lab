@@ -1,3 +1,4 @@
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -170,6 +171,29 @@ class DailyMissionProjectionTests(unittest.TestCase):
         config = load_daily_mission_schedule_config()
         self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
         self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261212-001")
+
+    def test_canonical_temporal_root_binding_is_loaded_and_pinned(self):
+        config = load_daily_mission_schedule_config()
+        temporal_root = config["temporal_root"]
+        self.assertEqual(
+            temporal_root["root_id"],
+            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
+        )
+        self.assertEqual(temporal_root["current_version"], "1.0.3")
+        self.assertEqual(temporal_root["repository_role"], "PUBLIC_SYNTHETIC_MIRROR")
+        self.assertTrue(temporal_root["mother_current_pointer"].endswith(
+            "PALANG-TEMPORAL-ROOT-CURRENT.md"
+        ))
+        self.assertTrue(temporal_root["mother_index_url"].endswith(
+            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md"
+        ))
+
+    def test_temporal_root_binding_rejects_a_competing_root_id(self):
+        config_path = ROOT / "config" / "palang_daily_schedule.json"
+        config = json.loads(config_path.read_text(encoding="utf-8"))
+        config["temporal_root"]["root_id"] = "PALANG-TEMPORAL-ROOT-SECOND"
+        with self.assertRaisesRegex(DailySchedulerError, "canonical shared root"):
+            load_daily_mission_schedule_config(config)
 
     def test_schedule_override_changes_every_phase_without_stale_defaults(self):
         custom = {
