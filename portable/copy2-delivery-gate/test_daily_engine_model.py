@@ -128,7 +128,7 @@ class DailyEngineModelTests(unittest.TestCase):
                 ("C", "22:59", "Asia/Tehran"),
             ],
         )
-        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261212-001")
+        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007")
 
     def test_schedule_change_uses_only_the_supplied_config(self):
         changed = {
