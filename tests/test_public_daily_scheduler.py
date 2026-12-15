@@ -169,8 +169,8 @@ class DailyMissionProjectionTests(unittest.TestCase):
     def test_daily_phase_times_load_from_the_one_shared_config(self):
         from daily_scheduler import DAILY_MISSION_STAGES
         config = load_daily_mission_schedule_config()
-        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
-        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007")
+        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "01:01", "22:59"])
+        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261216-OWNER-DIRECTIVE-001")
 
     def test_canonical_temporal_root_binding_is_loaded_and_pinned(self):
         config = load_daily_mission_schedule_config()
@@ -266,7 +266,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         self.assertEqual([x["role"] for x in mission["stages"]], ["A", "B", "C"])
         self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
             "2026-12-12T00:01:00+03:30",
-            "2026-12-12T06:00:00+03:30",
+            "2026-12-12T01:01:00+03:30",
             "2026-12-12T22:59:00+03:30",
         ])
         self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
