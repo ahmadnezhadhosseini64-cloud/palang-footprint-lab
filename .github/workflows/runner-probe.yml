@@ -1,4 +1,4 @@
-name: Palang hosted-runner diagnostic probe
+name: Palang hosted-runner diagnostic probe (public ubuntu-slim parity)
 on:
   push:
     branches:
@@ -10,14 +10,14 @@ permissions:
   contents: read
 jobs:
   runner-probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     timeout-minutes: 2
     steps:
-      - name: Confirm hosted runner allocation
+      - name: Confirm hosted runner allocation on the exact RAHM runner class
         shell: bash
         run: |
           set -euo pipefail
-          echo "RUNNER_PROBE_STARTED"
+          echo "PUBLIC_LAB_UBUNTU_SLIM_PROBE_STARTED"
           echo "RUNNER_OS=$RUNNER_OS"
           echo "RUNNER_ARCH=$RUNNER_ARCH"
           echo "RUNNER_NAME=$RUNNER_NAME"
