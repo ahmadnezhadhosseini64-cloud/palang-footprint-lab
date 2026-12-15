@@ -95,3 +95,10 @@ A passing gate is structural validation only. It does not grant private access, 
 - The existing three A/B/C entry points are unchanged. The default plan has six validation packs (two per phase); the same model can project up to nine (three per phase) without extra automations, tasks, queues or compensation IDs.
 - Public synthetic CI: [PR #77](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/77), merge `cb36798acc7161ae856f0d649067d604f876c08a`, tested SHA `a9eee7bbdfdf312dd4c687cbc91785dbbdce02b8`; 54 normal + 54 clean-snapshot tests passed.
 - Synthetic pack results are separate from compensation quota. They do not prove private RAHM execution, delivery, receiver/owner ACK or GPR.
+
+
+## Stable event identity and unbounded revisions
+
+- [Sanitized stable-event revision contract](docs/0.0/anchors/PALANG-STABLE-EVENT-REVISION-CONTRACT-20261215-001-SANITIZED.md) keeps one stable event identity while immutable revision IDs advance as arbitrary-length decimal strings.
+- The existing public synthetic event-anchor contract now validates the same stable ID, gap-free version chain, independent time binding and receipt-gated pointer rule.
+- LAB remains synthetic-only. This does not admit a host or enable GPR, delivery, private ledger access or production authority.
