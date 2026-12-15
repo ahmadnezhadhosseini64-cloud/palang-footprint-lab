@@ -20,3 +20,13 @@ No raw owner text, private JSONL, private ledger body, token, credential or prod
 - EVT-0389 latest independent receipt: `PALANG-ASSISTANT-OUT-CONTINUITY-READBACK-20261215-0389`.
 - Digest correction: `PALANG-ASSISTANT-CORRECTION-HASH-AND-ID-COLLISION-20261215-0389`.
 - The public record is sanitized metadata only; no owner text or private ledger is copied here.
+
+
+## Golden Bloom sanitized pointer — 2026-12-15
+
+- Public model contract: PALANG-GOLDEN-BLOOM-FOUNDATION-MODEL-v1.0.0.
+- Birth point: PALANG-0.0-GOLDEN-BLOOM-POINT-RAIN-20261215-001.
+- Mother canonical point blob: 802fadffa6bd96fb56578ed8727c407af8827124.
+- Mother temporal root v1.0.6 blob: b5dd31a752485df57f35d5eab686319a0c575df8.
+- Public conformance fixture: docs/architecture/GOLDEN-BLOOM/PALANG-GOLDEN-BLOOM-FOUNDATION-CONFORMANCE-v1.0.0.json.
+- Synthetic/public metadata only. No raw owner text, prior assistant transcript, credentials or private JSONL.
