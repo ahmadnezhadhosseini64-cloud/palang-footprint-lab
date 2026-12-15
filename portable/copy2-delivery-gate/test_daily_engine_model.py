@@ -124,11 +124,11 @@ class DailyEngineModelTests(unittest.TestCase):
             [(p["role"], p["scheduled_time"], p["timezone"]) for p in result["phases"]],
             [
                 ("A", "00:01", "Asia/Tehran"),
-                ("B", "06:00", "Asia/Tehran"),
+                ("B", "01:01", "Asia/Tehran"),
                 ("C", "22:59", "Asia/Tehran"),
             ],
         )
-        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007")
+        self.assertEqual(result["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261216-OWNER-DIRECTIVE-001")
 
     def test_schedule_change_uses_only_the_supplied_config(self):
         changed = {
