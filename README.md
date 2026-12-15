@@ -111,3 +111,10 @@ A passing gate is structural validation only. It does not grant private access, 
 - [Sanitized current temporal-root mirror](docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-SANITIZED.md).
 - [Stable event revision contract](docs/0.0/anchors/PALANG-STABLE-EVENT-REVISION-CONTRACT-20261215-001-SANITIZED.md); public tests cover stable IDs, unbounded decimal revisions and receipt-gated pointer behavior.
 - LAB remains PUBLIC_SYNTHETIC_MIRROR only; no private owner payload, private JSONL, write credential, GPR transfer or production authority is included.
+
+
+## Latest sanitized fixed-event cursor
+
+- Current stable event identity: `EVT-0398`; confirmed revision `.00000000000010`; next revision `.00000000000011`.
+- The stable pointer identity `PALANG-EVENT-CURRENT-POINT-0398` does not change; only its content is refreshed after a confirmed receipt.
+- Root v1.0.8 remains the single Mother-owned temporal root. This public LAB mirror contains sanitized structure only and has no access to private RAHM payloads or ledger rows.
