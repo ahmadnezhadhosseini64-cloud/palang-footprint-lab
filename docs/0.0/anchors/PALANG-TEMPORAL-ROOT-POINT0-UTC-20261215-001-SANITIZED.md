@@ -115,3 +115,12 @@ A passing gate is structural validation only. It does not grant private access, 
 - A new host is NOT ADMITTED / NOT ACTIVE. This public repository proves synthetic contract behavior only; private RAHM Runner/Worker, GPR, delivery and ACK are separate gates.
 
 Earlier EVT-0388 / EVT-0389 material above is preserved as historical sanitized evidence; it does not supersede this current root binding.
+
+
+## Latest sanitized stable-event cursor — EVT-0398.00000000000010
+
+- Stable event identity remains `EVT-0398`; current confirmed version `.00000000000010`; next unused revision `.00000000000011`.
+- The fixed recovery-point identity remains `PALANG-EVENT-CURRENT-POINT-0398`; its path is stable while the current content advances only after independent receipt/read-back.
+- Mother root remains v1.0.8 at the canonical owner-controlled pointer. LAB's role is still PUBLIC_SYNTHETIC_MIRROR only.
+- The latest four-repository synchronization and its independent receipt are summarized as public-safe state only. No raw owner input/output, private JSONL rows, private ledger hash or private receipt body are copied here.
+- The existing NEXT-051 and one-task architecture remain unchanged. New host is NOT ADMITTED / NOT ACTIVE; GPR remains OFF; private delivery and ACK are not verified.
