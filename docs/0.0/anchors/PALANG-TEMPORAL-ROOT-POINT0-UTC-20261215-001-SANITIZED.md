@@ -30,3 +30,12 @@ No raw owner text, private JSONL, private ledger body, token, credential or prod
 - Mother temporal root v1.0.6 blob: b5dd31a752485df57f35d5eab686319a0c575df8.
 - Public conformance fixture: docs/architecture/GOLDEN-BLOOM/PALANG-GOLDEN-BLOOM-FOUNDATION-CONFORMANCE-v1.0.0.json.
 - Synthetic/public metadata only. No raw owner text, prior assistant transcript, credentials or private JSONL.
+
+
+## Golden Bloom paragraph-layer completion — sanitized public cursor
+
+- Shared temporal root current snapshot: v1.0.7; Mother canonical blob 21e8ffc8f7208e8912fc03607610d69414e382a4.
+- Golden Bloom point: PALANG-0.0-GOLDEN-BLOOM-POINT-RAIN-20261215-001.
+- Synthetic fixture point-rain counts: 5 section / 44 paragraph / 109 line / 4,153 Unicode scalar character points.
+- Public conformance fixture contains only synthetic data and structural counts. No private source, user text, prior assistant transcript or RAHM JSONL is mirrored.
+- Prepared on protected-main staging branch pending owner-approved review path; not merged to LAB Main.
