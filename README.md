@@ -118,3 +118,10 @@ A passing gate is structural validation only. It does not grant private access, 
 - Current stable event identity: `EVT-0398`; confirmed revision `.00000000000010`; next revision `.00000000000011`.
 - The stable pointer identity `PALANG-EVENT-CURRENT-POINT-0398` does not change; only its content is refreshed after a confirmed receipt.
 - Root v1.0.8 remains the single Mother-owned temporal root. This public LAB mirror contains sanitized structure only and has no access to private RAHM payloads or ledger rows.
+
+
+## Universal event/time model and Host-2 admission boundary
+
+- [Sanitized universal event/time contract](docs/0.0/anchors/PALANG-UNIVERSAL-EVENT-AND-TIME-ANCHOR-ADOPTION-001-SANITIZED.md) reuses the stable event ID with unbounded immutable decimal-string revisions and separate independent time-binding/receipt records.
+- [Host-2 / repository 5 proposal](docs/architecture/HOST2/REPOSITORY-05-HOST2-BOOTSTRAP-PROPOSAL-001-SANITIZED.md) remains PROPOSED / NOT CREATED / NOT ADMITTED. LAB continues as the existing public synthetic lane; no fifth repo is required until a distinct function is proven.
+- No private owner payload, private JSONL rows, secrets, write credentials or production adapter are included.
