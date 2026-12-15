@@ -170,7 +170,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         from daily_scheduler import DAILY_MISSION_STAGES
         config = load_daily_mission_schedule_config()
         self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
-        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007")
+        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-008")
 
     def test_canonical_temporal_root_binding_is_loaded_and_pinned(self):
         config = load_daily_mission_schedule_config()
@@ -179,13 +179,13 @@ class DailyMissionProjectionTests(unittest.TestCase):
             temporal_root["root_id"],
             "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
         )
-        self.assertEqual(temporal_root["current_version"], "1.0.3")
+        self.assertEqual(temporal_root["current_version"], "1.0.4")
         self.assertEqual(temporal_root["repository_role"], "PUBLIC_SYNTHETIC_MIRROR")
         self.assertTrue(temporal_root["mother_current_pointer"].endswith(
             "PALANG-TEMPORAL-ROOT-CURRENT.md"
         ))
         self.assertTrue(temporal_root["mother_index_url"].endswith(
-            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md"
+            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.4.md"
         ))
 
     def test_temporal_root_binding_rejects_a_competing_root_id(self):
