@@ -10,3 +10,13 @@
 - LAB role: public synthetic experiments and conformance tests only.
 
 No raw owner text, private JSONL, private ledger body, token, credential or production adapter data is included. This pointer does not give LAB authority over the root.
+
+
+## EVT-0389 current recovery pointer
+
+- Current canonical Mother index: https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md
+- Mother current pointer: https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-CURRENT.md
+- Latest RAHM event ledger at checkpoint: `be2059cd0fbf24f1722f204b97f1494e49d6155a` (358 records).
+- EVT-0389 latest independent receipt: `PALANG-ASSISTANT-OUT-CONTINUITY-READBACK-20261215-0389`.
+- Digest correction: `PALANG-ASSISTANT-CORRECTION-HASH-AND-ID-COLLISION-20261215-0389`.
+- The public record is sanitized metadata only; no owner text or private ledger is copied here.
