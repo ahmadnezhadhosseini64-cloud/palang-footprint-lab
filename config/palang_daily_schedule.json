@@ -33,10 +33,13 @@
   },
   "temporal_root": {
     "root_id": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
-    "current_version": "1.0.3",
+    "current_version": "1.0.5",
     "mother_current_pointer": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-CURRENT.md",
-    "mother_index_url": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md",
-    "repository_role": "PUBLIC_SYNTHETIC_MIRROR"
+    "mother_index_url": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.5.md",
+    "repository_role": "PUBLIC_SYNTHETIC_MIRROR",
+    "mother_root_blob_sha": "3e0bf186046dfccdf6eca6980c601bceb2107b4f",
+    "latest_owner_interaction": "EVT-0393",
+    "latest_public_mirror_merge_sha": "099205ceb1c74ad4bc6a6c31cf6181a9fd8e6792"
   },
   "phase_activation": {
     "effective_local_date": "2026-12-16",
