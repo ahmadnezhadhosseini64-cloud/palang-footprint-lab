@@ -125,3 +125,10 @@ A passing gate is structural validation only. It does not grant private access, 
 - [Sanitized universal event/time contract](docs/0.0/anchors/PALANG-UNIVERSAL-EVENT-AND-TIME-ANCHOR-ADOPTION-001-SANITIZED.md) reuses the stable event ID with unbounded immutable decimal-string revisions and separate independent time-binding/receipt records.
 - [Host-2 / repository 5 proposal](docs/architecture/HOST2/REPOSITORY-05-HOST2-BOOTSTRAP-PROPOSAL-001-SANITIZED.md) remains PROPOSED / NOT CREATED / NOT ADMITTED. LAB continues as the existing public synthetic lane; no fifth repo is required until a distinct function is proven.
 - No private owner payload, private JSONL rows, secrets, write credentials or production adapter are included.
+
+
+## Latest sanitized interaction-custody architecture — v1.0.1
+
+- [Public-safe interaction custody principle](docs/architecture/BEHAVIOR-TRACE/PALANG-INTERACTION-CUSTODY-PRINCIPLE-SANITIZED-v1.0.1.md) requires exact-input/output separation, independent time anchors, destination read-back and append-only recovery inside authorized private lanes.
+- No owner text, private event payloads, private JSONL records, credentials, private hashes or runtime secrets are published here.
+- This document is a policy mirror only; it does not activate a live host producer, background monitor or production adapter.
