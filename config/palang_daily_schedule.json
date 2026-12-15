@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007",
+  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-008",
   "timezone": "Asia/Tehran",
   "phases": [
     {
@@ -32,9 +32,15 @@
   },
   "temporal_root": {
     "root_id": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
-    "current_version": "1.0.3",
+    "current_version": "1.0.4",
     "mother_current_pointer": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-CURRENT.md",
-    "mother_index_url": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md",
-    "repository_role": "PUBLIC_SYNTHETIC_MIRROR"
+    "mother_index_url": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.4.md",
+    "repository_role": "PUBLIC_SYNTHETIC_MIRROR",
+    "latest_verified_event_id": "PALANG-ASSISTANT-OUT-DAILY-MODEL-ROOT-BINDING-20261215-0391",
+    "latest_receipt_event_id": "PALANG-ASSISTANT-OUT-DAILY-MODEL-ROOT-BINDING-READBACK-20261215-0391",
+    "rahm_event_ledger": "04-COPY-LANES/COPY2-SAFE-TEST/05-AI-COGNITION/task-engine-events-2026-12-12.jsonl",
+    "latest_ledger_blob_sha": "d6557031bfc17d208e4e6d1ae3c1461a3fcf22f0",
+    "latest_ledger_record_count": 363,
+    "update_policy": "POINTER_ONLY; PRESERVE_EXISTING_PHASES_AND_SCHEDULER_ADAPTERS"
   }
 }
