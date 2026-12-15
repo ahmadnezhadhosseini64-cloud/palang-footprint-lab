@@ -3,7 +3,7 @@
   "model_version": "1.0.0",
   "birth_point": "PALANG-0.0-GOLDEN-BLOOM-POINT-RAIN-20261215-001",
   "shared_temporal_root": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
-  "temporal_root_version": "1.0.6",
+  "temporal_root_version": "1.0.7",
   "source_class": "SYNTHETIC_FIXTURE_ONLY",
   "privacy_boundary": {
     "raw_owner_input_included": false,
@@ -11,7 +11,12 @@
     "private_event_ledger_included": false,
     "credentials_included": false
   },
-  "point_rain_dimensions": ["SECTION", "PARAGRAPH", "PHYSICAL_LINE", "UNICODE_SCALAR"],
+  "point_rain_dimensions": [
+    "SECTION",
+    "PARAGRAPH",
+    "PHYSICAL_LINE",
+    "UNICODE_SCALAR"
+  ],
   "invariants": [
     "IMMUTABLE_SOURCE",
     "BYTE_EXACT_VERBATIM_CUSTODY",
@@ -28,5 +33,12 @@
     "preserve_line_feed": true,
     "index_granularity": "UNICODE_SCALAR"
   },
-  "status": "PUBLIC_CONFORMANCE_CONTRACT_ONLY"
+  "status": "PUBLIC_CONFORMANCE_CONTRACT_ONLY",
+  "point_rain_counts": {
+    "section_points": 5,
+    "paragraph_points": 44,
+    "line_points": 109,
+    "unicode_scalar_character_points": 4153
+  },
+  "point_rain_paragraph_index": "SYNTHETIC_PUBLIC_CONFORMANCE_ONLY"
 }
