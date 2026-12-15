@@ -19,6 +19,50 @@ class DailySchedulerError(ValueError):
     """Invalid or conflicting daily schedule/slot data."""
 
 
+TEMPORAL_ROOT_ID = "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001"
+MOTHER_CURRENT_POINTER = (
+    "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/"
+    "blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-CURRENT.md"
+)
+
+
+def validate_temporal_root_binding(config):
+    """Validate an optional canonical-root pointer without importing private data.
+
+    Older synthetic fixtures may omit this extension. When present, it must
+    point to the one Mother-owned temporal root and identify this repository
+    only as a public synthetic mirror.
+    """
+    binding = config.get("temporal_root")
+    if binding is None:
+        return None
+    if not isinstance(binding, dict):
+        raise DailySchedulerError("temporal_root must be an object")
+    required = {
+        "root_id", "current_version", "mother_current_pointer",
+        "mother_index_url", "repository_role",
+    }
+    if set(binding) != required:
+        raise DailySchedulerError("temporal_root fields are incomplete or unsupported")
+    if binding.get("root_id") != TEMPORAL_ROOT_ID:
+        raise DailySchedulerError("temporal_root root_id must match the canonical shared root")
+    version = binding.get("current_version")
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise DailySchedulerError("temporal_root current_version must be semantic version text")
+    if binding.get("mother_current_pointer") != MOTHER_CURRENT_POINTER:
+        raise DailySchedulerError("temporal_root must point to the canonical Mother current pointer")
+    expected_index = (
+        "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/"
+        "blob/main/docs/0.0/anchors/"
+        "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v" + version + ".md"
+    )
+    if binding.get("mother_index_url") != expected_index:
+        raise DailySchedulerError("temporal_root index URL does not match its version")
+    if binding.get("repository_role") != "PUBLIC_SYNTHETIC_MIRROR":
+        raise DailySchedulerError("LAB temporal_root role must remain PUBLIC_SYNTHETIC_MIRROR")
+    return dict(binding)
+
+
 def parse_aware(value):
     if not isinstance(value, str) or not value:
         raise DailySchedulerError("timezone-aware timestamp required")
@@ -262,7 +306,11 @@ def load_daily_mission_schedule_config(config=None):
             raise DailySchedulerError("A/B/C times must be strictly increasing in local-day order")
         previous_minutes = current_minutes
         normalized.append((row["role"], clock, phase))
-    return {"schedule_revision": revision, "timezone": timezone_name, "phases": normalized}
+    result = {"schedule_revision": revision, "timezone": timezone_name, "phases": normalized}
+    temporal_root = validate_temporal_root_binding(config)
+    if temporal_root is not None:
+        result["temporal_root"] = temporal_root
+    return result
 
 
 DAILY_MISSION_CONFIG = load_daily_mission_schedule_config()

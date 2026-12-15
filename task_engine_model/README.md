@@ -50,3 +50,10 @@ The current A/B/C targets are loaded from the single canonical file `config/pala
 The portable model now plans six validation packs by default (two per A/B/C phase) and can project up to nine packs (three per phase) without creating more automations, tasks, queues, or compensations. The packs cover the anchor-event contract, compensation inventory, task-engine regression, daily mission model, clean-workspace replay, and four-repository role-safe parity. Optional packs cover intake idempotency, read-only runner-bootstrap diagnostics, and delivery/ACK/GPR separation.
 
 A batch plan is a test plan, not an execution receipt. Only explicit outcomes count as PASS/FAIL/BLOCKED/NOT_RUN. Test-pack counts are distinct from daily compensation quota. The model's synthetic compensation inventory counts only linked and verified NEXT-051 items; unverified, historical-used, and other-queue items remain separate. No synthetic test or schedule trigger consumes a production quota or claims a live result.
+
+
+## Shared temporal-root binding
+
+The canonical LAB schedule config carries an optional, validated pointer to the Mother-owned temporal root. The current binding is `PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001` version `1.0.3`. The loader accepts old synthetic fixtures that omit this extension, but when the field is present it fails closed on a competing root ID, a non-canonical Mother pointer, an index URL/version mismatch, or any LAB role other than `PUBLIC_SYNTHETIC_MIRROR`.
+
+This is pointer metadata only. It adds no owner payload, private RAHM ledger data, task, queue, automation, production adapter, or authority to LAB. Mother remains canonical; RAHM remains private execution/evidence storage.
