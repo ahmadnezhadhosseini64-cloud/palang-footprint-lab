@@ -28,7 +28,7 @@ Every interaction has immutable, separate IN and OUT references. Each exact payl
 - Mother: canonical owner-facing root, detailed behavior record and owner-authorized private exact IN/OUT mirror for this interaction.
 - RAHM / Copy2: canonical private full-fidelity event ledger, implementation, watcher and execution evidence.
 - MASTER: sanitized architecture/training mirror only.
-- Public LAB / Copy3: public sanitized metadata and synthetic tests only. Never copy raw owner payloads, private comments, credentials or private execution data here.
+- LAB / Copy3: public sanitized metadata and synthetic tests only. Never copy raw owner payloads, private comments, credentials or private execution data here.
 
 ## Scope and status
 
