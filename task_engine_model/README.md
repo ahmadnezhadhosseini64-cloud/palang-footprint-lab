@@ -54,6 +54,6 @@ A batch plan is a test plan, not an execution receipt. Only explicit outcomes co
 
 ## Shared temporal-root binding
 
-The canonical LAB schedule config carries an optional, validated pointer to the Mother-owned temporal root. The current binding is `PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001` version `1.0.3`. The loader accepts old synthetic fixtures that omit this extension, but when the field is present it fails closed on a competing root ID, a non-canonical Mother pointer, an index URL/version mismatch, or any LAB role other than `PUBLIC_SYNTHETIC_MIRROR`.
+The canonical LAB schedule config carries an optional, validated pointer to the Mother-owned temporal root. The current binding is `PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001` version `1.0.4`. The loader accepts old synthetic fixtures that omit this extension, but when the field is present it fails closed on a competing root ID, a non-canonical Mother pointer, an index URL/version mismatch, or any LAB role other than `PUBLIC_SYNTHETIC_MIRROR`.
 
 This is pointer metadata only. It adds no owner payload, private RAHM ledger data, task, queue, automation, production adapter, or authority to LAB. Mother remains canonical; RAHM remains private execution/evidence storage.
