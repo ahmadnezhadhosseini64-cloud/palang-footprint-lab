@@ -87,3 +87,12 @@ Use the existing NEXT-051 and its already-recorded architecture/common-root main
 - The sole live operational cursor remains embedded in the existing private RAHM main JSONL event stream. Mother/MASTER pointers are discovery aids only; LAB receives protocol and synthetic/sanitized content only.
 - Every new session/phase must read the latest valid INPUT → OUTPUT → RECEIPT cursor, verify current RAHM main read-back, skip completed actions, resume unfinished gates, and report only changes since the prior cursor.
 - Promotion order remains LAB → RAHM → MASTER → Mother. This protocol copy is sanitized and must remain byte-identical across the four repositories.
+
+
+## Additive four-repository custody pointer — EVT-0359 (2026-12-15)
+
+- Sanitized shared child pointer: `docs/0.0/anchors/PALANG-0.0-VERBATIM-CUSTODY-GAP-WATCH-20261215-001-SHARED.md`.
+- Its content is identical across Mother, RAHM and MASTER and is proposed here for LAB through this PR.
+- The pointer contains no raw owner prompt, assistant response, private PR comment body, credential or private payload.
+- Full-fidelity IN/OUT remains private in RAHM; the exact current interaction has an owner-authorized private Mother mirror. MASTER and public LAB receive sanitized architecture metadata only.
+- Interaction-029 non-verbatim input gap and one historical open IN remain OPEN; no false closure.
