@@ -170,7 +170,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         from daily_scheduler import DAILY_MISSION_STAGES
         config = load_daily_mission_schedule_config()
         self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
-        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261212-001")
+        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007")
 
     def test_canonical_temporal_root_binding_is_loaded_and_pinned(self):
         config = load_daily_mission_schedule_config()
