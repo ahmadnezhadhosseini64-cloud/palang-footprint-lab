@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261215-TEMPORAL-ROOT-007",
+  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261216-OWNER-DIRECTIVE-001",
   "timezone": "Asia/Tehran",
   "phases": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "role": "B",
-      "time": "06:00",
+      "time": "01:01",
       "phase": "IMPLEMENT_AND_VALIDATE"
     },
     {
@@ -28,7 +28,8 @@
     "scheduler_entries": 3,
     "one_existing_task": true,
     "sole_queue": "NEXT-051",
-    "minimum_c_after_b_minutes": 60
+    "minimum_c_after_b_minutes": 60,
+    "owner_time_rule": "C must remain paused until the owner supplies a new time; 22:59 is historical last-configured metadata only."
   },
   "temporal_root": {
     "root_id": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
@@ -36,5 +37,22 @@
     "mother_current_pointer": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-CURRENT.md",
     "mother_index_url": "https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/blob/main/docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md",
     "repository_role": "PUBLIC_SYNTHETIC_MIRROR"
+  },
+  "phase_activation": {
+    "effective_local_date": "2026-12-16",
+    "timezone": "Asia/Tehran",
+    "A": {
+      "time": "00:01",
+      "state": "ACTIVE"
+    },
+    "B": {
+      "time": "01:01",
+      "state": "ACTIVE"
+    },
+    "C": {
+      "time": null,
+      "state": "PAUSED_PENDING_OWNER_TIME",
+      "last_configured_time": "22:59"
+    }
   }
 }
