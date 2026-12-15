@@ -1,0 +1,32 @@
+{
+  "model_id": "PALANG-GOLDEN-BLOOM-FOUNDATION-MODEL",
+  "model_version": "1.0.0",
+  "birth_point": "PALANG-0.0-GOLDEN-BLOOM-POINT-RAIN-20261215-001",
+  "shared_temporal_root": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
+  "temporal_root_version": "1.0.6",
+  "source_class": "SYNTHETIC_FIXTURE_ONLY",
+  "privacy_boundary": {
+    "raw_owner_input_included": false,
+    "private_assistant_transcript_included": false,
+    "private_event_ledger_included": false,
+    "credentials_included": false
+  },
+  "point_rain_dimensions": ["SECTION", "PARAGRAPH", "PHYSICAL_LINE", "UNICODE_SCALAR"],
+  "invariants": [
+    "IMMUTABLE_SOURCE",
+    "BYTE_EXACT_VERBATIM_CUSTODY",
+    "INDEPENDENT_TIME_BINDING",
+    "APPEND_ONLY_CORRECTION",
+    "EVIDENCE_GATED_STATUS",
+    "ROLE_SAFE_MIRROR",
+    "RECOVERABLE_OPEN_PARTIAL_STATE",
+    "ADDITIVE_VERSION_EVOLUTION"
+  ],
+  "synthetic_example": {
+    "source": "alpha  beta\nsecond line",
+    "preserve_repeated_spaces": true,
+    "preserve_line_feed": true,
+    "index_granularity": "UNICODE_SCALAR"
+  },
+  "status": "PUBLIC_CONFORMANCE_CONTRACT_ONLY"
+}
