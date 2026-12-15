@@ -179,13 +179,13 @@ class DailyMissionProjectionTests(unittest.TestCase):
             temporal_root["root_id"],
             "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
         )
-        self.assertEqual(temporal_root["current_version"], "1.0.3")
+        self.assertEqual(temporal_root["current_version"], "1.0.5")
         self.assertEqual(temporal_root["repository_role"], "PUBLIC_SYNTHETIC_MIRROR")
         self.assertTrue(temporal_root["mother_current_pointer"].endswith(
             "PALANG-TEMPORAL-ROOT-CURRENT.md"
         ))
         self.assertTrue(temporal_root["mother_index_url"].endswith(
-            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.3.md"
+            "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-v1.0.5.md"
         ))
 
     def test_temporal_root_binding_rejects_a_competing_root_id(self):
