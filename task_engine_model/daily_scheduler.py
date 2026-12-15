@@ -385,7 +385,7 @@ DAILY_TEST_PACKS = (
     ("ANCHOR_EVENT_CONTRACT", "A", "Synthetic IN/OUT event integrity"),
     ("COMPENSATION_INVENTORY", "A", "Synthetic open/used/unverified obligation reconciliation"),
     ("TASK_ENGINE_REGRESSION", "B", "Task assignment, idempotency, quota and compensation regressions"),
-    ("DAILY_MISSION_MODEL", "B", "A00:01/B06:00/C22:59 schedule and same-task handoff"),
+    ("DAILY_MISSION_MODEL", "B", "A00:01/B01:01/C22:59 schedule and same-task handoff"),
     ("CLEAN_WORKSPACE_REPLAY", "C", "Repeat the exact source from a clean archive snapshot"),
     ("FOUR_REPO_PARITY_GATE", "C", "Role-safe Mother/RAHM/MASTER/LAB pointer parity"),
     ("INTAKE_REPLAY_IDEMPOTENCY", "A", "Synthetic intake replay and duplicate rejection"),
