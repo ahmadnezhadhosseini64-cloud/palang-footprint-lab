@@ -102,3 +102,12 @@ A passing gate is structural validation only. It does not grant private access, 
 - [Sanitized stable-event revision contract](docs/0.0/anchors/PALANG-STABLE-EVENT-REVISION-CONTRACT-20261215-001-SANITIZED.md) keeps one stable event identity while immutable revision IDs advance as arbitrary-length decimal strings.
 - The existing public synthetic event-anchor contract now validates the same stable ID, gap-free version chain, independent time binding and receipt-gated pointer rule.
 - LAB remains synthetic-only. This does not admit a host or enable GPR, delivery, private ledger access or production authority.
+
+
+## Current temporal root and stable event model
+
+- Current sanitized Mother root snapshot: `PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001` v`1.0.8` (Mother blob `cc433e5c816a131a6409bf93f14ee7a576df925a`).
+- The public shared-schedule config points to the exact Mother v1.0.8 index; A/B remain 00:01/01:01 and C remains PAUSED pending owner-supplied time.
+- [Sanitized current temporal-root mirror](docs/0.0/anchors/PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001-SANITIZED.md).
+- [Stable event revision contract](docs/0.0/anchors/PALANG-STABLE-EVENT-REVISION-CONTRACT-20261215-001-SANITIZED.md); public tests cover stable IDs, unbounded decimal revisions and receipt-gated pointer behavior.
+- LAB remains PUBLIC_SYNTHETIC_MIRROR only; no private owner payload, private JSONL, write credential, GPR transfer or production authority is included.
