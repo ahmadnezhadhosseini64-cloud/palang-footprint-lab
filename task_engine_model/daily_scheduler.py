@@ -47,7 +47,7 @@ def validate_temporal_root_binding(config):
     if binding.get("root_id") != TEMPORAL_ROOT_ID:
         raise DailySchedulerError("temporal_root root_id must match the canonical shared root")
     version = binding.get("current_version")
-    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\\.[0-9]+\\.[0-9]+", version):
+    if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise DailySchedulerError("temporal_root current_version must be semantic version text")
     if binding.get("mother_current_pointer") != MOTHER_CURRENT_POINTER:
         raise DailySchedulerError("temporal_root must point to the canonical Mother current pointer")
