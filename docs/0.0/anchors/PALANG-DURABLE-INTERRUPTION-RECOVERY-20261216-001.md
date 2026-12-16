@@ -11,12 +11,12 @@ Return dock: `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261216-001`
 
 A task that is interrupted must remain recoverable from the last independently verified durable checkpoint. Missing work is never silently treated as completed, and completed work is never needlessly replayed when a verified checkpoint proves it has already completed.
 
-This contract extends the existing private interaction-custody and task-execution mechanisms. It does not create another project root, task, queue, scheduler, event stream, or ledger.
+This contract extends the existing private interaction-custody and TaskExecutor mechanisms. It does not create another project root, task, queue, scheduler, event stream, or ledger.
 
 ## Lifecycle
 
-1. **INTAKE** — the exact owner message is captured as an immutable IN in the existing private interaction-custody route before substantive processing. Its exact text, UTF-8 digest, received/captured time, and goal/interaction identity are preserved. The existing interaction worker and immutable-reference custody contract remain authoritative; this document does not create a second inbox.
-2. **EXECUTION START** — the existing executor CLAIM is the durable execution-start marker. It binds task, phase, intake parent, predecessor receipt, source commit, action digest, existing queue, and Connection ID. UTC is primary; Tehran is derived from the same instant.
+1. **INTAKE** — the exact owner message is captured as an immutable IN in the existing private interaction-custody route before substantive processing. Its exact text, UTF-8 digest, received/captured time, and goal/interaction identity are preserved. The existing interaction worker and VerbatimCustody contract remain authoritative; this document does not create a second inbox.
+2. **EXECUTION START** — the existing TaskExecutor CLAIM is the durable execution-start marker. It binds task, phase, intake parent, predecessor receipt, source commit, action digest, existing queue, and Connection ID. UTC is primary; Tehran is derived from the same instant.
 3. **CHECKPOINT** — after each allowlisted action step is successfully verified, an immutable CHECKPOINT is appended to the same private execution ledger and independently read back. It records step order, exact observation, source/action identity, parent checkpoint, UTC/Tehran times, and SHA-256 integrity digest.
 4. **INTERRUPTION** — when a CLAIM exists without a terminal RESULT, a later live process may infer that the prior execution ended before durable completion. It records the detection time, but the actual interruption time and cause remain UNKNOWN unless independently observed. It does not invent an exact failure time.
 5. **RESUME** — the same task, phase, idempotency key and CLAIM are reused. The complete checkpoint chain is validated. Only steps after the last verified checkpoint are run. A conflicting identity, broken sequence, missing read-back, or digest mismatch fails closed.
@@ -47,9 +47,9 @@ If connection or permission is unavailable, the operation stays OPEN / PARTIAL /
 
 ## Implementation and verification state — 2026-12-16
 
-- A first adapter implementation is staged in a private safe-test lane, integrated into the existing task executor, and uses the existing append-only execution ledger.
+- A first adapter implementation is staged in the private safe-test lane, integrated into the existing task executor, and uses the existing append-only execution ledger.
 - The adapter adds per-repository CHECKPOINT, inferred INTERRUPTION, and RESUME records; it does not create a new ledger.
-- A deterministic task-execution interruption/restart regression test and dedicated recovery integrity/time tests have been added to the existing validation suite.
+- A deterministic TaskExecutor interruption/restart regression test and dedicated recovery integrity/time tests have been added to the existing validation suite.
 - Standalone recovery prototype tests: 5/5 PASS; this is not the integrated exact-branch regression suite.
 - Integrated exact-branch regression suite: NOT RUN in this session.
 - Hosted private Runner / Worker / CI and exact-SHA validation: NOT VERIFIED. No paid Actions run was triggered.
@@ -58,7 +58,7 @@ If connection or permission is unavailable, the operation stays OPEN / PARTIAL /
 
 ## Resume procedure
 
-On return, first load the fixed Return Dock and latest EVT-0398 terminal receipt. Then read the canonical private interaction and execution ledgers. For each task phase:
+On return, first load the fixed Return Dock and latest EVT-0398 terminal receipt. Then read the canonical RAHM interaction and execution ledgers. For each task phase:
 1. locate its latest immutable CLAIM;
 2. locate the matching RESULT, if present;
 3. when RESULT is absent, validate the CLAIM and all ordered CHECKPOINT records;
