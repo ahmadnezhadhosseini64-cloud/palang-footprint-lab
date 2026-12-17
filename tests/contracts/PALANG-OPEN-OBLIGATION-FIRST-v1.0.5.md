@@ -15,6 +15,14 @@ Public-safe synthetic fixtures only. No real owner payloads, private event rows,
 8. Preserve all prior states append-only; do not delete or overwrite history.
 9. Reconcile pointer against the actual terminal ledger row before selecting the next event revision.
 10. LAB uses synthetic data only and cannot prove production capture.
+11. Recover the actual terminal ledger row; a stale cached cursor must fail closed.
+12. Order dependency-ready obligations by priority and age; older ready work cannot be bypassed by a new topic.
+13. Newly discovered defects and missing evidence become OPEN obligations automatically without a manual owner reminder.
+14. Every INPUT and OUTPUT has separate identity and timestamp; source payloads remain immutable.
+15. An incomplete output retains its last completed step, unfinished step, blocker and exact resume pointer.
+16. A blocked item remains visible and is retried at the next active invocation before unrelated work.
+17. Explicit owner pre-emption does not delete or close the interrupted obligation.
+18. A draft PR, workflow launch or assistant narrative cannot satisfy the completion gate.
 
 ## Synthetic tests
 - a new unrelated topic still triggers inspection of open obligations;
@@ -26,3 +34,14 @@ Public-safe synthetic fixtures only. No real owner payloads, private event rows,
 - exact duplicate retry is idempotent;
 - no out-of-turn execution is claimed;
 - public output rejects private payload and secrets.
+
+
+## Additional synthetic adversarial cases
+- stale pointer behind the actual ledger terminal row is rejected;
+- newer low-priority work cannot bypass an older dependency-ready obligation;
+- a newly discovered digest mismatch creates an OPEN obligation without requester instruction;
+- a partially written INPUT/OUTPUT pair remains recoverable and is not falsely closed;
+- owner pre-emption preserves the prior work item and its resume pointer;
+- an exact retry is idempotent and does not create duplicate events;
+- total disconnection does not produce a false background-execution claim;
+- sanitized public output rejects owner payloads, private ledger rows and credentials.
