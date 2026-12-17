@@ -165,3 +165,16 @@ This append-only section consolidates reusable owner guidance recovered from the
 - No new root, queue, mission, task, scheduler, event stream, connection, paid retry or blind rerun. GPR remains OFF unless the owner explicitly authorizes a precisely bounded operation after its safety gates.
 - Close an obligation only after its own acceptance criteria, exact-source read-back and required test/CI/Runner evidence pass. If an external limitation prevents proof, record the precise limitation and leave the obligation open; do not relabel it complete.
 - This is a sanitized architecture/control consolidation. It contains no raw owner prompt, private INPUT/OUTPUT payload, private JSONL row, credential, secret or private runtime artifact. It does not claim implementation completion or ACK.
+
+
+## Latest private cursor .360 and current-head LAB Runner proof — 2026-12-17T22:26:03+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 sequence .354 OUTPUT → .355 BEHAVIOR_TRACE → .356 TIME_BINDING → .357 RECEIPT → .358 OBLIGATION_PROGRESS → .359 CORRECTION → .360 LEDGER_RECEIPT is recorded in Mother/RAHM.
+- Canonical RAHM JSONL final read-back: 768 nonempty rows; 768 valid JSON objects; 0 parse failures. Exact blob SHA-1 `10ac4f72c00dc950f162d7d7892987f9a4ffce98`; terminal .360; next read-time revision .361 (re-fetch before allocating).
+- Append-only correction .359 preserves original files while clarifying parent record kinds: .357 RECEIPT is parented to .356 TIME_BINDING; .358 OBLIGATION_PROGRESS is parented to .357 RECEIPT.
+- Bounded public Runner proof at observation time: LAB PR #111 exact head `c38ea1482b5ab190b71fbf45be6f0df5cc07da40`; run `50131292480` SUCCESS; job `154579007975` and all three steps SUCCESS; log confirms hosted Runner 2.338.2, Ubuntu 26.04.1, Linux/X64. Any subsequent LAB branch update must be reconciled against a fresh run/head before claiming it as current-head proof.
+- Proof boundary: this does not prove private RAHM Runner/CI, TaskExecutor/runtime tests, GPR, delivery or ACK. RAHM private workflow failures remain unresolved; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 10. No engineering acceptance gate is closed.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; this copy is sanitized architecture only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
