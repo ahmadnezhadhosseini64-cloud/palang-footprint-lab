@@ -113,3 +113,13 @@ The earlier note that this interaction still lacked separate INPUT/OUTPUT custod
 - Existing P0 `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 7. These are diagnostics and custody receipts, not proof of repair or implementation completion.
 - No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
 - Runner/private CI, exact-head PASS, first-entry recovery, automatic capture, UI openability, GPR activation, LAB main merge, delivery and ACK remain open/unproven. Forward progression remains frozen.
+
+
+## Latest LAB Runner proof and EVT-0398 terminal cursor — 2026-12-17T22:16:08+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Latest private EVT-0398 sequence .343–.348 is captured in Mother/RAHM. Canonical RAHM JSONL: 756 nonempty rows; 756 valid JSON objects; 0 parse failures; blob SHA-1 `8d849d1f2b8fcfdb2b80c300ec1b6cfebcd3c785`; terminal .348; next observed revision .349 (re-fetch before allocating).
+- Positive bounded result: public LAB hosted Runner was allocated successfully on PR #111 exact head, run `50129061880`, job `154571123809`, all three steps successful. This is not private RAHM Runner proof.
+- RAHM PR #125/#126/#130/#132 remain with 20 FAILURE workflow conclusions, selected logs unavailable, artifacts empty and root cause UNKNOWN. Private Runner, private CI PASS, automatic capture, first-entry recovery, TaskExecutor recovery, UI openability and GPR remain unproven.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 8. No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
+- PR #111 remains a proposal branch (OPEN / DRAFT / UNMERGED). No public LAB merge, production activation, delivery or ACK is claimed. Forward progression remains frozen.
