@@ -91,3 +91,14 @@ The earlier note that this interaction still lacked separate INPUT/OUTPUT custod
 - Evidence observed in this session: PR #130 and #132 remain Draft/open; five workflow runs on the previously observed #132 head completed with failure. Job-log retrieval returned `BlobNotFound`, so root causes are not yet diagnosed. Runner remains unverified; GPR remains OFF. PR #111 remains Draft/open/unmerged. These are blockers, not completed work.
 - Acceptance gate: no forward progression until all P0 blockers have explicit dispositions, exact-source read-back, relevant tests and clean-workspace validation pass, required hosted Runner/CI evidence exists or a precisely bounded external blocker is recorded, four-repository role/privacy consistency is verified, and the owner-facing output is independently accessible. No receipt alone closes an engineering obligation; no ACK is inferred.
 - This is an append-only owner decision and current stabilization snapshot. It does not claim that the listed repairs, tests, Runner, GPR, delivery or acceptance have already succeeded.
+
+
+## Stabilization-only custody and live EVT-0398 cursor — 2026-12-17T22:05:03+03:30
+
+- This existing child return dock remains the exclusive work location. Owner decision continues: `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Latest owner interaction custody: `EVT-0398.330` INPUT → `.331` OUTPUT → `.332` BEHAVIOR_TRACE → `.333` TIME_BINDING → `.334` RECEIPT → `.335` OBLIGATION_PROGRESS → `.336` LEDGER_RECEIPT.
+- Canonical private RAHM JSONL was fetched and all 744 rows parsed successfully (0 parse errors). Final ledger blob SHA-1: `16c47fb5b0254423f492100540e5c7ab2e8039c2`; terminal event .336; next observed revision .337 (must re-fetch before allocating).
+- The owner's operative instruction excerpt and assistant output are separately held in Mother/RAHM. This is custody verification, not proof of UI-open by owner or technical delivery/ACK.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 6. No engineering acceptance gate is closed by this registration.
+- Repair-only scope: resolve existing defects and blockers, complete recovery/capture mechanisms, run exact-head and clean-workspace tests, verify Runner/GPR fail-closed gates, and complete LAB proposal review/read-back. No forward phase, new task, queue, mission, scheduler, event stream, or Connection.
+- This shared point appendix is sanitized metadata only. No raw owner prompt, private payload, ledger rows, credential or secret is placed in MASTER or LAB.
