@@ -66,3 +66,17 @@ No user reminder is required to resume this chain.
 - Recovery rule: on every subsequent active invocation, recover open obligations and incomplete outputs first, then execute the oldest dependency-ready item in the existing NEXT-051.
 - Four-repository roles remain unchanged. Exact owner INPUT/assistant OUTPUT payloads and the canonical JSONL ledger remain private to Mother and RAHM; MASTER and LAB receive sanitized architecture only.
 - Runtime enforcement remains unproven until automatic capture, first-entry recovery, reducer, worker, tests, execution and read-back pass their gates.
+
+
+## Owner-directed permanent return point — 2026-12-17T13:39:26+03:30
+
+- Child point: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`
+- Child path: `docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md`
+- Classification: append-only child of this Golden Bloom return dock; not a new root, queue, mission, task, scheduler or Connection.
+- Owner instruction: preserve the two supplied assistant outputs as a critical, permanent and live continuity reference under the existing common root.
+- Canonical chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; sole queue remains `NEXT-051`.
+- Independent time anchor for this child registration: `2026-12-17T13:39:26+03:30` (Asia/Tehran).
+- Live RAHM ledger was freshly read at 723 valid rows, terminal `EVT-0398.315`, blob `ea5c76e113ddde3d4bdc05c027a61a2878e7abfc`; next unused revision at that read was `.316`. This is a read-time cursor, not a reservation.
+- The new current-turn INPUT and final OUTPUT still require separate exact private source capture and independent read-back. The earlier .307–.315 sequence is not reused or rewritten.
+- LAB's single consolidated mirror is PR #111 (OPEN / DRAFT / UNMERGED); PR #112 is closed/superseded.
+- Runtime enforcement remains unproven. This point is a durable return anchor, not a claim that automatic capture, Runner, GPR, tests or delivery are complete.
