@@ -64,3 +64,17 @@ The .315 cursor recorded above was accurate at the time this point was created. 
 - The P0 continuity obligation PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002 remains OPEN / IN_PROGRESS. Runtime enforcement, automatic capture, first-entry recovery, reducer/worker, Runner, GPR, test PASS and ACK remain unproven.
 
 The earlier note that this interaction still lacked separate INPUT/OUTPUT custody is superseded by events .316–.322. This is a correction only; no prior event or point history is rewritten or deleted.
+
+
+## Owner-directed continuation link — audit output and open-obligation recovery — 2026-12-17
+
+- Independent registration capture: `2026-12-17T14:52:19+03:30` (Asia/Tehran) / `2026-12-17T11:22:19Z`.
+- Owner instruction: attach the immediately preceding assistant audit output and its recovered engineering state to this existing Golden Flourishing return point.
+- Classification: append-only continuation link under this existing child point; not a new root, queue, mission, task, scheduler, event stream or Connection.
+- Canonical chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`.
+- The linked audit records the then-current RAHM ledger read-back: 737 valid JSONL rows, terminal event `EVT-0398.000000000000329`, ledger blob SHA `45bc8f6db33b0b737112359f424a6b5786db7feb`. This is a read-time cursor, not a reservation; always fetch the live ledger before allocating another revision.
+- The audit's open P0 obligation remains `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` / `OPEN / IN_PROGRESS`. Its linked engineering work includes automatic INPUT/OUTPUT capture, first-entry recovery, reducer integration, incomplete-output recovery and TaskExecutor/Runner proof.
+- RAHM PR #132 was observed as Draft/open at head `f6435cd1a914d06a216dcfdbd11d97578b3cb68c`; hosted tests were NOT RUN / UNVERIFIED. Private Runner remained unverified and GPR remained OFF. No implementation completion, test PASS, deployment, delivery or ACK is claimed.
+- The output is connected here as a continuity reference. This append alone is not a substitute for separate immutable private INPUT/OUTPUT source files and their event/time/receipt/read-back records; that custody stage remains OPEN until those artifacts are created and independently fetched back.
+- Four-repository handling: this point appendix is sanitized architecture metadata only. No raw owner prompt, private payload, ledger row, credential or secret is placed in MASTER or LAB.
+- Resume action: at the next active invocation, fetch the live RAHM cursor; complete any missing source-custody stage for this interaction; then resume the oldest dependency-ready item under the existing P0 obligation and sole NEXT-051.
