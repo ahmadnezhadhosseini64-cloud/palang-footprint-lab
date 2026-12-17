@@ -9,7 +9,7 @@
 - Existing Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001
 - Stable Palang event stream: EVT-0398
 - Golden Bloom temporary-stop child point: PALANG-0.0-GOLDEN-BLOOM-PERMANENT-PINFOLLOW-FOURREPO-20261216-001
-- Current interaction rule: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.3
+- Current interaction rule: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.4 (proposed; owner-approved merge and read-back required)
 - Status: sanitized common-root contract; this file contains no owner raw INPUT/OUTPUT, no private ledger rows, no credentials and no secrets.
 
 ## 1. One common root, four role-bound repositories
@@ -68,3 +68,16 @@ The existing daily task INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001 remains OPE
 This sanitized companion is promoted through the established PR route. It becomes a live four-main common companion only after the PR in each repository is merged and the exact destination main file is fetched back and compared. An open PR, successful branch write or source-branch test is not a four-main synchronization receipt.
 
 No existing root, task, queue, automation, event stream, private ledger or owner authority is replaced by this companion.
+
+
+## 7. Universal interaction custody — v1.0.4 proposal
+
+Every owner INPUT and actual assistant OUTPUT in an active interaction is subject to default-on custody regardless of topic or explicit request. Raw source text remains immutable; analysis, correction, time binding, behavior trace, receipts and repository links are separate append-only records. Missing capture is explicitly OPEN/BLOCKED/NOT_CAPTURED and never silently omitted. Mother is canonical full-fidelity owner reference; RAHM is the sole private full-fidelity JSONL ledger; MASTER is sanitized private architecture; LAB is synthetic/public-safe conformance only. No raw private payloads or secrets enter LAB. This policy does not imply an always-on daemon: guaranteed out-of-turn capture requires a separately deployed and independently tested owner-authorized producer. The full rule is versioned as v1.0.4; earlier versions remain immutable.
+
+## 8. Daily mission integration
+
+The existing mission GOLDEN-0.0-UNIVERSAL-DELIVERY-20261203-001 and task INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001 remain the only mission/task under sole NEXT-051. A reconciles and recovers, B implements and tests, C independently audits. Every phase consumes its predecessor's exact OUTPUT and RECEIPT; missing evidence means HOLD. This is the highest-priority engineering work for the current daily cycle, not a parallel queue.
+
+## 9. Promotion state
+
+This v1.0.4 section is a proposed additive common-root amendment. It becomes a verified four-main rule only after all four main-branch copies are merged, fetched back and compared. Branch writes and open PRs are not four-main completion evidence.
