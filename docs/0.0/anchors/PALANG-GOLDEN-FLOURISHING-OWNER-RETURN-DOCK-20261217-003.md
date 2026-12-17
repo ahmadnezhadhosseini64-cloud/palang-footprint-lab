@@ -239,3 +239,15 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 11. No engineering acceptance gate is closed.
 - LAB PR #111 remains OPEN / DRAFT / UNMERGED; this copy is sanitized architecture only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
 - No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
+
+
+## Sanitized owner guidance — execution observability and safe recovery
+- Captured at UTC 2026-12-17T19:04:48.808Z; appended to the existing return dock only.
+- Working hypothesis: execution reliability and observability may be a shared contributor to CI failures. This remains a hypothesis until a failed job's exact stage/step and independent evidence are available.
+- A missing log blob does not, by itself, prove runner death, timeout, billing failure, or a code defect.
+- Validation workflows should use bounded step timeouts, failure-safe diagnostic artifact upload, and an independent downstream artifact download with digest verification. A job that never allocates cannot upload an artifact; pre-job failure requires a separate control-plane/runner evidence path.
+- Reducer acceptance requires exact-head tests for canonical event parsing, immutable parent/sequence chains, payload digest/byte count, dependency ordering/cycle rejection, and open-obligation-first selection. No unverified proposal is treated as production behavior.
+- Checkpoint/resume acceptance requires deterministic checkpoint identity, verified checkpoint read-back, interruption injection, idempotent side effects, and proof that resume neither repeats nor skips an effect.
+- Output acceptance must distinguish upload completion, artifact retrieval, digest match, owner-open confirmation, and owner acknowledgement.
+- No paid runner, external subscription, broad retry, or blind dispatch is authorized. Prefer one scoped, low-cost validation after the evidence path is ready.
+- Status: shared cause unproven; local execution unavailable in this assistant session; artifact observability gap identified; reducer/checkpoint/output proposals remain unverified. Existing P0 obligation remains open.
