@@ -135,3 +135,33 @@ The earlier note that this interaction still lacked separate INPUT/OUTPUT custod
 - Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 9. No implementation gate is closed by this registration.
 - LAB PR #111 remains OPEN / DRAFT / UNMERGED; its current branch contains this sanitized dock mirror only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
 - No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
+
+
+## Owner guidance excavation — continuity and evidence operating rules — 2026-12-17T22:23 (Tehran; minute-level capture)
+
+This append-only section consolidates reusable owner guidance recovered from the current December 17 continuity discussion. It is an architecture/control update under this existing dock, not a new task, queue, mission, root, event stream or Connection.
+
+### Mandatory behavior at every active turn
+- Begin by recovering the live canonical pointer, current private ledger cursor, all OPEN/PARTIAL/HOLD/BLOCKED/RECOVERY-REQUIRED obligations, incomplete outputs, failed predecessor stages and exact resume locations. Do this before treating the newest request as isolated work.
+- The owner is not the reminder mechanism, queue operator, status tracker or recovery coordinator. Do not ask the owner to restate already-known obligations or point to the next unfinished item.
+- Select the oldest dependency-ready item within the existing P0 obligation and sole NEXT-051. Execute one bounded repair/verification unit; report its real state and the next dependency. Do not create a parallel list or duplicate engine.
+- Every material discovery, contradiction, missing artifact, failed check, inaccessible output or newly exposed dependency is attached to the existing P0/NEXT-051 lineage with source reference, blocker, evidence state and resume point.
+- An output that was marked delivered in a conversation but cannot be opened/read by the owner is not accepted as delivered. Preserve it as incomplete/recovery-required; recover from the first missing stage without replacing the original source.
+
+### Independent custody and work-state dimensions
+- Capture every owner INPUT and assistant OUTPUT as separate immutable private source records, each with its own event identity, timestamp binding, digest/byte count, receipt and independent read-back. Never infer one record from the other.
+- Keep event custody, obligation lifecycle, execution result, evidence availability/integrity, validation, delivery, transport, receiver ACK and owner ACK as separate dimensions. A receipt, successful Runner allocation, or a green unrelated workflow does not close an implementation obligation.
+- Never allocate the next EVT-0398 revision from a remembered cursor. Fetch the live canonical RAHM JSONL, parse and reconcile it, then allocate. Preserve append-only source history and corrections.
+- Do not claim background execution during total disconnection unless a verified external executor actually ran. Do not claim a task ran merely because a schedule or workflow definition exists.
+
+### Evidence classification and current diagnostic caution
+- Distinguish COMPLETED/FAILURE from EVIDENCE_UNAVAILABLE, INTEGRITY_NOT_ASSESSABLE, and OUTCOME_UNVERIFIED. Missing logs, empty artifacts or empty step summaries do not establish root cause.
+- The latest direct RAHM retrieval corroboration: run 50017541774, job 154182381551, completed FAILURE; log retrieval returned BlobNotFound; step summaries and artifacts were empty; root cause remains UNKNOWN. No blind retry or paid action was performed.
+- The LAB PR #111 hosted-runner success (run 50130109282, job 154574820924, three successful steps) proves only public LAB runner allocation on that exact PR head. It does not prove private RAHM Runner, private CI, TaskExecutor recovery, GPR, delivery or ACK.
+- Therefore private Runner/CI, exact-head tests for the existing RAHM PRs, automatic capture, first-entry recovery, incomplete-output recovery, and GPR fail-closed runtime remain OPEN until their own exact evidence is retrieved and read back.
+
+### Exclusive operating mode and acceptance
+- Continue STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN: repair, recovery, reconciliation, testing, evidence capture and read-back only, all attached to existing P0/NEXT-051.
+- No new root, queue, mission, task, scheduler, event stream, connection, paid retry or blind rerun. GPR remains OFF unless the owner explicitly authorizes a precisely bounded operation after its safety gates.
+- Close an obligation only after its own acceptance criteria, exact-source read-back and required test/CI/Runner evidence pass. If an external limitation prevents proof, record the precise limitation and leave the obligation open; do not relabel it complete.
+- This is a sanitized architecture/control consolidation. It contains no raw owner prompt, private INPUT/OUTPUT payload, private JSONL row, credential, secret or private runtime artifact. It does not claim implementation completion or ACK.
