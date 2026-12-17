@@ -27,3 +27,8 @@ This public mirror contains no private repository paths, private ledger contents
 
 ## Change control
 Permanent under the existing sanitized architecture chain. Append-only. No new root, queue, mission, scheduler or connection.
+
+
+## Public mirror reconciliation — 2026-12-17
+
+The canonical private ledger and its event cursor are intentionally not reproduced in this public mirror. This sanitized mirror tracks the permanent invariant only. The private owner-controlled golden point has a fresh ledger reconciliation; runtime automation and event custody for the current interaction remain open until separately evidenced. This public PR is still a proposal, not a merge or deployment.
