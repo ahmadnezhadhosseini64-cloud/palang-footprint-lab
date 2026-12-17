@@ -29,7 +29,7 @@ For each Palang-related owner interaction, store exact INPUT and actual assistan
 
 Mother remains the canonical owner reference; RAHM keeps full-fidelity private event custody and the single canonical event ledger. MASTER and LAB receive sanitized architecture and synthetic evidence only.
 
-Current permanent policy: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.3. Earlier versions remain immutable.
+Current permanent policy: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.4. Versions v1.0.0–v1.0.3 remain immutable.
 
 ## 3. Project-specific current points / pin-and-follow
 
@@ -70,7 +70,7 @@ This sanitized companion is promoted through the established PR route. It become
 No existing root, task, queue, automation, event stream, private ledger or owner authority is replaced by this companion.
 
 
-## 7. Universal interaction custody — v1.0.4 proposal
+## 7. Universal interaction custody — v1.0.4 adopted
 
 Every owner INPUT and actual assistant OUTPUT in an active interaction is subject to default-on custody regardless of topic or explicit request. Raw source text remains immutable; analysis, correction, time binding, behavior trace, receipts and repository links are separate append-only records. Missing capture is explicitly OPEN/BLOCKED/NOT_CAPTURED and never silently omitted. Mother is canonical full-fidelity owner reference; RAHM is the sole private full-fidelity JSONL ledger; MASTER is sanitized private architecture; LAB is synthetic/public-safe conformance only. No raw private payloads or secrets enter LAB. This policy does not imply an always-on daemon: guaranteed out-of-turn capture requires a separately deployed and independently tested owner-authorized producer. The full rule is versioned as v1.0.4; earlier versions remain immutable.
 
@@ -80,4 +80,4 @@ The existing mission GOLDEN-0.0-UNIVERSAL-DELIVERY-20261203-001 and task INTAKE-
 
 ## 9. Promotion state
 
-This v1.0.4 section is a proposed additive common-root amendment. It becomes a verified four-main rule only after all four main-branch copies are merged, fetched back and compared. Branch writes and open PRs are not four-main completion evidence.
+This v1.0.4 common-root amendment is being promoted through the four role-bound main branches. It becomes fully synchronized only after all four destination files are fetched back and compared byte-for-byte. The canonical policy source is Mother; RAHM holds the private full-fidelity mirror and sole JSONL ledger; MASTER is a sanitized private mirror; LAB is synthetic/public-safe conformance only.
