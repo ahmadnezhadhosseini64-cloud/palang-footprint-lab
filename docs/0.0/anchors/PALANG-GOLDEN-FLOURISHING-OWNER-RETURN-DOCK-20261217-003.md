@@ -251,3 +251,11 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Output acceptance must distinguish upload completion, artifact retrieval, digest match, owner-open confirmation, and owner acknowledgement.
 - No paid runner, external subscription, broad retry, or blind dispatch is authorized. Prefer one scoped, low-cost validation after the evidence path is ready.
 - Status: shared cause unproven; local execution unavailable in this assistant session; artifact observability gap identified; reducer/checkpoint/output proposals remain unverified. Existing P0 obligation remains open.
+
+
+## Sanitized next-step result — private RAHM pre-job failure
+- Captured at UTC 2026-12-17T19:10:24.384Z / Tehran 2026-12-17T22:40:24.384+03:30. Existing return dock only.
+- Correction: PR #132 had five pull_request runs, not zero. All five failed within approximately 2–3 seconds; their jobs returned no steps and no runner identity. This points to a pre-step execution/runner-allocation failure stage, but does not prove billing, routing, or GitHub infrastructure as the cause.
+- A failure-safe diagnostic metadata + artifact-upload path was added to the existing RAHM PR #132 workflow. It was not exercised because the subsequent job also failed before any step began. The latest run had no logs/artifacts; log retrieval returned BlobNotFound.
+- The workflow's `if: always()` artifact step can only help after a runner starts. No artifact/digest verification or private test PASS is claimed.
+- No paid runner, subscription, blind retry, private code, owner payload or private ledger content was added to LAB. PR #132 remains OPEN/DRAFT/UNMERGED; GPR remains OFF; the existing P0 obligation remains open.
