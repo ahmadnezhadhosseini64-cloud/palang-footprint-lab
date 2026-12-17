@@ -123,3 +123,15 @@ The earlier note that this interaction still lacked separate INPUT/OUTPUT custod
 - RAHM PR #125/#126/#130/#132 remain with 20 FAILURE workflow conclusions, selected logs unavailable, artifacts empty and root cause UNKNOWN. Private Runner, private CI PASS, automatic capture, first-entry recovery, TaskExecutor recovery, UI openability and GPR remain unproven.
 - Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 8. No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
 - PR #111 remains a proposal branch (OPEN / DRAFT / UNMERGED). No public LAB merge, production activation, delivery or ACK is claimed. Forward progression remains frozen.
+
+
+## Latest verified current cursor and current-head LAB Runner proof — 2026-12-17T22:22:02+03:30
+
+- This existing child return dock remains the exclusive work location. Owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`; only repair, recovery, existing obligation completion, tests and read-back are permitted.
+- Canonical private EVT-0398 sequence .349 OUTPUT → .350 BEHAVIOR_TRACE → .351 TIME_BINDING → .352 RECEIPT → .353 OBLIGATION_PROGRESS is now recorded in the existing RAHM JSONL.
+- RAHM JSONL read-back: 761 nonempty rows; 761 valid JSON objects; 0 parse failures. Exact blob SHA-1 `5fde913b5af2ffb6297cba13fbee43866f44b378`; terminal .353; next read-time revision .354 (must re-fetch before allocating).
+- Positive bounded result: public LAB PR #111 current head `f1fdff309338b2fb07a288b967dd3a01a2bc156c`; hosted-runner run `50130109282` SUCCESS; job `154574820924` and all three steps SUCCESS; log confirms GitHub-hosted runner 2.338.2, Ubuntu 26.04.1, Linux/X64.
+- Proof boundary: this proves public LAB hosted-runner allocation only; it does not prove private RAHM Runner, private CI, TaskExecutor/runtime tests, GPR, delivery or ACK. RAHM PR #125/#126/#130/#132 still have 20 FAILURE workflow conclusions; selected logs/artifacts/step summaries unavailable; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 9. No implementation gate is closed by this registration.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; its current branch contains this sanitized dock mirror only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
