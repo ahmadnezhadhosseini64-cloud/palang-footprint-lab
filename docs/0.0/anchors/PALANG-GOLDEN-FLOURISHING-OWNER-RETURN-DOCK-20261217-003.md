@@ -102,3 +102,14 @@ The earlier note that this interaction still lacked separate INPUT/OUTPUT custod
 - Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 6. No engineering acceptance gate is closed by this registration.
 - Repair-only scope: resolve existing defects and blockers, complete recovery/capture mechanisms, run exact-head and clean-workspace tests, verify Runner/GPR fail-closed gates, and complete LAB proposal review/read-back. No forward phase, new task, queue, mission, scheduler, event stream, or Connection.
 - This shared point appendix is sanitized metadata only. No raw owner prompt, private payload, ledger rows, credential or secret is placed in MASTER or LAB.
+
+
+## Latest diagnostic findings and EVT-0398 terminal cursor — 2026-12-17T22:10:52+03:30
+
+- Exclusive owner work location remains this point 003; `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 diagnostic sequence .337–.342 is recorded in RAHM JSONL. Current terminal event .342; next read-time revision .343.
+- Canonical RAHM JSONL read-back: 750 nonempty rows, 750 valid JSON objects, zero parse failures; blob SHA-1 `032a2c52d288dbae1c7500adb723e8990e3a89b2`.
+- Workflow evidence: 20 failures across four existing RAHM PR heads (#125/#126/#130/#132); 8 selected log fetches returned `BlobNotFound`; 8 selected artifact queries were empty; 5 selected step-summary queries were empty. Root cause remains UNKNOWN; no retry was run.
+- Existing P0 `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 7. These are diagnostics and custody receipts, not proof of repair or implementation completion.
+- No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
+- Runner/private CI, exact-head PASS, first-entry recovery, automatic capture, UI openability, GPR activation, LAB main merge, delivery and ACK remain open/unproven. Forward progression remains frozen.
