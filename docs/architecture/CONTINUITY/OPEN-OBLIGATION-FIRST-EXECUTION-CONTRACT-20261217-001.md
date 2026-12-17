@@ -33,3 +33,10 @@ At the first subsequent active invocation, run recovery before new work. No back
 
 ## Proof boundary
 This document is a sanitized architecture mirror only. It does not claim a deployed runtime, automatic capture, private Runner, live GPR, delivery or ACK.
+
+
+## Golden Flourishing Point adoption — 2026-12-17
+
+This sanitized public mirror adopts the open-obligation-first continuity rule as a permanent foundational invariant under the existing architecture chain. Its four requirements are: owner is not the reminder/queue manager; pending work is recovered before lower-priority new work; event capture, lifecycle, delivery, validation and acknowledgement remain separate; material discoveries and incomplete outputs become tracked follow-up obligations in the sole existing queue.
+
+This creates no new root, queue, mission, scheduler or connection. It is an architecture adoption record, not proof of deployed runtime. Automated capture, reducer execution, recovery worker, hosted runner and end-to-end acknowledgements remain subject to separate tests and read-back.
