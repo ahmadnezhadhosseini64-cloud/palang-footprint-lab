@@ -55,3 +55,14 @@ The permanent recovery order is:
 `Recover → Reconcile → Select oldest dependency-ready obligation → Execute bounded work → Validate → Capture INPUT/OUTPUT → Read back → Update the same pointer → Continue`
 
 No user reminder is required to resume this chain.
+
+
+## Owner-directed Golden Flourishing child point — 2026-12-17
+
+- Child return dock: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-002`
+- Child path: `docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-002.md`
+- Classification: permanent append-only child of this Golden Bloom point; not a new root, queue, mission, task or Connection.
+- Owner requirement: preserve the designated Golden Flourishing output as a live independent return point under the shared POINT-0/GOLDEN root.
+- Recovery rule: on every subsequent active invocation, recover open obligations and incomplete outputs first, then execute the oldest dependency-ready item in the existing NEXT-051.
+- Four-repository roles remain unchanged. Exact owner INPUT/assistant OUTPUT payloads and the canonical JSONL ledger remain private to Mother and RAHM; MASTER and LAB receive sanitized architecture only.
+- Runtime enforcement remains unproven until automatic capture, first-entry recovery, reducer, worker, tests, execution and read-back pass their gates.
