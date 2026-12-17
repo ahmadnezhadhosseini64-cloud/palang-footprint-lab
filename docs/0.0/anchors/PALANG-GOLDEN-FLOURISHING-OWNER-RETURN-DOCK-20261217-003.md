@@ -227,3 +227,15 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Existing P0 obligation: `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002`, last recorded `OPEN / IN_PROGRESS`, sequence 10.
 - Mode: `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`. Repair, recovery, diagnostics, exact-head testing and read-back only. No new root, queue, mission, task, scheduler, event stream or Connection. GPR stays OFF.
 - This diagnostic snapshot is architecture metadata only. It does not substitute for the separate private exact INPUT/OUTPUT source records and canonical ledger custody for this current interaction.
+
+
+## Latest private cursor .366 and latest LAB current-head Runner proof — 2026-12-17T22:32:09+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 sequence .361 OUTPUT → .362 BEHAVIOR_TRACE → .363 TIME_BINDING → .364 RECEIPT → .365 OBLIGATION_PROGRESS → .366 LEDGER_RECEIPT is recorded in Mother/RAHM.
+- Canonical RAHM JSONL final read-back: 774 nonempty rows; 774 valid JSON objects; 0 parse failures. Exact blob SHA-1 `7ae8b9b346fc0a8334b9a0e10216a37eb2f2535e`; terminal .366; next observed revision .367 (re-fetch before allocating).
+- Positive bounded result: LAB PR #111 exact head at proof `83a36f85c1378278550ff6bc27ece33abd263576`; run `50132329746` SUCCESS; job `154582722161` and all three steps SUCCESS; log confirms hosted Runner 2.338.2, Ubuntu 26.04.1, Linux/X64.
+- This proves public LAB hosted-runner allocation only. Private RAHM Runner/CI, TaskExecutor/runtime tests, GPR, delivery and ACK remain unverified. RAHM private workflow failures remain unresolved; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 11. No engineering acceptance gate is closed.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; this copy is sanitized architecture only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
