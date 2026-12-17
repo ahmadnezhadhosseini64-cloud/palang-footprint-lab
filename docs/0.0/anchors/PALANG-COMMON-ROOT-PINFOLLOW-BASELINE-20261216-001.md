@@ -9,7 +9,7 @@
 - Existing Connection ID: PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001
 - Stable Palang event stream: EVT-0398
 - Golden Bloom temporary-stop child point: PALANG-0.0-GOLDEN-BLOOM-PERMANENT-PINFOLLOW-FOURREPO-20261216-001
-- Current interaction rule: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.4 (proposed; owner-approved merge and read-back required)
+- Current interaction rule: PALANG-VERBATIM-INTERACTION-IMMUTABLE-CUSTODY-AND-RECOVERY-RULE / v1.0.5 (proposed; v1.0.4 remains immutable)
 - Status: sanitized common-root contract; this file contains no owner raw INPUT/OUTPUT, no private ledger rows, no credentials and no secrets.
 
 ## 1. One common root, four role-bound repositories
@@ -81,3 +81,12 @@ The existing mission GOLDEN-0.0-UNIVERSAL-DELIVERY-20261203-001 and task INTAKE-
 ## 9. Promotion state
 
 This v1.0.4 common-root amendment has been merged to all four main branches. The four destination files were fetched back and compared byte-for-byte; all four share Git blob SHA-1 81ca16925c14a1889349dbbfad84c94e252939b9 before this adoption-state update. The latest policy version is now v1.0.4. Future common-root changes remain append-only and require four-main read-back.
+
+
+## 10. Open-obligation-first continuity rule — v1.0.5 proposal
+
+Every meaningful output is checked for incomplete claims, missing evidence, partial work, blockers, failed read-back, unexecuted tests and next actions. Incomplete work becomes a linked OPEN OBLIGATION; source INPUT/OUTPUT remains immutable. At the beginning of every active owner interaction, the assistant must read the OPEN OBLIGATIONS section in the existing fixed EVT-0398 pointer, reconcile it against the actual terminal RAHM JSONL row, and attempt the highest-priority safe bounded next step before handling the new request. If still blocked, preserve OPEN with exact blocker and next action; no background execution is implied.
+
+The register is a section of the existing fixed pointer, not a second queue, task, ledger, root or scheduler. RAHM JSONL remains the only private full-fidelity ledger. Closure requires exact evidence and independent read-back; historical OPEN states remain append-only. A/B/C are still phases of the existing mission/task/connection/sole NEXT-051 and must inspect open obligations first.
+
+Initial carried-forward gates: (1) RAHM pointer stale at .196 versus verified RAHM JSONL/Mother .231; reconcile append-only; (2) secure out-of-turn capture adapter NOT IMPLEMENTED; (3) conformance tests NOT RUN; (4) independent A/B/C outputs/receipts NOT VERIFIED. These are status markers in the existing mission, not a new queue. This amendment is proposed until merged and read back in all four main branches.
