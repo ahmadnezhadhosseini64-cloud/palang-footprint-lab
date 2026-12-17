@@ -80,4 +80,4 @@ The existing mission GOLDEN-0.0-UNIVERSAL-DELIVERY-20261203-001 and task INTAKE-
 
 ## 9. Promotion state
 
-This v1.0.4 common-root amendment is being promoted through the four role-bound main branches. It becomes fully synchronized only after all four destination files are fetched back and compared byte-for-byte. The canonical policy source is Mother; RAHM holds the private full-fidelity mirror and sole JSONL ledger; MASTER is a sanitized private mirror; LAB is synthetic/public-safe conformance only.
+This v1.0.4 common-root amendment has been merged to all four main branches. The four destination files were fetched back and compared byte-for-byte; all four share Git blob SHA-1 81ca16925c14a1889349dbbfad84c94e252939b9 before this adoption-state update. The latest policy version is now v1.0.4. Future common-root changes remain append-only and require four-main read-back.
