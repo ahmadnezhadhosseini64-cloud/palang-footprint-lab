@@ -298,3 +298,9 @@ This append-only section consolidates reusable owner guidance recovered from the
 - The public Golden Dock historical inventory was reviewed for private repository identifiers. Private ledger digests/cursors, private PR-head hashes and private workflow references were removed or generalized from this public copy.
 - The remaining 40-character hashes and run/job references were checked against this public repository's own historical LAB PR proofs; only LAB-owned public evidence remains.
 - Full-fidelity private evidence remains in Mother/RAHM. This cleanup does not alter private records, code, ledger contents, or execution state.
+
+
+## Sanitized validation learning — 2026-12-18 (sequence 22)
+- A narrow, local test of a payload-validation predicate passed seven focused cases, including multi-byte UTF-8 length handling and rejection of malformed Unicode.
+- This is predicate-level evidence only, not a full module or repository test, clean-workspace validation, hosted CI, or deployment acceptance.
+- LAB carries no private source code, blob hashes, owner payloads, private ledger cursors, or private workflow/account identifiers from this validation.
