@@ -316,3 +316,14 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - LAB PR #117 public runner-probe run succeeded 3/3 steps; this confirms only the public LAB runner path, not private RAHM execution.
 - RAHM proposed event stream terminal .405 is not yet a main-branch integration. GPR OFF; delivery and ACK not verified.
 - Raw owner content, private event rows, private paths, credentials and secrets are excluded from this public mirror.
+
+
+## Sanitized P0 progress update — EVT-0398.412 — 2026-12-18
+
+- Existing continuity root and sole NEXT-051 queue are unchanged.
+- The existing P0 continuity obligation is now at progress sequence 18 and remains OPEN / IN_PROGRESS. No acceptance gate is closed.
+- A new private owner INPUT/assistant OUTPUT custody chain through EVT-0398.412 has been registered in Mother/RAHM. Raw owner text, private source files and the private JSONL ledger remain confined to private repositories and are not copied here.
+- Private Runner allocation and full private repository tests remain UNVERIFIED. No private Runner cause is inferred; no paid retry or workflow dispatch is reported.
+- LAB PR #117 public runner-probe run 50339735350 completed all 3 steps successfully. This confirms only the public LAB probe, not any private execution.
+- GPR remains OFF. Runtime auto-capture, TaskExecutor recovery, delivery and ACK remain open/unverified.
+- No main-branch merge or deployment is claimed. Existing review and test gates remain required.
