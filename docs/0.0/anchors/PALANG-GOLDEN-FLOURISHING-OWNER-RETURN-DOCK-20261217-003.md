@@ -298,3 +298,13 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## Sanitized Golden Flourishing 003 continuity update — 2026-12-18
+- The existing stabilization return point has a fresh append-only continuity update in the private Mother and RAHM lanes. This public lane remains a sanitized architecture mirror only; private event payloads, private ledger rows, internal cursor hashes, runner diagnostics and credentials are not copied here.
+- The reconnect/replay behavior is treated idempotently: repeated delivery of the same long instruction does not create a duplicate mission, task, queue or connection.
+- Separate owner-input and assistant-output custody, independent time binding, behavioral trace, read-back receipt and open-obligation progress remain required stages of the continuity contract.
+- The P0 acceptance work remains IN_PROGRESS. Exact-source regression evidence, interruption/resume idempotency, output recovery/openability, and private hosted-runner validation are not represented as passed by this public mirror.
+- Private Runner root cause remains undetermined. Public LAB runner success remains limited to the public LAB environment and does not establish private CI availability.
+- GPR remains OFF; delivery and ACK are not claimed. No paid retry or blind workflow dispatch was performed.
+- Operating mode remains stabilization-only until the existing P0 acceptance gates are independently tested and read back. No parallel root, mission, task, queue, scheduler or connection is introduced.
