@@ -298,3 +298,32 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## 2026-12-18 — sanitized P0 continuity progress 16
+
+- Continue the existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0 chain only; no new root, queue, task family, scheduler or Connection.
+- The latest private interaction has separate INPUT/OUTPUT and independent time/receipt custody in the private Mother and RAHM roles. No raw owner prompt, private event rows, private repository source, credentials, or runner logs are copied into LAB.
+- A private validator compatibility repair candidate is under current-main review. A bounded isolated logic harness passed, but complete private tests, private hosted CI, and Runner acceptance remain unverified.
+- P0 remains OPEN / IN_PROGRESS, sequence 16. GPR remains OFF. Runtime recovery, A/B/C, output openability, delivery and ACK are not claimed complete.
+- LAB remains the sanitized public conformance/proposal lane only; its public runner success is not evidence of private RAHM execution.
+
+
+## Follow-up P0 progress and exact-head CI summary — 2026-12-18
+
+- Existing P0 obligation is sequence 17 / OPEN / IN_PROGRESS. No new root, queue, mission, scheduler or Connection was created.
+- Private RAHM/Mother continuity PRs remain OPEN / DRAFT with private Actions failures before step execution. Their exact runtime/tests remain unverified.
+- LAB PR #117 public runner-probe run succeeded 3/3 steps; this confirms only the public LAB runner path, not private RAHM execution.
+- RAHM proposed event stream terminal .405 is not yet a main-branch integration. GPR OFF; delivery and ACK not verified.
+- Raw owner content, private event rows, private paths, credentials and secrets are excluded from this public mirror.
+
+
+## Sanitized P0 progress update — EVT-0398.412 — 2026-12-18
+
+- Existing continuity root and sole NEXT-051 queue are unchanged.
+- The existing P0 continuity obligation is now at progress sequence 18 and remains OPEN / IN_PROGRESS. No acceptance gate is closed.
+- A new private owner INPUT/assistant OUTPUT custody chain through EVT-0398.412 has been registered in Mother/RAHM. Raw owner text, private source files and the private JSONL ledger remain confined to private repositories and are not copied here.
+- Private Runner allocation and full private repository tests remain UNVERIFIED. No private Runner cause is inferred; no paid retry or workflow dispatch is reported.
+- LAB PR #117 public runner-probe run 50339735350 completed all 3 steps successfully. This confirms only the public LAB probe, not any private execution.
+- GPR remains OFF. Runtime auto-capture, TaskExecutor recovery, delivery and ACK remain open/unverified.
+- No main-branch merge or deployment is claimed. Existing review and test gates remain required.
