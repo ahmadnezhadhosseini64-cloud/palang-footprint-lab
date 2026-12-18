@@ -259,3 +259,13 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A failure-safe diagnostic metadata + artifact-upload path was added to the existing RAHM PR #132 workflow. It was not exercised because the subsequent job also failed before any step began. The latest run had no logs/artifacts; log retrieval returned BlobNotFound.
 - The workflow's `if: always()` artifact step can only help after a runner starts. No artifact/digest verification or private test PASS is claimed.
 - No paid runner, subscription, blind retry, private code, owner payload or private ledger content was added to LAB. PR #132 remains OPEN/DRAFT/UNMERGED; GPR remains OFF; the existing P0 obligation remains open.
+
+
+## Sanitized current-head RAHM diagnostic update — 2026-12-18 review of 2026-12-17 evidence
+
+- This append is a public-safe architecture/evidence classification update to the existing proposal branch; it adds no root, queue, mission, task, scheduler, event stream, Connection, or runtime authority.
+- RAHM PR #132 exact inspected head: `30ebda7e0ad8dded488c477b2c0804e8e31d730f`. Five current-head validation workflows concluded FAILURE. Their jobs recorded zero steps and blank runner identity/group, while `started_at` was populated and the observed durations were 2/2/2/7/6 seconds.
+- Job logs were unavailable (`BlobNotFound`) and artifact lists were empty. This establishes a repeated pre-step termination / evidence-availability problem, but **does not establish why the jobs failed** or prove billing exhaustion, runner non-pickup, GitHub archival failure, or a code defect. The root cause remains UNKNOWN; account runner policy and billing/quota were not readable through the inspected interface.
+- Preserve the diagnostic order: workflow exists on base → event/branch/path trigger matches → run exists → job metadata/Check Runs → runner pickup and first-step evidence → logs/artifacts. Do not retry blindly, spend paid quota, or promote a hypothesis to root cause.
+- Public LAB hosted Runner success is bounded to its own exact tested PR #111 head and does not prove private RAHM Runner availability or private CI success. RAHM PR #125/#126/#130/#132 remain unmerged proposals; implementation, exact-head test PASS, GPR, delivery and ACK are not established by this note.
+- Stabilization-only / forward-progression-frozen remains in force. Full owner payloads, private ledger rows, credentials and secrets remain excluded from this public mirror.
