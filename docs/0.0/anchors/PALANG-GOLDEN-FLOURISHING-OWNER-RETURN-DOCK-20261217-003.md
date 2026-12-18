@@ -269,3 +269,13 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Preserve the diagnostic order: workflow exists on base → event/branch/path trigger matches → run exists → job metadata/Check Runs → runner pickup and first-step evidence → logs/artifacts. Do not retry blindly, spend paid quota, or promote a hypothesis to root cause.
 - Public LAB hosted Runner success is bounded to its own exact tested PR #111 head and does not prove private RAHM Runner availability or private CI success. RAHM PR #125/#126/#130/#132 remain unmerged proposals; implementation, exact-head test PASS, GPR, delivery and ACK are not established by this note.
 - Stabilization-only / forward-progression-frozen remains in force. Full owner payloads, private ledger rows, credentials and secrets remain excluded from this public mirror.
+
+
+## Sanitized continuation — return-dock stabilization / 2026-12-18
+
+- LAB PR #111 was merged to main with merge commit e056805cd6a0b6f89fa0475d8c12b28d1c0e2c32.
+- The public LAB main hosted-runner diagnostic probe completed successfully on ubuntu-latest, with all three job steps completed. This proves runner allocation in public LAB only.
+- Private RAHM hosted-runner allocation, CI acceptance, billing/quota cause and repository Actions policy remain unverified. Do not infer private runner success from LAB.
+- The four-repository architecture remains: private Mother, private RAHM executor/ledger, private MASTER, and sanitized public LAB. No private payloads, credentials or ledger rows are copied into LAB.
+- The Golden Flourishing 003 stabilization dock remains exclusive. No new root, queue, mission, task, scheduler, automation or connection is created. GPR remains OFF; unresolved private acceptance gates remain open.
+- Related private evidence is retained in the private Mother/RAHM records and is intentionally not reproduced in this public mirror.
