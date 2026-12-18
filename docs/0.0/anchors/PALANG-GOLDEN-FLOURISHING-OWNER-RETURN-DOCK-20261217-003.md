@@ -330,3 +330,9 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A focused, local predicate-only test harness passed seven cases. Full repository testing, clean-workspace validation and private hosted CI remain unverified; this is not a production acceptance claim.
 - This public mirror contains only the general architecture outcome. No private source code, source/test blob identifiers, event payloads, private ledger hash/cursor, owner prompt, or Runner/account diagnostic is copied here.
 - The private stabilization obligation remains open. No production activation, delivery or ACK is claimed.
+
+
+## Sanitized engineering principle — 2026-12-18 (sequence 21)
+- Operational failure-stage analysis must distinguish a recorded code/test failure from a failure before any step evidence exists.
+- Missing execution evidence is not a basis to invent a runner, billing, quota, or code-level root cause; unresolved causes remain explicitly unclassified until authoritative evidence exists.
+- This is a general architecture note only. No private workflow identifiers, job/run IDs, account diagnostics, runner metadata, code/test blobs, ledger payloads or private ledger hashes are mirrored to LAB.
