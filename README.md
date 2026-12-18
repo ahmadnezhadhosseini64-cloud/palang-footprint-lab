@@ -125,3 +125,9 @@ A passing gate is structural validation only. It does not grant private access, 
 - [Sanitized universal event/time contract](docs/0.0/anchors/PALANG-UNIVERSAL-EVENT-AND-TIME-ANCHOR-ADOPTION-001-SANITIZED.md) reuses the stable event ID with unbounded immutable decimal-string revisions and separate independent time-binding/receipt records.
 - [Host-2 / repository 5 proposal](docs/architecture/HOST2/REPOSITORY-05-HOST2-BOOTSTRAP-PROPOSAL-001-SANITIZED.md) remains PROPOSED / NOT CREATED / NOT ADMITTED. LAB continues as the existing public synthetic lane; no fifth repo is required until a distinct function is proven.
 - No private owner payload, private JSONL rows, secrets, write credentials or production adapter are included.
+
+
+## Sanitized Golden Bloom continuity point — 2026-12-17
+
+- [PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001](docs/0.0/anchors/PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001.md) is proposed as an additive child of the existing POINT-0/GOLDEN return chain.
+- The point is carried by LAB PR #111 and is not on LAB main until normal review/merge. This public lane contains sanitized architecture only, never private owner payloads or ledger rows.

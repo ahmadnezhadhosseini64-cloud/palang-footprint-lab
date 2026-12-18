@@ -1,0 +1,271 @@
+# PALANG Golden Flourishing — Owner-directed permanent return point
+
+- Point ID: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`
+- Classification: append-only child return point under the existing Golden Bloom / POINT-0 root; not a new root, queue, mission, task, scheduler or Connection.
+- Independent time anchor: `2026-12-17T13:39:26+03:30` (Asia/Tehran; independently read from the current-time source during this registration).
+- Parent point: `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001`
+- Existing chain: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`
+- Existing mission: `GOLDEN-0.0-UNIVERSAL-DELIVERY-20261203-001`
+- Existing task: `INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001`
+- Sole queue: `NEXT-051`
+- Existing Connection: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
+- Existing canonical event stream: `EVT-0398`
+
+## Owner-directed preservation request
+
+The owner supplied two preceding assistant outputs in the current interaction and explicitly directed that the material be treated as critically important, registered completely, independently time-anchored, permanent and live across the four-repository architecture, and recoverable from the common root.
+
+This point preserves that instruction as a permanent child return location. It does not create another root or queue. The fourfold emphasis is one invariant, not four separate tasks.
+
+## Required continuity invariant
+
+1. The owner is not responsible for reminding the system about open work, incomplete outputs, missed stages or the next return point.
+2. Every new active input begins with recovery and reconciliation of the existing open obligations and incomplete outputs.
+3. Every assistant output must feed the actual work state; event capture, task lifecycle, validation, delivery, transport and ACK remain distinct.
+4. Every material discovery, contradiction, missing receipt, incomplete output or newly exposed dependency becomes a linked obligation in the existing `NEXT-051`.
+5. Work remains open until its own acceptance evidence and independent read-back exist. A registration receipt never means implementation completion.
+6. All changes remain append-only. Preserve earlier source events, hashes, corrections, timestamps and pointers; never reuse an occupied revision or fabricate an ACK.
+7. No background execution during total disconnection is claimed without a verified external executor.
+
+## Four-repository role and privacy boundary
+
+- Mother: full owner-facing source custody, canonical pointer and architecture master.
+- RAHM / Copy2: private implementation and canonical full-fidelity JSONL ledger.
+- MASTER: sanitized architecture and reusable learning only.
+- LAB / Copy3: public sanitized architecture only; no private owner payload, private ledger rows, credentials or runtime secrets.
+
+The point artifact is architecture-only and may be mirrored byte-identically across all four repository trees. Full owner INPUT/assistant OUTPUT payloads remain private to Mother and RAHM.
+
+## Registration and execution status at this point
+
+- The earlier Golden Bloom interaction has a verified private ledger sequence through `EVT-0398.315`; that sequence is historical and is not reused here.
+- The latest live RAHM ledger read returned 723 valid JSONL rows, terminal revision `.315`, file blob SHA `ea5c76e113ddde3d4bdc05c027a61a2878e7abfc`, and next unused revision `.316`.
+- This new owner request and the assistant response for this turn are not yet represented by separate new canonical INPUT and OUTPUT rows. Their exact full-fidelity custody remains OPEN until those source payloads, timestamps, receipts and read-backs are separately registered.
+- LAB PR #111 is OPEN / DRAFT / UNMERGED and is the single consolidated public mirror proposal. PR #112 is closed and superseded; do not revive it.
+- Automatic per-turn capture, first-entry recovery, reducer/worker runtime, private Runner and GPR remain unproven until their own execution and test evidence is read back.
+
+## Resume instruction
+
+On the next active invocation, recover this point and the existing root pointer, inspect the live RAHM cursor (never assume `.316` is still free), close the current interaction's separate INPUT/OUTPUT custody if possible, then resume the oldest dependency-ready obligation already in `NEXT-051`. Continue from `0.0`; do not ask the owner to restate this point.
+
+🐆❤️
+
+
+## Append-only custody and live-cursor correction — 2026-12-17T13:45:10+03:30
+
+The .315 cursor recorded above was accurate at the time this point was created. It is now superseded by a later append-only registration in the same canonical EVT-0398 stream:
+
+- Separate owner INPUT: EVT-0398.000000000000316.
+- Separate assistant OUTPUT: EVT-0398.000000000000317.
+- Behavior trace, time binding, receipt, obligation progress and terminal ledger receipt: .318 through .322.
+- Current canonical RAHM JSONL read-back: 730 valid JSONL rows; terminal revision .322; file blob SHA dbdda8d21b6f05ddebf727bd9d43c94fe470e85e; next unused revision .323.
+- The .316 owner directive and the owner-designated historical Golden Flourishing output supplied with it are separately preserved in Mother and private RAHM. The .317 assistant response is also archived as its own event source. The earlier .315 cursor statement is historical and is not the current cursor.
+- The owner-directed child point .002 remains preserved as a child anchor under the same Golden Bloom parent; its four-copy blob is c41d33fbf677023bf30f67293ca1916e712c4138. This .003 point remains the latest return dock pointer. Neither point creates a new root, queue, mission, task or Connection.
+- The P0 continuity obligation PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002 remains OPEN / IN_PROGRESS. Runtime enforcement, automatic capture, first-entry recovery, reducer/worker, Runner, GPR, test PASS and ACK remain unproven.
+
+The earlier note that this interaction still lacked separate INPUT/OUTPUT custody is superseded by events .316–.322. This is a correction only; no prior event or point history is rewritten or deleted.
+
+
+## Owner-directed continuation link — audit output and open-obligation recovery — 2026-12-17
+
+- Independent registration capture: `2026-12-17T14:52:19+03:30` (Asia/Tehran) / `2026-12-17T11:22:19Z`.
+- Owner instruction: attach the immediately preceding assistant audit output and its recovered engineering state to this existing Golden Flourishing return point.
+- Classification: append-only continuation link under this existing child point; not a new root, queue, mission, task, scheduler, event stream or Connection.
+- Canonical chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`.
+- The linked audit records the then-current RAHM ledger read-back: 737 valid JSONL rows, terminal event `EVT-0398.000000000000329`, ledger blob SHA `45bc8f6db33b0b737112359f424a6b5786db7feb`. This is a read-time cursor, not a reservation; always fetch the live ledger before allocating another revision.
+- The audit's open P0 obligation remains `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` / `OPEN / IN_PROGRESS`. Its linked engineering work includes automatic INPUT/OUTPUT capture, first-entry recovery, reducer integration, incomplete-output recovery and TaskExecutor/Runner proof.
+- RAHM PR #132 was observed as Draft/open at head `f6435cd1a914d06a216dcfdbd11d97578b3cb68c`; hosted tests were NOT RUN / UNVERIFIED. Private Runner remained unverified and GPR remained OFF. No implementation completion, test PASS, deployment, delivery or ACK is claimed.
+- The output is connected here as a continuity reference. This append alone is not a substitute for separate immutable private INPUT/OUTPUT source files and their event/time/receipt/read-back records; that custody stage remains OPEN until those artifacts are created and independently fetched back.
+- Four-repository handling: this point appendix is sanitized architecture metadata only. No raw owner prompt, private payload, ledger row, credential or secret is placed in MASTER or LAB.
+- Resume action: at the next active invocation, fetch the live RAHM cursor; complete any missing source-custody stage for this interaction; then resume the oldest dependency-ready item under the existing P0 obligation and sole NEXT-051.
+
+
+## Owner freeze decision — exclusive stabilization at Golden Flourishing 003
+
+- Independent time anchor: `2026-12-17T21:54:10+03:30` (Asia/Tehran); UTC: `2026-12-17T18:24:10Z`.
+- Owner decision: this existing Golden Flourishing 003 return dock is the exclusive operational location until the current blockers and deficiencies are resolved and acceptance evidence is independently verified.
+- Work mode: `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`. Engineering, debugging, repair, test, reconciliation, recovery, documentation of evidence, and read-back are allowed only insofar as they close existing obligations at this dock. Do not start a new forward phase, project, root, queue, mission, task, scheduler, event stream, or Connection.
+- Canonical chain, mission, task, sole queue `NEXT-051`, Connection ID, parent point, and existing event stream `EVT-0398` remain unchanged.
+- All newly discovered blockers, failed checks, missing artifacts, stale pointers, and incomplete outputs attach to the existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` and its existing `NEXT-051` lineage; do not create a parallel tracker.
+- Current known gates to close: (1) fetch and reconcile the live private RAHM JSONL cursor before allocating revisions; (2) independently capture this interaction's exact private INPUT and OUTPUT with separate timestamps, hashes, receipts and read-back; (3) recover actionable workflow diagnostics or record the precise external limitation; (4) repair and exact-head test PR #130 and #132; (5) prove TaskExecutor checkpoint/interruption/resume from PR #125; (6) prove incomplete-output recovery from PR #126; (7) establish private Runner availability and GPR fail-closed behavior without enabling transfer; (8) verify LAB PR #111 and all four repository pointers.
+- Evidence observed in this session: PR #130 and #132 remain Draft/open; five workflow runs on the previously observed #132 head completed with failure. Job-log retrieval returned `BlobNotFound`, so root causes are not yet diagnosed. Runner remains unverified; GPR remains OFF. PR #111 remains Draft/open/unmerged. These are blockers, not completed work.
+- Acceptance gate: no forward progression until all P0 blockers have explicit dispositions, exact-source read-back, relevant tests and clean-workspace validation pass, required hosted Runner/CI evidence exists or a precisely bounded external blocker is recorded, four-repository role/privacy consistency is verified, and the owner-facing output is independently accessible. No receipt alone closes an engineering obligation; no ACK is inferred.
+- This is an append-only owner decision and current stabilization snapshot. It does not claim that the listed repairs, tests, Runner, GPR, delivery or acceptance have already succeeded.
+
+
+## Stabilization-only custody and live EVT-0398 cursor — 2026-12-17T22:05:03+03:30
+
+- This existing child return dock remains the exclusive work location. Owner decision continues: `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Latest owner interaction custody: `EVT-0398.330` INPUT → `.331` OUTPUT → `.332` BEHAVIOR_TRACE → `.333` TIME_BINDING → `.334` RECEIPT → `.335` OBLIGATION_PROGRESS → `.336` LEDGER_RECEIPT.
+- Canonical private RAHM JSONL was fetched and all 744 rows parsed successfully (0 parse errors). Final ledger blob SHA-1: `16c47fb5b0254423f492100540e5c7ab2e8039c2`; terminal event .336; next observed revision .337 (must re-fetch before allocating).
+- The owner's operative instruction excerpt and assistant output are separately held in Mother/RAHM. This is custody verification, not proof of UI-open by owner or technical delivery/ACK.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 6. No engineering acceptance gate is closed by this registration.
+- Repair-only scope: resolve existing defects and blockers, complete recovery/capture mechanisms, run exact-head and clean-workspace tests, verify Runner/GPR fail-closed gates, and complete LAB proposal review/read-back. No forward phase, new task, queue, mission, scheduler, event stream, or Connection.
+- This shared point appendix is sanitized metadata only. No raw owner prompt, private payload, ledger rows, credential or secret is placed in MASTER or LAB.
+
+
+## Latest diagnostic findings and EVT-0398 terminal cursor — 2026-12-17T22:10:52+03:30
+
+- Exclusive owner work location remains this point 003; `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 diagnostic sequence .337–.342 is recorded in RAHM JSONL. Current terminal event .342; next read-time revision .343.
+- Canonical RAHM JSONL read-back: 750 nonempty rows, 750 valid JSON objects, zero parse failures; blob SHA-1 `032a2c52d288dbae1c7500adb723e8990e3a89b2`.
+- Workflow evidence: 20 failures across four existing RAHM PR heads (#125/#126/#130/#132); 8 selected log fetches returned `BlobNotFound`; 8 selected artifact queries were empty; 5 selected step-summary queries were empty. Root cause remains UNKNOWN; no retry was run.
+- Existing P0 `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 7. These are diagnostics and custody receipts, not proof of repair or implementation completion.
+- No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
+- Runner/private CI, exact-head PASS, first-entry recovery, automatic capture, UI openability, GPR activation, LAB main merge, delivery and ACK remain open/unproven. Forward progression remains frozen.
+
+
+## Latest LAB Runner proof and EVT-0398 terminal cursor — 2026-12-17T22:16:08+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Latest private EVT-0398 sequence .343–.348 is captured in Mother/RAHM. Canonical RAHM JSONL: 756 nonempty rows; 756 valid JSON objects; 0 parse failures; blob SHA-1 `8d849d1f2b8fcfdb2b80c300ec1b6cfebcd3c785`; terminal .348; next observed revision .349 (re-fetch before allocating).
+- Positive bounded result: public LAB hosted Runner was allocated successfully on PR #111 exact head, run `50129061880`, job `154571123809`, all three steps successful. This is not private RAHM Runner proof.
+- RAHM PR #125/#126/#130/#132 remain with 20 FAILURE workflow conclusions, selected logs unavailable, artifacts empty and root cause UNKNOWN. Private Runner, private CI PASS, automatic capture, first-entry recovery, TaskExecutor recovery, UI openability and GPR remain unproven.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 8. No new root, queue, mission, task, scheduler, event stream or Connection. No private payload or JSONL rows are mirrored to MASTER/LAB.
+- PR #111 remains a proposal branch (OPEN / DRAFT / UNMERGED). No public LAB merge, production activation, delivery or ACK is claimed. Forward progression remains frozen.
+
+
+## Latest verified current cursor and current-head LAB Runner proof — 2026-12-17T22:22:02+03:30
+
+- This existing child return dock remains the exclusive work location. Owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`; only repair, recovery, existing obligation completion, tests and read-back are permitted.
+- Canonical private EVT-0398 sequence .349 OUTPUT → .350 BEHAVIOR_TRACE → .351 TIME_BINDING → .352 RECEIPT → .353 OBLIGATION_PROGRESS is now recorded in the existing RAHM JSONL.
+- RAHM JSONL read-back: 761 nonempty rows; 761 valid JSON objects; 0 parse failures. Exact blob SHA-1 `5fde913b5af2ffb6297cba13fbee43866f44b378`; terminal .353; next read-time revision .354 (must re-fetch before allocating).
+- Positive bounded result: public LAB PR #111 current head `f1fdff309338b2fb07a288b967dd3a01a2bc156c`; hosted-runner run `50130109282` SUCCESS; job `154574820924` and all three steps SUCCESS; log confirms GitHub-hosted runner 2.338.2, Ubuntu 26.04.1, Linux/X64.
+- Proof boundary: this proves public LAB hosted-runner allocation only; it does not prove private RAHM Runner, private CI, TaskExecutor/runtime tests, GPR, delivery or ACK. RAHM PR #125/#126/#130/#132 still have 20 FAILURE workflow conclusions; selected logs/artifacts/step summaries unavailable; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 9. No implementation gate is closed by this registration.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; its current branch contains this sanitized dock mirror only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
+
+
+## Owner guidance excavation — continuity and evidence operating rules — 2026-12-17T22:23 (Tehran; minute-level capture)
+
+This append-only section consolidates reusable owner guidance recovered from the current December 17 continuity discussion. It is an architecture/control update under this existing dock, not a new task, queue, mission, root, event stream or Connection.
+
+### Mandatory behavior at every active turn
+- Begin by recovering the live canonical pointer, current private ledger cursor, all OPEN/PARTIAL/HOLD/BLOCKED/RECOVERY-REQUIRED obligations, incomplete outputs, failed predecessor stages and exact resume locations. Do this before treating the newest request as isolated work.
+- The owner is not the reminder mechanism, queue operator, status tracker or recovery coordinator. Do not ask the owner to restate already-known obligations or point to the next unfinished item.
+- Select the oldest dependency-ready item within the existing P0 obligation and sole NEXT-051. Execute one bounded repair/verification unit; report its real state and the next dependency. Do not create a parallel list or duplicate engine.
+- Every material discovery, contradiction, missing artifact, failed check, inaccessible output or newly exposed dependency is attached to the existing P0/NEXT-051 lineage with source reference, blocker, evidence state and resume point.
+- An output that was marked delivered in a conversation but cannot be opened/read by the owner is not accepted as delivered. Preserve it as incomplete/recovery-required; recover from the first missing stage without replacing the original source.
+
+### Independent custody and work-state dimensions
+- Capture every owner INPUT and assistant OUTPUT as separate immutable private source records, each with its own event identity, timestamp binding, digest/byte count, receipt and independent read-back. Never infer one record from the other.
+- Keep event custody, obligation lifecycle, execution result, evidence availability/integrity, validation, delivery, transport, receiver ACK and owner ACK as separate dimensions. A receipt, successful Runner allocation, or a green unrelated workflow does not close an implementation obligation.
+- Never allocate the next EVT-0398 revision from a remembered cursor. Fetch the live canonical RAHM JSONL, parse and reconcile it, then allocate. Preserve append-only source history and corrections.
+- Do not claim background execution during total disconnection unless a verified external executor actually ran. Do not claim a task ran merely because a schedule or workflow definition exists.
+
+### Evidence classification and current diagnostic caution
+- Distinguish COMPLETED/FAILURE from EVIDENCE_UNAVAILABLE, INTEGRITY_NOT_ASSESSABLE, and OUTCOME_UNVERIFIED. Missing logs, empty artifacts or empty step summaries do not establish root cause.
+- The latest direct RAHM retrieval corroboration: run 50017541774, job 154182381551, completed FAILURE; log retrieval returned BlobNotFound; step summaries and artifacts were empty; root cause remains UNKNOWN. No blind retry or paid action was performed.
+- The LAB PR #111 hosted-runner success (run 50130109282, job 154574820924, three successful steps) proves only public LAB runner allocation on that exact PR head. It does not prove private RAHM Runner, private CI, TaskExecutor recovery, GPR, delivery or ACK.
+- Therefore private Runner/CI, exact-head tests for the existing RAHM PRs, automatic capture, first-entry recovery, incomplete-output recovery, and GPR fail-closed runtime remain OPEN until their own exact evidence is retrieved and read back.
+
+### Exclusive operating mode and acceptance
+- Continue STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN: repair, recovery, reconciliation, testing, evidence capture and read-back only, all attached to existing P0/NEXT-051.
+- No new root, queue, mission, task, scheduler, event stream, connection, paid retry or blind rerun. GPR remains OFF unless the owner explicitly authorizes a precisely bounded operation after its safety gates.
+- Close an obligation only after its own acceptance criteria, exact-source read-back and required test/CI/Runner evidence pass. If an external limitation prevents proof, record the precise limitation and leave the obligation open; do not relabel it complete.
+- This is a sanitized architecture/control consolidation. It contains no raw owner prompt, private INPUT/OUTPUT payload, private JSONL row, credential, secret or private runtime artifact. It does not claim implementation completion or ACK.
+
+
+## Latest private cursor .360 and current-head LAB Runner proof — 2026-12-17T22:26:03+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 sequence .354 OUTPUT → .355 BEHAVIOR_TRACE → .356 TIME_BINDING → .357 RECEIPT → .358 OBLIGATION_PROGRESS → .359 CORRECTION → .360 LEDGER_RECEIPT is recorded in Mother/RAHM.
+- Canonical RAHM JSONL final read-back: 768 nonempty rows; 768 valid JSON objects; 0 parse failures. Exact blob SHA-1 `10ac4f72c00dc950f162d7d7892987f9a4ffce98`; terminal .360; next read-time revision .361 (re-fetch before allocating).
+- Append-only correction .359 preserves original files while clarifying parent record kinds: .357 RECEIPT is parented to .356 TIME_BINDING; .358 OBLIGATION_PROGRESS is parented to .357 RECEIPT.
+- Bounded public Runner proof at observation time: LAB PR #111 exact head `c38ea1482b5ab190b71fbf45be6f0df5cc07da40`; run `50131292480` SUCCESS; job `154579007975` and all three steps SUCCESS; log confirms hosted Runner 2.338.2, Ubuntu 26.04.1, Linux/X64. Any subsequent LAB branch update must be reconciled against a fresh run/head before claiming it as current-head proof.
+- Proof boundary: this does not prove private RAHM Runner/CI, TaskExecutor/runtime tests, GPR, delivery or ACK. RAHM private workflow failures remain unresolved; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 10. No engineering acceptance gate is closed.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; this copy is sanitized architecture only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
+
+
+## Owner-requested plain-language repository problem inventory — 2026-12-17T22:28:08+03:30
+
+Owner requested a concrete, repository-by-repository explanation of the project's current problems so the owner can provide targeted technical guidance. This inventory is based on live reads of the existing point, RAHM PRs #125/#126/#130/#132, LAB PR #111, and workflow-run metadata. It is an append-only diagnostic snapshot, not a new task or queue.
+
+### Repository 1 — Mother / future-ai-palang-footprint (private)
+- Role: canonical owner-facing reference, root/return pointers, immutable source custody and architecture master.
+- Current issue: the shared Golden Flourishing 003 point in Mother has advanced beyond the previous four-copy sync. Mother and RAHM now have the updated point blob; MASTER and the LAB proposal branch were still on the previous blob at this read. This creates a mirror-drift/read-back gap, not evidence of lost private source.
+- Current issue: a fixed point file and receipts exist, but that does not prove first-entry recovery, automatic per-turn INPUT/OUTPUT capture, or native mobile app output-openability. These remain unproven runtime capabilities.
+- Required proof: after mirror synchronization, independently fetch each copy and compare the exact blob SHA; separately test first-entry recovery and source/receipt/read-back behavior.
+
+### Repository 2 — RAHM / palang-footprint (private implementation and sole full-fidelity ledger)
+- Role: implementation code, TaskExecutor, reducer/validator, runtime workflows and canonical private JSONL/event source.
+- Current private ledger file: `04-COPY-LANES/COPY2-SAFE-TEST/05-AI-COGNITION/task-engine-events-2026-12-12.jsonl`; live read at this snapshot returned 768 valid JSONL rows, zero parse failures, blob SHA-1 `10ac4f72c00dc950f162d7d7892987f9a4ffce98`, terminal EVT-0398.360. This cursor is observational only; re-fetch before allocating any next revision.
+- PR #125 — durable interruption/checkpoint/resume for TaskExecutor: OPEN / DRAFT / NOT MERGED. Intended behavior is to persist a checkpoint after each allowlisted repository observation and resume from a verified checkpoint after process interruption. Its exact head `dc7165608f74e94efeee1bd6724a875e4908450b` has five completed FAILURE workflow runs (task-engine validation, anchor-event validation, hosted-runner probe, PL runtime tests, GPR PR gate). Exact-head tests and private hosted CI are not passing/proven.
+- PR #126 — output-openability recovery and private EVT-0398 custody: OPEN / DRAFT / NOT MERGED. It defines a recovery contract for outputs that cannot be opened in the mobile app and records source custody. It explicitly does not have native app-open telemetry or provider transport receipts; no actual app-open confirmation, delivery or owner ACK can be inferred. Its exact head `ab5157bcd34c3edbefe92eb2161f76853c728b83` has five completed FAILURE workflow runs.
+- PR #130 — UTF-8 payload byte-count validator fix: OPEN / DRAFT / NOT MERGED. The validator previously read `payload_byte_count`, while canonical records use `payload_utf8_bytes`; valid current-format records could fail validation. The proposed change accepts the canonical field, retains legacy compatibility and rejects conflicting aliases/bools. Exact head `8cd9c9369e9f53de01088666b3d33c175ea723e4` has five completed FAILURE workflow runs, including task-engine run `50017541774`. The selected run's log retrieval returned BlobNotFound and artifacts/step summaries were unavailable; root cause remains UNKNOWN, not attributed to the validator without evidence.
+- PR #132 — open-obligation-first reducer reconstruction: OPEN / DRAFT / NOT MERGED. It reconstructs a reducer on current main to project the latest active obligations from the existing JSONL, check event identity, dependencies, cycles, payload digest/byte count and prioritize the oldest dependency-ready item. Exact head `f6435cd1a914d06a216dcfdbd11d97578b3cb68c` had no workflow runs returned for the pull_request event at this observation. Exact-head tests and clean-workspace validation remain NOT RUN / UNVERIFIED; do not assume pass or failure.
+- Cross-cutting RAHM problem: the four PR heads are not a proven integrated release. Three heads have five failed workflow runs each; one has no workflow run returned. The logs/artifacts needed to identify the common cause have not been established. Private Runner allocation and CI success remain unproven. No blind retry or paid action is authorized by this snapshot.
+
+### Repository 3 — MASTER / future-ai-palang-footprint-master (private architecture/learning mirror)
+- Role: sanitized reusable architecture and validated learning; not the execution ledger.
+- Current issue at the time of this read: MASTER's Golden Flourishing 003 file was behind the Mother/RAHM current point by the owner-guidance append and latest .360 cursor. It needs exact-content synchronization and independent read-back.
+- Required proof: matching point blob SHA after synchronization, with no private INPUT/OUTPUT payloads or JSONL rows copied into MASTER. Architecture being present is not proof of an executing runtime.
+
+### Repository 4 — LAB / palang-footprint-lab (public synthetic test lane)
+- Role: public sanitized architecture, synthetic fixtures and isolated proposal/testing only; no private owner payload, private JSONL, secret or private implementation source.
+- PR #111 — sanitized open-obligation-first continuity proposal: OPEN / DRAFT / UNMERGED. Its branch head at the live PR read was `c38ea1482b5ab190b71fbf45be6f0df5cc07da40`; the point file was subsequently observed with newer Mother/RAHM content, so this older LAB state was stale. The proposal requires normal independent review; it is not on LAB main.
+- LAB hosted-runner success on the earlier exact head is bounded evidence only: run `50131292480`, job `154579007975`, all three steps SUCCESS. It proves public LAB runner allocation on that exact head, not private RAHM Runner/CI, TaskExecutor, GPR, delivery or ACK.
+- Required proof: sync only the sanitized point content, read back its exact blob SHA, then validate the new exact LAB PR head separately. A prior green run must not be reused after the head changes.
+
+### Shared project-level blockers — remain OPEN
+1. Automatic per-turn INPUT and OUTPUT capture as separate immutable records is not proven end-to-end.
+2. First-entry recovery that actually runs before processing each new owner request is not proven in a live runtime.
+3. TaskExecutor checkpoint/resume after interruption is only proposed; exact-head integrated tests are not proven.
+4. Output openability recovery is specified, but native app open/transport receipts are not exposed by the current integration; owner-open and ACK remain separate and unproven.
+5. Validator and reducer changes are proposals, not merged and not accepted by exact-head tests.
+6. Private Runner/CI failures have no sufficiently readable forensic evidence; root cause remains UNKNOWN. Do not equate missing logs with a proven code defect.
+7. GPR remains OFF / not activated; no live cross-repository Publisher Effect, OUT/IN transfer or authenticated runtime switch is proven.
+8. Delivery, transport receipt, receiver ACK and owner ACK remain distinct and unproven.
+9. Four-copy mirror drift must be closed by exact blob read-back, not by assuming an earlier synchronization still holds.
+
+### Existing control state
+- Exclusive return dock: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`.
+- Canonical chain: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; sole queue `NEXT-051`.
+- Existing P0 obligation: `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002`, last recorded `OPEN / IN_PROGRESS`, sequence 10.
+- Mode: `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`. Repair, recovery, diagnostics, exact-head testing and read-back only. No new root, queue, mission, task, scheduler, event stream or Connection. GPR stays OFF.
+- This diagnostic snapshot is architecture metadata only. It does not substitute for the separate private exact INPUT/OUTPUT source records and canonical ledger custody for this current interaction.
+
+
+## Latest private cursor .366 and latest LAB current-head Runner proof — 2026-12-17T22:32:09+03:30
+
+- This existing child return dock remains exclusive; owner mode remains `STABILIZATION_ONLY / FORWARD_PROGRESSION_FROZEN`.
+- Canonical private EVT-0398 sequence .361 OUTPUT → .362 BEHAVIOR_TRACE → .363 TIME_BINDING → .364 RECEIPT → .365 OBLIGATION_PROGRESS → .366 LEDGER_RECEIPT is recorded in Mother/RAHM.
+- Canonical RAHM JSONL final read-back: 774 nonempty rows; 774 valid JSON objects; 0 parse failures. Exact blob SHA-1 `7ae8b9b346fc0a8334b9a0e10216a37eb2f2535e`; terminal .366; next observed revision .367 (re-fetch before allocating).
+- Positive bounded result: LAB PR #111 exact head at proof `83a36f85c1378278550ff6bc27ece33abd263576`; run `50132329746` SUCCESS; job `154582722161` and all three steps SUCCESS; log confirms hosted Runner 2.338.2, Ubuntu 26.04.1, Linux/X64.
+- This proves public LAB hosted-runner allocation only. Private RAHM Runner/CI, TaskExecutor/runtime tests, GPR, delivery and ACK remain unverified. RAHM private workflow failures remain unresolved; root cause UNKNOWN. No blind rerun performed.
+- Existing P0 obligation `PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002` remains `OPEN / IN_PROGRESS`, sequence 11. No engineering acceptance gate is closed.
+- LAB PR #111 remains OPEN / DRAFT / UNMERGED; this copy is sanitized architecture only. No private owner payload, JSONL rows, secrets or private code are mirrored to LAB or MASTER.
+- No new root, queue, mission, task, scheduler, event stream or Connection. GPR remains OFF. No forward progression, deployment, delivery or ACK is claimed.
+
+
+## Sanitized owner guidance — execution observability and safe recovery
+- Captured at UTC 2026-12-17T19:04:48.808Z; appended to the existing return dock only.
+- Working hypothesis: execution reliability and observability may be a shared contributor to CI failures. This remains a hypothesis until a failed job's exact stage/step and independent evidence are available.
+- A missing log blob does not, by itself, prove runner death, timeout, billing failure, or a code defect.
+- Validation workflows should use bounded step timeouts, failure-safe diagnostic artifact upload, and an independent downstream artifact download with digest verification. A job that never allocates cannot upload an artifact; pre-job failure requires a separate control-plane/runner evidence path.
+- Reducer acceptance requires exact-head tests for canonical event parsing, immutable parent/sequence chains, payload digest/byte count, dependency ordering/cycle rejection, and open-obligation-first selection. No unverified proposal is treated as production behavior.
+- Checkpoint/resume acceptance requires deterministic checkpoint identity, verified checkpoint read-back, interruption injection, idempotent side effects, and proof that resume neither repeats nor skips an effect.
+- Output acceptance must distinguish upload completion, artifact retrieval, digest match, owner-open confirmation, and owner acknowledgement.
+- No paid runner, external subscription, broad retry, or blind dispatch is authorized. Prefer one scoped, low-cost validation after the evidence path is ready.
+- Status: shared cause unproven; local execution unavailable in this assistant session; artifact observability gap identified; reducer/checkpoint/output proposals remain unverified. Existing P0 obligation remains open.
+
+
+## Sanitized next-step result — private RAHM pre-job failure
+- Captured at UTC 2026-12-17T19:10:24.384Z / Tehran 2026-12-17T22:40:24.384+03:30. Existing return dock only.
+- Correction: PR #132 had five pull_request runs, not zero. All five failed within approximately 2–3 seconds; their jobs returned no steps and no runner identity. This points to a pre-step execution/runner-allocation failure stage, but does not prove billing, routing, or GitHub infrastructure as the cause.
+- A failure-safe diagnostic metadata + artifact-upload path was added to the existing RAHM PR #132 workflow. It was not exercised because the subsequent job also failed before any step began. The latest run had no logs/artifacts; log retrieval returned BlobNotFound.
+- The workflow's `if: always()` artifact step can only help after a runner starts. No artifact/digest verification or private test PASS is claimed.
+- No paid runner, subscription, blind retry, private code, owner payload or private ledger content was added to LAB. PR #132 remains OPEN/DRAFT/UNMERGED; GPR remains OFF; the existing P0 obligation remains open.
+
+
+## Sanitized current-head RAHM diagnostic update — 2026-12-18 review of 2026-12-17 evidence
+
+- This append is a public-safe architecture/evidence classification update to the existing proposal branch; it adds no root, queue, mission, task, scheduler, event stream, Connection, or runtime authority.
+- RAHM PR #132 exact inspected head: `30ebda7e0ad8dded488c477b2c0804e8e31d730f`. Five current-head validation workflows concluded FAILURE. Their jobs recorded zero steps and blank runner identity/group, while `started_at` was populated and the observed durations were 2/2/2/7/6 seconds.
+- Job logs were unavailable (`BlobNotFound`) and artifact lists were empty. This establishes a repeated pre-step termination / evidence-availability problem, but **does not establish why the jobs failed** or prove billing exhaustion, runner non-pickup, GitHub archival failure, or a code defect. The root cause remains UNKNOWN; account runner policy and billing/quota were not readable through the inspected interface.
+- Preserve the diagnostic order: workflow exists on base → event/branch/path trigger matches → run exists → job metadata/Check Runs → runner pickup and first-step evidence → logs/artifacts. Do not retry blindly, spend paid quota, or promote a hypothesis to root cause.
+- Public LAB hosted Runner success is bounded to its own exact tested PR #111 head and does not prove private RAHM Runner availability or private CI success. RAHM PR #125/#126/#130/#132 remain unmerged proposals; implementation, exact-head test PASS, GPR, delivery and ACK are not established by this note.
+- Stabilization-only / forward-progression-frozen remains in force. Full owner payloads, private ledger rows, credentials and secrets remain excluded from this public mirror.
