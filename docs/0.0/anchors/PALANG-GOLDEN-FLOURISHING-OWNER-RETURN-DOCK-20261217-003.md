@@ -282,7 +282,7 @@ This append-only section consolidates reusable owner guidance recovered from the
 - The private stabilization obligation remains open. No production activation, delivery or ACK is claimed.
 
 
-## Sanitized engineering principle — 2026-12-18 (sequence 21)
+## Sanitized engineering principle — 2026-12-18 (sequence 20)
 - Operational failure-stage analysis must distinguish a recorded code/test failure from a failure before any step evidence exists.
 - Missing execution evidence is not a basis to invent a runner, billing, quota, or code-level root cause; unresolved causes remain explicitly unclassified until authoritative evidence exists.
 - This is a general architecture note only. No private workflow identifiers, job/run IDs, account diagnostics, runner metadata, code/test blobs, ledger payloads or private ledger hashes are mirrored to LAB.
@@ -292,3 +292,9 @@ This append-only section consolidates reusable owner guidance recovered from the
 - Historical private repository-specific hashes, private PR-head references, private run/job identifiers, private ledger cursors and detailed private workflow diagnostics have been removed or generalized from this public copy.
 - Public LAB's own PR #111 / PR #115 history and public LAB hosted-runner proof remain because they originate in this public repository.
 - The complete private evidence remains in Mother/RAHM and is linked through the existing private Golden Dock. This redaction does not alter private source records or the private P0 ledger.
+
+
+## Public mirror privacy correction — 2026-12-18 (sequence 21)
+- The public Golden Dock historical inventory was reviewed for private repository identifiers. Private ledger digests/cursors, private PR-head hashes and private workflow references were removed or generalized from this public copy.
+- The remaining 40-character hashes and run/job references were checked against this public repository's own historical LAB PR proofs; only LAB-owned public evidence remains.
+- Full-fidelity private evidence remains in Mother/RAHM. This cleanup does not alter private records, code, ledger contents, or execution state.
