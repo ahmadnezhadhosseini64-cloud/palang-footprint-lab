@@ -315,3 +315,10 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A focused semantic reproduction covered seven expected acceptance/rejection cases and passed. This does not constitute the repository's full unittest suite, clean-workspace validation or private hosted CI; those remain unverified.
 - This public mirror contains no private source payloads, private code blobs, event-ledger hashes or runner/account diagnostics. No private acceptance or merge is claimed.
 - P0 remains in progress; GPR OFF; delivery and ACK are not claimed. No paid retry or blind workflow dispatch occurred.
+
+
+## Sanitized continuity progress — 2026-12-18 (sequence 17)
+- The private stabilization lanes added a new fail-closed validator edge: an explicitly present null canonical byte-count field is rejected, not silently replaced by a legacy alias.
+- The focused semantic reproduction covered seven expected acceptance/rejection cases and passed. Full repository tests, clean-workspace validation and private hosted CI remain unverified.
+- Public LAB continues to carry architecture-only information. No private source payload, code blob, ledger cursor hash, owner record or runner/account diagnostic is copied here.
+- The private P0 remains OPEN / IN_PROGRESS; GPR is OFF. Delivery and ACK are not claimed. No paid retry or blind workflow dispatch occurred.
