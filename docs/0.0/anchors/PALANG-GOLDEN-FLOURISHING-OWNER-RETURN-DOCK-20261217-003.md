@@ -322,3 +322,11 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - The focused semantic reproduction covered seven expected acceptance/rejection cases and passed. Full repository tests, clean-workspace validation and private hosted CI remain unverified.
 - Public LAB continues to carry architecture-only information. No private source payload, code blob, ledger cursor hash, owner record or runner/account diagnostic is copied here.
 - The private P0 remains OPEN / IN_PROGRESS; GPR is OFF. Delivery and ACK are not claimed. No paid retry or blind workflow dispatch occurred.
+
+
+## Sanitized continuity progress — 2026-12-18 (sequence 18)
+- Private engineering work identified and closed one additional malformed-Unicode validation edge by rejecting invalid payload text safely rather than allowing an unhandled encoding exception.
+- Regression coverage now includes valid multi-byte Unicode and malformed scalar input.
+- A focused, local predicate-only test harness passed seven cases. Full repository testing, clean-workspace validation and private hosted CI remain unverified; this is not a production acceptance claim.
+- This public mirror contains only the general architecture outcome. No private source code, source/test blob identifiers, event payloads, private ledger hash/cursor, owner prompt, or Runner/account diagnostic is copied here.
+- The private stabilization obligation remains open. No production activation, delivery or ACK is claimed.
