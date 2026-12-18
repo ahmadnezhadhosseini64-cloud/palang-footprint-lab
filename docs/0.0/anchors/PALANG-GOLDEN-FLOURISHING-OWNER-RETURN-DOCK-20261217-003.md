@@ -279,3 +279,12 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - The four-repository architecture remains: private Mother, private RAHM executor/ledger, private MASTER, and sanitized public LAB. No private payloads, credentials or ledger rows are copied into LAB.
 - The Golden Flourishing 003 stabilization dock remains exclusive. No new root, queue, mission, task, scheduler, automation or connection is created. GPR remains OFF; unresolved private acceptance gates remain open.
 - Related private evidence is retained in the private Mother/RAHM records and is intentionally not reproduced in this public mirror.
+
+
+## Sanitized reconnect continuity update — 2026-12-18
+
+- Repeated owner reconnect prompts are replayed into the existing stabilization obligation; no parallel root, queue, task, mission or connection is created.
+- Public LAB continues to carry only sanitized architecture and synthetic/public runner evidence. Its latest public runner probe passed its three steps; this does not prove private RAHM runner availability or private CI.
+- A current-main validator compatibility candidate has been reconstructed in the private executor lane. It remains untested and unmerged; LAB contains no private owner payload, private event rows, private branch names, credentials or runtime secrets.
+- Four legacy private PR candidates remain open/unverified and are not represented as merged or passed. No blind retries or paid actions were initiated.
+- Open-obligation-first continuity remains the only operational mode until the P0 acceptance gates are independently tested and read back. GPR remains OFF; delivery and ACK are not claimed.
