@@ -307,3 +307,12 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A private validator compatibility repair candidate is under current-main review. A bounded isolated logic harness passed, but complete private tests, private hosted CI, and Runner acceptance remain unverified.
 - P0 remains OPEN / IN_PROGRESS, sequence 16. GPR remains OFF. Runtime recovery, A/B/C, output openability, delivery and ACK are not claimed complete.
 - LAB remains the sanitized public conformance/proposal lane only; its public runner success is not evidence of private RAHM execution.
+
+
+## Follow-up P0 progress and exact-head CI summary — 2026-12-18
+
+- Existing P0 obligation is sequence 17 / OPEN / IN_PROGRESS. No new root, queue, mission, scheduler or Connection was created.
+- Private RAHM/Mother continuity PRs remain OPEN / DRAFT with private Actions failures before step execution. Their exact runtime/tests remain unverified.
+- LAB PR #117 public runner-probe run succeeded 3/3 steps; this confirms only the public LAB runner path, not private RAHM execution.
+- RAHM proposed event stream terminal .405 is not yet a main-branch integration. GPR OFF; delivery and ACK not verified.
+- Raw owner content, private event rows, private paths, credentials and secrets are excluded from this public mirror.

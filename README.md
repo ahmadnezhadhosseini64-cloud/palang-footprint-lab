@@ -147,3 +147,11 @@ A passing gate is structural validation only. It does not grant private access, 
 - P0 obligation progress is sequence 16 and remains OPEN / IN_PROGRESS; no new root, queue, mission, scheduler or Connection was created.
 - This public mirror contains sanitized status only. Private owner INPUT/OUTPUT, JSONL ledger rows, internal runner details, credentials and secrets remain excluded.
 - Private validator/runtime acceptance, A/B/C proof, delivery and ACK remain unverified; GPR remains OFF.
+
+
+## Golden Flourishing 003 — CI evidence refresh, 18 December 2026
+
+- P0 obligation sequence 17 remains OPEN / IN_PROGRESS under the existing NEXT-051 and current return dock.
+- LAB PR #117 public Runner probe passed all three steps. This is LAB-only evidence and is not private RAHM/Mother runtime or test acceptance.
+- Private RAHM/Mother Actions checks did not execute application steps; no private CI PASS is claimed.
+- GPR remains OFF; delivery and ACK are unverified. Public documentation contains sanitized status only.
