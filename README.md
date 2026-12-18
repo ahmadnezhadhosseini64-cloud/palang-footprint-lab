@@ -131,3 +131,11 @@ A passing gate is structural validation only. It does not grant private access, 
 
 - [PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001](docs/0.0/anchors/PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001.md) is proposed as an additive child of the existing POINT-0/GOLDEN return chain.
 - The point is carried by LAB PR #111 and is not on LAB main until normal review/merge. This public lane contains sanitized architecture only, never private owner payloads or ledger rows.
+
+
+## Current Golden Flourishing return point — 2026-12-17
+
+- [Golden Flourishing 003 — Owner Return Dock](docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md) is the current exclusive stabilization return point under the existing `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0` chain.
+- Continue only the existing open obligations at this point; do not create a new root, queue, mission, task, scheduler or Connection.
+- This public file is sanitized architecture/evidence metadata only. Private owner INPUT/OUTPUT payloads, private JSONL rows, secrets and runtime credentials remain excluded.
+- The point is a continuity anchor, not proof of private runtime, CI, Runner, GPR, delivery or ACK completion.
