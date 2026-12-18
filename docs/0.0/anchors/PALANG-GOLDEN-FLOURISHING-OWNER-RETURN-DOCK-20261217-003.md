@@ -308,3 +308,10 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Private Runner root cause remains undetermined. Public LAB runner success remains limited to the public LAB environment and does not establish private CI availability.
 - GPR remains OFF; delivery and ACK are not claimed. No paid retry or blind workflow dispatch was performed.
 - Operating mode remains stabilization-only until the existing P0 acceptance gates are independently tested and read back. No parallel root, mission, task, queue, scheduler or connection is introduced.
+
+
+## Sanitized validator edge-case progress — 2026-12-18
+- A private validator candidate received additional fail-closed edge-case hardening. The candidate now treats an explicitly present but null canonical byte-count field as invalid rather than silently falling back to a legacy alias.
+- A focused semantic reproduction covered seven expected acceptance/rejection cases and passed. This does not constitute the repository's full unittest suite, clean-workspace validation or private hosted CI; those remain unverified.
+- This public mirror contains no private source payloads, private code blobs, event-ledger hashes or runner/account diagnostics. No private acceptance or merge is claimed.
+- P0 remains in progress; GPR OFF; delivery and ACK are not claimed. No paid retry or blind workflow dispatch occurred.
