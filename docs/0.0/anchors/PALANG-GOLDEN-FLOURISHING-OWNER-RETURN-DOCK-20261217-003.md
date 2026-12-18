@@ -288,3 +288,13 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A current-main validator compatibility candidate has been reconstructed in the private executor lane. It remains untested and unmerged; LAB contains no private owner payload, private event rows, private branch names, credentials or runtime secrets.
 - Four legacy private PR candidates remain open/unverified and are not represented as merged or passed. No blind retries or paid actions were initiated.
 - Open-obligation-first continuity remains the only operational mode until the P0 acceptance gates are independently tested and read back. GPR remains OFF; delivery and ACK are not claimed.
+
+
+## Sanitized P0 stabilization progress — 2026-12-18
+
+- The repeated reconnect instruction is treated as replay under the existing Golden Flourishing 003 continuity obligation. No second root, queue, mission, task or connection is created.
+- Progress remains P0 / IN_PROGRESS. The public LAB lane mirrors only sanitized architecture and public-runner evidence; private owner inputs, private ledger rows, internal runner details, credentials and secrets are excluded.
+- LAB PR #115 has merged and its runner probe completed all three steps successfully. This confirms only public LAB runner availability; it does not prove private executor or CI acceptance.
+- A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
+- Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
+- Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
