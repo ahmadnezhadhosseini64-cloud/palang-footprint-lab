@@ -155,3 +155,8 @@ A passing gate is structural validation only. It does not grant private access, 
 - LAB PR #117 public Runner probe passed all three steps. This is LAB-only evidence and is not private RAHM/Mother runtime or test acceptance.
 - Private RAHM/Mother Actions checks did not execute application steps; no private CI PASS is claimed.
 - GPR remains OFF; delivery and ACK are unverified. Public documentation contains sanitized status only.
+
+
+## Palang continuity status — 18 December 2026
+
+The existing P0 continuity obligation is at progress sequence 18 and remains OPEN / IN_PROGRESS. The latest private custody chain is registered through EVT-0398.412 in the private Mother/RAHM repositories; private owner payloads and private ledger contents are not mirrored here. Public LAB runner-probe run 50339735350 passed all three steps, which is proof only for this public LAB probe. Private Runner allocation, full private tests, GPR activation, runtime capture, delivery and ACK remain unverified. No main-branch integration or deployment is claimed.
