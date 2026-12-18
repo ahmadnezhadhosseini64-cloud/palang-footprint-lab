@@ -298,3 +298,12 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## 2026-12-18 — sanitized P0 continuity progress 16
+
+- Continue the existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0 chain only; no new root, queue, task family, scheduler or Connection.
+- The latest private interaction has separate INPUT/OUTPUT and independent time/receipt custody in the private Mother and RAHM roles. No raw owner prompt, private event rows, private repository source, credentials, or runner logs are copied into LAB.
+- A private validator compatibility repair candidate is under current-main review. A bounded isolated logic harness passed, but complete private tests, private hosted CI, and Runner acceptance remain unverified.
+- P0 remains OPEN / IN_PROGRESS, sequence 16. GPR remains OFF. Runtime recovery, A/B/C, output openability, delivery and ACK are not claimed complete.
+- LAB remains the sanitized public conformance/proposal lane only; its public runner success is not evidence of private RAHM execution.
