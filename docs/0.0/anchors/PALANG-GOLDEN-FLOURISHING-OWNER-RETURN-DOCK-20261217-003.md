@@ -298,3 +298,18 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## Sanitized synthetic-lane status — P0 exact-head workflow proof boundary / 2026-12-20
+
+This is a public, sanitized architecture/status note only. It contains no owner payload, private JSONL rows, private runner identifiers, credentials, or account details. It remains attached to the existing Return Dock lineage and creates no new task, queue, event stream, or automation.
+
+- The private candidate's exact-head workflow now explicitly includes the five P0 reducer/orchestrator regression modules and repeats them from a clean source snapshot.
+- That workflow change is still on an unmerged candidate; the default branch has not yet received it.
+- The latest hosted jobs ended before recoverable test steps. No Python test execution, RED result, GREEN result, or P0 acceptance is claimed.
+- The private hosted-runner allocation cause remains unknown and must not be guessed from an early job failure.
+- No private ledger details or owner content are copied into this public synthetic lane.
+
+Sanitized status: `CANDIDATE_TEST_WIRING_PRESENT / HOSTED_EXECUTION_UNVERIFIED / P0_OPEN`.
+
+The durable timestamp for this documentary append is the GitHub server-side commit `created_at`, to be read back after the write. It is not an owner-device timestamp or an EVT TIME_BINDING.
