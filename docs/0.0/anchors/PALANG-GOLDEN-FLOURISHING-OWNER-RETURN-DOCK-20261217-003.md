@@ -298,3 +298,33 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## Sanitized P0 reducer CI-wiring update — 2026-12-20
+
+- This update is attached to the existing Golden Flourishing 003 stabilization point and existing P0/NEXT-051 lineage; it creates no new root, queue, mission, task, scheduler, automation, event stream, or Connection.
+- The existing private Copy2 exact-head validation workflow had omitted the five new P0 reducer/orchestrator regression modules from both its change filters and explicit test command.
+- A workflow-only corrective commit was created on the existing candidate line: `f7a4e99e94094f8cd071a960ba5cbea4a813fa63`. It expands the Copy2 subtree trigger and adds compile + unit-test steps for the five P0 modules, including a clean-snapshot repeat. No application logic or private ledger content was changed by this workflow-only commit.
+- The exact-head hosted Actions run for the newly wired workflow failed before its first step; the job exposed no steps or logs. Therefore the P0 tests did not execute. This is not a test failure or a pass, and the private hosted-runner cause remains unknown.
+- The workflow wiring change is committed; private runner allocation, exact-head test execution, RED/GREEN acceptance and P0 closure remain OPEN. GPR remains OFF; no delivery or ACK is claimed.
+- No private owner input/output payload, private JSONL rows, credentials, or runtime secrets are included in this public LAB mirror.
+- Status: `CI_WIRING_PATCH_COMMITTED / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / P0_OPEN`.
+
+
+## Sanitized append-only correction — candidate rows are not EVT revisions — 2026-12-20
+
+- Correction to the preceding P0-CI-WIRING note: the three extra rows in the private candidate JSONL are typed source events, but they do not carry explicit EVT-0398 revision values. They must not be labelled .397, .398, or .399.
+- The private candidate contains 807 valid rows; RAHM main remains at 804 rows and the fixed pointer remains at EVT-0398.396. The next revision .397 is only a read-time candidate, not allocated or reserved.
+- This correction supersedes only the inaccurate revision label in the prior appendix. It does not rewrite or renumber historical records. No private payload or ledger row is copied into this public/sanitized mirror.
+- No new EVT revision, JSONL row, formal TIME_BINDING, GitHub comment, merge, or ACK is claimed.
+
+
+## Sanitized current Return Dock reconciliation — 2026-12-20
+
+- Append-only update under the existing Golden Flourishing 003 point and existing P0/NEXT-051 lineage; no new root, queue, task, mission, scheduler, automation, event stream or Connection.
+- The private candidate is at a verified 41-ahead / 0-behind comparison against its current base, and remains an open, draft, unmerged PR.
+- The candidate includes a workflow-only P0-CI-WIRING patch that adds the five P0 reducer/orchestrator regression modules to exact-head compile/test commands and a clean-snapshot repeat. The patch is not on default RAHM main until PR acceptance.
+- Five completed workflows on the latest candidate head failed before any step, with empty step lists and unavailable logs. The new P0 tests did not execute; no PASS, RED/GREEN result, or root-cause attribution is claimed. Private hosted-runner cause remains unknown.
+- Correction: the three candidate-only ledger rows are typed INPUT/OUTPUT/OUTPUT source events, not explicit EVT-0398 revisions .397/.398/.399. RAHM main remains at 804 rows and terminal EVT-0398.396; the candidate has 807 rows. The next revision .397 is only a read-time candidate, not allocated or reserved. No private payload or raw ledger row is copied into this public mirror.
+- P0 sequence 11 and identity/parentage gates remain open. No new EVT/JSONL row, formal TIME_BINDING, merge, delivery, or ACK is claimed.
+- Status: `CI_WIRING_PATCH_PRESENT_ON_CANDIDATE / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / LEDGER_CUSTODY_OPEN / P0_OPEN`.
