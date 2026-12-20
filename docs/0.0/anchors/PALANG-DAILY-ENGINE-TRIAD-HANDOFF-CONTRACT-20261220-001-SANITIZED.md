@@ -34,3 +34,10 @@ The synthetic contract now requires:
 5. Keep exact duplicate payload identities idempotent; require explicit lineage for distinct receipt hashes.
 
 Private implementation and runner outcomes are not copied into this public repository. Public synthetic tests can validate only this model, not private RAHM execution or production delivery. This is a sanitized contract update; it does not imply a private test PASS, merge, live activation, delivery, ACK or GPR enablement.
+
+
+## Sanitized regression-contract expansion — 2026-12-20
+
+See [the sanitized independent date anchor](PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED.md). Synthetic acceptance now requires exact duplicate rows to be idempotent only when the entire envelope matches; divergent duplicate envelopes to block; A/B/C parent links to be exact and correctly ordered; malformed JSONL lines to retain raw-line diagnostics; blocked input to return HOLD/BLOCKED without invoking any projection; and canonical UTF-8 byte counts to be checked.
+
+This remains a public synthetic contract only. It does not expose private code, owner payloads, private ledger rows, internal run IDs, credentials or production authority. It does not prove private test execution, delivery, ACK or GPR.
