@@ -1,0 +1,22 @@
+# Public Synthetic Date Anchor — 2026-12-20 / Asia-Tehran
+
+- Sanitized date-anchor ID: PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN
+- Parent return point: PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261216-001
+- Existing chain: POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0
+- Stable event stream identity remains EVT-0398.
+- Capture UTC: 2026-12-20T07:20:42.080Z
+- Capture Asia/Tehran: 2026-12-20T10:50:42.080+03:30
+- This runtime capture is not an owner-device send timestamp and is not an event-ledger TIME_BINDING record.
+
+## Synthetic-only architecture findings
+
+- Preserve duplicate JSONL event-ID rows and physical source-line numbers; do not make parser-level duplicate decisions.
+- Retain parse diagnostics for malformed/non-object rows and fail closed before any projection.
+- The common gate must include identity conflict, unhashable data, digest mismatch, sequence gaps, ambiguous parentage and parse errors.
+- Exact duplicate payload identities may be idempotent; distinct receipt hashes require explicit lineage.
+- Run one shared gate before all projections and pass its result to every consumer.
+- Tests must prove that blocked inputs stop all downstream consumers.
+
+This is a public synthetic contract only. No private code, owner payloads, private ledger rows, repository credentials, private runner evidence or production authority are included.
+
+Status: synthetic architecture mirror; private P0 execution remains unverified; this file does not imply live activation.
