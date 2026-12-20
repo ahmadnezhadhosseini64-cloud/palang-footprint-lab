@@ -20,3 +20,11 @@
 This is a public synthetic contract only. No private code, owner payloads, private ledger rows, repository credentials, private runner evidence or production authority are included.
 
 Status: synthetic architecture mirror; private P0 execution remains unverified; this file does not imply live activation.
+
+
+## Sanitized private-runner boundary note — 2026-12-20
+
+- Independent capture UTC: 2026-12-20T07:22:41.571Z / Asia-Tehran 10:52:41.571+03:30.
+- Private CI jobs produced no executable-step evidence; logs/artifacts were unavailable. This is intentionally not exposed with private run IDs.
+- This public synthetic repository does not diagnose private runner allocation, billing, account limits, or private code-test outcomes.
+- The private cause remains UNKNOWN; public synthetic runner evidence is not private execution evidence.
