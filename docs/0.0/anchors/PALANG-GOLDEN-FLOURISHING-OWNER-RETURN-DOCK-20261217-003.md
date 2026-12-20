@@ -313,3 +313,18 @@ This is a public, sanitized architecture/status note only. It contains no owner 
 Sanitized status: `CANDIDATE_TEST_WIRING_PRESENT / HOSTED_EXECUTION_UNVERIFIED / P0_OPEN`.
 
 The durable timestamp for this documentary append is the GitHub server-side commit `created_at`, to be read back after the write. It is not an owner-device timestamp or an EVT TIME_BINDING.
+
+
+## Sanitized owner-authorized stabilization update — 2026-12-20
+
+This public note remains under the existing Golden Flourishing Return Dock. It creates no new root, queue, task, mission, scheduler, automation, event stream or Connection.
+
+- The private executor's exact-head CI workflow has now been updated on its default branch so the five P0 reducer/orchestrator regression modules are included in compile/test commands and the clean-source-snapshot repeat.
+- The latest exact-head hosted validation still ended before any recoverable test step. No P0 Python test execution, RED, GREEN or acceptance is claimed. Private Runner/provisioning cause remains unknown.
+- The public sanitized update from LAB PR #120 was merged to this main branch at `f3f9e5148dc6d54e08f0a5db1966ce9c99a07646`. This follow-up only corrects public status and contains no private owner payload, private JSONL rows, private hashes, branch names, runner identifiers, credentials or account details.
+- Full-fidelity Owner IN and Assistant OUT source captures remain in private repositories. This public lane retains architecture/status only.
+- Private reducer acceptance, historical custody reconciliation, delivery and ACK remain open.
+
+Sanitized status: `PRIVATE_CI_WIRING_ON_MAIN / HOSTED_TEST_EXECUTION_UNVERIFIED / LAB_MAIN_UPDATED / P0_OPEN`.
+
+The GitHub server-side `created_at` of the resulting PR/merge commit is the independent timestamp anchor for this documentation append; it is not an owner-device timestamp or an EVT TIME_BINDING.
