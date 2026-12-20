@@ -298,3 +298,14 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - A validator compatibility candidate has been reconstructed in the private executor lane, but it has not been tested or merged. No acceptance or test pass is claimed.
 - Legacy private work proposals remain open/unverified and are not represented as merged. GPR remains OFF; delivery and ACK are not claimed.
 - Open-obligation-first stabilization remains the exclusive work mode until exact-source tests, evidence and independent read-back close the P0 acceptance gates.
+
+
+## Sanitized P0 reducer CI-wiring update — 2026-12-20
+
+- This update is attached to the existing Golden Flourishing 003 stabilization point and existing P0/NEXT-051 lineage; it creates no new root, queue, mission, task, scheduler, automation, event stream, or Connection.
+- The existing private Copy2 exact-head validation workflow had omitted the five new P0 reducer/orchestrator regression modules from both its change filters and explicit test command.
+- A workflow-only corrective commit was created on the existing candidate line: `f7a4e99e94094f8cd071a960ba5cbea4a813fa63`. It expands the Copy2 subtree trigger and adds compile + unit-test steps for the five P0 modules, including a clean-snapshot repeat. No application logic or private ledger content was changed by this workflow-only commit.
+- The exact-head hosted Actions run for the newly wired workflow failed before its first step; the job exposed no steps or logs. Therefore the P0 tests did not execute. This is not a test failure or a pass, and the private hosted-runner cause remains unknown.
+- The workflow wiring change is committed; private runner allocation, exact-head test execution, RED/GREEN acceptance and P0 closure remain OPEN. GPR remains OFF; no delivery or ACK is claimed.
+- No private owner input/output payload, private JSONL rows, credentials, or runtime secrets are included in this public LAB mirror.
+- Status: `CI_WIRING_PATCH_COMMITTED / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / P0_OPEN`.
