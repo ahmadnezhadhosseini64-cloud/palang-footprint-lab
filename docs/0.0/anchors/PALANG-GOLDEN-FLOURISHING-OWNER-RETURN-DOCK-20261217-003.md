@@ -317,3 +317,14 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - The private candidate contains 807 valid rows; RAHM main remains at 804 rows and the fixed pointer remains at EVT-0398.396. The next revision .397 is only a read-time candidate, not allocated or reserved.
 - This correction supersedes only the inaccurate revision label in the prior appendix. It does not rewrite or renumber historical records. No private payload or ledger row is copied into this public/sanitized mirror.
 - No new EVT revision, JSONL row, formal TIME_BINDING, GitHub comment, merge, or ACK is claimed.
+
+
+## Sanitized current Return Dock reconciliation — 2026-12-20
+
+- Append-only update under the existing Golden Flourishing 003 point and existing P0/NEXT-051 lineage; no new root, queue, task, mission, scheduler, automation, event stream or Connection.
+- The private candidate is at a verified 41-ahead / 0-behind comparison against its current base, and remains an open, draft, unmerged PR.
+- The candidate includes a workflow-only P0-CI-WIRING patch that adds the five P0 reducer/orchestrator regression modules to exact-head compile/test commands and a clean-snapshot repeat. The patch is not on default RAHM main until PR acceptance.
+- Five completed workflows on the latest candidate head failed before any step, with empty step lists and unavailable logs. The new P0 tests did not execute; no PASS, RED/GREEN result, or root-cause attribution is claimed. Private hosted-runner cause remains unknown.
+- Correction: the three candidate-only ledger rows are typed INPUT/OUTPUT/OUTPUT source events, not explicit EVT-0398 revisions .397/.398/.399. RAHM main remains at 804 rows and terminal EVT-0398.396; the candidate has 807 rows. The next revision .397 is only a read-time candidate, not allocated or reserved. No private payload or raw ledger row is copied into this public mirror.
+- P0 sequence 11 and identity/parentage gates remain open. No new EVT/JSONL row, formal TIME_BINDING, merge, delivery, or ACK is claimed.
+- Status: `CI_WIRING_PATCH_PRESENT_ON_CANDIDATE / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / LEDGER_CUSTODY_OPEN / P0_OPEN`.
