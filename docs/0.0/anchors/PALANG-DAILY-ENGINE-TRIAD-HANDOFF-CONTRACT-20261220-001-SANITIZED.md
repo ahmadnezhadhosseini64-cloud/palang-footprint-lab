@@ -20,3 +20,17 @@ This file is a public synthetic-only companion to the private A/B/C handoff cont
 6. Replayed phases are idempotent.
 
 Status: sanitized contract mirror only; no production activation is implied.
+
+
+## Sanitized P0 projection-gate contract update — 2026-12-20
+
+Independent date pointer: [PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED](PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED.md). Capture: 2026-12-20T07:20:42.080Z / 10:50:42.080+03:30.
+
+The synthetic contract now requires:
+1. Preserve duplicate JSONL event-ID rows and physical line numbers.
+2. Preserve malformed/non-object row diagnostics; any such diagnostic blocks projection.
+3. Centralize identity conflicts, unhashable data, digest integrity, sequence gaps and ambiguous parentage in one fail-closed gate.
+4. Evaluate the shared gate before all projections and pass the same result to every consumer.
+5. Keep exact duplicate payload identities idempotent; require explicit lineage for distinct receipt hashes.
+
+Private implementation and runner outcomes are not copied into this public repository. Public synthetic tests can validate only this model, not private RAHM execution or production delivery. This is a sanitized contract update; it does not imply a private test PASS, merge, live activation, delivery, ACK or GPR enablement.
