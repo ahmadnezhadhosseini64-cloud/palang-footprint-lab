@@ -33,3 +33,18 @@ Status: synthetic architecture mirror; private P0 execution remains unverified; 
 ## Public follow-up custody
 
 The synthetic model update is noted in this PR's discussion. PR #118 remains the sole LAB review path for this child mirror; no separate public queue or root is created.
+
+
+## Sanitized synthetic handoff test expansion — 2026-12-20
+
+Independent capture: 2026-12-20T07:29:45.283Z / Asia-Tehran 2026-12-20T10:59:45.283+03:30.
+
+The public synthetic A/B/C contract is expanded to cover:
+- exact duplicate rows are idempotent only when the complete envelope matches;
+- same event ID with divergent envelope metadata blocks;
+- A/B/C INPUT → OUTPUT → RECEIPT parent links must be exact and prior;
+- malformed/non-object JSONL lines retain physical line, reason and raw-line diagnostics;
+- the shared gate returns explicit HOLD/BLOCKED reasons and invokes no projection consumer when denied;
+- canonical UTF-8 byte count uses `payload_utf8_bytes`, with only a consistent legacy alias accepted.
+
+The private implementation is not copied into LAB. Private CI failures are not reproduced here and public synthetic CI does not prove private execution. This remains a sanitized model contract, not production activation or a private test PASS.
