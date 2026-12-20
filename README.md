@@ -143,3 +143,7 @@ A passing gate is structural validation only. It does not grant private access, 
 
 ## Sanitized public A/B/C handoff model
 - [PALANG-DAILY-ENGINE-TRIAD-HANDOFF-CONTRACT-20261220-001-SANITIZED](docs/0.0/anchors/PALANG-DAILY-ENGINE-TRIAD-HANDOFF-CONTRACT-20261220-001-SANITIZED.md) defines synthetic-only same-day predecessor and receipt gates. Public model validation is not private execution or production activation.
+
+
+## Sanitized synthetic date anchor — 2026-12-20
+- [PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED](docs/0.0/anchors/PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED.md) indexes the public synthetic model's date/time and acceptance boundary; it is not private execution or production evidence.
