@@ -309,3 +309,11 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - The workflow wiring change is committed; private runner allocation, exact-head test execution, RED/GREEN acceptance and P0 closure remain OPEN. GPR remains OFF; no delivery or ACK is claimed.
 - No private owner input/output payload, private JSONL rows, credentials, or runtime secrets are included in this public LAB mirror.
 - Status: `CI_WIRING_PATCH_COMMITTED / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / P0_OPEN`.
+
+
+## Sanitized append-only correction — candidate rows are not EVT revisions — 2026-12-20
+
+- Correction to the preceding P0-CI-WIRING note: the three extra rows in the private candidate JSONL are typed source events, but they do not carry explicit EVT-0398 revision values. They must not be labelled .397, .398, or .399.
+- The private candidate contains 807 valid rows; RAHM main remains at 804 rows and the fixed pointer remains at EVT-0398.396. The next revision .397 is only a read-time candidate, not allocated or reserved.
+- This correction supersedes only the inaccurate revision label in the prior appendix. It does not rewrite or renumber historical records. No private payload or ledger row is copied into this public/sanitized mirror.
+- No new EVT revision, JSONL row, formal TIME_BINDING, GitHub comment, merge, or ACK is claimed.
