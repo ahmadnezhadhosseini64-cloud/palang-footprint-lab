@@ -28,3 +28,8 @@ Status: synthetic architecture mirror; private P0 execution remains unverified; 
 - Private CI jobs produced no executable-step evidence; logs/artifacts were unavailable. This is intentionally not exposed with private run IDs.
 - This public synthetic repository does not diagnose private runner allocation, billing, account limits, or private code-test outcomes.
 - The private cause remains UNKNOWN; public synthetic runner evidence is not private execution evidence.
+
+
+## Public follow-up custody
+
+The synthetic model update is noted in this PR's discussion. PR #118 remains the sole LAB review path for this child mirror; no separate public queue or root is created.
