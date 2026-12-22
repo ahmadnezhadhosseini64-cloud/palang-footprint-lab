@@ -406,3 +406,24 @@ Time anchor: 2026-12-22T13:50:03Z / 2026-12-22T17:20:03+03:30 Asia/Tehran. The p
 P0 and private hosted execution remain open/unverified; no private test PASS, GPR activation, delivery, or ACK is claimed.
 
 This is a living architecture rule. Future approved refinements append new revisions rather than treating this version as eternally final.
+
+
+## Sanitized permanent interruption-safe continuity and resume contract — 2026-12-22
+
+This living architecture rule applies under the existing Golden Flourishing Return Dock. The system must be resumable after unfinished work, partial output, network loss, app exit, tool failure, or interrupted repository operations; history is preserved append-only and project growth continues in bounded stages.
+
+### Checkpoint and verification rules
+- Before every external side effect or multi-step operation, persist a checkpoint with the current task/obligation, source ref and SHA, intended change, preconditions, and exact next action.
+- After each atomic operation, independently read the source again. A tool invocation is not proof of completion; only evidence-backed read-back is DONE.
+- Preserve owner input, assistant partial output, and final output as distinct immutable records. Never silently replace or discard an incomplete output.
+- Record the last confirmed step, in-flight operation, unknown outcome, exact resume action, open dependencies, blockers, and independent time anchors.
+- Keep generation, persistence, delivery, owner accessibility, and ACK as separate states.
+- Record an interruption cause only when observed; otherwise use UNKNOWN / UNOBSERVED.
+
+### Resume-first behavior
+On every return, read the existing Return Dock and open obligations first, verify the latest terminal ledger cursor and source evidence, reconcile it with live repository state, and resume the oldest dependency-ready step under the existing sole queue. Do not repeat an operation whose result is unknown until read-back resolves it; do not ask the owner to restate preserved context.
+
+### Honest automation boundary
+A session cannot prove it observed an instantaneous app termination or network loss unless an independent capture producer records it. Until the automatic capture/checkpoint producer and restart-recovery tests are implemented, the last durable checkpoint is the recovery boundary, the missing interval remains unknown, and automated abrupt-interruption capture is NOT IMPLEMENTED / NOT VERIFIED under the existing P0 obligation. P0 acceptance requires controlled outage, termination, partial-output, tool-failure, restart, ambiguous-outcome and duplicate-operation tests with exact-source read-back.
+
+This sanitized mirror contains no private owner payloads, private source details, or private execution claims. It creates no parallel root, mission, task, queue, scheduler, Connection or event stream; the existing Return Dock, NEXT-051 and stable EVT-0398 lineage remain authoritative. P0 remains OPEN / IN_PROGRESS until implementation and evidence-backed recovery acceptance.
