@@ -377,3 +377,13 @@ This sanitized note creates no new task, queue, ledger, event stream, or executi
 ## Sanitized owner confirmation anchor — 2026-12-22
 
 The owner accepted the current Return Dock guidance adoption as the continuation point. The canonical event stream and sole open-obligation path remain unchanged. P0 and private hosted-runner execution remain open/unverified; the successful public LAB probe is not private execution evidence. No private payload, source, account details, secrets, or billing assumptions are mirrored here. Time anchor: 2026-12-22 13:41:00Z / 17:11:00 Asia/Tehran. This is a custody anchor, not an engineering acceptance or delivery receipt.
+
+
+## Sanitized live custody anchor — EVT-0398.397–.403 — 2026-12-22
+
+- Interaction: `PALANG-OWNER-LIVE-ANCHOR-RETURN-DOCK-20261222-001`.
+- Runtime time anchor: `2026-12-22T13:41:00Z / 2026-12-22T17:11:00+03:30 Asia/Tehran`; date anchor `PALANG-DATE-ANCHOR-20261222-ASIA-TEHRAN`.
+- Sequence .397 INPUT → .398 OUTPUT → .399 BEHAVIOR_TRACE → .400 TIME_BINDING → .401 RECEIPT → .402 OBLIGATION_PROGRESS → .403 LEDGER_RECEIPT.
+- Private Mother/RAHM source documents are paired; raw owner input and private ledger contents are not mirrored here. Canonical private ledger advanced from 804 to 811 valid records, zero parse failures, terminal EVT-0398.403.
+- Existing P0 obligation is sequence 16, OPEN / IN_PROGRESS. Private Runner cause UNKNOWN; private tests NOT VERIFIED; GPR OFF.
+- Custody/time anchor only, not engineering acceptance, delivery or ACK. No parallel task, queue, root or event stream.
