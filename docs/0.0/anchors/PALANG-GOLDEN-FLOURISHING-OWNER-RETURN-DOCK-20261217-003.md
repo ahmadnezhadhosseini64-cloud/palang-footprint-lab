@@ -372,3 +372,8 @@ The private engineering runbook now distinguishes GitLab CI instructions from th
 - Full private test suite, clean-workspace suite and production Worker remain NOT VERIFIED. No private source, private payload, account settings or secrets are mirrored here.
 
 This sanitized note creates no new task, queue, ledger, event stream, or execution claim. P0 and the private Runner dependency remain open under the existing continuity chain.
+
+
+## Sanitized owner confirmation anchor — 2026-12-22
+
+The owner accepted the current Return Dock guidance adoption as the continuation point. The canonical event stream and sole open-obligation path remain unchanged. P0 and private hosted-runner execution remain open/unverified; the successful public LAB probe is not private execution evidence. No private payload, source, account details, secrets, or billing assumptions are mirrored here. Time anchor: 2026-12-22 13:41:00Z / 17:11:00 Asia/Tehran. This is a custody anchor, not an engineering acceptance or delivery receipt.
