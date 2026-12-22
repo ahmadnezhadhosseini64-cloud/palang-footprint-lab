@@ -328,3 +328,26 @@ Owner requested a concrete, repository-by-repository explanation of the project'
 - Correction: the three candidate-only ledger rows are typed INPUT/OUTPUT/OUTPUT source events, not explicit EVT-0398 revisions .397/.398/.399. RAHM main remains at 804 rows and terminal EVT-0398.396; the candidate has 807 rows. The next revision .397 is only a read-time candidate, not allocated or reserved. No private payload or raw ledger row is copied into this public mirror.
 - P0 sequence 11 and identity/parentage gates remain open. No new EVT/JSONL row, formal TIME_BINDING, merge, delivery, or ACK is claimed.
 - Status: `CI_WIRING_PATCH_PRESENT_ON_CANDIDATE / PRIVATE_RUNNER_UNVERIFIED / P0_TESTS_NOT_EXECUTED / LEDGER_CUSTODY_OPEN / P0_OPEN`.
+
+
+## Owner-directed independent-time authority and version-reconciliation rule — 2026-12-22
+
+- Classification: append-only, sanitized operating invariant under the existing Return Dock; no new root, mission, task, queue, scheduler, automation, Connection or event stream.
+- Owner rule: determine the latest state of every mutable object from that object's own independently verifiable source time and version, never from conversation order, remembered snapshots or another object's timestamp.
+- Independent runtime registration capture: 2026-12-22T14:47:24.792Z UTC / 2026-12-22T18:17:24+03:30 Asia/Tehran. This is registration time, not GitHub commit time or original owner-message time. Original owner-message time: NOT_EXPOSED.
+
+### Per-object freshness record
+For every repository, branch, PR, workflow run, source file, canonical ledger, anchor or artifact, record its identity/source URL, source's own update/commit/event time if exposed, independent read-back time, exact ref/version/commit SHA/blob SHA, observed state, comparison with prior snapshot (advanced/unchanged/behind/diverged/superseded/unknown), and evidence URL/result.
+
+### Mandatory rules
+- Source-change time and observer/read-back time are separate. UTC and Asia/Tehran are recorded only when actually exposed; user-local time otherwise NOT_EXPOSED.
+- Never infer original event/change time from a later commit, chat timestamp, listing or observation.
+- A newer conversation does not make an older source snapshot current. Every repository, branch, PR, ledger and file has its own latest verified point.
+- Never call an object latest/current/up-to-date without fresh source read-back and exact version/hash evidence.
+- Preserve prior snapshots; append corrections without erasing history. Expose disagreements and retain independent cursors until reconciled.
+- Before each progress report/resume, read canonical pointers, RAHM ledger terminal receipt/cursor, all four default-branch refs, relevant PR heads/bases/statuses and exact files needed. Unreadable sources are NOT_READ / UNKNOWN.
+
+### Registration boundary
+- This is a sanitized architecture mirror only; no private owner payload, private JSONL rows, credentials or runtime secrets are included.
+- No EVT-0398 revision is allocated by this mirror. Fetch and validate the live RAHM cursor before assigning one.
+- This commit/read-back does not close P0 or prove automatic capture, scheduling, delivery, Runner, tests or ACK.
