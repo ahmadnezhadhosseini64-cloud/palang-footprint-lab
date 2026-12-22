@@ -328,3 +328,17 @@ This public note remains under the existing Golden Flourishing Return Dock. It c
 Sanitized status: `PRIVATE_CI_WIRING_ON_MAIN / HOSTED_TEST_EXECUTION_UNVERIFIED / LAB_MAIN_UPDATED / P0_OPEN`.
 
 The GitHub server-side `created_at` of the resulting PR/merge commit is the independent timestamp anchor for this documentation append; it is not an owner-device timestamp or an EVT TIME_BINDING.
+
+
+## Sanitized private-engine validation status — 2026-12-22
+
+This public note records architecture and status only. No private source, payload, JSONL row, file path, blob or commit hash, branch name, event ID, runner ID, account setting, credential or owner interaction is published here.
+
+- A private event-byte validation contract mismatch was corrected in the private executor's default branch; compatibility for legacy records and strict invalid-payload rejection were preserved.
+- Regression coverage was added, and the private exact-head validation workflow was amended so the daily control-plane regression is included in normal and clean-snapshot test commands.
+- The private hosted-runner jobs still fail before execution begins. No checkout, compilation, unit test, clean-workspace test, RED/GREEN result or acceptance is claimed.
+- The exact account/platform cause of runner non-allocation is not established. This is an external operational blocker, not evidence of a failing application assertion.
+- Private full-fidelity evidence remains in the private repositories. This LAB entry discloses no implementation details.
+- P0, independent obligation reconciliation, delivery and ACK remain open.
+
+Sanitized status: `PRIVATE_VALIDATOR_CORRECTION_APPLIED / TARGET_TEST_WIRED / HOSTED_EXECUTION_NOT_STARTED / PRIVATE_CAUSE_UNCONFIRMED / P0_OPEN`.
