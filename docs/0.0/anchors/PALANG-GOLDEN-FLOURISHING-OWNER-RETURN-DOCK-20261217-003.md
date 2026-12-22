@@ -342,3 +342,19 @@ This public note records architecture and status only. No private source, payloa
 - P0, independent obligation reconciliation, delivery and ACK remain open.
 
 Sanitized status: `PRIVATE_VALIDATOR_CORRECTION_APPLIED / TARGET_TEST_WIRED / HOSTED_EXECUTION_NOT_STARTED / PRIVATE_CAUSE_UNCONFIRMED / P0_OPEN`.
+
+
+## Sanitized Return Dock capture reconciliation — 2026-12-22
+
+This is a public status-only reconciliation of the existing Golden Flourishing Return Dock. It contains no private repository names, source paths, blob/commit hashes, branch names, private job/run identifiers, owner payloads, or credentials.
+
+- The private event-byte validator mismatch has been corrected on the private executor's default branch, and regression coverage is included.
+- The private exact-head validation workflow has been wired to compile and run the daily control-plane regression in both its regular and clean-snapshot paths.
+- Private hosted jobs still terminate before executing any application step. Full private test acceptance is not claimed.
+- The public LAB hosted-runner diagnostic succeeded in this same period. This only demonstrates that the public LAB probe acquired a hosted runner; it does not certify private source or private test execution.
+- The exact private account/platform reason remains unconfirmed. Billing exhaustion is not asserted as fact.
+- The earlier public documentation-only status PR was merged; the private Return Dock remains the only full-fidelity evidence location.
+- The previous long assistant response was captured verbatim in the private Return Dock copies. This public copy intentionally records only sanitized status.
+- The current outstanding status remains: private runner allocation / full-suite execution, remaining P0 obligation reconciliation, delivery and ACK.
+
+Sanitized status: `PRIVATE_VALIDATOR_FIXED / TARGET_TEST_WIRED / PUBLIC_PROBE_PASS / PRIVATE_EXECUTION_UNVERIFIED / P0_OPEN`.
