@@ -351,3 +351,15 @@ For every repository, branch, PR, workflow run, source file, canonical ledger, a
 - This is a sanitized architecture mirror only; no private owner payload, private JSONL rows, credentials or runtime secrets are included.
 - No EVT-0398 revision is allocated by this mirror. Fetch and validate the live RAHM cursor before assigning one.
 - This commit/read-back does not close P0 or prove automatic capture, scheduling, delivery, Runner, tests or ACK.
+
+
+## Public sanitized common-root reaffirmation — PALANG-COMMON-ROOT-REAFFIRMATION-20261222-001
+
+- Owner directive: this existing Golden Flourishing Return Dock remains the permanent shared return location in the four-repository project architecture. This is one logical root and one continuing lineage, not four separate projects or queues.
+- Canonical root: `POINT-0/GOLDEN`; shared return point: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`; parent point: `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001`.
+- Existing chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; `NEXT-051` is the sole queue. No new root, task, mission, queue, scheduler, automation, Connection or event stream is created.
+- This public copy is architecture/status only. It represents the public sanitized mirror role; it does not identify private repositories, disclose private source paths or hashes, or contain owner payloads, private event rows, credentials, secrets or private runtime details.
+- Every repository copy is evaluated against its own live source, branch, version and read-back time. A common point ID does not mean identical Git SHAs or synchronized commits. Stale/divergent copies remain visibly stale until reconciled; history is not overwritten.
+- Independent pre-write read-back: 2026-12-22T19:52:50.501Z UTC / 2026-12-22T23:22:50.501+03:30 Asia/Tehran. Existing public PR #119 branch: `mirror/p0-ci-wiring-dock-20261220`; pre-write branch HEAD: `11823c0446064ff5f63d00e05d264997d89222a0`; pre-write anchor-file blob SHA: `7075a30ad4aadf41249859c6fa39882008679a44`. Original owner-message time: `NOT_EXPOSED`.
+- No private EVT-0398 revision or private ledger record is created by this public mirror. This public registration does not claim private capture, implementation completion, test PASS, deployment, delivery or ACK.
+- This append remains under the existing shared Return Dock unless the owner explicitly revises it. PR #119 remains the only public proposal path for this update; no new PR or branch is created.
