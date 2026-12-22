@@ -387,3 +387,22 @@ The owner accepted the current Return Dock guidance adoption as the continuation
 - Private Mother/RAHM source documents are paired; raw owner input and private ledger contents are not mirrored here. Canonical private ledger advanced from 804 to 811 valid records, zero parse failures, terminal EVT-0398.403.
 - Existing P0 obligation is sequence 16, OPEN / IN_PROGRESS. Private Runner cause UNKNOWN; private tests NOT VERIFIED; GPR OFF.
 - Custody/time anchor only, not engineering acceptance, delivery or ACK. No parallel task, queue, root or event stream.
+
+
+## Sanitized owner-directed skeleton-first iterative growth rule — 2026-12-22
+
+This owner-confirmed rule is active under the existing Golden Flourishing Return Dock:
+
+- Start every new idea or project by clarifying its goal and constructing a minimum viable skeleton: core components, interfaces/dependencies, and an executable path.
+- Build from that skeleton in bounded increments: connect, test, repair, and expand.
+- Incomplete components do not freeze independent, dependency-ready work.
+- Completion is acceptance of a defined version/stage, not eternal finality. Continue to evolve and update the project after each accepted stage.
+- Anchors preserve history, versions, and resumability; they do not freeze future growth.
+
+The earlier forward-progression freeze is retained as historical context but no longer blocks iterative construction. Work remains under the existing Return Dock and current project lineage; no parallel root, mission, task, queue, scheduler, automation, or Connection is created.
+
+Time anchor: 2026-12-22T13:50:03Z / 2026-12-22T17:20:03+03:30 Asia/Tehran. The private INPUT/OUTPUT and EVT-0398 payloads remain in the private repositories and are not mirrored in this sanitized copy.
+
+P0 and private hosted execution remain open/unverified; no private test PASS, GPR activation, delivery, or ACK is claimed.
+
+This is a living architecture rule. Future approved refinements append new revisions rather than treating this version as eternally final.
