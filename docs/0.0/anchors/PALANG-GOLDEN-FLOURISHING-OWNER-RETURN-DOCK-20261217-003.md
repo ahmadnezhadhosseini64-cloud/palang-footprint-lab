@@ -358,3 +358,17 @@ This is a public status-only reconciliation of the existing Golden Flourishing R
 - The current outstanding status remains: private runner allocation / full-suite execution, remaining P0 obligation reconciliation, delivery and ACK.
 
 Sanitized status: `PRIVATE_VALIDATOR_FIXED / TARGET_TEST_WIRED / PUBLIC_PROBE_PASS / PRIVATE_EXECUTION_UNVERIFIED / P0_OPEN`.
+
+
+## Sanitized owner-guidance adoption — GitHub Actions P0/Runner diagnostics — 2026-12-22
+
+The private engineering runbook now distinguishes GitLab CI instructions from the project's GitHub Actions execution surface. This public mirror records only sanitized architecture and status:
+
+- P0 remains OPEN; Runner allocation alone is not P0 closure.
+- GitHub Actions diagnosis correlates exact workflow source, run, job, steps, Check Runs/annotations, logs and artifacts. A missing log or `BlobNotFound` is not a root-cause diagnosis.
+- Hosted labels such as `ubuntu-slim` and `ubuntu-latest` are not GitLab tags. A label-only change is not an evidenced fix when both labels show the same pre-step failure pattern.
+- Public LAB hosted-runner probe passed; this proves only the public probe, not private RAHM execution.
+- Private hosted execution remains blocked before application steps; exact account/policy/provisioning cause is UNKNOWN. Billing is not confirmed.
+- Full private test suite, clean-workspace suite and production Worker remain NOT VERIFIED. No private source, private payload, account settings or secrets are mirrored here.
+
+This sanitized note creates no new task, queue, ledger, event stream, or execution claim. P0 and the private Runner dependency remain open under the existing continuity chain.
