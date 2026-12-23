@@ -449,3 +449,38 @@ This is one logical project root and one continuing lineage across Mother, RAHM,
 
 ### Time provenance
 The rule's independent runtime registration time, as recorded by the private canonical reference, is 2026-12-22T14:47:24.792Z UTC / 2026-12-22T18:17:24.792+03:30 Asia/Tehran. This is the rule-registration time, not a GitHub commit time or the original owner-message time.
+
+
+## Sanitized owner-directed machine-verifiable state, identity and deterministic-reducer contract — 2026-12-23
+
+This is a sanitized appendix under the existing POINT-0/GOLDEN root and Golden Flourishing Return Dock. It records reusable architecture and acceptance rules only; it is not a second project root or queue.
+
+### Per-object State Manifest
+For each mutable repository, branch, PR, workflow run/job, file, fixed pointer, ledger, anchor or artifact, record: object identity and source URL/path; its own source_changed_at; independent observed_at; exact SHA/ref/version; status; evidence URL; and read-back result. Keep source-change time separate from observer time. Use only independently exposed times. If the host does not expose an original time, retain NOT_EXPOSED. Never refresh one object's status from another object's commit or from conversation order.
+
+Allowed freshness states are ADVANCED, UNCHANGED, BEHIND, DIVERGED, SUPERSEDED and UNKNOWN. An unreadable object is NOT_READ / UNKNOWN. Keep historical snapshots and append corrections; never silently rewrite them.
+
+The full current operational manifest belongs only in private RAHM/Copy2. This public LAB mirror contains no private owner payload, private JSONL rows, private branch internals, credentials, runtime secrets or private execution evidence. It mirrors only this schema and sanitized contract.
+
+### Event identity and collision handling
+Use the identity pair (event_id, payload_fingerprint), where the fingerprint is SHA-256 over a versioned deterministic canonical UTF-8 JSON representation. Preserve raw source bytes and their separate digest.
+
+- Same event_id plus same fingerprint: EXACT_DUPLICATE / IDEMPOTENT. Preserve all source occurrences and offsets; apply the logical event once in reducer projection.
+- Same event_id plus different fingerprint: IDENTITY_COLLISION. Quarantine conflicting occurrences and fail closed for dependent projection. Never overwrite or select by file order.
+- Alias/supersession is valid only through an explicit, evidence-backed record.
+- Parent references must resolve by event_id plus fingerprint and an immutable source locator. Missing parent is MISSING_PARENT; multiple eligible parents are AMBIGUOUS_PARENTAGE; insufficient evidence is UNKNOWN. Never guess.
+
+### Sequence and deterministic reducer
+A missing sequence remains a GAP and is never fabricated, renumbered or treated as complete. Identity collisions, sequence gaps, missing parents and ambiguous parentage remain separate state dimensions.
+
+A reducer must consume one immutable ledger snapshot identified by exact SHA-256 and produce deterministic canonical output plus a state hash. It must not depend on network, wall-clock time, randomness, file writes or external side effects. The same snapshot and reducer version must produce byte-identical output. Private current-ledger replay and P0 acceptance are not claimed by this public mirror.
+
+### GitHub Actions evidence boundary
+Diagnose the exact workflow head through run, job, Check Run/annotations, steps, logs and artifacts. A job with no executed steps and no recoverable logs is INFRA_UNKNOWN / TESTS_NOT_EXECUTED, not a Python test failure and not a test pass. Do not infer Billing or provider cause without direct evidence. A public LAB Runner success proves only public LAB execution, not private RAHM Runner/CI.
+
+### Small-PR and acceptance rules
+Start each implementation branch from a freshly read exact default-branch SHA. Compare base/head before integration; close or supersede stale/diverged candidates rather than merging them as-is. Separate work into event-identity schema/tests, deterministic reducer replay, sequence/parentage validation, and CI observability.
+
+A stage is DONE only after exact-source SHA, current-base ancestry, executable test evidence, CI evidence or explicit INFRA_UNKNOWN disposition, merge proof, and independent default-branch read-back. Tool invocation or PR creation alone is not acceptance.
+
+This rule remains under the single common root, existing Return Dock, NEXT-051 and EVT-0398 lineage. No private implementation or P0 closure is asserted by this sanitized copy.
