@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/main/docs/0.0/anchors/PALANG-STATE-MANIFEST.schema.json",
+  "title": "Palang per-object State Manifest",
+  "type": "object",
+  "required": [
+    "manifest_id",
+    "schema_version",
+    "logical_root",
+    "return_dock",
+    "repository_role",
+    "privacy_profile",
+    "capture",
+    "objects",
+    "open_obligations"
+  ],
+  "properties": {
+    "manifest_id": {
+      "type": "string"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "logical_root": {
+      "type": "string",
+      "const": "POINT-0/GOLDEN"
+    },
+    "return_dock": {
+      "type": "string",
+      "const": "PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003"
+    },
+    "repository_role": {
+      "type": "string",
+      "enum": [
+        "MOTHER_OWNER_CANONICAL",
+        "RAHM_PRIVATE_IMPLEMENTATION_FULL_LEDGER",
+        "MASTER_PRIVATE_SANITIZED_ARCHIVE",
+        "LAB_PUBLIC_SYNTHETIC_ONLY"
+      ]
+    },
+    "privacy_profile": {
+      "type": "string",
+      "enum": [
+        "OWNER_PRIVATE_CANONICAL",
+        "PRIVATE_FULL_FIDELITY",
+        "PRIVATE_SANITIZED_ARCHIVE",
+        "PUBLIC_SYNTHETIC_SANITIZED"
+      ]
+    },
+    "capture": {
+      "type": "object",
+      "required": [
+        "captured_at_utc",
+        "captured_at_asia_tehran",
+        "captured_at_europe_berlin",
+        "owner_device_time"
+      ],
+      "properties": {
+        "captured_at_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "captured_at_asia_tehran": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "captured_at_europe_berlin": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "owner_device_time": {
+          "type": "string"
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object_id",
+          "kind",
+          "repository",
+          "ref",
+          "source_changed_at",
+          "source_time_status",
+          "observed_at",
+          "sha",
+          "status",
+          "evidence_url",
+          "notes"
+        ],
+        "properties": {
+          "object_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "repository_ref",
+              "branch_ref",
+              "pull_request",
+              "source_file",
+              "ledger",
+              "workflow_run",
+              "artifact",
+              "anchor"
+            ]
+          },
+          "repository": {
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source_changed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "source_time_status": {
+            "type": "string",
+            "enum": [
+              "OBSERVED",
+              "NOT_EXPOSED",
+              "WITHHELD"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "sha": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ADVANCED",
+              "UNCHANGED",
+              "BEHIND",
+              "DIVERGED",
+              "SUPERSEDED",
+              "UNKNOWN",
+              "NOT_READ"
+            ]
+          },
+          "comparison": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "open_obligations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "redaction_note": {
+      "type": "string"
+    }
+  }
+}
