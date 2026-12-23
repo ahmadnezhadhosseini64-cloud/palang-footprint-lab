@@ -484,3 +484,25 @@ Start each implementation branch from a freshly read exact default-branch SHA. C
 A stage is DONE only after exact-source SHA, current-base ancestry, executable test evidence, CI evidence or explicit INFRA_UNKNOWN disposition, merge proof, and independent default-branch read-back. Tool invocation or PR creation alone is not acceptance.
 
 This rule remains under the single common root, existing Return Dock, NEXT-051 and EVT-0398 lineage. No private implementation or P0 closure is asserted by this sanitized copy.
+
+
+## Sanitized machine-verifiable state, identity and reducer contract — 2026-12-23
+
+This public mirror records architecture only. It does not contain private owner messages, full-fidelity event rows, private hashes, credentials, runtime secrets or private CI details.
+
+### Per-object freshness
+Every repository, branch, pull request, workflow, source file, pointer, ledger and artifact has its own source-change time, independent read-back time, exact SHA/version and freshness state. Source time and observer time are distinct. A later conversation or another object's commit cannot refresh this object's status. If a source cannot be read, record NOT_READ / UNKNOWN. Allowed states: ADVANCED, UNCHANGED, BEHIND, DIVERGED, SUPERSEDED, UNKNOWN. Preserve historical snapshots and append corrections; do not rewrite history.
+
+### Event identity and receipts
+Use a versioned deterministic canonical JSON representation and SHA-256 payload fingerprint. Identity is (event_id, fingerprint). Same ID plus same fingerprint is EXACT_DUPLICATE / IDEMPOTENT; preserve source occurrences while applying the logical event once. Same ID plus different fingerprint is IDENTITY_COLLISION: quarantine all conflicting occurrences and fail closed for dependent projection. Aliases require explicit auditable source evidence. Receipt parents must resolve by event ID, fingerprint and immutable source locator. Missing parent is MISSING_PARENT; multiple eligible parents are AMBIGUOUS_PARENTAGE; insufficient evidence is UNKNOWN. Never guess or overwrite.
+
+### Gaps and deterministic reduction
+Sequence gaps remain GAP and block dependent projection; never synthesize or renumber events. A deterministic reducer reads only an immutable ledger snapshot identified by SHA-256, performs no network, wall-clock, random or external side effects, and produces byte-identical canonical state plus state hash for the same snapshot and reducer version. Identity collision, gap, missing/ambiguous parent and integrity failures remain separate result dimensions.
+
+### CI evidence boundary
+A job with no executed steps and no recoverable logs is INFRA_UNKNOWN / TESTS_NOT_EXECUTED, not a test failure or pass. Do not infer billing or provider causes without direct evidence. Public LAB runner success does not prove private RAHM runner or CI.
+
+### Work-unit acceptance
+Build small independently testable changes from a freshly read current Main. Compare branch base/head before PR or merge. Accept only with exact source SHA, current-Main ancestry, executable local tests, hosted CI evidence or explicit INFRA_UNKNOWN, merge evidence and independent post-merge Main read-back. The private operational manifest and full-fidelity records remain in RAHM only.
+
+This mirror does not create a new root, queue, mission, task, scheduler, automation, Connection or event stream. The sole root and chain remain POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0.
