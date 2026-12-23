@@ -427,3 +427,25 @@ On every return, read the existing Return Dock and open obligations first, verif
 A session cannot prove it observed an instantaneous app termination or network loss unless an independent capture producer records it. Until the automatic capture/checkpoint producer and restart-recovery tests are implemented, the last durable checkpoint is the recovery boundary, the missing interval remains unknown, and automated abrupt-interruption capture is NOT IMPLEMENTED / NOT VERIFIED under the existing P0 obligation. P0 acceptance requires controlled outage, termination, partial-output, tool-failure, restart, ambiguous-outcome and duplicate-operation tests with exact-source read-back.
 
 This sanitized mirror contains no private owner payloads, private source details, or private execution claims. It creates no parallel root, mission, task, queue, scheduler, Connection or event stream; the existing Return Dock, NEXT-051 and stable EVT-0398 lineage remain authoritative. P0 remains OPEN / IN_PROGRESS until implementation and evidence-backed recovery acceptance.
+
+
+## Sanitized owner-directed independent-time authority and version-reconciliation rule — 2026-12-22
+
+This permanent rule is part of the existing Golden Flourishing Return Dock. The state of a mutable project object is determined by the latest independently verified version of that object itself, not by conversation order, remembered snapshots, or a different object's timestamp.
+
+### Per-object currentness
+- For every repository, branch, PR, workflow run, source file, canonical pointer, ledger, anchor or artifact, record its identity and source URL/path; its own latest source-change/update/event time when exposed; the independent read-back time; exact ref/version/commit SHA/blob SHA; observed state; comparison with the preceding snapshot; and evidence/read-back result.
+- Distinguish source-change time from observer/read-back time. Record UTC and Asia/Tehran when actually exposed. Record a user-local time only when available; otherwise mark it NOT_EXPOSED.
+- A newer conversation, message, listing, or unrelated commit does not make an older object current. Each object and each repository has its own freshness state.
+- Never label an object latest/current/up-to-date without a fresh read from its authoritative source and exact version/hash evidence.
+- Preserve historical snapshots. Append corrections and supersession evidence without silently rewriting history.
+- Mark sources as ADVANCED, UNCHANGED, BEHIND, DIVERGED, SUPERSEDED, or UNKNOWN as supported by comparison. An unreadable source is NOT_READ / UNKNOWN, never presumed current.
+
+### Mandatory return/report gate
+Before every status report or resumed operation, inspect the existing Return Dock and open obligations first; refresh the canonical pointer and private ledger cursor through its authorized private source; read the current default-branch refs in all four roles; inspect relevant PR heads/bases and workflow evidence; and read back the exact files needed for the next operation. Resolve or expose disagreements before making a completion claim.
+
+### Permanent shared-root boundary
+This is one logical project root and one continuing lineage across Mother, RAHM, MASTER and LAB, not four separate roots or queues. Every repository has its own commit, blob, source time and read-back time; a shared point ID does not make their SHAs or freshness interchangeable. LAB remains a public sanitized/synthetic mirror only. This note contains architecture/status rules only and does not establish private execution, automatic capture, tests, delivery, ACK, or production authority. No parallel root, mission, task, queue, scheduler, automation, Connection or event stream is created.
+
+### Time provenance
+The rule's independent runtime registration time, as recorded by the private canonical reference, is 2026-12-22T14:47:24.792Z UTC / 2026-12-22T18:17:24.792+03:30 Asia/Tehran. This is the rule-registration time, not a GitHub commit time or the original owner-message time.
