@@ -514,3 +514,18 @@ The public LAB mirror remains sanitized: no private event rows, payloads, collis
 - Private RAHM P0 remains OPEN / IN_PROGRESS / HOLD. Public LAB status does not establish private Runner or P0 acceptance.
 
 No new root, queue, task, mission, scheduler, automation, Connection or event stream is created.
+
+
+---
+
+## SANITIZED P0 OWNER-EXECUTION STATUS — 2026-12-23
+
+Independent observation: 2026-12-23T17:27:24.478Z UTC / 2026-12-23 20:57:24 GMT+3:30 Asia-Tehran / 2026-12-23 18:27:24 CET Europe-Berlin. Owner-device send time: NOT_EXPOSED.
+
+The private executor's acceptance instructions have been corrected to match its current Python `unittest` workflow: 17 test modules in total, including six focused P0 regression modules, with separate schema and compile preflight checks. The previous pytest-based local instruction is superseded.
+
+No successful private test execution is claimed. Private CI still has a pre-step execution boundary with unknown infrastructure cause. The sanitized state is `PENDING_OWNER_EXECUTION / P0_HOLD`: a complete exact-source test output and output digest remain pending from the authorized owner environment.
+
+This public mirror contains no private repository hashes, job identifiers, source payloads, collision digests, credentials, or execution artifacts. It does not assert private P0 acceptance.
+
+The existing shared root, Return Dock, and NEXT-051 relationship remain unchanged. No parallel root, queue, task, ledger, or event stream is created.
