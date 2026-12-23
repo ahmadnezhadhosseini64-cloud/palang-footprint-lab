@@ -514,3 +514,13 @@ The public LAB mirror remains sanitized: no private event rows, payloads, collis
 - Private RAHM P0 remains OPEN / IN_PROGRESS / HOLD. Public LAB status does not establish private Runner or P0 acceptance.
 
 No new root, queue, task, mission, scheduler, automation, Connection or event stream is created.
+
+---
+
+## SANITIZED RETURN-DOCK REGISTRATION — 2026-12-23 / EVT-0398.418–.424
+
+The owner registration remains attached to the existing EVT-0398 lineage and Return Dock. Independent runtime sample: `2026-12-23T22:47:15+03:30`; UTC equivalent `2026-12-23T19:17:15Z`; Europe/Berlin equivalent `2026-12-23T20:17:15+01:00`.
+
+Private P0 remains OPEN. Sequence 11 stays GAP pending independent provenance. Historical identity conflicts remain unresolved and fail closed; receipt lineage remains ambiguous. The private implementation proposal is Draft/unmerged; no test PASS is asserted. Host integration and external evidence verification are deferred, not P0 prerequisites.
+
+This public mirror contains no private owner payloads, private source files, exact private branch/commit identifiers, line-level identity details, credentials, or raw execution artifacts. It does not assert private P0 closure.
