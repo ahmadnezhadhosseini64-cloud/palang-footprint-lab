@@ -484,3 +484,39 @@ Start each implementation branch from a freshly read exact default-branch SHA. C
 A stage is DONE only after exact-source SHA, current-base ancestry, executable test evidence, CI evidence or explicit INFRA_UNKNOWN disposition, merge proof, and independent default-branch read-back. Tool invocation or PR creation alone is not acceptance.
 
 This rule remains under the single common root, existing Return Dock, NEXT-051 and EVT-0398 lineage. No private implementation or P0 closure is asserted by this sanitized copy.
+
+## Owner-directed machine-readable state, identity and deterministic-reduction contract — 2026-12-23
+
+Registration: `PALANG-STATE-MANIFEST-ROOT-20261223-001`. This is a continuation under the existing root `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; it creates no new root, mission, task, queue, scheduler, automation, Connection or event stream.
+
+The machine-readable companion is `PALANG-STATE-MANIFEST-ROOT-20261223-001.json`, validated against `PALANG-STATE-MANIFEST.schema.json`. The authoritative full-fidelity operational manifest remains in RAHM at `04-COPY-LANES/COPY2-SAFE-TEST/05-AI-COGNITION/PALANG-STATE-MANIFEST-POINT0.json`; this companion is a repository-role-safe pointer/snapshot, not a replacement. Capture: 2026-12-23T09:38:20.303Z UTC / 2026-12-23T13:08:20.303+03:30 Asia/Tehran / 2026-12-23T10:38:20.303+01:00 Europe/Berlin; owner device/send time `NOT_EXPOSED`.
+
+### Permanent source-time and reconciliation rule
+- Reconcile each mutable object independently: repository/default branch, working branch, PR, workflow run/job, source file, pointer, immutable ledger and artifact.
+- Record `source_changed_at`, `observed_at`, exact SHA/version and evidence URL separately. A new chat timestamp or a change to another object never updates this object's source time.
+- Status vocabulary: `ADVANCED`, `UNCHANGED`, `BEHIND`, `DIVERGED`, `SUPERSEDED`, `UNKNOWN`, `NOT_READ`. Unknown source time is `NOT_EXPOSED`; unreadable source is `NOT_READ / UNKNOWN`. Never claim Latest/Current without fresh read-back from that exact source.
+- Preserve history append-only. Correct or supersede by new snapshot; never rewrite history or silently delete a prior record.
+
+### Event identity and parentage
+- Canonicalize JSON deterministically (UTF-8, sorted keys, compact separators) and calculate SHA-256 fingerprint. Identity key is `(event_id, fingerprint)`.
+- Same event ID and same fingerprint = exact idempotent duplicate. Same event ID and different fingerprint = `IDENTITY_COLLISION`; quarantine all conflicting versions and select no winner. Alias requires an explicit source-backed owner-authorized mapping to the exact target identity; never infer alias.
+- Receipt parent locator must resolve to exact parent identity (event ID + fingerprint and durable source offset/record locator where available). Missing or multiple candidates remain `UNKNOWN` / `AMBIGUOUS_PARENTAGE`; never infer by ordinal.
+- Missing sequence numbers remain `GAP`; sequence 11 must not be fabricated, renumbered or silently skipped.
+
+### Deterministic reducer and CI evidence
+- Reducer reads an immutable ledger snapshot pinned by SHA-256 and emits canonical state plus deterministic state hash. No network, wall-clock dependency, file mutation or side effects.
+- Report collision, gap, unhashable payload, declared-hash mismatch and ambiguous parentage as separate conditions. Fail closed while integrity blockers remain. Preserve the 13-case UTF-8 byte-count validation fix.
+- CI is independent from code correctness. Capture run/job/runner/steps/logs/artifacts. A job with no executed steps is `INFRA_UNKNOWN / TESTS_NOT_EXECUTED`, never test RED or PASS. No Billing attribution without direct evidence.
+
+### Branch and delivery controls
+- Every implementation branch starts from freshly read live Main with exact base SHA. If behind/diverged, rebuild; never force-merge stale candidates or copy stale test fixtures/ledger rows.
+- Keep acceptance units small: (1) identity schema/policy/tests, (2) deterministic replay, (3) parentage/gap validation, (4) CI observability.
+- Definition of Done requires exact base SHA, changed-file SHA, local deterministic test evidence, CI evidence or explicit `INFRA_UNKNOWN`, PR review/merge state, and independent post-merge Main read-back.
+
+### Shared root and repository boundary
+- Mother: owner-facing canonical anchor.
+- RAHM: private implementation and sole full-fidelity ledger custody.
+- MASTER: private sanitized archive.
+- LAB: public synthetic/sanitized only; no owner payload, private ledger rows/hashes, private PR details, credentials, runtime secrets or private CI evidence.
+- `NEXT-051` remains the sole queue; `EVT-0398` remains the only event lineage. No new event revision is allocated by this document. Existing open obligations remain open until evidence satisfies their acceptance criteria.
+
