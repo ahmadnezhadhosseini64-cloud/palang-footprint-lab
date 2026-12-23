@@ -1,0 +1,89 @@
+{
+  "manifest_id": "PALANG-STATE-MANIFEST-20261223-001",
+  "schema_version": "1.0.0",
+  "logical_root": "POINT-0/GOLDEN",
+  "return_dock": "PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003",
+  "repository_role": "LAB_PUBLIC_SYNTHETIC_ONLY",
+  "privacy_profile": "PUBLIC_SYNTHETIC_SANITIZED",
+  "capture": {
+    "captured_at_utc": "2026-12-23T07:27:31.662Z",
+    "captured_at_asia_tehran": "2026-12-23T10:57:31.662+03:30",
+    "captured_at_europe_berlin": "2026-12-23T08:27:31.662+01:00",
+    "owner_device_time": "NOT_EXPOSED"
+  },
+  "objects": [
+    {
+      "object_id": "lab_public_synthetic_only-main",
+      "kind": "repository_ref",
+      "repository": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+      "ref": "refs/heads/main",
+      "source_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+      "source_changed_at": null,
+      "source_time_status": "NOT_EXPOSED",
+      "observed_at": "2026-12-23T07:27:31.662Z",
+      "sha": "b87dd401467854e3358100433771cde05b2138d8",
+      "version": "main",
+      "status": "ADVANCED",
+      "comparison": {
+        "baseline_sha": "5dcf1b0741acaef4cbcbd89741b7445f96e074ef",
+        "ahead_by": 1,
+        "behind_by": 0,
+        "status": "ADVANCED"
+      },
+      "evidence_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/commit/b87dd401467854e3358100433771cde05b2138d8",
+      "notes": "Exact main ref selected from repository-scoped GitHub commit search and compared against the preceding independently recorded main SHA."
+    },
+    {
+      "object_id": "lab_public_synthetic_only-return-dock",
+      "kind": "source_file",
+      "repository": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+      "ref": "main:docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md",
+      "source_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/main/docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md",
+      "source_changed_at": null,
+      "source_time_status": "NOT_EXPOSED",
+      "observed_at": "2026-12-23T07:27:31.662Z",
+      "sha": "c660f2c660d70210e2f35643ac97564e5a5b3995",
+      "version": "PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003",
+      "status": "UNCHANGED",
+      "comparison": {
+        "baseline_sha": "c660f2c660d70210e2f35643ac97564e5a5b3995",
+        "status": "UNCHANGED"
+      },
+      "evidence_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/main/docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md",
+      "notes": "Independently fetched from main; same blob SHA as the preceding verified snapshot."
+    }
+  ],
+  "open_obligations": [
+    {
+      "id": "PALANG-OPEN-OBLIGATION-FIRST-CONTINUITY-20261217-002",
+      "status": "OPEN",
+      "progress": "IN_PROGRESS",
+      "notes": "Automatic interruption capture/recovery acceptance remains unimplemented or unverified."
+    },
+    {
+      "id": "P0_SEQUENCE_GAP_11",
+      "status": "OPEN",
+      "progress": "BLOCKED",
+      "notes": "Sequence 11 remains absent; never synthesize or renumber."
+    },
+    {
+      "id": "EVENT_IDENTITY_COLLISION_AUDIT",
+      "status": "OPEN",
+      "progress": "IN_PROGRESS",
+      "notes": "Duplicate event IDs with different payload fingerprints require explicit collision quarantine."
+    },
+    {
+      "id": "RECEIPT_PARENTAGE",
+      "status": "OPEN",
+      "progress": "IN_PROGRESS",
+      "notes": "Unresolved/multiple exact parents remain UNKNOWN or AMBIGUOUS_PARENTAGE."
+    },
+    {
+      "id": "CI_RUNNER_OBSERVABILITY",
+      "status": "OPEN",
+      "progress": "INFRA_UNKNOWN",
+      "notes": "A job with no executed steps is not a test result; do not infer Billing or Python failure."
+    }
+  ],
+  "redaction_note": "Sanitized role-scoped snapshot. Private owner payloads, private ledger rows/hashes, credentials, runtime secrets and private CI evidence are omitted."
+}
