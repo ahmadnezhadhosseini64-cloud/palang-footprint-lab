@@ -449,3 +449,25 @@ This is one logical project root and one continuing lineage across Mother, RAHM,
 
 ### Time provenance
 The rule's independent runtime registration time, as recorded by the private canonical reference, is 2026-12-22T14:47:24.792Z UTC / 2026-12-22T18:17:24.792+03:30 Asia/Tehran. This is the rule-registration time, not a GitHub commit time or the original owner-message time.
+
+## Owner-directed machine-readable state, identity and deterministic-reduction contract — 2026-12-23
+
+- Registration: `PALANG-STATE-MANIFEST-20261223-001`. This remains under the existing Golden Flourishing Return Dock; it creates no new root, mission, task, queue, scheduler, automation, Connection or event stream.
+- Snapshot `PALANG-STATE-MANIFEST-20261223-002.json` supersedes the initial `...001.json` snapshot without modifying or deleting it. Schema: `PALANG-STATE-MANIFEST.schema.json`.
+- Independent capture for snapshot .002: 2026-12-23T07:30:01.382Z UTC / 2026-12-23T11:00:01.382+03:30 Asia/Tehran / 2026-12-23T08:30:01.382+01:00 Europe/Berlin. Owner device/send time: `NOT_EXPOSED`.
+- Each mutable object is reconciled independently: repository/default-branch ref, feature branch, PR, workflow run/job, source file, pointer, canonical ledger and artifact. Each record carries `source_changed_at`, `observed_at`, exact SHA/version, source/evidence URL, comparison state and notes. Source-change time and observer/read-back time are separate.
+- Allowed status values: `ADVANCED`, `UNCHANGED`, `BEHIND`, `DIVERGED`, `SUPERSEDED`, `UNKNOWN`, `NOT_READ`. Missing source timestamps are marked `NOT_EXPOSED`; unreadable objects stay `NOT_READ / UNKNOWN`. A later chat turn cannot make an earlier source snapshot current.
+- Implementation branches must start from a freshly read `main` and record its exact SHA. Keep PRs small and isolated. If a candidate's base moved or the graph is diverged, rebuild/reconcile from live Main; never force-merge or carry stale fixtures forward.
+- Identity rule: canonical JSON is UTF-8 encoded using deterministic key ordering and compact separators, then SHA-256 fingerprinted. Identity key is `(event_id, fingerprint)`. Same ID + same fingerprint = idempotent duplicate. Same ID + different fingerprint = `IDENTITY_COLLISION`; quarantine every conflicting version and select no winner. Alias is valid only through an explicit, source-backed owner-authorized alias record that names the exact target identity; never infer aliasing from similar payloads.
+- Parentage must resolve to an exact parent identity (event ID + fingerprint, and source offset/record reference where available). Missing or multiple candidates stay `UNKNOWN` / `AMBIGUOUS_PARENTAGE`; no guessing. Missing sequence numbers remain explicit `GAP` states; no synthetic sequence is created and no renumbering is allowed.
+- Reducer contract: deterministic read-model over an immutable ledger snapshot; input pins exact ledger SHA and output carries a deterministic state hash. No network, wall-clock dependency, file mutation or external side effects. Collision, unhashable payload, declared-hash mismatch, unresolved parentage and sequence gap remain distinct blockers. Fail-closed integrity gates prevent trusted projection while blockers exist.
+- CI evidence is separate from application-test evidence. Record workflow run, job, runner assignment, steps, logs and artifacts independently. Job with no executed steps = `INFRA_UNKNOWN / NOT_EXECUTED`, not Python RED and not PASS. Do not attribute Billing or another external cause without source evidence.
+- Definition of Done: exact base SHA; exact changed-file SHA; local deterministic test evidence; CI evidence or explicit `INFRA_UNKNOWN`; PR review/merge state; and independent post-merge Main read-back. Tool invocation alone is not completion.
+- Repository boundaries remain: Mother is owner-facing canonical; RAHM is private implementation/full-fidelity custody; MASTER is private sanitized archive; LAB is public synthetic/sanitized only. Private owner payloads, private ledger rows/hashes, credentials, runtime secrets and private CI evidence must never enter MASTER or LAB.
+- This is an append-only architecture contract under `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; NEXT-051 remains the sole queue and EVT-0398 remains the single event lineage. No new EVT revision is allocated and no open obligation is closed.
+
+### Sanitization and repository-local scope
+
+- This copy records only evidence permitted by its repository role. Private RAHM ledger rows/hashes, private PR details, credentials, runtime secrets and private CI evidence are excluded.
+- This public/sanitized snapshot records only this repository's own Main ref and Return Dock copy; it does not assert or expose the private repositories' current SHAs.
+
