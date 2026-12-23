@@ -484,3 +484,18 @@ Start each implementation branch from a freshly read exact default-branch SHA. C
 A stage is DONE only after exact-source SHA, current-base ancestry, executable test evidence, CI evidence or explicit INFRA_UNKNOWN disposition, merge proof, and independent default-branch read-back. Tool invocation or PR creation alone is not acceptance.
 
 This rule remains under the single common root, existing Return Dock, NEXT-051 and EVT-0398 lineage. No private implementation or P0 closure is asserted by this sanitized copy.
+
+
+---
+
+## SANITIZED RETURN-DOCK ENGINEERING STATUS — 2026-12-23
+
+Date anchor: `PALANG-DATE-ANCHOR-20261223-ASIA-TEHRAN`.
+
+The private executor prepared a fail-closed event-identity / parser / reducer / projection-gate candidate against its exact current Main. This LAB mirror contains no private implementation source, canonical ledger payloads, owner-only evidence, credentials, or private repository details.
+
+The exact candidate-head validation attempt produced three hosted workflow failures before any job step. Log retrieval returned `BlobNotFound`; no Python test command was exposed or executed. The condition is recorded as `INFRA_UNKNOWN / TESTS_NOT_EXECUTED`, not as a code-test failure and not as a test pass. No billing/quota attribution is made.
+
+The private candidate remains unmerged and on HOLD until exact-head tests execute with readable evidence. Historical identity conflicts, hash-integrity errors, receipt-parentage ambiguity, and owner-governed sequence gaps remain separate acceptance blockers.
+
+No private implementation is promoted to this public sanitized repository. No historical event is rewritten, no sequence is fabricated or renumbered, and no P0 closure is asserted. This status is attached to the existing Return Dock and sole NEXT-051 chain; it creates no new root, queue, task, mission, or event sequence.
