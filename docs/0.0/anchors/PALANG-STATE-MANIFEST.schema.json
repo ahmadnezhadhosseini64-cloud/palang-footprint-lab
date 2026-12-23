@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint/blob/main/docs/0.0/anchors/PALANG-STATE-MANIFEST.schema.json",
+  "$id": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/main/docs/0.0/anchors/PALANG-STATE-MANIFEST.schema.json",
   "title": "Palang per-object State Manifest",
   "type": "object",
   "required": [
