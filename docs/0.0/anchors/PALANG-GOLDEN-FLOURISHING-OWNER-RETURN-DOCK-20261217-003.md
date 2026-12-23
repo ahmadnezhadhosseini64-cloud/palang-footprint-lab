@@ -499,3 +499,18 @@ The exact candidate-head validation attempt produced three hosted workflow failu
 The private candidate remains unmerged and on HOLD until exact-head tests execute with readable evidence. Historical identity conflicts, hash-integrity errors, receipt-parentage ambiguity, and owner-governed sequence gaps remain separate acceptance blockers.
 
 No private implementation is promoted to this public sanitized repository. No historical event is rewritten, no sequence is fabricated or renumbered, and no P0 closure is asserted. This status is attached to the existing Return Dock and sole NEXT-051 chain; it creates no new root, queue, task, mission, or event sequence.
+
+
+---
+
+## SANITIZED POST-MERGE RECONCILIATION — 2026-12-23
+
+The private RAHM reducer implementation has now been merged into its existing Main and its status record synchronized under the existing Return Dock. The code integration is complete at the Git level only; no successful private test execution is claimed. Private Runner validation still fails before any step is executed, with root cause unknown.
+
+The public LAB mirror remains sanitized: no private event rows, payloads, collision digests, credentials, private job identifiers, or internal execution artifacts are copied here. At the policy level:
+- Conflicting versions with the same event identity remain quarantined; no winner is selected.
+- Sequence gaps remain GAP and are never fabricated or renumbered.
+- A pre-step CI failure is recorded as INFRA_UNKNOWN / TESTS_NOT_EXECUTED, not as a code-test failure or pass.
+- Private RAHM P0 remains OPEN / IN_PROGRESS / HOLD. Public LAB status does not establish private Runner or P0 acceptance.
+
+No new root, queue, task, mission, scheduler, automation, Connection or event stream is created.
