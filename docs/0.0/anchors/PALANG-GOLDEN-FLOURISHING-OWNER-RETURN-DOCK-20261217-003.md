@@ -653,3 +653,12 @@ This public mirror contains no private owner payloads, private source files, exa
 - No private payload, ledger row, exact digest, secret or private execution artifact is mirrored into MASTER/LAB.
 - The correction was made before accepting the record as hash-verified. Existing P0 status remains OPEN; all unresolved items remain OPEN. Owner stop stays POINT-ESKAN.
 - Existing canonical root and sole NEXT-051 remain unchanged. No new root, queue, mission, task, scheduler, automation, Connection or event stream was created.
+
+
+## SANITIZED FINAL POST-MERGE READBACK / POINT-ESKAN STOP — 2026-12-24
+
+- Final correction/readback registrations were merged: Mother #366 at 2026-12-24T10:06:56Z (Main 491c25d51fd999f8bf2dfef38b4cbee853cb27ab); RAHM #156 at 10:07:02Z (Main cc3653e8b3c0ea1da780d7ec6a34ea316cebf67b); MASTER #101 at 10:07:07Z (Main 2dc2bbe243ac7125ad06759ef5740e70c5858661); LAB #147 at 10:07:12Z (Main f7321135eb5f3090945d2cea4ecec4398cb0a0c3).
+- Independent post-merge readback time: 2026-12-24T13:37:24+03:30 / 10:07:24Z / 11:07:24+01:00. All four Main heads equal their corresponding merge SHAs and each Main contains the Return Dock file.
+- The private RAHM ledger is read back at 853 valid JSONL rows, zero parse failures, terminal .445. Private ledger/payload hashes and row contents remain in Mother/RAHM only.
+- P0 remains OPEN; all unresolved work remains OPEN. Owner stop remains POINT-ESKAN and future resume remains under the existing NEXT-051.
+- This is a deliberate stop, not acceptance, delivery or owner ACK. No private payload, ledger row, digest, credential, secret or private execution artifact is mirrored here.
