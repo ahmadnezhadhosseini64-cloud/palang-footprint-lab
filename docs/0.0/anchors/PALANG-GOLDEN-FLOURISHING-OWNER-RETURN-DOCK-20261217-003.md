@@ -627,3 +627,10 @@ This public mirror contains no private owner payloads, private source files, exa
 - Four Main refs were independently read before this capture and matched their previously recorded merge commits. No new root or parallel queue was created.
 - P0 remains OPEN; sequence 11 remains GAP; identity and receipt-parent issues remain unresolved; tests remain NOT EXECUTED / NO PASS; CI/Runner remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
 - Owner stop remains POINT-ESKAN. Preserve all incomplete work for later continuation under the existing NEXT-051. No private payload, ledger row, hash, credentials, secrets or private execution artifact is mirrored here.
+
+
+## SANITIZED POST-MERGE READBACK — OWNER POINT-ESKAN RECONFIRMATION
+
+- The repeat-confirmation Return Dock update is merged in all four repositories: Mother PR #362 (2026-12-24T09:52:12Z; Main d71114afa08829388b6fc38aa1f9bffdbd113339), RAHM PR #152 (09:52:16Z; Main f2e3641a1c59be473072682321fd8bbd3d2e84fc), MASTER PR #97 (09:52:21Z; Main 4c23b31005e7a813a31777baa53fab28c983d84c), LAB PR #143 (09:52:26Z; Main f607b1a2ec340bc4de21b8724e7435db00eca314).
+- Post-merge direct readback confirmed each Main head and Return Dock file. Private RAHM ledger and payload details remain in private repositories only.
+- P0 remains OPEN; all unproven work remains OPEN. Owner stop remains POINT-ESKAN; resume from the existing NEXT-051 only after fresh source and obligation recovery. No new root or parallel queue is created.
