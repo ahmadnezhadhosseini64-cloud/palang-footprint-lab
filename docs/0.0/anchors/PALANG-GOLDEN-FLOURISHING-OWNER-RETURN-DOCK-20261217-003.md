@@ -557,3 +557,21 @@ This public mirror contains no private owner payloads, private source files, exa
 - The private P0 proposal remains OPEN / DRAFT / NOT MERGED and is diverged from current private Main. It must not be merged as-is. No private tests have executed; no PASS is claimed.
 - Sequence 11 remains GAP pending independent provenance. Historical identity conflicts and receipt-parent ambiguity remain unresolved and fail closed. P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE.
 - This documentation synchronization does not assert P0 closure, private execution, delivery, or owner ACK. No private owner payload, JSONL row, source path, branch/commit identifier, credential, secret or raw execution artifact is mirrored here.
+---
+
+## OWNER-DIRECTED MOBILE-ONLY / ZERO-COST EXECUTION PATH RECONCILIATION — 2026-12-24
+
+- Independent observer time sample: 2026-12-24T07:34:32+03:30 Asia/Tehran / 2026-12-24T04:04:32Z UTC / 2026-12-24T05:04:32+01:00 Europe-Berlin. This is observer/read-back time, not a source-change time, Git commit time, or owner-device send time. Owner-device send time: NOT_EXPOSED.
+- Existing root, Return Dock, sole NEXT-051 queue, mission, task, Connection and EVT-0398 lineage remain unchanged. This append creates no new root, queue, task, mission, scheduler, automation, event stream or parallel evidence ledger.
+- Owner constraint applied: Android phone only; no laptop; no paid service; no billing top-up. Do not prescribe paid GitHub plans, paid Actions minutes, or Codespaces as the primary route.
+- Priority order for free execution paths: (1) agent-side API archive/file retrieval plus real Python execution if an actual execution runtime is available; (2) optional owner-side mobile browser/account-settings inspection only if the owner elects it; (3) optional Google Colab mobile execution, only if the owner elects it. No owner action is presumed or silently assigned.
+- Important capability boundary: the connected GitHub API reader can retrieve text files and metadata, but this session has no shell/Python runtime that can download a repository tarball and run unittest. Binary tarball execution through the API has NOT been performed. Therefore route (1) is a valid candidate path, not completed execution evidence.
+- GitHub Actions observations remain PRE_STEP_FAILURE / INFRA_UNKNOWN / TESTS_NOT_EXECUTED where jobs have no executed steps and no usable logs. Billing/quota exhaustion and repository Actions disablement have NOT been independently inspected; do not label CI permanently unavailable or attribute a cause without direct account/repository evidence.
+- Colab remains a possible free mobile route, not a guaranteed result. If used, never embed a PAT in notebook source, command text, output, or a persistent Git remote. Use an ephemeral secret input (for example getpass), minimum repository-only permissions, short expiry, and revoke it after use. Never commit credentials.
+- Test acceptance requires exact target SHA, exact Workflow module list, Python version, full stdout/stderr, exit code, output SHA-256, runtime identity, and a durable evidence commit followed by independent read-back. A test invocation or a generated evidence file without independent read-back is not acceptance.
+- No unittest execution, successful test result, evidence commit, billing diagnosis, or owner Colab action is claimed by this registration.
+- P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. Sequence 11 remains GAP pending non-circular timestamp/digest provenance. Identity collisions at rows 79/81 and 800/802 remain unresolved and fail closed; receipt-parent ambiguity remains open. Test status remains NOT EXECUTED / NO PASS.
+- This append is a recovery/operating decision under the existing Return Dock, not a claim that the P0 acceptance gate has been satisfied.
+### Sanitized scope
+- The private implementation proposal remains separate from this sanitized mirror. Its exact branch, commit identifiers, private workflow job identifiers, private ledger rows and private payload hashes are intentionally not mirrored here.
+- No private unittest execution or P0 closure is asserted. Public mirror registration cannot establish private RAHM execution.
