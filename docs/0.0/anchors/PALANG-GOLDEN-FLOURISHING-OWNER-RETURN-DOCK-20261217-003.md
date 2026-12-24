@@ -645,3 +645,12 @@ This public mirror contains no private owner payloads, private source files, exa
 - PR #145 remains OPEN / DRAFT / NOT MERGED and diverged from current RAHM Main (44 ahead / 29 behind); do not merge it as-is.
 - Public MASTER/LAB contain sanitized status only. No private owner payload, private JSONL rows, private hashes, credentials, secrets or private execution artifacts are mirrored here.
 - Owner stop remains POINT-ESKAN. Preserve all incomplete work under the existing NEXT-051; no new root, queue, mission, task, scheduler, automation, Connection or event stream is created.
+
+
+## SANITIZED SHA-256 CORRECTION / POINT-ESKAN STATUS — 2026-12-24
+
+- A post-merge audit found a single incorrect SHA-256 claim in one private OBLIGATION_PROGRESS event (.441). The source file, Git blob identity and byte count were intact; the digest was independently recomputed and a correction was appended as EVT-0398.443. The prior event was not rewritten.
+- Private correction details and canonical ledger rows remain confined to Mother/RAHM. Public mirrors contain only the existence and disposition of the correction, not private payloads or hashes.
+- The replay remains one deduplicated owner interaction. The stale competing replay PRs Mother #365, RAHM #155, MASTER #100 and LAB #146 were closed without merge; the authoritative earlier replay remains merged through Mother #364, RAHM #154, MASTER #99 and LAB #145.
+- P0 remains OPEN. Sequence 11 remains GAP; unresolved identity conflicts and receipt-parent ambiguity remain open/fail-closed; tests remain NOT EXECUTED / NO PASS; CI/Runner remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
+- Owner stop remains POINT-ESKAN. Preserve all incomplete work under the existing NEXT-051; no new root, queue, mission, task, scheduler, automation, Connection or event stream is created.
