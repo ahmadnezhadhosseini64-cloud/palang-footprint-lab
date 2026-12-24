@@ -539,3 +539,11 @@ This public mirror contains no private owner payloads, private source files, exa
 - Host integration, external evidence verification and turn-checkpoint runtime are deferred from P0 acceptance. They are not represented as P0 blockers or completion.
 - P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. Private Runner state remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED; public LAB execution is not evidence of private execution.
 - This sanitized entry contains no private owner payload, private JSONL row, private source path, branch/commit identifier, credential, secret, or raw execution artifact. It is not a private acceptance receipt and does not assert P0 closure.
+---
+
+## SANITIZED MAIN-REF RECONCILIATION — 2026-12-24
+
+- Second independent time sample: 2026-12-24T07:27:14+03:30 Asia/Tehran / 2026-12-24T03:57:14Z UTC / 2026-12-24T04:57:14+01:00 Europe-Berlin.
+- The four registration proposals were based on freshly read main refs; branch file read-backs matched their written blob hashes. They remain Draft and unmerged, not Main state.
+- The private P0 proposal was compared with the current private default branch and is DIVERGED: its head is 44 commits ahead and 4 commits behind current main. It is not current-base aligned and must not be merged as-is.
+- No private hashes, branch names, source payloads, ledger rows or execution artifacts are mirrored here. No P0 closure is asserted.
