@@ -547,3 +547,13 @@ This public mirror contains no private owner payloads, private source files, exa
 - The four registration proposals were based on freshly read main refs; branch file read-backs matched their written blob hashes. They remain Draft and unmerged, not Main state.
 - The private P0 proposal was compared with the current private default branch and is DIVERGED: its head is 44 commits ahead and 4 commits behind current main. It is not current-base aligned and must not be merged as-is.
 - No private hashes, branch names, source payloads, ledger rows or execution artifacts are mirrored here. No P0 closure is asserted.
+---
+
+## SANITIZED RETURN-DOCK MERGE AND MAIN READ-BACK CORRECTION — 2026-12-24
+
+- This append supersedes earlier wording that described the four Return Dock mirror proposals as still Draft/unmerged. The sanitized Return Dock synchronization has now been merged to the four repository Main branches through their required PR workflows.
+- Independent read-back time: 2026-12-24T07:28:48+03:30 Asia/Tehran / 2026-12-24T03:58:48Z UTC / 2026-12-24T04:58:48+01:00 Europe-Berlin.
+- The four documentation synchronization PRs are merged. Each post-merge Main Return Dock file was independently fetched and its blob matched the corresponding merged PR result. Exact private repository implementation details and payloads are intentionally omitted.
+- The private P0 proposal remains OPEN / DRAFT / NOT MERGED and is diverged from current private Main. It must not be merged as-is. No private tests have executed; no PASS is claimed.
+- Sequence 11 remains GAP pending independent provenance. Historical identity conflicts and receipt-parent ambiguity remain unresolved and fail closed. P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE.
+- This documentation synchronization does not assert P0 closure, private execution, delivery, or owner ACK. No private owner payload, JSONL row, source path, branch/commit identifier, credential, secret or raw execution artifact is mirrored here.
