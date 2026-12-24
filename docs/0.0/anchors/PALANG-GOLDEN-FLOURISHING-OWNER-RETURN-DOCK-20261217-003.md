@@ -588,3 +588,17 @@ This public mirror contains no private owner payloads, private source files, exa
 - Do not confuse the GitHub connector's successful API reads with successful runtime network access. The two paths are independent.
 - P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. No owner action, billing change, Colab run, or test evidence is implied.
 - Sanitized boundary: exact private PR head, Main SHA, branch identifiers, workflow job identifiers and private ledger data remain only in Mother/RAHM. This mirror reports only that the private proposal is diverged and P0 remains open.
+
+
+---
+
+## SANITIZED OWNER RE-ENTRY / INTERRUPTION-RECOVERY REGISTRATION — 2026-12-24
+
+- Existing common root, Golden Flourishing Return Dock 003, sole NEXT-051 queue, mission, task, Connection and EVT-0398 lineage remain unchanged. No parallel root, queue, mission, task, scheduler, automation, Connection or event stream is created.
+- Independent observer time: 2026-12-24T10:48:08+03:30 Asia/Tehran / 2026-12-24T07:18:08Z UTC / 2026-12-24T08:18:08+01:00 Europe/Berlin. Owner-device send time: NOT_EXPOSED. This is observer/capture time, not a Git commit or source-change time.
+- All four repository Main refs were independently read before this append. Their own source commit times and read-back identities are maintained per repository; timestamps are not inferred from conversation order.
+- Current owner re-entry was registered as EVT-0398.425–.431 in the existing private EVT-0398 stream. This public/sanitized mirror contains no raw owner INPUT, assistant OUTPUT, private JSONL rows, private hashes, private branch internals, credentials or runtime secrets.
+- The interruption-recovery rule remains mandatory: on every active re-entry, recover the latest source state, open obligations, incomplete outputs, failed predecessor stages and exact resume locations before continuing. The owner is not the reminder mechanism.
+- P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. Sequence 11 remains GAP pending independent provenance. Historical identity conflicts remain unresolved and fail closed; receipt-parent ambiguity remains open. Exact-head tests are NOT EXECUTED / NO PASS where no readable execution evidence exists.
+- Prior Return Dock documentation synchronization is already merged in all four repositories. Documentation synchronization does not close P0 engineering acceptance, test execution, delivery or owner ACK.
+- Owner stop target: POINT-ESKAN. Close only directly evidenced feasible work; leave all unproven dependencies OPEN for later completion. No forward phase is started.
