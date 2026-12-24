@@ -645,3 +645,11 @@ This public mirror contains no private owner payloads, private source files, exa
 - PR #145 remains OPEN / DRAFT / NOT MERGED and diverged from current RAHM Main (44 ahead / 29 behind); do not merge it as-is.
 - Public MASTER/LAB contain sanitized status only. No private owner payload, private JSONL rows, private hashes, credentials, secrets or private execution artifacts are mirrored here.
 - Owner stop remains POINT-ESKAN. Preserve all incomplete work under the existing NEXT-051; no new root, queue, mission, task, scheduler, automation, Connection or event stream is created.
+
+
+## SANITIZED DIGEST-CORRECTION RECONCILIATION — 2026-12-24
+
+- A second independent digest check found and corrected a SHA-256 transcription/calculation error affecting one prior private obligation-progress record. The original ledger row is preserved; a separate append-only correction record (.443) and receipts (.444–.445) were added in private Mother/RAHM custody.
+- No private payload, ledger row, exact digest, secret or private execution artifact is mirrored into MASTER/LAB.
+- The correction was made before accepting the record as hash-verified. Existing P0 status remains OPEN; all unresolved items remain OPEN. Owner stop stays POINT-ESKAN.
+- Existing canonical root and sole NEXT-051 remain unchanged. No new root, queue, mission, task, scheduler, automation, Connection or event stream was created.
