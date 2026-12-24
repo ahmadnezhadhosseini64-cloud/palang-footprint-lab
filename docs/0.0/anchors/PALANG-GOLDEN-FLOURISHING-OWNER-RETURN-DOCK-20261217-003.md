@@ -689,3 +689,18 @@ This public mirror contains no private owner payloads, private source files, exa
 - Private Runner/CI remains unverified, GPR remains OFF, and no deployment, delivery, transport or ACK is claimed.
 - Owner stop remains POINT-ESKAN. Resume through the existing chain and `NEXT-051` only. No forward phase starts.
 - This is a deliberate administrative closeout and durable stop, not P0 engineering acceptance or project completion.
+
+
+---
+
+## SANITIZED OWNER CONTINUITY CUSTODY — EVT-0398 .456–.462 — 2026-12-24
+
+- Owner requirement is now registered append-only under the existing EVT-0398 stream: Palang-Yaar, not the owner, owns continuity custody for unfinished instructions, decisions, open obligations and recovery context.
+- On every active return after a new input, restart, network interruption or app/context loss, the assistant must re-fetch the fixed Mother pointer, all four current Main refs, the existing Return Dock and private canonical RAHM ledger; reconcile freshness and timestamps; restore the oldest dependency-ready work under the sole existing NEXT-051 chain; and avoid asking the owner to repeat known context.
+- Exact input/output, partial and failed outcomes, time, evidence, status transitions and receipts must remain append-only. Work is closed only with direct acceptance evidence. The owner may stop at POINT-ESKAN without losing the saved continuation state.
+- Seven event children .456–.462 were registered: INPUT, OUTPUT, BEHAVIOR_TRACE, TIME_BINDING, RECEIPT, OBLIGATION_PROGRESS and LEDGER_RECEIPT. The private source-pair and ledger proof remains in Mother/RAHM only; no private owner payload, JSONL rows, private hashes or execution secrets are mirrored here.
+- Independent observer samples: 2026-12-24 14:23:04 Asia/Tehran (10:53:04Z UTC; 11:53:04+01:00 Berlin) for the time binding; later post-append readback 14:29:00 Asia/Tehran (10:59:00Z UTC; 11:59:00+01:00 Berlin). These are observer times, not owner-device or Git source-change times.
+- Canonical private RAHM ledger was fetched and parsed after append: 870 valid JSONL records, zero parse errors, terminal .462. Exact private blob and row details remain in private Mother/RAHM custody.
+- Existing P0 obligation remains OPEN / IN_PROGRESS, progress sequence 23. Sequence 11 remains GAP; identity conflicts remain fail-closed; receipt-parent ambiguity remains open; PR #145 remains unmerged; exact-head tests remain NOT EXECUTED / NO PASS; private Runner/CI remains INFRA_UNKNOWN; GPR OFF.
+- No new root, queue, task, mission, Connection, automation or event stream was created. Owner stop remains POINT-ESKAN; resume via the existing NEXT-051 only.
+- This is continuity-custody registration and recovery procedure, not P0 engineering acceptance, delivery, deployment or ACK.
