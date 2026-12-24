@@ -634,3 +634,14 @@ This public mirror contains no private owner payloads, private source files, exa
 - The repeat-confirmation Return Dock update is merged in all four repositories: Mother PR #362 (2026-12-24T09:52:12Z; Main d71114afa08829388b6fc38aa1f9bffdbd113339), RAHM PR #152 (09:52:16Z; Main f2e3641a1c59be473072682321fd8bbd3d2e84fc), MASTER PR #97 (09:52:21Z; Main 4c23b31005e7a813a31777baa53fab28c983d84c), LAB PR #143 (09:52:26Z; Main f607b1a2ec340bc4de21b8724e7435db00eca314).
 - Post-merge direct readback confirmed each Main head and Return Dock file. Private RAHM ledger and payload details remain in private repositories only.
 - P0 remains OPEN; all unproven work remains OPEN. Owner stop remains POINT-ESKAN; resume from the existing NEXT-051 only after fresh source and obligation recovery. No new root or parallel queue is created.
+
+
+## SANITIZED OWNER REPLAY DEDUPLICATION / POINT-ESKAN STOP — 2026-12-24
+
+- The owner resubmitted the existing Return Dock report multiple times and reiterated the instruction to register and time-anchor it. This is one deduplicated re-confirmation, not multiple new event copies.
+- The repeat is attached to the existing EVT-0398 lineage as records .436–.440 in private Mother/RAHM custody. Private payloads, private ledger rows, hashes and source contents are intentionally not mirrored here.
+- Independent capture samples: .436–.439 at 2026-12-24T13:27:32+03:30 / 09:57:32Z / 10:57:32+01:00; .440 at 13:29:49+03:30 / 09:59:49Z / 10:59:49+01:00. These are observer times, not owner-device or Git source-change timestamps.
+- Immediately before this replay branch, Mother #363, RAHM #153, MASTER #98 and LAB #144 were merged and their Main refs independently matched their merge commits.
+- P0 remains OPEN. Sequence 11 remains GAP; unresolved identity conflicts and receipt-parent ambiguity remain fail-closed/open; exact-head tests remain NOT EXECUTED / NO PASS; CI/Runner remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
+- Public MASTER/LAB remain sanitized only: no private owner payload, JSONL rows, private hashes, credentials, secrets or private execution artifacts are included.
+- Owner stop remains POINT-ESKAN. Preserve all incomplete work under the existing NEXT-051; do not create a new root, queue, mission, task, scheduler, automation, Connection or event stream.
