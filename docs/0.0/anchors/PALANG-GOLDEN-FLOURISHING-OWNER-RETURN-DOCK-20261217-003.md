@@ -662,3 +662,11 @@ This public mirror contains no private owner payloads, private source files, exa
 - The private RAHM ledger is read back at 853 valid JSONL rows, zero parse failures, terminal .445. Private ledger/payload hashes and row contents remain in Mother/RAHM only.
 - P0 remains OPEN; all unresolved work remains OPEN. Owner stop remains POINT-ESKAN and future resume remains under the existing NEXT-051.
 - This is a deliberate stop, not acceptance, delivery or owner ACK. No private payload, ledger row, digest, credential, secret or private execution artifact is mirrored here.
+
+
+## SANITIZED CURRENT PR #145 FRESHNESS CORRECTION — 2026-12-24
+
+- Current PR #145 remains OPEN / DRAFT / NOT MERGED. Fresh compare against current RAHM Main is DIVERGED: 44 commits ahead / 49 behind. The earlier 44/29 value was a valid earlier timestamped snapshot against an older Main and is not current. Do not merge PR #145 as-is.
+- The private correction and ledger receipt were appended under existing EVT-0398 as .446–.448 in Mother/RAHM. Public mirrors contain no private payloads, private ledger rows, exact digests, credentials or private execution artifacts.
+- P0 remains OPEN. Sequence 11 remains GAP; identity conflicts and receipt-parent ambiguity remain unresolved; tests remain NOT EXECUTED / NO PASS; CI/Runner remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
+- Owner stop remains POINT-ESKAN. Preserve all incomplete work under existing NEXT-051; no new root, queue, mission, task, scheduler, automation, Connection or event stream.
