@@ -618,3 +618,12 @@ This public mirror contains no private owner payloads, private source files, exa
 - Public LAB remains sanitized and synthetic only; no private owner payload, ledger rows/hashes, credentials, secrets, or private execution artifacts are included.
 - Owner stop target: POINT-ESKAN. Existing common root, Return Dock, sole NEXT-051, mission, task, Connection, and EVT-0398 lineage remain unchanged. No new root, queue, mission, task, scheduler, automation, Connection or event stream is created.
 - On the next active owner input, recover current source-backed state and all open obligations/incomplete outputs before resuming the oldest dependency-ready NEXT-051 item. Do not ask the owner to restate prior instructions. All unproven work remains OPEN.
+
+
+## SANITIZED OWNER RECONFIRMATION / POINT-ESKAN TIME ANCHOR — 2026-12-24
+
+- A repeated owner request to register and time-anchor the stop report was captured privately under the existing EVT-0398 lineage as four append-only records (.432–.435). Private payloads, hashes and canonical ledger rows remain confined to Mother/RAHM.
+- Capture observer time: 2026-12-24T13:19+03:30 Asia/Tehran (minute precision); 09:49Z UTC; 10:49+01:00 Europe/Berlin. This is not an owner-device send time or Git source-change time.
+- Four Main refs were independently read before this capture and matched their previously recorded merge commits. No new root or parallel queue was created.
+- P0 remains OPEN; sequence 11 remains GAP; identity and receipt-parent issues remain unresolved; tests remain NOT EXECUTED / NO PASS; CI/Runner remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
+- Owner stop remains POINT-ESKAN. Preserve all incomplete work for later continuation under the existing NEXT-051. No private payload, ledger row, hash, credentials, secrets or private execution artifact is mirrored here.
