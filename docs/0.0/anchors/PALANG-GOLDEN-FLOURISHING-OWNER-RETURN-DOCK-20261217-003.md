@@ -602,3 +602,19 @@ This public mirror contains no private owner payloads, private source files, exa
 - P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. Sequence 11 remains GAP pending independent provenance. Historical identity conflicts remain unresolved and fail closed; receipt-parent ambiguity remains open. Exact-head tests are NOT EXECUTED / NO PASS where no readable execution evidence exists.
 - Prior Return Dock documentation synchronization is already merged in all four repositories. Documentation synchronization does not close P0 engineering acceptance, test execution, delivery or owner ACK.
 - Owner stop target: POINT-ESKAN. Close only directly evidenced feasible work; leave all unproven dependencies OPEN for later completion. No forward phase is started.
+
+ 
+## SANITIZED OWNER POINT-ESKAN STOP RECEIPT / FOUR-REPOSITORY MERGE — 2026-12-24
+
+- Owner interruption/re-entry custody was recorded privately in Mother and RAHM as seven append-only EVT-0398 records (.425–.431), with independent time binding. This LAB copy contains only sanitized architecture/status and no private source payloads or ledger rows.
+- Four Return Dock PRs were merged:
+  - Mother #360 at 2026-12-24T07:23:36Z, merge/Main commit 271bfb2fcbd84b393b960b489cb44f95e7cd936d.
+  - RAHM #150 at 2026-12-24T07:23:39Z, merge/Main commit c5ae4f29aa8d2bda14a0e0058140774d6a190a22.
+  - MASTER #95 at 2026-12-24T07:23:42Z, merge/Main commit b812a15879da4abbd0414dff55dfba50baa5903d.
+  - LAB #141 at 2026-12-24T07:23:46Z, merge/Main commit d8355b5a65c4fc17b96579a476188acb67a942f9.
+- Independent observer sample: 2026-12-24T10:57:32+03:30 / 2026-12-24T07:27:32Z / 2026-12-24T08:27:32+01:00. This is not a Git commit/source-change time.
+- Private P0 remains OPEN / IN_PROGRESS. Sequence 11 remains GAP pending independent provenance; unresolved identity conflicts remain fail-closed; receipt-parent ambiguity remains open. Exact-head tests remain NOT EXECUTED / NO PASS; pre-step CI/Runner failures remain INFRA_UNKNOWN / TESTS_NOT_EXECUTED.
+- Host integration, external Evidence Verifier and turn-checkpoint runtime are deferred from the narrow P0 acceptance gate. This sanitized mirror does not claim their execution or completion.
+- Public LAB remains sanitized and synthetic only; no private owner payload, ledger rows/hashes, credentials, secrets, or private execution artifacts are included.
+- Owner stop target: POINT-ESKAN. Existing common root, Return Dock, sole NEXT-051, mission, task, Connection, and EVT-0398 lineage remain unchanged. No new root, queue, mission, task, scheduler, automation, Connection or event stream is created.
+- On the next active owner input, recover current source-backed state and all open obligations/incomplete outputs before resuming the oldest dependency-ready NEXT-051 item. Do not ask the owner to restate prior instructions. All unproven work remains OPEN.
