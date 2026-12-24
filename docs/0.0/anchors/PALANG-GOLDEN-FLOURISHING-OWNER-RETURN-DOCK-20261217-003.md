@@ -524,3 +524,26 @@ The owner registration remains attached to the existing EVT-0398 lineage and Ret
 Private P0 remains OPEN. Sequence 11 stays GAP pending independent provenance. Historical identity conflicts remain unresolved and fail closed; receipt lineage remains ambiguous. The private implementation proposal is Draft/unmerged; no test PASS is asserted. Host integration and external evidence verification are deferred, not P0 prerequisites.
 
 This public mirror contains no private owner payloads, private source files, exact private branch/commit identifiers, line-level identity details, credentials, or raw execution artifacts. It does not assert private P0 closure.
+
+---
+
+## SANITIZED RETURN-DOCK REGISTRATION / INDEPENDENT READ-BACK — 2026-12-24
+
+- Existing common root, Return Dock, sole NEXT-051 and EVT-0398 lineage remain unchanged. No new root, queue, mission, task, scheduler, automation, Connection, event stream or parallel evidence ledger is created.
+- Independent time sample: 2026-12-24T07:26:01+03:30 Asia/Tehran / 2026-12-24T03:56:01Z UTC / 2026-12-24T04:56:01+01:00 Europe-Berlin. Owner-device send time: NOT_EXPOSED. This is observer time, not a source-change or Git commit timestamp.
+- Four-role main refs and Return Dock files were independently read. Exact private commit/blob identifiers are retained only in Mother and RAHM. Original source-change timestamps were not exposed; no timestamps are inferred.
+- A newer file read differed from an earlier snapshot; stale content was not overwritten. Target content is re-fetched immediately before each branch write.
+- Private canonical ledger read-back: 832 valid JSONL rows, zero parse errors, terminal cursor .424. This public mirror does not contain its rows, payloads, hashes or private blob identifiers.
+- Private implementation proposal remains OPEN / DRAFT / NOT MERGED; no private tests are claimed as executed and no PASS is asserted.
+- Sequence 11 remains owner-governed GAP pending independent non-circular timestamp and digest provenance. Historical identity conflicts remain unresolved and fail closed; receipt-parent ambiguity remains open.
+- Host integration, external evidence verification and turn-checkpoint runtime are deferred from P0 acceptance. They are not represented as P0 blockers or completion.
+- P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. Private Runner state remains INFRA_UNKNOWN / TESTS_NOT_EXECUTED; public LAB execution is not evidence of private execution.
+- This sanitized entry contains no private owner payload, private JSONL row, private source path, branch/commit identifier, credential, secret, or raw execution artifact. It is not a private acceptance receipt and does not assert P0 closure.
+---
+
+## SANITIZED MAIN-REF RECONCILIATION — 2026-12-24
+
+- Second independent time sample: 2026-12-24T07:27:14+03:30 Asia/Tehran / 2026-12-24T03:57:14Z UTC / 2026-12-24T04:57:14+01:00 Europe-Berlin.
+- The four registration proposals were based on freshly read main refs; branch file read-backs matched their written blob hashes. They remain Draft and unmerged, not Main state.
+- The private P0 proposal was compared with the current private default branch and is DIVERGED: its head is 44 commits ahead and 4 commits behind current main. It is not current-base aligned and must not be merged as-is.
+- No private hashes, branch names, source payloads, ledger rows or execution artifacts are mirrored here. No P0 closure is asserted.
