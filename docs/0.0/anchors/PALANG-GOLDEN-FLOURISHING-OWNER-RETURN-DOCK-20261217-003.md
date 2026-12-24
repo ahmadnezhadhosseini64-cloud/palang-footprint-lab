@@ -575,3 +575,16 @@ This public mirror contains no private owner payloads, private source files, exa
 ### Sanitized scope
 - The private implementation proposal remains separate from this sanitized mirror. Its exact branch, commit identifiers, private workflow job identifiers, private ledger rows and private payload hashes are intentionally not mirrored here.
 - No private unittest execution or P0 closure is asserted. Public mirror registration cannot establish private RAHM execution.
+
+---
+
+## CORRECTION — EXECUTION RUNTIME EXISTS; NETWORK FETCH FAILED — 2026-12-24
+
+- Independent observer time: 2026-12-24T07:36:50+03:30 Asia/Tehran / 2026-12-24T04:06:50Z UTC / 2026-12-24T05:06:50+01:00 Europe-Berlin. This is observer time, not source-change time or owner-device send time.
+- Correction to the immediately preceding mobile execution note: this session DOES have Python and shell execution runtimes. The prior wording that no runtime exists is superseded.
+- Direct archive retrieval was attempted from the GitHub API tarball endpoint for the requested commit. The runtime network returned `Temporary failure in name resolution` for `api.github.com`; the archive was not downloaded into the execution environment.
+- The connected GitHub integration can independently read GitHub text files and metadata, but its text-fetch path does not transfer a repository tarball into the Python/shell runtime. Therefore the proposed agent-side API route remains BLOCKED BY RUNTIME DNS / BINARY TRANSFER, not completed.
+- No repository checkout was executed, no `python -m unittest` command was run, no test output was generated, and no test PASS is claimed.
+- Do not confuse the GitHub connector's successful API reads with successful runtime network access. The two paths are independent.
+- P0 remains OPEN / PENDING_EXECUTION_AND_LINEAGE. No owner action, billing change, Colab run, or test evidence is implied.
+- Sanitized boundary: exact private PR head, Main SHA, branch identifiers, workflow job identifiers and private ledger data remain only in Mother/RAHM. This mirror reports only that the private proposal is diverged and P0 remains open.
