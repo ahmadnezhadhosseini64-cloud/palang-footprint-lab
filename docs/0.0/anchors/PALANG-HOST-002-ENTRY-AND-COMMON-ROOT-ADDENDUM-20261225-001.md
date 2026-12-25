@@ -718,3 +718,29 @@ This is an application time-source observation, not a cryptographic TSA timestam
 This receipt completes the recorded post-merge verification for PRs #396, #188, #131 and #181. It does not prove Host-002 admission: the exact GitHub username, owner-issued LAB Collaborator Write invitation, host acceptance, host's own ChatGPT OAuth authorization and first successful permitted write remain separate admission steps. The active phase remains Host-002 → LAB only; Runner/CI/billing/hosting remain deferred until on or after 2027-01-01, with no spending authorized.
 
 This receipt is another append to the existing common-root child under the existing owner Return Dock. It creates no new root, queue, mission, connection, event base or parallel ledger. The receipt itself must be merged through the four-repository PR route and independently fetched from all resulting Main branches before it is treated as the latest complete checkpoint.
+
+
+## Append-only independent time and fixed-point confirmation — 2026-12-25
+
+This entry records the independent time-source observation taken after the direct four-Main read-back of the preceding post-merge receipt. It is not a timestamp captured before the read-back and does not replace GitHub commit timestamps.
+
+### Four-repository source state observed before this time-anchor append
+
+| Repository | Main SHA | GitHub committer time (UTC) | Common-root blob |
+|---|---|---|---|
+| Mother | ce9b18161b59d11ea955fa437f74a4d02b8fed5c | 2026-12-25T07:40:25Z | 12e40448c0b8640b6b4a0b46e8f4b557fae7103b |
+| RAHM / Copy2 | c63b555439c4418ccc75ca353acfcd8024705eda | 2026-12-25T07:40:30Z | 12e40448c0b8640b6b4a0b46e8f4b557fae7103b |
+| MASTER | 6a6451e655e64aba6c2e07d1b37e4c58ef41002b | 2026-12-25T07:40:34Z | 12e40448c0b8640b6b4a0b46e8f4b557fae7103b |
+| LAB / Copy3 | 2fcf53abaeeeb0c6d29ef052097a6a76c7b965a5 | 2026-12-25T07:40:38Z | 12e40448c0b8640b6b4a0b46e8f4b557fae7103b |
+
+The four fetched common-root files were exactly equal, with 72,947 UTF-8 bytes and 72,735 decoded characters. The latest owner reaffirmation and its post-merge receipt were present in every copy.
+
+### Independent application time-source observation after that read-back
+
+- Asia/Tehran: 2026-12-25T11:10:54+03:30
+- UTC: 2026-12-25T07:40:54Z
+- Europe/Berlin: 2026-12-25T08:40:54+01:00
+
+This is an application time-source observation, not a cryptographic TSA timestamp. The source-change timestamps above and this independent observation are separate evidence and must not be conflated.
+
+This record is being appended to the same existing common-root file and existing Return Dock. It creates no new root, queue, mission, task, connection, event base, ledger or parallel automation. Its own PR round and final Main read-back are to be recorded by the next continuation from live source.
