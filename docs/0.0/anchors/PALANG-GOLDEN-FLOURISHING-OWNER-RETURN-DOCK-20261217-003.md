@@ -704,3 +704,22 @@ This public mirror contains no private owner payloads, private source files, exa
 - Existing P0 obligation remains OPEN / IN_PROGRESS, progress sequence 23. Sequence 11 remains GAP; identity conflicts remain fail-closed; receipt-parent ambiguity remains open; PR #145 remains unmerged; exact-head tests remain NOT EXECUTED / NO PASS; private Runner/CI remains INFRA_UNKNOWN; GPR OFF.
 - No new root, queue, task, mission, Connection, automation or event stream was created. Owner stop remains POINT-ESKAN; resume via the existing NEXT-051 only.
 - This is continuity-custody registration and recovery procedure, not P0 engineering acceptance, delivery, deployment or ACK.
+
+---
+
+## OWNER-DIRECTED HOST-002 UNRESTRICTED LAB ADMISSION — 2026-12-25
+
+- Existing root: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`.
+- Existing Return Dock: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`.
+- Existing mission/task/Connection and stable event stream remain unchanged. No parallel root, queue, mission, task, scheduler, automation, Connection, or event stream is created.
+- Owner decision: Host-002 receives unrestricted engineering scope throughout public `palang-footprint-lab` through the host's own GitHub account and Collaborator Write permission.
+- Stable identity labels retained: `PALANG-HOST-002-66e938b0b97f` and `PALANG-EXP-001-9e0a350edc62`.
+- Removed as admission blockers: task allowlist entries, task IDs, mandatory `host2-contributions/<task-id>/` path, fork-only workflow, `host2/` branch prefix, PR manifest, and per-change owner authorization.
+- Permitted work: create/edit/delete any public LAB content; create projects and capabilities; create branches and commits; open, review, comment on, and merge eligible PRs under GitHub rules.
+- Integration invariant: `main` remains PR-protected. This preserves reviewable history without restricting work scope.
+- Security invariant: no access to Mother, RAHM/Copy2, MASTER, private ledgers, owner raw inputs, credentials, or private secrets. All commits use the host's own GitHub identity.
+- Reusable future-host setup: `HOST-ONBOARDING-POLICY.md` is the single baseline; future hosts require only their own stable ID, GitHub username, and owner-sent Write invitation.
+- Direct source read before policy change: LAB Main `9b1f5950e99b487cea51acd65f423a7cb6f853e5`; source commit time 2026-12-24T11:00:33Z.
+- Independent runtime observer sample: `2026-12-25T04:31:05+03:30` Asia/Tehran / `2026-12-25T01:01:05Z` UTC / `2026-12-25T02:01:05+01:00` Europe/Berlin. This is distinct from Git source-change time.
+- Timestamp qualification: no external RFC 3161 timestamp-authority token was obtained in this operation. GitHub commit timestamps and post-merge readback are recorded separately; this observer sample is not a cryptographic TSA receipt.
+- Implementation state at registration: changes are being prepared as a branch/PR against the directly read Main. No merge or host invitation/acceptance is claimed until GitHub reports and fresh Main readback confirm them.
