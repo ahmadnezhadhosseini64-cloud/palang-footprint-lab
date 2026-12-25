@@ -73,7 +73,7 @@ The Golden Bloom child return point PR #111 was merged on 2026-12-18; the file i
 - Collaborator Write invitation: pending owner action.
 - Invitation acceptance: not verified.
 - ChatGPT GitHub OAuth: owner reports the app connection has been enabled; Host-002 must authorize their own GitHub identity and test the actual available read/write scope.
-- Actual live branch-protection settings: not independently verified by the current integration.
+- Live LAB Main ruleset was directly fetched on 2026-12-25: ID 28352035, name COPY3-LAB-MAIN-PROTECTION, enforcement active on refs/heads/main; it requires PR-based updates and Code Owner Review, prohibits deletion/non-fast-forward, and allows merge/squash/rebase. This confirms Main protection rules, not Host-002 membership or acceptance.
 
 ## 7. Recommended Host-002 workflow
 
@@ -83,7 +83,14 @@ The Golden Bloom child return point PR #111 was merged on 2026-12-18; the file i
 4. Connect that same GitHub account to the host's own ChatGPT account.
 5. Ask the GPT to read the live public LAB README and explain the architecture before changing anything.
 6. For an independent project, create a clearly separated LAB folder with README, scope, architecture, synthetic-data boundary and tests.
-7. Work on a feature branch, open a PR to LAB main, attach test/evidence details and wait for review/merge.
+7. After Collaborator Write is accepted and verified, work across the full LAB repository on a feature branch, implement a meaningful independent project increment with tests/evidence, open a PR to LAB main, and merge eligible PRs only when actual GitHub permissions and the active ruleset allow it. Do not pause ordinary low-risk LAB work for a separate owner approval per file or task; sensitive architectural/security changes remain owner-controlled.
 8. After disconnect, recover from current main, this map, the common-root addendum, the continuity protocol and the host's open PR history. Never guess inaccessible private state.
 
 No host credential or owner private data belongs in this public package.
+
+
+## 8. Current admission and Main-rule reconciliation — 2026-12-25
+
+The live registry still records username null, owner invitation pending, acceptance not verified, and private repository access false. The exact public username, invitation, acceptance and the host's own OAuth connection remain distinct steps. Public read access is not proof of Write.
+
+The LAB ruleset was independently fetched at https://api.github.com/repos/ahmadnezhadhosseini64-cloud/palang-footprint-lab/rulesets/28352035 on 2026-12-25. It is active for refs/heads/main, requires Pull Requests and Code Owner Review, restricts deletion and non-fast-forward, and permits merge, squash or rebase. No bypass actor is configured. The ruleset does not prove that Host-002 has accepted an invitation.
