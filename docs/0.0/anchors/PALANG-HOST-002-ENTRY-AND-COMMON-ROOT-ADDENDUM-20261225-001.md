@@ -801,3 +801,52 @@ The one immediate human dependency remains the exact public GitHub username from
 Runner allocation, CI execution/repair, billing, plan limits and alternate hosting are not blockers for this admission phase. They remain deferred until on or after 2027-01-01; no spending is authorized. Preserve the earlier findings without declaring them fixed.
 
 This is an append-only update to PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md, under the existing PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003 and existing project chain. Preserve earlier records. This new entry becomes current only after the four PR merges, direct Main/file read-back in all four repositories, and a separate independent time observation after that read-back.
+
+
+## Append-only post-merge receipt — Host-002 launch prompt and LAB source reconciliation — 2026-12-25
+
+The owner-directed Host-002 launch refresh was merged through the existing four-repository PR path. GitHub returned merged=true for all four PRs:
+
+| Repository | PR | Main / merge SHA | GitHub committer time (UTC) |
+|---|---:|---|---|
+| Mother | #399 | 60ac75e7211f1150f6f9015d8af1ef2d87c6e1a1 | 2026-12-25T07:59:27Z |
+| RAHM / Copy2 | #191 | 468bbf2a6ee0fa9939ec304e7be4e4227367356c | 2026-12-25T07:59:31Z |
+| MASTER | #134 | 9b07cfb0d8e1e9308fbae958cc995f8c9f59ea2b | 2026-12-25T07:59:36Z |
+| LAB / Copy3 | #184 | 238adf46bfa310de9b67269d6765201dd29c5ca0 | 2026-12-25T07:59:39Z |
+
+### Direct post-merge Main and common-root verification
+
+All four main refs were fetched directly after the merges. Each Main exactly matched its merge SHA above. Each common-root addendum was read directly from Main and returned the same blob:
+- Common-root blob across all four Main branches: ca83bbcced3b23acbe55c342663dd8d2f64b78a7
+- Decoded content length per copy: 82,270 characters
+- Exact common-root blob equality across Mother, RAHM, MASTER and LAB: true
+
+### Direct LAB document read-back
+
+The following sources were fetched directly from LAB Main after PR #184:
+- HOST-002-GPT-STARTER-PROMPT.md — blob c26e92b33035fdf23ec1562aa1e27059c0e073a8; 8,722 decoded characters. The revised direct-start objective and admission sequence are present; the former instruction to make no first-response changes is absent.
+- HOST-002-ARCHITECTURE-MAP.md — blob 51829f4400d907ad588b3d35ab097f7313aee322; live Ruleset 28352035 reconciliation present.
+- HOST-ONBOARDING-POLICY.md — blob 8ea921e737f1e1ab63cd44862d3aaa88ab72beee; stale unverified-protection statement replaced with current source evidence.
+- HOST-REGISTRY.json — blob 6b931ebfa4a927c646a8f1fe665965c513764201; unchanged and still truthful: username null, permission requested Write, owner invitation pending, acceptance not verified, entire public LAB scope, private repository access false.
+- Owner directive PALANG-OWNER-DIRECTIVE-HOST-002-COOPERATION-20261225-001.md — blob 020a2f2d1c61a8cf36172941fe4114bb4ab352eb; unchanged and separately preserved.
+
+The LAB Main ruleset was directly re-read as ID 28352035, name COPY3-LAB-MAIN-PROTECTION, enforcement active for refs/heads/main. It requires PR-based updates and Code Owner Review, prohibits deletion and non-fast-forward, allows merge/squash/rebase, and has no configured bypass actor. This verifies the Main control only; it does not prove Host-002's collaborator membership or acceptance.
+
+### Independent time observation after the four-Main read-back
+
+The application time source was read after the direct post-merge Main and document read-back:
+- Asia/Tehran: 2026-12-25T11:31:16+03:30
+- UTC: 2026-12-25T08:01:16Z
+- Europe/Berlin: 2026-12-25T09:01:16+01:00
+
+This is an independent application time-source observation, not a cryptographic TSA timestamp. GitHub commit timestamps above, direct Main read-back and this time observation are separate evidence and must not be conflated.
+
+### Admission state and next real action
+
+Host-002 is not yet admitted. The only immediate human dependency remains the exact public GitHub username copied from Mohammad Hassan's own GitHub profile. After the owner receives it, the owner must issue the LAB-only Collaborator Write invitation; Mohammad Hassan must accept it from the same account; then he must separately authorize GitHub in his own ChatGPT/GPT-6 session. The first permitted branch/commit/PR action and effective permission must be directly verified before marking admission complete.
+
+The refreshed Host-002 starter prompt now instructs the second GPT-6 host to move beyond passive reading and proposal-only reporting: once Write is accepted and verified, it should perform useful, low-risk engineering across LAB, with a working branch, code/tests and PR evidence, while respecting the protected Main and private-repository boundary. No access to Mother, RAHM or MASTER is granted.
+
+Runner, CI execution/repair, billing, plan limits and alternate hosting remain explicitly deferred until on or after 2027-01-01. No spending is authorized. This receipt does not mark those items fixed, and they are not current-phase blockers.
+
+This receipt is appended to the same existing common-root file under the existing owner Return Dock. It creates no new root, queue, mission, task, connection, event base or parallel ledger. All earlier content remains preserved. This receipt becomes the latest fixed point only after its own four PR merges and another direct Main/common-root read-back.
