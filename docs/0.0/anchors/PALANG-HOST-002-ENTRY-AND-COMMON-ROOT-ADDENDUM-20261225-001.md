@@ -1217,3 +1217,19 @@ This entry records owner-side preparation only. It does not claim that the owner
 ### Continuation rule for Palang-Yaar
 
 For every new Host-002 message supplied by the owner: preserve the exact input and sender attribution; independently fetch the referenced GitHub source; record source timestamp, branch/PR/Main status, commit and blob SHAs, and independent observation time; update this same existing child anchor and the established four-repository PR round only when the change is common-root material. Do not claim progress from a message alone, duplicate completed work, or create parallel tracking roots.
+
+
+### Source-write receipt for the simplified onboarding decision
+
+Independent GitHub read-back observation after the preceding four branch writes:
+- Asia/Tehran: `2026-12-25T13:43:22+03:30`
+- UTC: `2026-12-25T10:13:22Z`
+- Europe/Berlin: `2026-12-25T11:13:22+01:00`
+
+The four feature-branch commits that carry the identical append-only content are:
+- Mother: `3d28eedec60822bddccecbbc9c6a974ba36d141d`; GitHub committer time `2026-12-25T10:13:06Z`.
+- RAHM / Copy2: `39429819dc59466af74cf5ec04e7645f70b1c030`; GitHub committer time `2026-12-25T10:13:09Z`.
+- MASTER: `c85a9e388dc940be185d19825a5b82a833118605`; GitHub committer time `2026-12-25T10:13:11Z`.
+- LAB / Copy3: `cc868046a3071301afe46850a1527e9e70ab3789`; GitHub committer time `2026-12-25T10:13:13Z`.
+
+At that read-back, each branch's common-root file had identical blob SHA `76d619fc18cbf5eeb812e1ce11f2bfa7554e22c0` and 115,539 characters. The corresponding existing PRs remain open, not merged: Mother #406, RAHM #198, MASTER #141, LAB #192. This is branch/PR evidence only; none of these feature-branch commits is Main.
