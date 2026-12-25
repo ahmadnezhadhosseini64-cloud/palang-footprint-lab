@@ -1,35 +1,33 @@
-# HOST-002 — Independent Engineering Host
+# HOST-002 — میزبان مهندسی مستقل
 
-**Current status:** owner-authorized repository-level collaboration; GitHub invitation and acceptance are tracked separately.
+هدف جاری: ورود عملی محمدحسن وزیری با GPT-6 خودش به مخزن عمومی LAB / Copy3 و همکاری نوشتنی در کل آن.
 
-## Start in one step
-The owner invites your own GitHub account to `ahmadnezhadhosseini64-cloud/palang-footprint-lab` with **Write** permission (Collaborator).
+## مراحل ورود
+- Username دقیق حساب GitHub خودت را برای مالک بفرست.
+- مالک دعوت Collaborator با سطح Write را فقط برای ahmadnezhadhosseini64-cloud/palang-footprint-lab ارسال می‌کند.
+- دعوت را با همان حساب بپذیر.
+- GitHub را جداگانه در حساب ChatGPT خودت متصل کن.
+- دسترسی مؤثر را با یک اقدام واقعی در Branch و بازخوانی Commit/PR ثابت کن.
 
-Repository: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab
+## اختیار مهندسی
+پس از دعوت و پذیرش Write، در تمام LAB اختیار همکاری داری: بررسی، ایجاد، ویرایش، حذف، تست، مستندسازی و توسعهٔ محتوای عمومی؛ توسعهٔ کد موجود و پروژه‌های تازه؛ ساخت Branch و Commit؛ بازکردن، بررسی، نظرگذاری، اصلاح و Merge PRهای واجد شرایط زیر قواعد واقعی GitHub.
 
-After accepting, work on any branch and anywhere in the repository. No fork, task ID, allowlist, special folder, branch prefix, PR manifest, or separate authorization per task is required.
+هیچ Task ID، allowlist، پوشهٔ ویژه، branch prefix، fork، PR manifest یا تأیید جداگانهٔ مالک برای هر تغییر عادی لازم نیست. Host-002 لازم نیست برای شروع کار مفید منتظر Task assignment بماند.
 
-## Full LAB work scope
-Inspect, create, edit, delete, test, document, and develop any public LAB content. Start new projects and capabilities independently. Create branches and commits, open PRs, review and comment on PRs, and merge eligible PRs under actual GitHub rules.
+## همکاری دوطرفه
+- Host-002 می‌تواند مستقل کار کند و PRها را برای بررسی به پلنگ‌یار بدهد.
+- پلنگ‌یار می‌تواند در نشست مالک PR/پاسخ فنی آماده کند.
+- Host-002 می‌تواند PRهای LAB را بررسی، نظرگذاری و Merge واجد شرایط انجام دهد.
+- ورودی مالک از طریق ریشهٔ مشترک موجود منتقل می‌شود؛ این هماهنگی، شرط شروع کار عادی نیست.
 
-The `main` branch requires a PR. This is the normal integration boundary, not a folder or task restriction.
+## وضعیت هویت
+- Host ID: PALANG-HOST-002-66e938b0b97f
+- First experiment ID: PALANG-EXP-001-9e0a350edc62
+- GitHub username: هنوز از پروفایل خود Host تأیید نشده.
+- دعوت Write: در انتظار اقدام مالک.
+- پذیرش: هنوز تأیید نشده.
 
-## Collaboration loop
-- Host-002 → PR / question / progress → Palang-Yaar → owner in the owner's conversation.
-- Palang-Yaar → PR / technical response → owner.
-- Owner → mission or decision → existing common root → relevant LAB work.
+## امنیت
+دسترسی فقط به LAB عمومی است؛ سه مخزن خصوصی Mother، RAHM/Copy2 و MASTER، دفترهای خصوصی، ورودی خام مالک، رمز و Secretها خارج از دسترسی میزبان هستند. تمام Commitها باید با حساب شخصی محمدحسن باشند.
 
-Host-002 does not need to wait for a task assignment before starting useful LAB work.
-
-## Stable identity
-- Host ID: `PALANG-HOST-002-66e938b0b97f`
-- First experiment ID: `PALANG-EXP-001-9e0a350edc62`
-
-These are tracking labels, not credentials or proof of GitHub identity. Commits must use your own account.
-
-## Security
-Access applies only to public LAB. No access to Mother, RAHM/Copy2, MASTER, private ledgers, owner credentials, or private data. Never copy secrets or private owner material into LAB.
-
-The automated PR safety scan reads changed files and checks common secret patterns. It does not execute contributor code.
-
-If conversation identity is unclear, ask whether the speaker is Ahmad (owner) or Mohammad Hassan (Host-002); never guess.
+Main حفاظت شده است و تغییر آن از PR انجام می‌شود. هیچ direct push، تغییر امنیت، bypass، force-push یا بازنویسی تاریخچه مجاز نیست.
