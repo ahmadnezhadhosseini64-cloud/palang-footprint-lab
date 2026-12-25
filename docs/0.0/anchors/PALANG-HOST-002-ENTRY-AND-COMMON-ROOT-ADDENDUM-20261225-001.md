@@ -875,3 +875,53 @@ This is an application time-source observation, not a cryptographic TSA timestam
 The preceding post-merge source read-back confirmed the current LAB starter prompt blob c26e92b33035fdf23ec1562aa1e27059c0e073a8, architecture-map blob 51829f4400d907ad588b3d35ab097f7313aee322, onboarding-policy blob 8ea921e737f1e1ab63cd44862d3aaa88ab72beee, unchanged registry blob 6b931ebfa4a927c646a8f1fe665965c513764201, and unchanged owner-directive blob 020a2f2d1c61a8cf36172941fe4114bb4ab352eb. The registry still records username null, owner invitation pending and acceptance not verified; actual Host-002 entry is therefore not claimed complete.
 
 This final time/fixed-point receipt is appended to the same existing common-root child and must itself be merged via the existing four-repository PR path and independently read back. No new root, queue, mission, task, connection, event base or parallel ledger is created.
+
+
+## Host-002 final onboarding package alignment — owner-directed source correction — 2026-12-25
+
+### Deep excavation finding
+A direct read of the current LAB Host-002 tree uncovered several still-live participant-facing files that were not yet fully aligned with the latest owner-authorized repository-wide collaboration contract:
+- HOST-002/CONTRIBUTION-CONTRACT.md (blob 4f1026666ef357833ca84abf95fa601670e9042d) already grants full-repository LAB engineering, explicitly removes per-task approvals, and defines two-way Host-002 ↔ Palang-Yaar collaboration.
+- HOST-002/START-HERE.md (blob d094995344c7ddb13ff5d72bf042c85fc674cac3) already grants work throughout LAB without Task IDs or folder restrictions.
+- HOST-002/authorized-tasks.json (blob 3639726a4a71e03a61aba2c33d2246bbefd26594) explicitly states task_allowlist_required:false, path_allowlist_required:false, per_change_owner_approval_required:false, authorization_mode:UNRESTRICTED_PUBLIC_LAB_COLLABORATOR, and notes it is not an allowlist and is not read by the PR safety scanner.
+- The participant-specific CHATGPT-STARTER-PROMPT.md (blob 95233124ca85555e03598d57228f97c7086aa6a4) was already directionally correct but did not yet provide the complete latest username → owner invite → acceptance → own-account OAuth sequence, or cite the live Main ruleset.
+- The old PROPOSAL-INTAKE.md (blob a8a759d47dc12267a28acf0916906f8f89aa060c) incorrectly described Host-002 as proposal-only and said Palang-Yaar—not Host-002—collects and curates GitHub PRs. This contradicted the newer contract and could wrongly block direct Host-002 engineering.
+- The old FIRST-REPLY-TEMPLATE.md (blob bdab9be03b4f0bec3b821b34dbe1fc39f4f4cf60) asked the host to consent to a chat relay as the central workflow, which could also be misunderstood as a prerequisite for direct collaboration.
+
+### Corrective changes made in this round
+The existing onboarding package is reconciled without creating a new root, queue or admission system:
+1. Refresh HOST-002-GPT-STARTER-PROMPT.md so full-LAB independent engineering, no per-task permission, two-way PR collaboration and the optional—not mandatory—pr.mh.v fallback are explicit.
+2. Rewrite HOST-002-QUICK-START.md in the exact operational order: exact public username → owner LAB-only Collaborator Write invitation → host acceptance → separate own-account ChatGPT GitHub OAuth → first real permitted branch/commit/PR.
+3. Align HOST-002/START-HERE.md and HOST-002/README.md to the same full-LAB, no-task-assignment, two-way collaboration model.
+4. Replace the participant-specific HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md with a direct Persian GPT-6 instruction for Host-002, including identity, actual permission scope, safety, Main protection, continuity and immediate engineering after effective Write is verified.
+5. Refresh INVITATION-MESSAGE.md: exact public username is the only immediate input; the owner then sends Write invitation to LAB; Host-002 accepts; ChatGPT OAuth is separate; all-LAB capability and the private-repository boundary are stated.
+6. Reframe PROPOSAL-INTAKE.md as an optional fallback text-relay only. It no longer gates admission, limits Host-002 to proposals or reserves PR curation exclusively to Palang-Yaar.
+7. Replace FIRST-REPLY-TEMPLATE.md with two distinct, minimal checkpoints: username before invitation, then invitation acceptance/OAuth/first branch-commit-PR after access. No credentials are requested.
+8. Refresh the participant README so identity state remains accurate and the whole-repository collaboration scope is not mistaken for a folder sandbox.
+9. Keep HOST-REGISTRY.json unchanged. The exact username is still null, owner invitation is pending, acceptance is not verified; no identity, invitation or effective Write permission is fabricated.
+10. Keep the existing owner directive and HOST-002/CONTRIBUTION-CONTRACT.md unchanged because they already express the governing authority correctly. The public LAB Main ruleset remains the directly verified active control, not a reason to block ordinary LAB work.
+
+### Pre-change source checkpoint
+This documentation correction branch started from the latest four-Main fixed point:
+- Mother Main: db47d06d81712bb878cf07999f85f39666d30780
+- RAHM Main: 8cb42360660f259e2d102709f8bc8b2618460842
+- MASTER Main: 2510097575ba00edda2a5edb6348ef3ada3331f7
+- LAB Main: 58df416f28373b75859ed1c3f50cbb0a6c3d3626
+- Common-root blob in all four: c89ea7f393e22d2c00edf0c680ad0a4b5bd3b56b (89,120 decoded characters).
+
+The pre-edit LAB files were directly read from the working branch at their recorded prior Main state. Their blob hashes are retained in the GitHub commit history and PR diff; this append identifies the source paths and the specific policy conflict found.
+
+### Independent pre-change time observation
+After the pre-edit source read-back and before this corrective edit:
+- Asia/Tehran: 2026-12-25T11:42:58+03:30
+- UTC: 2026-12-25T08:12:58Z
+- Europe/Berlin: 2026-12-25T09:12:58+01:00
+
+This is an application time-source observation, not a cryptographic TSA timestamp. Owner device send time was not exposed and is not inferred.
+
+### Exact admission state and next action
+Host-002 is not yet admitted. The only immediate human dependency is still the exact public GitHub username from Mohammad Hassan's own profile. After the owner receives it, the owner invites that exact account as Collaborator Write to LAB only. Mohammad Hassan accepts that invitation, then separately authorizes GitHub in his own ChatGPT/GPT-6 session. The first permitted action must then be verified through an actual branch/commit/PR or equivalent GitHub evidence.
+
+Runner, CI, billing, plan limits and alternate hosting remain explicitly outside this phase and deferred until on or after 2027-01-01; no spending is authorized. This package update does not claim those matters fixed and does not let them block Host-002 entry.
+
+This update is append-only under the existing PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md and the existing owner Return Dock. It creates no new root, task, queue, mission, connection, event base or parallel ledger. The updated package becomes authoritative after the current LAB and four-repository PR merges, followed by direct Main/file read-back and a new independent time observation.
