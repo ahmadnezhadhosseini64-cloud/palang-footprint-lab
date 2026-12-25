@@ -8,7 +8,7 @@ Each new host needs only: (1) a distinct stable tracking ID; (2) their own GitHu
 
 No task ID, task allowlist, folder restriction, branch prefix, fork, PR manifest, or per-change authorization is required.
 
-Every admitted host may work throughout the entire public LAB repository: inspect, create, modify, delete, test, document, develop projects, create branches and commits, open/review/comment on PRs, and merge eligible PRs under actual GitHub rules. `main` remains PR-protected; this is the shared integration boundary, not a limitation on project scope.
+Every admitted host may work throughout the entire public LAB repository: inspect, create, modify, delete, test, document, develop projects, create branches and commits, open/review/comment on PRs, and merge eligible PRs under actual GitHub rules. The required operating practice is branch → PR → review → merge; do not push directly to `main`. Live branch-protection settings were not independently verified by the current integration. The owner should verify the actual GitHub rule settings in repository Settings.
 
 Security: this policy applies only to public LAB. Mother, RAHM/Copy2, MASTER, private ledgers, owner raw inputs, credentials, and private secrets remain outside host access. Every host uses their own GitHub identity. The read-only PR safety scan checks changed file bytes for common secret patterns and does not execute contributor code. The owner controls repository ownership, invitations, and all private repositories.
 
