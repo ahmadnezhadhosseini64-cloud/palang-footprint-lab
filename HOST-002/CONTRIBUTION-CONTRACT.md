@@ -1,45 +1,30 @@
-# Host 2 Contribution Contract
+# Host 2 Contribution Contract — Current Owner-Authorized Policy
 
-## 1. Role and trust boundary
+**Effective policy:** unrestricted repository-level engineering collaboration inside the public LAB repository.
 
-Host 2 is an independent, bounded contributor—not a project owner, administrator, private-system operator, or promotion authority.
+## Identity and scope
+Host-002 is an independent contributor with a separate GitHub identity and may work throughout the complete public repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab`.
 
-The default mode is a manual, owner-mediated ChatGPT conversation relay. Ordinary use requires no GitHub account, GitHub plugin, extension, token, fork, or repository write access. The host works with public-safe Palang architecture and sends questions or proposals to the owner, who relays the original text to Palang-Yaar for PL intake.
+## Permission
+The owner invites the host's own GitHub account as a Collaborator with **Write** permission. Write allows branches, commits, PR creation and management, and merging where repository rules permit. The LAB `main` branch remains PR-protected; no Admin permission is needed.
 
-Host 2 receives no access to MAIN/Mother, MASTER, RAHM, Copy2 private workspaces, private ledgers, secrets, owner raw inputs, or GitHub Actions credentials.
+The host may start, implement, revise, or discontinue any project or engineering work within this public repository. No per-task authorization is required.
 
-## 2. Two distinct contribution modes
+## Two-way collaboration
+- Host-002 may open PRs for Palang-Yaar to review.
+- Palang-Yaar may prepare PRs for the owner to review on the owner's GitHub connection.
+- Host-002 may review, comment on, revise, and merge eligible PRs in LAB within actual GitHub permissions.
+- The owner may send work through the existing common root; this is coordination, not a prerequisite for Host-002 to start work.
 
-### A. ChatGPT relay — default
+## Security
+- No access to Mother, RAHM/Copy2, MASTER, private ledgers, owner raw inputs, credentials, tokens, or private Actions secrets.
+- LAB is public. Never put private payloads, secrets, credentials, or non-public owner data here.
+- All commits use the contributor's own GitHub identity; Host-002 never commits as the owner.
+- Automated PR scanning is read-only and scans changed file bytes for exposed secrets. It does not execute contributor code.
+- GitHub repository rules and platform limits remain authoritative. The owner retains account ownership and administration.
 
-- Use an ordinary ChatGPT conversation.
-- Send a proposal in plain text with the marker `pr.mh.v`.
-- The owner relays the original host response to Palang-Yaar.
-- Palang-Yaar preserves the source text, checks it against the existing root and sole queue, and performs PL intake.
-- Palang-Yaar—not the host—collects and curates any GitHub PR.
-- This is a manual relay, not live GPR transport.
+## No stale admission blockers
+No `authorized-tasks.json` entry, task ID, `host2-contributions/<task-id>/` path, `host2/` branch prefix, fork, PR-body manifest, or separate owner authorization for each change is required. Historical policies remain in Git history but are superseded and must not reject Host-002 work.
 
-### B. Direct code PR — optional
-
-- Use a fork and PR against the public Copy3/Lab repository only.
-- Work only on the exact bounded task assigned from the existing owner-controlled queue and listed in `HOST-002/authorized-tasks.json`.
-- Keep changes inside `host2-contributions/<task-id>/`.
-- No task ID in the allowlist means no direct code task is authorized.
-- The existing fork-only automated gate checks structure and metadata; it does not execute contributor code.
-
-## 3. Scope and invariants
-
-- No new project root, parallel queue, connection ID, or authority path.
-- Do not alter POINT-0/GOLDEN, the existing connection identity, NEXT-051, repository protections, governance workflows, secrets, or promotion policy.
-- Submit only sanitized proposals, reproducible tests, and public-safe evidence.
-- Do not send passwords, login codes, API keys, private account details, raw owner data, or private ledger contents.
-
-## 4. Review and promotion
-
-Palang-Yaar performs technical review, checks feasibility and consistency, tracks eligible proposals in PL, and prepares any sanitized candidate for private processing. RAHM/MASTER/Mother remain outside the host's access.
-
-A passing automated gate or a positive technical review is not acceptance, merge, promotion, or admission. The owner makes the final acceptance and promotion decision. No PR is auto-merged.
-
-## 5. Status
-
-The named participant workspace and invitation are prepared. Independent host consent, first real-world use, and live GPR transfer are not yet proven. The host must remain inside the public lab boundary.
+## Future hosts
+Reuse the same repository-level onboarding policy. Only each host's stable tracking ID, own GitHub username, and invitation status differ.

@@ -1,4 +1,20 @@
 {
-  "schema_version": 1,
-  "authorized_task_ids": []
+  "schema_version": 2,
+  "policy_id": "PALANG-HOST2-REPOSITORY-LEVEL-ACCESS",
+  "authorization_mode": "UNRESTRICTED_PUBLIC_LAB_COLLABORATOR",
+  "task_allowlist_required": false,
+  "path_allowlist_required": false,
+  "fork_required": false,
+  "branch_prefix_required": false,
+  "pr_manifest_required": false,
+  "per_change_owner_approval_required": false,
+  "repository": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+  "permission": "write",
+  "scope": "ENTIRE_PUBLIC_REPOSITORY",
+  "private_repository_access": false,
+  "host_id": "PALANG-HOST-002-66e938b0b97f",
+  "first_experiment_id": "PALANG-EXP-001-9e0a350edc62",
+  "github_username": null,
+  "invitation_status": "PENDING_OWNER_INVITATION_AND_HOST_ACCEPTANCE",
+  "note": "Non-blocking policy record. Not an allowlist; not read by the PR safety scanner."
 }

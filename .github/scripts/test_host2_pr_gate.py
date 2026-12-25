@@ -1,121 +1,37 @@
-import json
 import unittest
-
-from host2_pr_gate import CONNECTION_ID, HOST2_MARKER, Host2GateError, validate_host2_submission
-
-BASE_REPO = "owner/palang-footprint-lab"
-FORK_REPO = "independent-host/palang-footprint-lab"
-TASK = "host2-test-001"
-FILE = f"host2-contributions/{TASK}/proposal.md"
-BLOB = "a" * 40
-HEAD_SHA = "b" * 40
-BASE_SHA = "c" * 40
-
-
-def make_event(**overrides):
-    manifest = {
-        "schema_version": 1,
-        "project_root": "POINT-0/GOLDEN",
-        "queue": "NEXT-051",
-        "connection_id": CONNECTION_ID,
-        "task_id": TASK,
-        "scope": "COPY3_LAB_ONLY",
-        "summary": "A sanitized, bounded Host 2 proposal.",
-        "files": [{"path": FILE, "source_blob": BLOB}],
-        "tests": ["python -m unittest: PASS"],
-        "evidence": ["exact head SHA and test output"],
-        "limitations": ["No promotion or merge requested"],
-        "promotion_request": "REVIEW_ONLY",
-        "owner_approval": "NOT_GRANTED",
-    }
-    manifest.update(overrides)
-    raw = json.dumps(manifest, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
-    return {
-        "repository": {"full_name": BASE_REPO},
-        "pull_request": {
-            "number": 7,
-            "body": "Host 2 proposal\n\n" + HOST2_MARKER + "\n" + raw,
-            "head": {
-                "repo": {"full_name": FORK_REPO},
-                "ref": "host2/" + TASK,
-                "sha": HEAD_SHA,
-            },
-            "base": {"ref": "main", "sha": BASE_SHA},
-        },
-    }
-
-
-def validate(event, content=b"Sanitized proposal only."):
-    return validate_host2_submission(
-        event,
-        [FILE],
-        blob_lookup=lambda path: BLOB,
-        content_lookup=lambda path: content,
-        authorized_task_ids={TASK},
-    )
-
-
+from host2_pr_gate import Host2GateError,validate_host2_submission
+BASE="ahmadnezhadhosseini64-cloud/palang-footprint-lab"; HEAD="b"*40; BASE_SHA="c"*40
+def event(head_repo=BASE,branch="feature/anything",base_ref="main"):
+ return {"repository":{"full_name":BASE},"pull_request":{"user":{"login":"host2-example"},
+ "head":{"repo":{"full_name":head_repo},"ref":branch,"sha":HEAD},
+ "base":{"repo":{"full_name":BASE},"ref":base_ref,"sha":BASE_SHA}}}
 class Host2GateTests(unittest.TestCase):
-    def test_valid_independent_fork_submission_passes_structural_gate(self):
-        receipt = validate(make_event())
-        self.assertEqual(receipt["status"], "HOST2_SUBMISSION_STRUCTURALLY_VALIDATED")
-        self.assertEqual(receipt["queue"], "NEXT-051")
-        self.assertFalse(receipt["automatic_merge"])
-        self.assertFalse(receipt["private_access"])
-        self.assertEqual(receipt["owner_approval"], "NOT_GRANTED")
-
-    def test_same_repository_pr_is_not_an_independent_host(self):
-        event = make_event()
-        event["pull_request"]["head"]["repo"]["full_name"] = BASE_REPO
-        with self.assertRaisesRegex(Host2GateError, "INDEPENDENT_FORK"):
-            validate(event)
-
-    def test_wrong_queue_is_rejected(self):
-        with self.assertRaisesRegex(Host2GateError, "SOLE_QUEUE_MISMATCH"):
-            validate(make_event(queue="NEXT-052"))
-
-    def test_wrong_project_root_is_rejected(self):
-        with self.assertRaisesRegex(Host2GateError, "PROJECT_ROOT_MISMATCH"):
-            validate(make_event(project_root="PARALLEL-ROOT"))
-
-    def test_host_cannot_claim_owner_approval(self):
-        with self.assertRaisesRegex(Host2GateError, "CANNOT_ASSERT_OWNER_APPROVAL"):
-            validate(make_event(owner_approval="APPROVED"))
-
-    def test_host_cannot_request_automatic_promotion(self):
-        with self.assertRaisesRegex(Host2GateError, "AUTOMATIC_PROMOTION"):
-            validate(make_event(promotion_request="MERGE_NOW"))
-
-    def test_files_must_stay_inside_task_sandbox(self):
-        bad = make_event(files=[{"path": "README.md", "source_blob": BLOB}])
-        with self.assertRaisesRegex(Host2GateError, "OUTSIDE_TASK_SANDBOX"):
-            validate(bad)
-
-    def test_unmanifested_extra_file_is_rejected(self):
-        event = make_event()
-        with self.assertRaisesRegex(Host2GateError, "CHANGED_PATH_SET_MISMATCH"):
-            validate_host2_submission(
-                event, [FILE, "host2-contributions/" + TASK + "/extra.md"],
-                lambda path: BLOB, lambda path: b"safe",
-                authorized_task_ids={TASK},
-            )
-
-    def test_secret_material_is_rejected(self):
-        with self.assertRaisesRegex(Host2GateError, "SECRET_PATTERN_DETECTED"):
-            validate(make_event(), content=b"ghp_" + b"A" * 40)
-
-    def test_task_not_explicitly_authorized_by_owner_is_rejected(self):
-        event = make_event(task_id="host2-unassigned-002")
-        event["pull_request"]["head"]["ref"] = "host2/host2-unassigned-002"
-        with self.assertRaisesRegex(Host2GateError, "TASK_NOT_OWNER_AUTHORIZED"):
-            validate(event)
-
-    def test_wrong_host2_branch_task_binding_is_rejected(self):
-        event = make_event()
-        event["pull_request"]["head"]["ref"] = "host2/another-task"
-        with self.assertRaisesRegex(Host2GateError, "BRANCH_TASK_ID_MISMATCH"):
-            validate(event)
-
-
-if __name__ == "__main__":
-    unittest.main()
+ def test_same_repo_collaborator_pr(self):
+  r=validate_host2_submission(event(),["src/new.py"],lambda p:b"safe")
+  self.assertEqual(r["status"],"HOST2_PR_CONTEXT_AND_SECRET_SCAN_PASS")
+  self.assertFalse(r["fork_required"]); self.assertFalse(r["task_allowlist_required"]); self.assertFalse(r["path_allowlist_required"])
+ def test_fork_pr_still_works(self):
+  r=validate_host2_submission(event("independent-host/palang-footprint-lab"),["README.md"],lambda p:b"safe")
+  self.assertEqual(r["head_repository"],"independent-host/palang-footprint-lab")
+ def test_any_branch_name(self):
+  r=validate_host2_submission(event(branch="experiment/host2/new-architecture"),["project/a.py"],lambda p:b"safe")
+  self.assertEqual(r["head_branch"],"experiment/host2/new-architecture")
+ def test_any_repository_path(self):
+  paths=[".github/workflows/a.yml","src/core.py","docs/new.md"]
+  self.assertEqual(validate_host2_submission(event(),paths,lambda p:b"safe")["scanned_path_count"],3)
+ def test_no_task_or_manifest(self):
+  self.assertEqual(validate_host2_submission(event(),["project/README.md"],lambda p:b"no manifest")["status"],"HOST2_PR_CONTEXT_AND_SECRET_SCAN_PASS")
+ def test_deleted_path_is_nonblocking(self):
+  self.assertEqual(validate_host2_submission(event(),["old/file.txt"],lambda p:None)["deleted_paths"],["old/file.txt"])
+ def test_secret_is_rejected(self):
+  with self.assertRaisesRegex(Host2GateError,"SECRET_PATTERN_DETECTED"):
+   validate_host2_submission(event(),["config.py"],lambda p:b"ghp_"+b"A"*40)
+ def test_main_is_required(self):
+  with self.assertRaisesRegex(Host2GateError,"MUST_TARGET_MAIN"):
+   validate_host2_submission(event(base_ref="dev"),["README.md"],lambda p:b"safe")
+ def test_bad_head_sha_is_rejected(self):
+  e=event(); e["pull_request"]["head"]["sha"]="bad"
+  with self.assertRaisesRegex(Host2GateError,"HEAD_SHA_INVALID"): validate_host2_submission(e,["README.md"],lambda p:b"safe")
+ def test_empty_diff_is_rejected(self):
+  with self.assertRaisesRegex(Host2GateError,"NO_CHANGED_PATHS"): validate_host2_submission(event(),[],lambda p:b"safe")
+if __name__=="__main__": unittest.main()

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "repository": "ahmadnezhadhosseini64-cloud/palang-footprint-lab",
+  "access_policy": "HOST-ONBOARDING-POLICY.md",
+  "hosts": [
+    {
+      "role": "HOST-002",
+      "display_name": "Mohammad Hassan Vaziri",
+      "host_id": "PALANG-HOST-002-66e938b0b97f",
+      "first_experiment_id": "PALANG-EXP-001-9e0a350edc62",
+      "github_username": null,
+      "requested_permission": "write",
+      "invitation_status": "PENDING_OWNER_INVITATION",
+      "acceptance_status": "NOT_VERIFIED",
+      "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
+      "task_allowlist_required": false,
+      "private_repositories_access": false
+    }
+  ]
+}

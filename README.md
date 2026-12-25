@@ -20,17 +20,21 @@ The shared four-repository contract is [PALANG-OUT-DELIVERY-STATE-MACHINE-SANITI
 
 The public Lab now carries a sanitized, synthetic-only regression snapshot for the private Copy2 delivery gate: [portable/copy2-delivery-gate](portable/copy2-delivery-gate/README.md). Its workflow verifies that the core runtime files match the private candidate's Git blob IDs before running the Python regression suite. It contains no real owner IN/OUT payloads, private ledger comments, tokens or credentials. A PASS is portable code/test evidence only; it is not live ChatGPT transport, visible-delivery, user-ACK or GPR proof. GPR remains OFF.
 
-## Independent Host 2 entry
+## Independent hosts — repository-level access
 
-The first independent host must enter through the fork-only, read-only gate and remain inside the public lab boundary. Start at [HOST-002](HOST-002/README.md), read the [contribution contract](HOST-002/CONTRIBUTION-CONTRACT.md), and follow the [submission steps](HOST-002/START-HERE.md).
+The current owner-authorized admission policy is [HOST-ONBOARDING-POLICY.md](HOST-ONBOARDING-POLICY.md). Each admitted host receives their own GitHub identity and Collaborator **Write** permission to this public LAB repository. Work is unrestricted across repository paths; no task allowlist, special folder, fork, branch prefix, PR manifest, or per-change authorization is required.
 
-A passing gate is structural validation only. It does not grant private access, merge rights, owner approval, or promotion authority.
+The `main` branch remains PR-protected. Hosts may create branches, commit, open/review/comment on PRs, and merge eligible PRs under GitHub's actual repository rules. The read-only safety workflow scans changed files without executing contributor code.
 
-## Official conversation gateway — sanitized Copy3 pointer
+The three private repositories, private ledgers, owner raw inputs, credentials, and private secrets remain outside host access. Historical fork-only and task-scoped onboarding text is superseded by the current policy.
 
-- [PALANG-GATEWAY-COMPLETION-ANCHOR-COPY3-SANITIZED-20261207](docs/0.0/anchors/PALANG-GATEWAY-COMPLETION-ANCHOR-COPY3-SANITIZED-20261207.md).
-- Copy3 remains a public, fork/PR-only intake lane. No private conversation payloads, MAIN/RAHM access, credentials or promotion authority are exposed.
-- This is a sanitized pointer to the existing common root, not proof of live GPR or repository synchronization.
+
+## Official collaboration gateway — current LAB policy
+
+- Public LAB is the only host work surface.
+- Collaborators with Write permission may work throughout the repository and use branches and PRs; forks and task IDs are not required.
+- The common root remains the owner/Palang-Yaar coordination bridge. It does not grant hosts access to private repositories.
+- The PR safety workflow is read-only and does not execute contributor code.
 
 
 ## Immutable image identity lock — 2026-12-08

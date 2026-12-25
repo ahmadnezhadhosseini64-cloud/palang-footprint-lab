@@ -1,40 +1,35 @@
-# HOST-002 — First Independent Host Entry
+# HOST-002 — Independent Engineering Host
 
-This is the public, bounded entry point for the owner-selected independent Host 2.
+**Current status:** owner-authorized repository-level collaboration; GitHub invitation and acceptance are tracked separately.
 
-## Simple ChatGPT relay — default mode
+## Start in one step
+The owner invites your own GitHub account to `ahmadnezhadhosseini64-cloud/palang-footprint-lab` with **Write** permission (Collaborator).
 
-Ordinary use does **not** require a GitHub account, GitHub plugin, extension, token, fork, or repository write permission.
+Repository: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab
 
-The owner sends the host-specific invitation from [the named participant workspace](participants/mohammad-hassan-vaziri/INVITATION-MESSAGE.md). The host uses the public Palang architecture in an ordinary ChatGPT conversation. Questions and proposals are copied by the owner to Palang-Yaar for PL intake. The marker `pr.mh.v` asks Palang-Yaar to collect a proposal; it is not a GitHub command.
+After accepting, work on any branch and anywhere in the repository. No fork, task ID, allowlist, special folder, branch prefix, PR manifest, or separate authorization per task is required.
 
-The participant's isolated public workspace is [Mohammad Hassan Vaziri](participants/mohammad-hassan-vaziri/README.md).
+## Full LAB work scope
+Inspect, create, edit, delete, test, document, and develop any public LAB content. Start new projects and capabilities independently. Create branches and commits, open PRs, review and comment on PRs, and merge eligible PRs under actual GitHub rules.
 
-This first relay is owner-mediated and manual. It must not be described as live GPR transport. Live GPR requires sender/receiver execution, receiver ACK, destination read-back, idempotent retry, and recovery evidence.
+The `main` branch requires a PR. This is the normal integration boundary, not a folder or task restriction.
 
-## Optional direct code-contribution mode
+## Collaboration loop
+- Host-002 → PR / question / progress → Palang-Yaar → owner in the owner's conversation.
+- Palang-Yaar → PR / technical response → owner.
+- Owner → mission or decision → existing common root → relevant LAB work.
 
-A contributor who independently wants to submit code may use the existing fork-and-PR process in [the contribution contract](CONTRIBUTION-CONTRACT.md) and [the submission steps](START-HERE.md). This is optional and is not required for ordinary ChatGPT use or for sending a `pr.mh.v` proposal.
+Host-002 does not need to wait for a task assignment before starting useful LAB work.
 
-The fork-only gate still requires an exact owner-authorized task ID in `authorized-tasks.json`. Its current list is empty. Do not invent a task ID.
+## Stable identity
+- Host ID: `PALANG-HOST-002-66e938b0b97f`
+- First experiment ID: `PALANG-EXP-001-9e0a350edc62`
 
-## Authority and boundaries
+These are tracking labels, not credentials or proof of GitHub identity. Commits must use your own account.
 
-- The only public work surface is Copy3/Lab.
-- No access is granted to MAIN/Mother, MASTER, RAHM, Copy2 private workspaces, private ledgers, secrets, owner raw inputs, or GitHub Actions credentials.
-- Host 2 cannot alter root identity, the existing connection identity, the sole NEXT-051 queue, repository protections, or promotion policy.
-- Palang-Yaar performs technical review and PR collection. The owner retains final acceptance and promotion authority.
-- A passing gate or proposal review is not itself acceptance, merge, promotion, or independent-host admission.
+## Security
+Access applies only to public LAB. No access to Mother, RAHM/Copy2, MASTER, private ledgers, owner credentials, or private data. Never copy secrets or private owner material into LAB.
 
-## Current state
+The automated PR safety scan reads changed files and checks common secret patterns. It does not execute contributor code.
 
-- Public Copy3/Lab entry: prepared
-- Named participant workspace: prepared
-- ChatGPT relay invitation and intake convention: prepared
-- Independent host identity/consent: awaiting the host's reply
-- Real-world Host-2 use test: not yet performed
-- Live GPR transport: OFF / NOT VERIFIED
-- Private-repository access: not granted
-- Automatic merge or promotion: disabled
-
-This entry remains subordinate to the existing POINT-0/GOLDEN root and sole NEXT-051 queue. No new root, queue, or connection ID is created.
+If conversation identity is unclear, ask whether the speaker is Ahmad (owner) or Mohammad Hassan (Host-002); never guess.
