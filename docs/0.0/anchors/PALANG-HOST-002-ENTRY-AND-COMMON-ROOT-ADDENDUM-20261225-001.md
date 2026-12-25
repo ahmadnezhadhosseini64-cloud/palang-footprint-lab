@@ -420,3 +420,44 @@ For every new owner instruction or Host-002 input:
 8. Keep independent classifications: DONE WITH EVIDENCE; READY/OPEN; BLOCKED/REQUIRES HUMAN ACTION; INFRASTRUCTURE UNKNOWN. Documentation merge is not a test result or private P0 closure.
 
 Status at the time this append was prepared: the four PR merges above are complete and their post-merge Main/document read-back was performed. This section itself is being propagated by a new four-repository PR round; the final heads/blob of this latest-point append must be confirmed by a further post-merge read-back before it becomes the newest verified checkpoint.
+
+
+## Owner clarification — immediate priority is Host-002 admission to repository 4 (LAB) — 2026-12-25
+
+### Owner's clarified objective
+The active objective is specifically to bring Host-002 / Mohammad Hassan Vaziri, using his own GPT-6 session and GitHub identity, into the **fourth repository: LAB / Copy3** as an effective engineering collaborator. The target is practical onboarding and use of the capabilities already granted by the approved architecture — not another round of runner investigation, CI repair, billing analysis, or broad infrastructure work.
+
+“Entry to repository 4” means the public LAB collaboration environment. It does **not** mean granting Host-002 access to all four repositories. Mother, RAHM/Copy2 and MASTER remain private owner repositories and outside Host-002's authorization unless the owner explicitly changes that boundary through a separate instruction.
+
+### Host-002 capabilities within the authorized LAB boundary
+Subject to the actual GitHub identity, invitation acceptance and effective permissions, the intended LAB Collaborator Write capability is repository-wide within public LAB and includes reading public files, creating and editing project files, creating branches and commits, proposing code/tests/docs, and opening Pull Requests. The host may independently develop in a separate LAB child-project path. These capabilities are bounded by the repository's actual controls and the existing owner/Palang-Yaar governance.
+
+This is not Admin authority, does not include changing repository security/permissions/rulesets, does not authorize direct Main writes, does not authorize force-push/history rewrite, and does not extend to Mother, RAHM or MASTER. LAB's active `COPY3-LAB-MAIN-PROTECTION` ruleset requires PR-based changes to Main; the host must work through branches and PRs.
+
+### Immediate onboarding sequence
+1. Host-002 opens LAB in a browser using his own GitHub account and confirms the exact public username from the profile URL.
+2. Owner sends the Collaborator invitation for that exact account to LAB only.
+3. Host-002 accepts the invitation while signed into that same account.
+4. Host-002 authorizes GitHub in his own ChatGPT account/session, selecting only the appropriate public LAB scope where repository selection is available.
+5. The host's GPT confirms it can read actual LAB files and identifies the connector's available scope. Write capability is tested only through an authorized branch/PR path; a successful OAuth login by itself is not proof of Collaborator Write or connector write capability.
+6. Host-002 provides the required structured first response from the current LAB Main and then begins independent LAB work. Palang-Yaar reviews the first output and subsequent PRs under the owner's contract.
+
+Never ask Host-002 to send a password, passkey, fingerprint, OTP, recovery code, session cookie or access token. Only the exact public GitHub username may be shared for the invitation.
+
+### Deferred infrastructure work — explicitly not the current priority
+Runner allocation, GitHub Actions job execution, CI repair, paid-plan or billing-limit analysis (including any unverified monthly-dollar figure), and alternate runner/hosting arrangements are deferred. They are not blockers to the current objective of getting Host-002 admitted to LAB and beginning permitted collaboration. The owner may revisit these topics on or after **2027-01-01**, when the new calendar month begins, using then-current evidence and options. No purchase, subscription, plan change, or spending is authorized by this clarification.
+
+### Current human admission facts and dependencies
+The public LAB can be read without invitation. Repository-wide Collaborator Write requires the correct GitHub username, an owner-issued invitation and Host-002's acceptance. Host-002's own ChatGPT GitHub OAuth authorization is a separate step and must be confirmed from the host's session. These admission facts must not be described as complete until direct evidence exists.
+
+### Precedence and continuity
+This owner clarification is a newer attributable input and takes precedence over earlier broad work priorities for the present phase. It does not erase any older records, engineering findings, CI results or security evidence. Continue from the latest verified four-Main checkpoint, preserve this clarification append-only, and keep the immediate task narrow: **Host-002 → LAB (repository 4) admission and usable authorized collaboration**. Do not divert the active phase into runner/billing/CI work before the owner reopens that topic.
+
+### Independent time-source observation for this owner clarification
+- Asia/Tehran: `2026-12-25T10:40:42+03:30`
+- UTC: `2026-12-25T07:10:42Z`
+- Europe/Berlin: `2026-12-25T08:10:42+01:00`
+
+This is an application time-source observation accompanying registration of the owner clarification, not a cryptographic TSA timestamp. Repository commit timestamps and the subsequent independent post-merge read-back time must be captured separately.
+
+Status at preparation: owner clarification read and registered in the existing common-root append path. The four Main branches must be updated by the established PR process and re-fetched before this clarification becomes the latest verified four-repository continuation point.
