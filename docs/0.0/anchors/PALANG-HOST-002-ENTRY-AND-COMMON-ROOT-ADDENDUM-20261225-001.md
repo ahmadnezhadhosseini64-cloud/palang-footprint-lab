@@ -356,3 +356,67 @@ Both remain separately addressable, independently versioned, and append-only. A 
 - Europe/Berlin: `2026-12-25T07:24:53+01:00`
 
 This is an application time-source observation for preparation of this append-only registration, not a cryptographic TSA signature. GitHub source-change timestamps, commit SHAs, file blob SHAs, and post-merge independent read-back observations must be recorded separately. No merge or four-way equality is implied by this preparation entry.
+
+
+## Latest owner-and-Host-002 verified resumption point — 2026-12-25
+
+### Authority and scope
+This is the latest append-only fixed resumption point for the current owner/Host-002 collaboration intake. It extends the existing common-root child and the existing owner Return Dock. It creates no new root, queue, mission, task, connection, scheduler, automation, event base, or parallel ledger. The existing chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; `NEXT-051` remains the sole queue; `EVT-0398` remains the existing event stream.
+
+### Two distinct governing instruments — both preserved
+1. **Host-facing instruction:** LAB `HOST-002-GPT-STARTER-PROMPT.md`, addressed to Host-002's GPT-6. It defines the host's role, public LAB scope, private-repository boundary, first-response requirements, independent project workflow, branch/PR path, and recovery duties. Current LAB Main blob: `a3984f8bcc4ed9ad2d7d53b4e2f064a074029219` (6,165 bytes).
+2. **Owner-to-Palang-Yaar directive:** `docs/0.0/owner-directives/PALANG-OWNER-DIRECTIVE-HOST-002-COOPERATION-20261225-001.md`, a separate governance document. It records the owner's seven-article contract for Palang-Yaar's architecture, management, continuity, engineering, review, security, merge and evidence responsibilities. Blob SHA: `020a2f2d1c61a8cf36172941fe4114bb4ab352eb` (3,567 characters in the fetched UTF-8 content).
+
+Neither document replaces or silently amends the other. The owner remains the final authority; Palang-Yaar is the architecture/continuity and engineering-review lead; Host-002 is an auxiliary developer restricted to public LAB. A Host-002 project remains a child project in LAB unless the owner explicitly approves promotion through the existing process.
+
+### Four-repository merge receipt
+The separate owner directive and this common-root append were merged through the existing PR route. GitHub returned successful normal merge results:
+
+| Repository | PR | Merge commit / Main SHA | GitHub committer time (UTC) |
+|---|---:|---|---|
+| Mother `future-ai-palang-footprint` | #388 | `cc85a4b3199887372c0b0ae380402f0c2b8a3290` | `2026-12-25T06:44:28Z` |
+| RAHM `palang-footprint` | #180 | `f73d443f739c27f69649c3f79bc1f1e3d9d7bc09` | `2026-12-25T06:44:31Z` |
+| MASTER `future-ai-palang-footprint-master` | #123 | `9e6e7bac03d9dda025fcd04c09139257964edaff` | `2026-12-25T06:44:35Z` |
+| LAB `palang-footprint-lab` | #173 | `c3091cea3f0150a2eff0837fde500f81f8f33287` | `2026-12-25T06:44:38Z` |
+
+### Independent post-merge Main and file read-back
+All four Main branches were fetched after the merges. Each Main head matched its merge commit above. The two common documents were fetched separately from each Main and returned matching Git blob identities across all four repositories:
+
+- Common-root addendum before this latest-point append: blob `86491fa9e24ad8141f910976251219b9d2f5eb83`.
+- Owner directive: blob `020a2f2d1c61a8cf36172941fe4114bb4ab352eb`, 3,567 fetched characters.
+- LAB Host-002 starter prompt remained unchanged at blob `a3984f8bcc4ed9ad2d7d53b4e2f064a074029219`, 6,165 bytes.
+- The four common-root copies were equal by blob SHA; the four owner-directive copies were equal by blob SHA. No private payload was copied into LAB.
+
+Independent application time-source observation taken after this four-Main read-back batch:
+- Asia/Tehran: `2026-12-25T10:15:58+03:30`
+- UTC: `2026-12-25T06:45:58Z`
+- Europe/Berlin: `2026-12-25T07:45:58+01:00`
+
+This is an application time-source observation associated with the completed read-back, not a cryptographic TSA signature. GitHub source-change timestamps and this independent observation time are separate clocks.
+
+### CI evidence and correct classification
+- Mother PR #388: GitHub Actions `runtime-a` jobs ended `failure` with `runner_id=0` and no steps; `runtime-b` was skipped. This is runner-allocation/infrastructure unknown, not a code assertion failure and not PASS.
+- RAHM PR #180: `tests`, `unit-tests`, `Validate PR identity and shared-switch safety`, `runner-probe`, and `task-engine` ended `failure` with `runner_id=0` and no steps; `verify-and-ack` was skipped. No test step executed; classify as infrastructure/runner unknown, not PASS.
+- MASTER PR #123: `exact-master-candidate` ended `failure` with `runner_id=0` and no steps; `verify-and-ack` was skipped. No test step executed; classify as infrastructure/runner unknown, not PASS.
+- LAB PR #173: `scan` and `runner-probe` completed successfully. These checks do not constitute execution of the project's unit/regression suites.
+
+These merges are documentation/governance registration only. They do not prove application test PASS, production runtime execution, delivery/receiver/owner ACK, quota usage, or closure of private P0 obligations.
+
+### Security and access read-back
+- LAB has active ruleset `COPY3-LAB-MAIN-PROTECTION` (ID `28352035`) targeting `refs/heads/main`, with pull-request change required, deletion and non-fast-forward prohibited, code-owner review required, and `current_user_can_bypass=never`. The ruleset permits normal GitHub PR merge methods.
+- The private Mother, RAHM and MASTER ruleset/branch-protection endpoints were not readable by the current integration (HTTP 403). Their exact live protection state remains UNKNOWN; do not infer it from LAB or from this PR merge.
+- Host-002's exact GitHub login, collaborator invitation/acceptance, and the host's own ChatGPT OAuth scope remain human admission items unless independently verified later. The documents do not imply those steps occurred.
+- Host-002 has no authorization to Mother, RAHM or MASTER private content. Do not request private access, secrets, credentials or bypass controls.
+
+### Permanent update, precedence and recovery rule
+For every new owner instruction or Host-002 input:
+1. Preserve the exact input, sender/role, source reference and receipt context; append it under this existing common-root/Return Dock lineage. Do not overwrite any prior input, output, failure, correction or receipt.
+2. Before action, fetch the latest Main from all four repositories, the latest version of this addendum, the Host-002 starter prompt in LAB, the owner directive, and all relevant open/updated PRs. Record each source's own commit/update timestamp, independent observation time, ref/branch/PR state, commit SHA, file blob SHA, byte count and parent/base SHA where available.
+3. The **latest completed, independently read-back four-Main checkpoint** is the default recovery point. Earlier checkpoints remain historical evidence and are never deleted. A newly received owner/host input is added as a new attributable input and becomes part of the working state only after its source and version are verified and recorded.
+4. Keep source-change time distinct from independent read-back time. A later observation of an older branch does not make that branch newer. Compare ancestry, source timestamps, Main/branch status, blob identity and content. If sources diverge or evidence is inaccessible, preserve both records and mark the uncertain part UNKNOWN; do not silently select or normalize a winner.
+5. Where multiple valid records exist, the latest verified source state and its latest independent read-back govern continuation; older timestamps and records remain preserved as history. Never allow a pre-update snapshot or stale chat summary to override a newer verified Main/read-back.
+6. After each merge round, fetch all four target Main branches and the affected files again. Confirm exact blob identity/content equality for common files, record new Main SHAs and commit timestamps, then take a fresh independent application time sample. Do not call the registration complete before this read-back.
+7. Resume incomplete work from the latest verified checkpoint, check whether a branch/commit/PR/merge already exists before retrying, and do not duplicate completed actions. Keep a single existing queue and root. LAB-only host projects remain LAB-only unless the owner approves promotion.
+8. Keep independent classifications: DONE WITH EVIDENCE; READY/OPEN; BLOCKED/REQUIRES HUMAN ACTION; INFRASTRUCTURE UNKNOWN. Documentation merge is not a test result or private P0 closure.
+
+Status at the time this append was prepared: the four PR merges above are complete and their post-merge Main/document read-back was performed. This section itself is being propagated by a new four-repository PR round; the final heads/blob of this latest-point append must be confirmed by a further post-merge read-back before it becomes the newest verified checkpoint.
