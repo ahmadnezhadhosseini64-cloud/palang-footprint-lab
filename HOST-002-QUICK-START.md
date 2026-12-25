@@ -29,6 +29,7 @@ Start with these files:
 5. `HOST-ONBOARDING-POLICY.md`
 6. `docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md`
 7. `docs/0.0/anchors/PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md`
+8. Re-read the common-root addendum whenever Ahmad sends a new instruction or you resume after a disconnect. Its latest append-only section defines how to compare the four source versions and record independent read-back.
 
 ## C. Connect GitHub to your own ChatGPT account
 
@@ -64,7 +65,7 @@ Use the starter prompt in `HOST-002-GPT-STARTER-PROMPT.md`. Ask your GPT to:
 - help you design your own independent project in a separate LAB folder;
 - create a feature branch and PR instead of pushing directly to main;
 - keep tests and evidence with each change;
-- recover from the latest README, common-root addendum, continuity protocol and your open PRs after an internet/app disconnect.
+- recover from the latest README, common-root addendum, continuity protocol and your open PRs after an internet/app disconnect. When a new owner update arrives, compare source commit timestamps and SHAs, preserve the prior record, and ask the owner before changing Palang's canonical root.
 
 If your ChatGPT GitHub connection can only read, use GitHub in Chrome to create the branch and PR. Never assume a write succeeded unless GitHub shows the commit/PR and it can be read back.
 
