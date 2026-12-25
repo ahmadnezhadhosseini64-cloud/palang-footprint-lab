@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/main/docs/0.0/anchors/PALANG-STATE-MANIFEST.schema.json",
+  "title": "Palang State Manifest",
+  "type": "object",
+  "required": [
+    "manifest_id",
+    "logical_root",
+    "repository_role",
+    "capture",
+    "objects",
+    "open_obligations"
+  ],
+  "properties": {
+    "manifest_id": {
+      "const": "PALANG-STATE-MANIFEST-ROOT-20261223-001"
+    },
+    "logical_root": {
+      "const": "POINT-0/GOLDEN"
+    },
+    "repository_role": {
+      "type": "string"
+    },
+    "capture": {
+      "type": "object",
+      "required": [
+        "utc",
+        "asia_tehran",
+        "europe_berlin",
+        "owner_device_send_time"
+      ],
+      "properties": {
+        "utc": {
+          "type": "string"
+        },
+        "asia_tehran": {
+          "type": "string"
+        },
+        "europe_berlin": {
+          "type": "string"
+        },
+        "owner_device_send_time": {
+          "type": "string"
+        }
+      }
+    },
+    "objects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "object_id",
+          "kind",
+          "source_changed_at",
+          "observed_at",
+          "sha",
+          "status"
+        ],
+        "properties": {
+          "object_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "source_changed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "observed_at": {
+            "type": "string"
+          },
+          "sha": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "ADVANCED",
+              "UNCHANGED",
+              "BEHIND",
+              "DIVERGED",
+              "SUPERSEDED",
+              "UNKNOWN",
+              "NOT_READ"
+            ]
+          },
+          "evidence_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "open_obligations": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": true
+}
