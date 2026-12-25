@@ -84,3 +84,13 @@ The owner does not have to re-explain the project after disconnection. The host 
 ## 7. Permanent continuation instruction
 
 This record is an append-only child under the existing root and Return Dock. Future changes to the common-root/host contract must be proposed as a versioned child or an append-only correction, reviewed through the established four-repository PR route where appropriate, and verified by exact blob SHA read-back from each target `main`. Preserve the existing root, queue, connection, event stream and all historical records. Never treat a documentation merge as proof of host admission, CI PASS, private execution, delivery, ACK or P0 closure.
+
+
+## Append-only timestamp precision correction — 2026-12-25
+
+The initial observation line above was minute-rounded. The exact time-source result returned at capture was:
+- Asia/Tehran: `2026-12-25T07:38:26+03:30`
+- UTC: `2026-12-25T04:08:26Z`
+- Europe/Berlin: `2026-12-25T05:08:26+01:00`
+
+This correction supersedes only the rounded seconds in the initial observation line; it does not change the recorded source state, repository contents, root identity, event cursor or any prior history. The time is an application time-source observation, not a cryptographic TSA signature.
