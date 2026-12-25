@@ -87,15 +87,15 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 
 - [Public daily task-engine model and safety boundary](task_engine_model/README.md).
 - Portable lifecycle model: `task_engine_model/task_lifecycle.py`; scheduler/slot model: `task_engine_model/daily_scheduler.py`.
-- Tests: 30 total — 14 lifecycle + 16 scheduler/slot tests.
-- Exact public hosted CI: run `48710353700`, job `149731802215`, tested HEAD `7561dcc1dd719588893325f2f0b3e3d37d7f913d`; normal and clean-snapshot runs both report 30/30 PASS.
+- Current source inventory: 14 lifecycle + 32 scheduler/slot test methods. This is a source count, not a latest hosted PASS.
+- Historical public CI: run `48710353700`, job `149731802215`, tested HEAD `7561dcc1dd719588893325f2f0b3e3d37d7f913d` reported 30/30 PASS on that older source. It is not current-head proof; inspect the exact current run and SHA before claiming PASS.
 - No owner interaction payloads, production ledger adapter or credentials are included. Slot schedules are validated separately from task assignment; an unassigned B/C slot creates neither a task nor compensation.
 - This is a tested public reference model, not production activation. Private RAHM integration, real worker dispatch, delivery/ACK and GPR remain separate and unverified.
 
 
 ## Six-pack daily task-engine validation model (synthetic only)
 
-- Current flexible Tehran phase targets: A 00:01, B 06:00, C 16:00 (temporary owner target; may be adjusted).
+- Historical phase-target prose is superseded by `config/palang_daily_schedule.json`: A 00:01, B 01:01, C last-configured 22:59; the current activation block keeps C paused pending owner time.
 - The existing three A/B/C entry points are unchanged. The default plan has six validation packs (two per phase); the same model can project up to nine (three per phase) without extra automations, tasks, queues or compensation IDs.
 - Public synthetic CI: [PR #77](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/77), merge `cb36798acc7161ae856f0d649067d604f876c08a`, tested SHA `a9eee7bbdfdf312dd4c687cbc91785dbbdce02b8`; 54 normal + 54 clean-snapshot tests passed.
 - Synthetic pack results are separate from compensation quota. They do not prove private RAHM execution, delivery, receiver/owner ACK or GPR.
@@ -134,7 +134,7 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 ## Sanitized Golden Bloom continuity point — 2026-12-17
 
 - [PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001](docs/0.0/anchors/PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001.md) is proposed as an additive child of the existing POINT-0/GOLDEN return chain.
-- The point is carried by LAB PR #111 and is not on LAB main until normal review/merge. This public lane contains sanitized architecture only, never private owner payloads or ledger rows.
+- The point was merged by LAB PR #111 on 2026-12-18 and is present on LAB main. This public lane contains sanitized architecture only, never private owner payloads or ledger rows.
 
 
 ## Current Golden Flourishing return point — 2026-12-17
@@ -151,3 +151,8 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 
 - [Host-002 phone + ChatGPT quick start](HOST-002-QUICK-START.md).
 - [Host-002 GPT-6-family starter prompt](HOST-002-GPT-STARTER-PROMPT.md).
+
+
+## Host-002 architecture tour
+
+- [What exists, source inventory, current schedule, test boundaries and recovery order](HOST-002-ARCHITECTURE-MAP.md).
