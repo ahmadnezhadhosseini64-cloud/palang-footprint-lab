@@ -684,3 +684,37 @@ This is the application time-source observation obtained after the pre-append so
  
 ### Continuation authority
 This is an append-only owner reaffirmation under the existing PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003 and existing Host-002 common-root addendum. It creates no new root, queue, mission, task, connection, event base, ledger or parallel automation. Preserve every earlier record. For this phase, continue only the Host-002 → LAB admission and usable Write collaboration path; do not divert work into Runner/CI/billing before the owner reopens that subject. The latest independently verified four-Main read-back remains the recovery authority after every interruption.
+
+
+## Append-only post-merge receipt — owner reaffirmation round — 2026-12-25
+
+The owner-reaffirmation append above was merged through the normal PR route in all four repositories. GitHub returned `merged: true` for every PR:
+
+| Repository | PR | Merge commit / Main SHA | GitHub committer time (UTC) |
+|---|---:|---|---|
+| Mother | #396 | d32eaf6d6870395552b6bfa4116d5f00cc4f3849 | 2026-12-25T07:37:15Z |
+| RAHM / Copy2 | #188 | 7b4c7b5fd89cdcbdc36efd5035befc1a83bc0f53 | 2026-12-25T07:37:19Z |
+| MASTER | #131 | ed3be08b7949be99495cab2734d9c01e273bd1f5 | 2026-12-25T07:37:23Z |
+| LAB / Copy3 | #181 | 88f7f98db029aa5ba553e1f761c16c45963664cb | 2026-12-25T07:37:27Z |
+
+### Independent direct Main and file verification after merge
+
+Each repository's `main` ref was fetched again after the four merge operations. Each Main exactly matched the GitHub merge SHA above. Each common-root addendum was fetched directly from that Main and returned the same Git blob SHA:
+
+- Common-root blob in all four Main branches: `3f4b61ae92e1d2b293d592c241b05075d0eba07d`
+- UTF-8 byte count: 70,422
+- Decoded character count: 70,216
+- Exact content comparison across all four retrieved files: `true`
+- Latest owner reaffirmation section present in all four copies: `true`
+
+The independent application time-source observation taken after this four-Main read-back was:
+
+- Asia/Tehran: `2026-12-25T11:08:25+03:30`
+- UTC: `2026-12-25T07:38:25Z`
+- Europe/Berlin: `2026-12-25T08:38:25+01:00`
+
+This is an application time-source observation, not a cryptographic TSA timestamp. GitHub source-commit times and the independent post-merge read-back time are separate and must remain distinct.
+
+This receipt completes the recorded post-merge verification for PRs #396, #188, #131 and #181. It does not prove Host-002 admission: the exact GitHub username, owner-issued LAB Collaborator Write invitation, host acceptance, host's own ChatGPT OAuth authorization and first successful permitted write remain separate admission steps. The active phase remains Host-002 → LAB only; Runner/CI/billing/hosting remain deferred until on or after 2027-01-01, with no spending authorized.
+
+This receipt is another append to the existing common-root child under the existing owner Return Dock. It creates no new root, queue, mission, connection, event base or parallel ledger. The receipt itself must be merged through the four-repository PR route and independently fetched from all resulting Main branches before it is treated as the latest complete checkpoint.
