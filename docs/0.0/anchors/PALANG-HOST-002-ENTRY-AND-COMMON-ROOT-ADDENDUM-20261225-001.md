@@ -966,3 +966,132 @@ The LAB Main ruleset previously directly fetched as ID 28352035 remains the gove
 This is an independent application time-source observation taken after the four-Main/common-root and LAB participant-file read-back, not a cryptographic TSA timestamp. GitHub commit timestamps, direct source read-back and application time observation are separate evidence. Owner-device send time was not exposed and is not inferred.
 
 This receipt is appended to the same existing Host-002 addendum under the existing owner Return Dock and existing project chain. No new root, queue, mission, task, connection, event base or parallel ledger is created. The receipt itself must complete the existing four-repository PR path and direct Main read-back before it is treated as the latest fixed point.
+
+
+## Owner-approved final Host-002 message freeze and ready-to-resume point — 2026-12-25
+
+### Owner decision
+The owner explicitly approved the exact Persian message reproduced below as the final message to send to Mohammad Hassan Vaziri (Host-002). This is the frozen sending copy; do not rewrite, shorten, or substitute the earlier draft unless the owner explicitly directs a change. The owner states readiness to continue from Mohammad Hassan's phone within the coming minutes, then pauses work for now.
+
+### Exact approved sending copy (verbatim)
+
+سلام محمدحسن،
+
+ورود تو به‌عنوان میزبان دوم مستقل GPT-6 به پروژهٔ پلنگ آماده شده است.
+
+بعد از بررسی پیشنهادها، معماری چهار مخزن، قراردادهای همکاری، حفاظت Main و اصلاحات امروز، مسیر همکاری را نهایی کردیم.
+
+۱. مخزن همکاری
+
+مخزن عمومی چهارم پروژه:
+
+https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab
+
+نام: LAB / Copy3
+
+۲. نقش و سطح اختیار تو
+
+تو به‌عنوان Host-002، همکار مهندسی مستقل هستی.
+
+سطح دسترسی موردنظر Collaborator / Write در تمام مخزن LAB است؛ نه فقط یک پوشه یا پروژهٔ مشخص.
+
+بعد از دریافت و پذیرش دعوت می‌توانی:
+
+- کدها و معماری موجود را بررسی و اصلاح کنی.
+- فایل، کد، تست و مستندات ایجاد یا ویرایش کنی.
+- Workflowهای عمومی را بررسی و بهبود بدهی.
+- پروژه‌ها و قابلیت‌های مستقل جدید آغاز کنی.
+- Branch و Commit بسازی.
+- Pull Request ایجاد، بررسی و اصلاح کنی.
+- PRهای واجد شرایط را مطابق قواعد GitHub Merge کنی.
+
+برای شروع کارهای عادی لازم نیست منتظر تخصیص Task یا تأیید جداگانهٔ مالک برای هر تغییر بمانی.
+
+همکاری دوطرفه است؛ می‌توانی مستقیماً با پلنگ‌یار روی PRها و توسعهٔ فنی همکاری کنی.
+
+۳. حفاظت و مرز دسترسی
+
+سه مخزن خصوصی Mother، RAHM/Copy2 و MASTER خارج از دسترسی تو باقی می‌مانند.
+
+Main در LAB حفاظت شده است. تغییرات باید از مسیر Branch و PR انجام شوند و قواعد Code Owner Review رعایت شوند.
+
+دسترسی Admin، تغییر سیاست‌های امنیتی و دور زدن حفاظت Main در اختیارات تو نیست.
+
+۴. فقط یک اقدام از تو لازم است
+
+لطفاً وارد حساب شخصی GitHub خودت شو و Username دقیق عمومی پروفایلت را برای احمد بفرست.
+
+Username را از نشانی پروفایل خودت بردار؛ از نام نمایشی یا حدس استفاده نکن.
+
+فقط نام کاربری عمومی لازم است.
+
+رمز، کد ورود، Passkey، Recovery Code یا Token را برای هیچ‌کس ارسال نکن.
+
+۵. پس از دریافت Username
+
+احمد حساب دقیق تو را با سطح Collaborator / Write فقط به مخزن LAB دعوت می‌کند.
+
+سپس:
+
+۱. با همان حساب GitHub دعوت را می‌پذیری.
+
+۲. GitHub را جداگانه در حساب ChatGPT و GPT-6 خودت متصل و مجاز می‌کنی.
+
+۳. دسترسی واقعی را بررسی می‌کنی.
+
+۴. اولین Branch و Commit و PR واقعی را ایجاد می‌کنی تا همکاری نوشتنی اثبات شود.
+
+توجه: اتصال GitHub به ChatGPT و عضویت Collaborator Write دو مجوز مستقل هستند. اتصال موفق به‌تنهایی به معنی داشتن دسترسی نوشتن نیست.
+
+اگر اتصال GPT فقط خواندنی بود، می‌توانی از مرورگر Chrome و رابط GitHub برای عملیات نوشتن استفاده کنی.
+
+۶. شروع همکاری مهندسی
+
+بعد از تأیید Write، منتظر مأموریت جداگانه نمان.
+
+Main، PRهای باز و ساختار موجود را بررسی کن؛ کارهای تکراری را شناسایی کن و یک اقدام مهندسی مفید را انتخاب کن.
+
+کد واقعی، تست، شواهد و PR ارائه بده. تست اجرا‌نشده را PASS اعلام نکن.
+
+می‌توانی هم پروژه‌های موجود را توسعه بدهی و هم پروژهٔ مستقل جدیدی در LAB شروع کنی.
+
+مسیر ارسال پیشنهاد متنی فقط جایگزین اختیاری است؛ مسیر اصلی همکاری ما GitHub، Branch، Commit و PR خواهد بود.
+
+شناسهٔ میزبان تو:
+
+"PALANG-HOST-002-66e938b0b97f"
+
+شناسهٔ آزمایش نخست:
+
+"PALANG-EXP-001-9e0a350edc62"
+
+هدف ما صرفاً اضافه‌شدن یک حساب به GitHub نیست؛ هدف، شکل‌گیری همکاری واقعی دو GPT-6 در یک معماری مهندسی مشترک، با استقلال اجرایی، شواهد قابل بازخوانی و مرزهای امنیتی روشن است.
+
+منتظر Username دقیق GitHub تو هستیم تا مرحلهٔ دعوت را انجام دهیم.
+
+خوش آمدی به همکاری Host-002.
+
+### State and boundary at freeze
+- This is approval and readiness to send, not evidence that the message has already been sent or received.
+- Host-002's exact public GitHub username is still the sole immediate owner-side intake dependency.
+- No Collaborator invitation is claimed as sent; no acceptance, effective Write permission, Host-002 GitHub OAuth connection, first write, commit or PR is claimed as completed.
+- Once the username is received, invite that exact account as Collaborator / Write to LAB only; verify acceptance; verify effective write permission; separately verify GitHub connection in Host-002's own ChatGPT session; then require an observable first branch/commit/PR read-back.
+- Mother, RAHM/Copy2 and MASTER remain private and outside Host-002 scope. LAB Main protection remains in force. No Admin or bypass authority is granted.
+- Existing Host-002 role, common root, owner Return Dock and project chain remain authoritative. No parallel root, queue, mission, task, connection, event base or ledger is created.
+- The previously merged onboarding corrections and four-Main matching root blob remain preserved; this append only records the owner's final message approval and the precise pending admission boundary.
+
+### Independent time observation after owner approval and source-state read-back
+- Asia/Tehran: 2026-12-25T12:24:29+03:30
+- UTC: 2026-12-25T08:54:29Z
+- Europe/Berlin: 2026-12-25T09:54:29+01:00
+
+This is an independent application time-source observation, not a cryptographic TSA timestamp. It records the time observed during this continuation; it does not claim the owner's device send time or prove that the message was sent.
+
+### Source baseline immediately before this append
+- Mother Main: 74ee7680afc7f5add6cc954dd5e9152e8d2aaee0
+- RAHM Main: 574bee1e0441f05f6892a087dbcd402e0d72e20a
+- MASTER Main: 61fd67df8815f5d4471a7a997d3d5c3e8816e92e
+- LAB Main: b6bdd4e2098c66f3ac1d5d17b7b5460827537f0e
+- Existing common-root blob before append: 33779c90d0fe22ebdfdd9298f6a27f61499f8354, directly fetched identically from all four Main branches.
+
+This owner-approved freeze must complete the same four-repository PR and direct Main read-back cycle before being treated as the latest fixed point.
