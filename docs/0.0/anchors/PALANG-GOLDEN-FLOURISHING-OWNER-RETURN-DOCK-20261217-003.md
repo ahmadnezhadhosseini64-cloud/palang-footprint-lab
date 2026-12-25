@@ -783,3 +783,26 @@ This public mirror contains no private owner payloads, private source files, exa
 - Independent runtime observer sample: `2026-12-25T05:11:56+03:30` Asia/Tehran / `2026-12-25T01:41:56Z` UTC / `2026-12-25T02:41:56+01:00` Europe/Berlin. GitHub Main source-change times above are separate source timestamps.
 - Host-002 GitHub username remains unprovided; Write invitation and acceptance are still pending. No private-repository access or ChatGPT write-capable connector is granted or proven by this work.
 - Existing Return Dock, root, NEXT-051 and EVT-0398 lineage remain unchanged. No new root, queue, task, mission, Connection, or event revision is allocated. No external RFC 3161 timestamp-authority token is claimed.
+
+
+---
+
+## Owner connection checkpoint and independent readback — 2026-12-25
+
+### Owner IN / current Host-002 onboarding boundary
+- The owner reports that Host-002's GitHub sign-in / ChatGPT Codex Connector setup is not yet completed on the host's device. The device currently reaches GitHub authentication; the host is asleep, and Gmail sign-in or device biometric confirmation may be required to continue.
+- No password, one-time code, passkey, biometric data, session cookie, or token was requested, received, or stored by Palang-Yaar. No authentication was performed on the host's behalf.
+- Host-002's exact GitHub username, collaborator invitation, invitation acceptance, and usable ChatGPT-side repository visibility remain NOT VERIFIED / PENDING.
+
+### Palang-Yaar OUT / live repository audit
+- The four canonical owner repositories were directly queried: Mother `future-ai-palang-footprint`, private RAHM `palang-footprint`, private MASTER `future-ai-palang-footprint-master`, and public LAB `palang-footprint-lab`. The owner account's accessible repository listing returned these four repositories; no separate fifth Host-002 repository was present in that listing. LAB remains the public Host-002 entry surface.
+- LAB admission policy PR #152 is merged (merge SHA `f3e53275bfba2d767b03d1357167724f4e37660d`). LAB safety-gate correction PR #154 is merged (merge SHA `2bb325551693e2a9f70a418a9006f7d22b71e0b9`). The one-off branch exemption was removed; the read-only scan applies to PRs targeting main.
+- The four-repository Host-002 follow-through receipts are merged: Mother PR #372, RAHM PR #162, MASTER PR #107, and LAB PR #155. The four-repository workflow reconciliation is also merged: Mother PR #373, RAHM PR #163, MASTER PR #108, and LAB PR #156. Current Main read-back of this Return Dock confirms this checkpoint's predecessor reconciliation section is present in all four repositories.
+- Workflow evidence is deliberately qualified: LAB PR #154 security scan and 10-test unit suite passed on the exact proposal SHA. RAHM PR #162 rerun jobs and MASTER PR #107 rerun job returned zero steps; classify as `INFRA_UNKNOWN / TESTS_NOT_EXECUTED`, not PASS and not a code-test failure. Mother PR #372 had no PR-triggered workflow run available; no CI PASS is claimed.
+- P0 remains OPEN. RAHM PR #145 remains Draft / unmerged; sequence 11 remains GAP pending independent provenance. Its head `b959e1f8b5701d736a21a11eafc751c9f8c1e509` is DIVERGED from current RAHM Main readback commit `bdcdc343bb2e5553f49d13602246dad61190c9ac` (44 ahead / 78 behind; merge base `904a03da13cdbf03c7abb22c79741d817b79be75`). Six exact-head workflow jobs failed with zero steps. Do not merge PR #145 as-is; no test execution or P0 closure is claimed.
+- No private repository access, private payload, owner raw input, or credential is granted to Host-002. LAB Collaborator Write policy does not itself prove the host account invitation or ChatGPT connector.
+
+### Independent time and custody qualification
+- Independent runtime observation/readback sample: `2026-12-25T05:44:28+03:30` Asia/Tehran / `2026-12-25T02:14:28Z` UTC / `2026-12-25T03:14:28+01:00` Europe/Berlin.
+- GitHub source-change/merge timestamps remain separately recorded in the source receipts; this observer time is not substituted for them.
+- This is an append-only continuation under the existing Return Dock and existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 chain. No new root, queue, task, mission, Connection, or EVT-0398 revision is allocated. No external RFC 3161 timestamp-authority token is claimed.
