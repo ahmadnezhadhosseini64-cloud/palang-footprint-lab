@@ -294,3 +294,28 @@ Independent application time-source sample taken immediately after that Main rea
 - Europe/Berlin: `2026-12-25T05:36:12+01:00`
 
 This observation supersedes no historical record; it adds a newer snapshot. It is an application time-source observation, not a cryptographic TSA signature. The four Main heads will advance when this append-only observation itself is merged; the next read-back must verify the resulting common blob again.
+
+
+## Owner directive and Host-002 final operating prompt — 2026-12-25
+
+This append-only entry records the owner-approved three-party operating contract and the revised final Host-002 GPT-6 starter prompt. The canonical prompt is stored in LAB at `HOST-002-GPT-STARTER-PROMPT.md`; the canonical common-root record is this file at `docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md`.
+
+### Authority and responsibility
+- Owner and final authority: Ahmad Nezhad Hosseini.
+- Architecture, continuity, engineering management and independent review: Palang-Yaar.
+- Auxiliary engineering host: Host-002 / Mohammad Hassan Vaziri.
+
+### Access boundary
+Host-002's writable collaboration environment is the public LAB repository only, subject to the actual GitHub invitation and permissions. Mother, RAHM/Copy2 and MASTER remain private and outside Host-002's access. Public LAB documentation can describe the four-repository architecture but does not confer access to private repository contents. Do not claim that repository policy text alone technically prevents direct Main pushes: verify actual branch protection/rulesets separately. Until verified, Host-002 must voluntarily use branches and PRs only and must not modify Main or security settings.
+
+### Required workflow
+Read current LAB Main and the real architecture files; report exact paths, blob SHAs, commit basis and observed source timestamps; distinguish code, documentation, tests present and tests actually executed. Host-002 develops independent work in a separate LAB path, uses a dedicated branch, tests it, and submits a reviewable PR. Palang-Yaar independently reviews security, compatibility, tests and provenance. Owner approval is required for sensitive architecture or policy changes. A PR is not an automatic approval or merge.
+
+### Continuity and audit
+For each new owner/host input, reconcile the latest live Main, relevant PRs, source-change time, independent read-back time, SHA and version. Preserve prior evidence append-only. Resolve conflicts before changes. Recover from the latest proven source state after disconnection. Do not create parallel roots, queues or ledgers. Never claim access, test success, security enforcement, merge or timestamp evidence without direct proof.
+
+### Independent time-source observation
+Application time source returned `2026-12-25T09:45:26+03:30` (Asia/Tehran), `2026-12-25T06:15:26Z` (UTC), and `2026-12-25T07:15:26+01:00` (Europe/Berlin). This is an application time-source observation associated with this update operation, not a cryptographic TSA signature. GitHub commit timestamps and post-merge read-back timestamps must be recorded separately when the merge round is complete.
+
+### Status at preparation
+The canonical starter prompt is to be updated in LAB and the common-root record synchronized to all four Main branches by PR. This entry does not grant Host-002 access, prove OAuth connection, verify branch protection, or close private P0 obligations.
