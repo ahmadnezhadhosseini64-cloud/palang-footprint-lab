@@ -583,3 +583,26 @@ This is an application time-source observation, not a cryptographic TSA timestam
 The active work item remains Host-002 admission to LAB / repository 4 only. Current source evidence says the host's public GitHub username is still null, invitation is pending, acceptance is not verified, and the host's own ChatGPT OAuth scope is not verified. The exact public username and the host's acceptance/authorization are human-controlled steps. Do not infer completion. Runner, CI, billing, plan limits and alternate hosting remain deferred until on or after 2027-01-01. No spending is authorized.
 
 This receipt itself is now being propagated via the existing four-repository PR route. Confirm its resulting Main heads and exact common blob by another direct read-back before treating this receipt's own final propagation as complete.
+
+
+## Append-only confirmation — pending read-back condition satisfied — 2026-12-25
+
+The sentence in the preceding receipt stating that the latest receipt still awaited final Main verification described the state at the time that receipt was prepared. That condition is now satisfied:
+
+- Mother Main after PR #393: `ce6c4df362d8109f74fd9011b2bbd787b0d4584f`, GitHub committer time `2026-12-25T07:21:35Z`.
+- RAHM Main after PR #185: `d70fc0f5a68996af96ef0ef67037406963868aa5`, GitHub committer time `2026-12-25T07:21:39Z`.
+- MASTER Main after PR #128: `1c6bf01f85b054c3be59af6fe653cef3eb767cd4`, GitHub committer time `2026-12-25T07:21:43Z`.
+- LAB Main after PR #178: `8003bd50698df3388c864bbcee75886d70f0c5f5`, GitHub committer time `2026-12-25T07:21:47Z`.
+
+Each Main was fetched directly and matched the exact merge SHA. Each copy of this common-root addendum returned blob `a3866a25c30eb49e19e14730be31b55dc4bf20ed` (58,633 fetched characters). The owner directive also returned the same blob in each repository: `020a2f2d1c61a8cf36172941fe4114bb4ab352eb` (3,567 fetched characters). Therefore the previous post-merge read-back requirement is complete for that receipt.
+
+Independent application time-source observation taken after that four-Main read-back:
+- Asia/Tehran: `2026-12-25T10:52:07+03:30`
+- UTC: `2026-12-25T07:22:07Z`
+- Europe/Berlin: `2026-12-25T08:22:07+01:00`
+
+This is an application time-source observation, not a cryptographic TSA timestamp. This new confirmation is itself appended through the existing four-repository PR path; the resulting Main heads and common blob for this confirmation must be read back after that merge round.
+
+Current working priority remains Host-002 admission to public LAB / repository 4 only. Registry still records the exact GitHub username as null, invitation as pending owner invitation, acceptance as not verified, and the host's own ChatGPT GitHub OAuth scope as not verified. The one unresolved human admission input is the host's exact public GitHub username; after that, owner invitation and host acceptance/authorization must be completed and directly confirmed. No credentials or authentication codes are to be shared in chat.
+
+Runner, CI, billing, plan limits and alternate hosting remain explicitly deferred until on or after 2027-01-01. No spending is authorized. Earlier history is preserved; this newest verified checkpoint and any later verified owner input govern continuation.
