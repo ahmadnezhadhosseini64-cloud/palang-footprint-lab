@@ -818,3 +818,22 @@ Observation time: 2026-12-25T02:23:30Z UTC / 2026-12-25T05:53:30+03:30 Asia/Tehr
 - LAB Main: `7e6ec3868c3493268b23b28b3c1e5bb315430562` (source commit time 2026-12-25T02:16:53Z).
 
 This repository's Manifest JSON remains a role-safe 2026-12-23 capture; it is not falsely refreshed to today's Main. This reconciliation entry supplies the newer independent readback. The authoritative full-fidelity ledger and operational manifest remain in private RAHM. Existing obligations remain open. No new root, queue, task, mission, Connection, or EVT-0398 revision is created.
+
+
+## Sanitized EVT-0398 / P0 status mirror — 2026-12-25
+
+Observation sample: 2026-12-25T02:27:45Z UTC / 2026-12-25T05:57:45+03:30 Asia/Tehran / 2026-12-25T03:27:45+01:00 Europe/Berlin. The private RAHM ledger cursor has been rechecked and is now at a newer confirmed terminal than the older sanitized snapshots. Exact private ledger hashes, row-level data and private artifacts remain excluded from this repository.
+
+- P0 remains OPEN / IN_PROGRESS. Sequence 11 remains GAP. Two identity collision groups and ambiguous receipt parentage remain unresolved; no winner or synthetic sequence was introduced.
+- Host-002 GitHub username is not yet provided; invitation is pending; acceptance is not verified; private repository access remains prohibited.
+- No private ledger rows/hashes, owner payload, private CI logs, credentials or runtime secrets are mirrored here.
+- Existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0 chain and sole NEXT-051 queue remain unchanged.
+
+
+## Independent four-Main readback — 2026-12-25
+
+- Mother Main: `f5f205818ae0da1029ec2f25cb65307a872d438a` (2026-12-25T02:25:55Z).
+- RAHM Main: `78a307ebd7cda8397114ebc5e882410ddddddf50` (2026-12-25T02:26:01Z).
+- MASTER Main: `efa0c3c16c70a8cbac0dea15b7743ef9aba54ae2` (2026-12-25T02:25:58Z).
+- LAB Main: `cad8da1b7d862ca00525394a903898259e28170a` (2026-12-25T02:25:35Z).
+- These source commit timestamps precede the independent observer sample above; neither is substituted for the other.
