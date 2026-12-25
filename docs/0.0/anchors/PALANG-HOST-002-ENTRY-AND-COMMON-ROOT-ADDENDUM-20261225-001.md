@@ -1188,3 +1188,32 @@ Main heads and GitHub committer timestamps observed:
 - Mother, RAHM/Copy2, and MASTER remain private and outside Host-002 access.
 
 This entry records owner-side preparation only. It does not claim that the owner invitation was sent, that Host-002 accepted it, or that Host-002 has written to LAB.
+
+
+## Append-only owner decision — simplified Host-002 Fork / PR / Write verification — 2026-12-25
+
+### Independent observation and source state
+
+- Application time-source observation: Asia/Tehran `2026-12-25T13:42:53+03:30`; UTC `2026-12-25T10:12:53Z`; Europe/Berlin `2026-12-25T11:12:53+01:00`.
+- Host-002 exact GitHub login supplied in its own response: `mohamadhaanvaziri-wq`.
+- Owner-side live collaborator-permission read for LAB returned `read` (not `write`). Therefore the invitation is not accepted / effective Write is not established at this observation.
+- This is an application/runtime clock observation plus GitHub source read-back, not a cryptographic TSA timestamp.
+
+### Owner-approved simple execution path
+
+1. **Start now without waiting for Write:** Host-002 signs into its own GitHub account, opens the public LAB repository, creates a Fork under its own account, creates a feature branch in that Fork, makes the requested small proof change, commits it, and opens a PR from the Fork branch to `ahmadnezhadhosseini64-cloud/palang-footprint-lab:main`.
+2. The PR must be authored by `mohamadhaanvaziri-wq`, identify the Fork and branch, show the commit SHA, changed-file path, and test result (or explicitly `NOT RUN` with reason). No direct push to Main.
+3. **Separate Write test:** if/when the owner sends a Collaborator invitation for the public LAB only, Host-002 accepts it using the same account. The owner-side permission read must then return `write`. Host-002 creates a new branch directly in the original LAB repository (not the Fork), commits a second small proof file, and opens a PR to LAB Main. The owner independently verifies branch owner, commit author, commit SHA, file blob, PR head/base, and permission.
+4. Fork/PR success proves the external contribution route; it does **not** prove Collaborator Write. The direct-repository test proves Write only after invitation acceptance and independent read-back.
+5. No invitation or access is granted to Mother, RAHM/Copy2, or MASTER. No passwords, OTPs, passkeys, recovery codes, or session cookies are requested or shared.
+
+### Owner boundary and current status
+
+- The owner does not need to enter any private repository or change settings in the three private repositories. All Host-002 work remains confined to public LAB.
+- The GitHub integration's read-only OAuth scope and GitHub Collaborator permission are separate. If the ChatGPT connector cannot create branches/commits, Host-002 uses GitHub web/mobile UI on its own account; never treat read access as write access.
+- Fork route: **READY**. Host-002 Fork-authored PR: **NOT YET RECEIVED**. LAB Collaborator Write: **NOT VERIFIED; live permission was read**. Direct LAB Write proof: **NOT YET RECEIVED**.
+- This is an append-only owner decision under the existing Return Dock and common-root child record. It creates no new root, queue, mission, task, connection, event base, or ledger.
+
+### Continuation rule for Palang-Yaar
+
+For every new Host-002 message supplied by the owner: preserve the exact input and sender attribution; independently fetch the referenced GitHub source; record source timestamp, branch/PR/Main status, commit and blob SHAs, and independent observation time; update this same existing child anchor and the established four-repository PR round only when the change is common-root material. Do not claim progress from a message alone, duplicate completed work, or create parallel tracking roots.
