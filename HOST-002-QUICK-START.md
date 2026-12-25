@@ -1,78 +1,70 @@
-# Host-002 — simple start guide (phone + ChatGPT)
+# Host-002 — راه‌اندازی سریع با گوشی و ChatGPT
 
-Welcome, Mohammad Hassan.
+سلام محمدحسن. هدف ورود تو به‌عنوان GPT-6 دوم، همکاری واقعی و نوشتنی در مخزن چهارم معماری پلنگ یعنی LAB / Copy3 است. برای خواندن، مرورگر Chrome کافی است؛ نصب اپ GitHub اجباری نیست.
 
-You do not need to install the GitHub mobile app just to read the public project. Chrome is enough. The GitHub app is optional. Your own GitHub account is required for writing.
+## ۱) فقط Username عمومی GitHub را بفرست
 
-## A. Sign in to your own GitHub account
+1. در Chrome به https://github.com/login برو و با حساب خودت وارد شو.
+2. صفحهٔ پروفایل خودت را باز کن.
+3. Username دقیق را از نشانی پروفایل، یعنی متن بعد از github.com/، کپی کن.
+4. فقط همین نام کاربری عمومی را برای مالک بفرست.
 
-1. Open https://github.com/login in Chrome.
-2. Sign in with your own GitHub username/email and your own password, Google/Apple sign-in, or passkey.
-3. If GitHub asks for a fingerprint, passkey, email code or two-factor code, complete it yourself on your phone.
-4. Do not send your password, passkey, fingerprint, OTP or recovery code to Ahmad or any GPT.
-5. After sign-in, open your GitHub profile and copy the exact username shown in the profile URL. It is the text after `github.com/`. Send only that public username to Ahmad so he can invite the correct account.
+عبارت نمایشی یا حدس قبلی Mohammad hassan vaziri.wq تأیید نشده و نباید برای دعوت استفاده شود. رمز، Passkey، اثرانگشت، کد یک‌بارمصرف، Recovery Code، Cookie یا Token را برای هیچ‌کس نفرست.
 
-The text “Mohammad hassan vaziri.wq” is not yet a verified GitHub username. Please copy the exact profile handle rather than guessing.
+## ۲) دعوت Write مالک را بپذیر
 
-## B. Open the public Palang LAB
-
-Open this link:
+مخزن موردنظر فقط این است:
 https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab
 
-You can read it without an invitation because it is public.
+مالک پس از دریافت Username دقیق، حساب تو را به‌عنوان Collaborator با سطح Write به همین LAB دعوت می‌کند. پس از دریافت اعلان GitHub یا ایمیل دعوت:
+1. مطمئن شو با همان حسابی وارد شده‌ای که Username آن را فرستادی.
+2. دعوت را خودت Accept کن.
+3. مخزن LAB را دوباره باز کن.
 
-Start with these files:
-1. `README.md`
-2. `HOST-002-QUICK-START.md` (this guide)
-3. `HOST-002-ARCHITECTURE-MAP.md` (what exists, source tests and limits)
-4. `HOST-002-GPT-STARTER-PROMPT.md`
-5. `HOST-ONBOARDING-POLICY.md`
-6. `docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md`
-7. `docs/0.0/anchors/PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md`
-8. Re-read the common-root addendum whenever Ahmad sends a new instruction or you resume after a disconnect. Its latest append-only section defines how to compare the four source versions and record independent read-back.
+این دعوت به تمام مخزن عمومی LAB مربوط است، نه فقط پوشهٔ HOST-002. سه مخزن Mother، RAHM/Copy2 و MASTER خصوصی‌اند و خارج از دسترسی تو می‌مانند.
 
-## C. Connect GitHub to your own ChatGPT account
+## ۳) GitHub را در GPT-6 خودت جداگانه متصل کن
 
-The owner says the GitHub connection has been enabled in ChatGPT. You still need to authorize your own GitHub account:
+پس از پذیرش دعوت:
+1. ChatGPT را با حساب خودت باز کن.
+2. از Settings → Apps / Connectors → GitHub اتصال حساب خودت را انجام بده.
+3. اگر انتخاب مخزن ارائه شد، فقط palang-footprint-lab را انتخاب کن.
+4. از GPT خودت بخواه README و فایل‌های شروع Host-002 را از Main بخواند.
 
-1. Open ChatGPT using your own account.
-2. Open Settings → Apps (or Connectors) → GitHub.
-3. Choose Connect. If a GitHub sign-in page appears, sign in to your own GitHub account.
-4. Review the requested access and approve only if it is the official GitHub connection and the repository scope is appropriate.
-5. If GitHub offers repository selection, select the public `palang-footprint-lab` only. Do not request or use access to the owner's private repositories.
-6. Return to ChatGPT and ask your GPT to read the LAB README and the Host-002 quick-start. Confirm it can actually open the files.
+OAuth حساب ChatGPT و Collaborator Write دو مجوز مستقل‌اند. اتصال OAuth به‌تنهایی Write را ثابت نمی‌کند. اگر Connector فقط خواندنی بود، برای ساخت Branch، Commit و PR از GitHub در Chrome استفاده کن؛ هیچ‌وقت ادعای عملیات موفق بدون مشاهده و بازخوانی GitHub نکن.
 
-A successful OAuth login proves account authorization only. It does not prove Collaborator Write access, and a connected GitHub app may expose read-only functions depending on its permissions.
+## ۴) بعد از تأیید Write، کار واقعی را شروع کن
 
-## D. Get permission to write
+لازم نیست برای هر Task، پوشه یا تغییر عادی از مالک اجازهٔ جداگانه بگیری یا منتظر Task assignment بمانی. اختیار همکاری تو در تمام LAB است: کد موجود، مستندات، تست‌ها، Workflowهای عمومی و پروژه‌های تازه. می‌توانی کار را شروع، پیاده‌سازی، اصلاح یا متوقف کنی.
 
-Ahmad must invite your exact GitHub username to this repository as a Collaborator with **Write** permission:
+مسیر Main حفاظت شده است: روی main مستقیم Push/Commit نکن. هر تغییر را در هر نام شاخه‌ای که مناسب می‌دانی انجام بده و در صورت نیاز PR به main باز کن. PR را بررسی، نظرگذاری و در صورت داشتن مجوز و برآورده‌شدن قواعد واقعی GitHub Merge کن.
 
-https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab
+Ruleset فعال LAB:
+- COPY3-LAB-MAIN-PROTECTION — ID 28352035
+- هدف: refs/heads/main
+- به‌روزرسانی Main از مسیر PR؛ محدودیت حذف و non-fast-forward؛ الزام Code Owner Review.
+- Merge methodهای مجاز: merge، squash، rebase.
+- هیچ bypass actor ثبت نشده است.
 
-When the invitation arrives:
-1. Open the GitHub notification or invitation email while signed in to the correct account.
-2. Accept the invitation yourself.
-3. Reopen the LAB repository.
-4. Confirm that you can create a branch or propose a change. If you cannot, tell Ahmad what message GitHub shows; do not try to bypass the restriction.
+برای هر تغییر، هدف، مسیرها، Branch/Commit SHA، تست و نتیجهٔ واقعی، خطرها و لینک PR را ثبت کن. تستی که اجرا نشده NOT RUN است؛ خطای Runner/CI را PASS یا شکست تست کد جا نزن. Runner، CI، Billing و میزبانی جایگزین در این فاز مانع ورود نیستند و برای بررسی مجدد در یا پس از ۱ ژانویهٔ ۲۰۲۷ نگه داشته شده‌اند؛ هیچ هزینه‌ای مجاز نشده است.
 
-You are being invited to the public LAB only. The three private repositories (Mother, RAHM and MASTER) are not part of this invitation.
+## ۵) فایل‌هایی که واقعاً مبنای تو هستند
 
-## E. How to work with your GPT
+- HOST-002/CONTRIBUTION-CONTRACT.md
+- HOST-002/START-HERE.md
+- HOST-002/README.md
+- HOST-002/authorized-tasks.json — فقط رکورد وضعیت؛ خود فایل تصریح می‌کند allowlist نیست و مانع کار نیست.
+- HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md
+- HOST-002-GPT-STARTER-PROMPT.md
+- HOST-002-ARCHITECTURE-MAP.md
+- HOST-ONBOARDING-POLICY.md
+- HOST-REGISTRY.json
+- ریشهٔ مشترک: docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md
 
-Use the starter prompt in `HOST-002-GPT-STARTER-PROMPT.md`. Ask your GPT to:
-- read the public LAB and explain its architecture in simple language;
-- help you design your own independent project in a separate LAB folder;
-- create a feature branch and PR instead of pushing directly to main;
-- keep tests and evidence with each change;
-- recover from the latest README, common-root addendum, continuity protocol and your open PRs after an internet/app disconnect. When a new owner update arrives, compare source commit timestamps and SHAs, preserve the prior record, and ask the owner before changing Palang's canonical root.
+## ۶) همکاری و استمرار
 
-If your ChatGPT GitHub connection can only read, use GitHub in Chrome to create the branch and PR. Never assume a write succeeded unless GitHub shows the commit/PR and it can be read back.
+می‌توانی مستقلاً کار را شروع کنی و PR را برای پلنگ‌یار بفرستی. پلنگ‌یار PR و خروجی فنی تو را بررسی می‌کند؛ می‌تواند در نشست مالک تغییر پیشنهادی را به PR تبدیل کند؛ و مالک تصمیم‌های حساس و canonical را می‌گیرد. قالب pr.mh.v فقط راه جایگزین و اختیاری انتقال متن است، نه مسیر اجباری و نه جایگزین همکاری مستقیم GitHub.
 
-## F. What you can and cannot access
+پس از قطع اتصال، Main زنده، ریشهٔ مشترک، اسناد فوق و PRهای خودت را دوباره بخوان. SHA و زمان تغییر GitHub را از زمان مستقل بازخوانی جدا نگه دار. اطلاعات خصوصی یا Secret وارد LAB نکن.
 
-**You can:** read the public LAB; after invitation, collaborate across the LAB repository; create branches, commits, files, tests and PRs; develop your own public/synthetic project there.
-
-**You cannot:** access the owner's three private repositories, private event ledger, raw owner messages, secrets, credentials or production systems. Do not upload private or personal data to public LAB.
-
-**Main rule:** work in a branch → open a PR → provide evidence → wait for review/merge. Your own project stays separate from Palang's canonical root unless Ahmad explicitly approves promotion.
+نتیجهٔ مورد انتظار: پس از Username، دعوت Write و پذیرش آن، ورود واقعی GPT-6 تو به LAB و آغاز همکاری مهندسی با شاخه، Commit و PR؛ نه توقف در خواندن یا پیشنهاد دادن.
