@@ -744,3 +744,60 @@ The four fetched common-root files were exactly equal, with 72,947 UTF-8 bytes a
 This is an application time-source observation, not a cryptographic TSA timestamp. The source-change timestamps above and this independent observation are separate evidence and must not be conflated.
 
 This record is being appended to the same existing common-root file and existing Return Dock. It creates no new root, queue, mission, task, connection, event base, ledger or parallel automation. Its own PR round and final Main read-back are to be recorded by the next continuation from live source.
+
+
+## Owner-directed Host-002 launch correction and live-source reconciliation — 2026-12-25
+
+### Attributable owner instruction and scope
+The owner repeated that the only active objective is the actual admission of the second GPT-6 host, Mohammad Hassan Vaziri (Host-002), to repository 4, public LAB / Copy3, with the usable collaboration capabilities already authorized by the Palang architecture. The required result is not passive reading or document-only reporting: after the correct account is invited and access is verified, Host-002 must be able to read and write throughout LAB, create/edit/delete permitted files, develop code and tests, create branches and commits, open/review/comment on PRs, and merge eligible PRs where effective GitHub permissions and repository controls allow.
+
+The scope remains LAB only. Mother, RAHM / Copy2 and MASTER remain private and excluded. No Admin access, security-policy modification, direct Main bypass, force-push or history rewrite is authorized. Routine safe work within LAB does not require a separate owner approval for every file or task; sensitive changes to canonical architecture, repository security or governance remain subject to owner authority.
+
+### Pre-change source checkpoint — direct Main and file read-back
+Before editing, all four Main refs and the same common-root file were fetched directly. GitHub commit timestamps and the application time observation are separate evidence:
+
+| Repository | Main SHA before change | GitHub committer time (UTC) | Common-root blob |
+|---|---|---|---|
+| Mother | 288356639db51c45be778f149fa32619da274fa1 | 2026-12-25T07:43:24Z | 80342ea2df28fe413c89a528b40066d4c0163eb0 |
+| RAHM / Copy2 | 759cc2a2da2ba4d7c34197cab6cc416504a2e26e | 2026-12-25T07:43:28Z | 80342ea2df28fe413c89a528b40066d4c0163eb0 |
+| MASTER | e579dd9c321973cde1c27971f54faffad9c8996a | 2026-12-25T07:43:32Z | 80342ea2df28fe413c89a528b40066d4c0163eb0 |
+| LAB / Copy3 | dd2741b45cff60fdebc71b11e0bcc14eb91721ea | 2026-12-25T07:43:36Z | 80342ea2df28fe413c89a528b40066d4c0163eb0 |
+
+All four copies of this common-root file returned blob 80342ea2df28fe413c89a528b40066d4c0163eb0, each with 74,594 decoded characters. The latest source version, not the earlier 9b152e7 checkpoint quoted in a prior message, is the pre-change baseline for this action.
+
+The directly read LAB admission sources before change were:
+- HOST-002-GPT-STARTER-PROMPT.md — blob a3984f8bcc4ed9ad2d7d53b4e2f064a074029219, 6,165 decoded characters.
+- HOST-002-ARCHITECTURE-MAP.md — blob 074d84cd4b35ea932ad1756037c12fb7102f719e.
+- HOST-ONBOARDING-POLICY.md — blob dedf02b688a74846ec67e22467aaaad15337e448.
+- HOST-REGISTRY.json — blob 6b931ebfa4a927c646a8f1fe665965c513764201.
+- HOST-002-QUICK-START.md — blob ca580c04d4fefc18e3f70dc59b19a665ffdc5752.
+- Owner's independent Host-002 directive — blob 020a2f2d1c61a8cf36172941fe4114bb4ab352eb.
+
+### Excavation findings and corrective engineering
+1. The old Host-002 starter prompt required the host's first response to make no file/branch changes, restricted the first phase to study and proposal, and then required waiting for owner confirmation before ordinary development. This was inconsistent with the owner's current request for practical LAB-wide Write collaboration and immediate engineering after admission. The starter prompt is being replaced with an explicit live onboarding and execution contract.
+2. The existing onboarding policy already grants each admitted host repository-wide Collaborator Write, without a per-folder or per-task allowlist. It expressly includes creating/modifying/deleting files, code/tests, branches, commits, PR creation/review/commenting and merging eligible PRs under actual GitHub rules. This authorization is not Admin and does not extend beyond LAB.
+3. The architecture map and onboarding policy still described live Main protection as unverified. A direct current fetch of ruleset ID 28352035, COPY3-LAB-MAIN-PROTECTION, returned enforcement=active, target refs/heads/main, PR requirement, Code Owner Review requirement, deletion and non-fast-forward restrictions, merge methods merge/squash/rebase, and no configured bypass actor. The current docs are being reconciled to this evidence. Do not treat the ruleset read as proof of Host-002 membership.
+4. The registry remains explicit and unchanged: Host ID PALANG-HOST-002-66e938b0b97f; first experiment PALANG-EXP-001-9e0a350edc62; GitHub username null; requested permission Write; invitation state PENDING_OWNER_INVITATION; acceptance NOT_VERIFIED; full public repository scope; private repository access false. The exact username and owner-issued invitation are still human-controlled admission steps.
+5. The host's own ChatGPT GitHub OAuth is separate from GitHub Collaborator Write. Neither public read access nor OAuth alone proves effective Write permission.
+
+### Changes in this engineering round
+- Replace the existing LAB Host-002 starter prompt with a revised direct-start contract: Host-002's only current objective, full LAB Collaborator Write scope, the four-repository privacy boundary, exact username → owner invite → host acceptance → own-account OAuth sequence, verified live Main ruleset, actual first engineering action, evidence discipline and recovery. Remove the obsolete instruction to stop at a proposal and wait for a separate approval for every ordinary LAB change.
+- Reconcile HOST-002-ARCHITECTURE-MAP.md with the directly fetched live ruleset and actual admission state; update the recommended workflow so that ordinary safe LAB work proceeds after effective Write is verified.
+- Reconcile HOST-ONBOARDING-POLICY.md's stale branch-protection sentence with the current live ruleset evidence.
+- Keep HOST-REGISTRY.json unchanged because username, invitation and acceptance have not changed. Do not fabricate an identity or mark admission complete.
+- Preserve the existing owner directive and common-root child path. No new root, queue, mission, task, connection, event base or parallel ledger is created.
+
+### Independent pre-change time observation
+After the pre-change four-Main read-back and before this edit round, the application time source returned:
+- Asia/Tehran: 2026-12-25T11:23:57+03:30
+- UTC: 2026-12-25T07:53:57Z
+- Europe/Berlin: 2026-12-25T08:53:57+01:00
+
+This is an independent application time-source observation, not a cryptographic TSA timestamp. Owner-device send time was not exposed and is not inferred. GitHub commit times, source read-back and time-source observation remain distinct clocks.
+
+### Current phase dependency and continuation
+The one immediate human dependency remains the exact public GitHub username from Mohammad Hassan's own profile. After the owner sends a LAB-only Collaborator Write invitation, Host-002 must accept it from the same GitHub account, separately authorize GitHub in his own ChatGPT/GPT-6 session, and verify effective access through a real permitted branch/commit/PR action. Until those steps are evidenced, Host-002 admission remains pending.
+
+Runner allocation, CI execution/repair, billing, plan limits and alternate hosting are not blockers for this admission phase. They remain deferred until on or after 2027-01-01; no spending is authorized. Preserve the earlier findings without declaring them fixed.
+
+This is an append-only update to PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md, under the existing PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003 and existing project chain. Preserve earlier records. This new entry becomes current only after the four PR merges, direct Main/file read-back in all four repositories, and a separate independent time observation after that read-back.
