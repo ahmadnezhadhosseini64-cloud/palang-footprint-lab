@@ -35,8 +35,8 @@ The CI workflow runs this suite on GitHub-hosted public runners and repeats it f
 The synthetic scheduler model now demonstrates a compact three-phase mission using the existing daily entry points:
 
 - A — 00:01 Asia/Tehran: reconcile the existing queue and prepare the same task.
-- B — 06:00 Asia/Tehran: implement and validate the same task.
-- C — 16:00 Asia/Tehran (temporary owner target): independently read back B and apply the C release gate.
+- B — 01:01 Asia/Tehran in the current shared config: implement and validate the same task.
+- C — last-configured 22:59 metadata; current activation is PAUSED_PENDING_OWNER_TIME until the owner supplies a new time. The C gate independently reads back B and requires its qualifying completion plus at least 60 full minutes.
 
 These are flexible daily target times for three scheduler phases around one existing task reference, not three new tasks. The exact actual run time remains whatever each execution receipt records. The projection creates neither a task nor a compensation. Compensation is generated only for an explicitly assigned task; a missed/unassigned trigger creates nothing. An existing OPEN compensation is carried forward by obligation ID and source task ID and is never duplicated or silently closed. The C gate still requires B's actual qualifying completion plus at least 60 full minutes.
 
@@ -45,7 +45,7 @@ The public tests use synthetic task and compensation identifiers only. They cont
 
 ## Six-pack daily validation batch
 
-The current A/B/C targets are loaded from the single canonical file `config/palang_daily_schedule.json`: A 00:01, B 06:00, C 22:59 Asia/Tehran. Change schedule values only in that file, then synchronize the three existing scheduler triggers as one revision. Model tests reject drift and stale values. The shared file is the only schedule data source for both model paths.
+The current base A/B/C entries are loaded from the single canonical file `config/palang_daily_schedule.json`: A 00:01, B 01:01, C last-configured 22:59 Asia/Tehran. The `phase_activation` block marks A/B ACTIVE and C PAUSED_PENDING_OWNER_TIME with `time: null`; 22:59 is not an active C due time. Change schedule values only through the owner's existing process and synchronize the three existing scheduler triggers as one revision. Model tests reject drift and stale values.
 
 The portable model now plans six validation packs by default (two per A/B/C phase) and can project up to nine packs (three per phase) without creating more automations, tasks, queues, or compensations. The packs cover the anchor-event contract, compensation inventory, task-engine regression, daily mission model, clean-workspace replay, and four-repository role-safe parity. Optional packs cover intake idempotency, read-only runner-bootstrap diagnostics, and delivery/ACK/GPR separation.
 
@@ -57,3 +57,10 @@ A batch plan is a test plan, not an execution receipt. Only explicit outcomes co
 The canonical LAB schedule config carries an optional, validated pointer to the Mother-owned temporal root. The current binding is `PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001` version `1.0.8`. The loader accepts old synthetic fixtures that omit this extension, but when the field is present it fails closed on a competing root ID, a non-canonical Mother pointer, an index URL/version mismatch, or any LAB role other than `PUBLIC_SYNTHETIC_MIRROR`.
 
 This is pointer metadata only. It adds no owner payload, private RAHM ledger data, task, queue, automation, production adapter, or authority to LAB. Mother remains canonical; RAHM remains private execution/evidence storage.
+
+
+## Current source test inventory
+
+- `tests/test_public_task_lifecycle.py`: 14 test methods.
+- `tests/test_public_daily_scheduler.py`: 32 test methods.
+- The current `task-engine-model-ci.yml` workflow runs the scheduler suite and repeats it from a clean source snapshot. The lifecycle suite's local command above is separate. Source counts are not proof of a latest hosted PASS.
