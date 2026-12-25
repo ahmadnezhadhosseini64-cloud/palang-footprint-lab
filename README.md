@@ -143,3 +143,11 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 - Continue only the existing open obligations at this point; do not create a new root, queue, mission, task, scheduler or Connection.
 - This public file is sanitized architecture/evidence metadata only. Private owner INPUT/OUTPUT payloads, private JSONL rows, secrets and runtime credentials remain excluded.
 - The point is a continuity anchor, not proof of private runtime, CI, Runner, GPR, delivery or ACK completion.
+
+
+## Sanitized public A/B/C handoff model
+- [PALANG-DAILY-ENGINE-TRIAD-HANDOFF-CONTRACT-20261220-001-SANITIZED](docs/0.0/anchors/PALANG-DAILY-ENGINE-TRIAD-HANDOFF-CONTRACT-20261220-001-SANITIZED.md) defines synthetic-only same-day predecessor and receipt gates. Public model validation is not private execution or production activation.
+
+
+## Sanitized synthetic date anchor — 2026-12-20
+- [PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED](docs/0.0/anchors/PALANG-DATE-ANCHOR-20261220-ASIA-TEHRAN-SANITIZED.md) indexes the public synthetic model's date/time and acceptance boundary; it is not private execution or production evidence.
