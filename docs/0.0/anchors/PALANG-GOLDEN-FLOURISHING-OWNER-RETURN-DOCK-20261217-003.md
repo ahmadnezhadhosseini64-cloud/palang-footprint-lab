@@ -741,3 +741,19 @@ This public mirror contains no private owner payloads, private source files, exa
 - Timestamp qualification: no external RFC 3161 TSA token was obtained; the runtime observer sample and GitHub commit time are separately identified.
 - Event-custody qualification: the latest directly confirmed stable EVT-0398 child remains `.462` in the existing Mother/RAHM source trees. The canonical 870-row RAHM JSONL ledger was not located in the current RAHM Main tree during this operation, so no new EVT-0398 revision is allocated or claimed here. This append is a Return Dock continuity/readback receipt, not a claim that the private JSONL append is complete.
 - Next owner action: obtain Host-002's exact GitHub username, send the Write Collaborator invitation, and verify acceptance/permission. Until then, host account admission remains PENDING; repository policy is merged and ready.
+
+
+---
+
+## Host-002 public LAB PR safety-gate follow-through — 2026-12-25
+
+- Purpose: remove the obsolete permanent branch-name exception that had excluded the already-merged Host-002 admission bootstrap branch from the public LAB PR safety scan. All future PRs targeting LAB `main` now enter the same read-only changed-file scan.
+- LAB PR: [#154](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/154).
+- Exact proposal head: `1c179be04f9ec43c48b92e9849d36845ebfdd2cf`.
+- Merge commit: `2bb325551693e2a9f70a418a9006f7d22b71e0b9`; GitHub Main branch read-back confirmed `main` points exactly to this SHA. GitHub commit time: `2026-12-25T01:39:51Z`.
+- Main file read-back: `.github/workflows/host2-pr-gate.yml`, blob SHA `34f874632c89db24441aa3c6a718af34cb8eb629`; the obsolete `if:` branch exclusion is absent.
+- Exact-head security scan: workflow run `51703273360`, job `159829547790`, conclusion `success`; log returned `HOST2_PR_CONTEXT_AND_SECRET_SCAN_PASS`, `secret_scan=PASS`, `changed_path_count=1`, `scanned_path_count=1`. The scanner remained read-only and did not execute contributor PR code.
+- Unit tests: PR workflow run `51703273331`, job `159829546525`, conclusion `success`; log confirms `Ran 10 tests`. The matching push-triggered run `51703266487`, job `159829525617`, also concluded `success`.
+- Independent runtime observer sample: `2026-12-25T05:10:14+03:30` Asia/Tehran / `2026-12-25T01:40:14Z` UTC / `2026-12-25T02:40:14+01:00` Europe/Berlin. This observer sample is distinct from GitHub source-change/commit time.
+- Boundary: this change concerns only public LAB admission-scan consistency. It does not grant or prove Host-002's account invitation, acceptance, or ChatGPT write-capable connector. The Host-002 username remains unprovided and the collaborator invitation remains pending. Private repositories and private operational payloads were not exposed.
+- Event/root discipline: appended beneath the existing Return Dock and existing chain only; no new root, queue, task, mission, Connection, or EVT-0398 revision is allocated. No external RFC 3161 timestamp token is claimed.
