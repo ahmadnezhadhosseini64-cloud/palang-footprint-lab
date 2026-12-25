@@ -338,3 +338,21 @@ Independent application time-source sample immediately after that verification b
 - Europe/Berlin: `2026-12-25T07:16:57+01:00`
 
 This is an application time-source observation, not a cryptographic TSA signature. This append-only anchor is itself propagated through PRs; therefore the Main heads will advance once more. The post-merge verification of the resulting four-way identical blob is recorded by the current conversation's direct read-back and must not be confused with the pre-anchor Main-head snapshot above.
+
+
+## Append-only owner directive — separate governance instrument — 2026-12-25
+
+The owner supplied a second, distinct instruction in the current conversation: **“دستورالعمل مالک احمد نژادحسینی برای پلنگ‌یار — قرارداد مدیریت، نظارت و همکاری با میزبان دوم ـ Host-002.”** It is registered as a separate document at `docs/0.0/owner-directives/PALANG-OWNER-DIRECTIVE-HOST-002-COOPERATION-20261225-001.md`.
+
+This owner directive is not a replacement, rewrite, or duplicate version of `HOST-002-GPT-STARTER-PROMPT.md`. The two instruments have different addressees and functions:
+- The Host-002 starter prompt is addressed to Host-002's GPT-6 and defines the host's role, LAB-only boundary, admission, engineering workflow, PR duties, security limits, and required first response.
+- The owner directive is addressed to Palang-Yaar and defines the owner's final authority, Palang-Yaar's management/continuity/review obligations, Host-002's subordinate auxiliary role, the security boundary, change-control path, recovery rules, and evidence obligations.
+
+Both remain separately addressable, independently versioned, and append-only. A change to one does not silently amend the other. The owner directive does not grant Host-002 private-repository access, Admin, direct-Main, merge, or architecture-promotion authority. Host admission, Collaborator invitation/acceptance, OAuth scope, and live Main protection remain separate facts requiring independent verification.
+
+### Independent time-source observation at registration preparation
+- Asia/Tehran: `2026-12-25T09:54:53+03:30`
+- UTC: `2026-12-25T06:24:53Z`
+- Europe/Berlin: `2026-12-25T07:24:53+01:00`
+
+This is an application time-source observation for preparation of this append-only registration, not a cryptographic TSA signature. GitHub source-change timestamps, commit SHAs, file blob SHAs, and post-merge independent read-back observations must be recorded separately. No merge or four-way equality is implied by this preparation entry.
