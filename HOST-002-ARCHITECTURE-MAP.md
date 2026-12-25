@@ -94,3 +94,16 @@ No host credential or owner private data belongs in this public package.
 The live registry still records username null, owner invitation pending, acceptance not verified, and private repository access false. The exact public username, invitation, acceptance and the host's own OAuth connection remain distinct steps. Public read access is not proof of Write.
 
 The LAB ruleset was independently fetched at https://api.github.com/repos/ahmadnezhadhosseini64-cloud/palang-footprint-lab/rulesets/28352035 on 2026-12-25. It is active for refs/heads/main, requires Pull Requests and Code Owner Review, restricts deletion and non-fast-forward, and permits merge, squash or rebase. No bypass actor is configured. The ruleset does not prove that Host-002 has accepted an invitation.
+
+
+## 9. Host-002 authoritative collaboration package — current source alignment
+
+The current LAB host-specific authority files are:
+- HOST-002/CONTRIBUTION-CONTRACT.md — repository-wide Collaborator Write contract and two-way collaboration.
+- HOST-002/START-HERE.md / HOST-002/README.md — direct admission steps and independent LAB work authority.
+- HOST-002/authorized-tasks.json — non-blocking status record; it explicitly says no task/path allowlist and no per-change owner approval are required. It is not an allowlist and is not read by the PR safety scan.
+- HOST-002/participants/mohammad-hassan-vaziri/CHATGPT-STARTER-PROMPT.md — the participant's direct GPT-6 instructions.
+- HOST-002/participants/mohammad-hassan-vaziri/INVITATION-MESSAGE.md and FIRST-REPLY-TEMPLATE.md — human identity/invitation checkpoints.
+- HOST-002/participants/mohammad-hassan-vaziri/PROPOSAL-INTAKE.md — optional fallback text relay only; not a gate and not a substitute for direct GitHub engineering.
+
+After effective Write is verified, Host-002 does not wait for Task assignment or per-change approval for ordinary LAB work. It may independently modify existing code/docs/tests/workflows or start new public LAB projects. Main integration remains PR-based under the live ruleset; sensitive governance/security/canonical changes remain owner-controlled.
