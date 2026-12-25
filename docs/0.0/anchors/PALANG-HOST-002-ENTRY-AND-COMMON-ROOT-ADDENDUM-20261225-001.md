@@ -156,3 +156,30 @@ Append the following after the four Main updates and direct read-back; do not fi
 - Exact content-equality result across the four files.
 - Independent read-back observation time (UTC, with derived Tehran/Berlin).
 - PR numbers, merge SHAs, and any source that did not merge or could not be read.
+
+
+### First-pass four-Main merge and independent read-back receipt — 2026-12-25
+
+The append-only future-intake update was merged successfully through ordinary PR merges. The following exact merge commits were returned by GitHub:
+
+| Repository | PR | Merge commit | GitHub committer time |
+|---|---:|---|---|
+| Mother | #380 | `561aed81d4b8f9f0bcaa2a5027f0906ac859ab31` | `2026-12-25T04:31:30Z` |
+| RAHM / Copy2 | #172 | `8f54e534e35da1a923473e16f8529f76efdba1f4` | `2026-12-25T04:31:33Z` |
+| MASTER | #115 | `61747f48c5abe3c56511be977f57a4bca19e4b72` | `2026-12-25T04:31:37Z` |
+| LAB / Copy3 | #165 | `244dd048c933b47e3c8da1c1fa6049b12c1ff7f0` | `2026-12-25T04:31:40Z` |
+
+Independent direct Main read-back observation:
+- UTC: `2026-12-25T04:31:51.142Z`
+- Asia/Tehran (derived): `2026-12-25T08:01:51.142+03:30`
+- Europe/Berlin (derived): `2026-12-25T05:31:51.142+01:00`
+
+At that read-back, all four Main copies of this addendum had identical content, identical blob SHA `7a9956faeb73a32567ee8f63764de426dc780643`, and identical byte count `13665`. The four Main heads and GitHub committer timestamps at that read-back were:
+- Mother: `561aed81d4b8f9f0bcaa2a5027f0906ac859ab31` — `2026-12-25T04:31:30Z`
+- RAHM / Copy2: `8f54e534e35da1a923473e16f8529f76efdba1f4` — `2026-12-25T04:31:33Z`
+- MASTER: `61747f48c5abe3c56511be977f57a4bca19e4b72` — `2026-12-25T04:31:37Z`
+- LAB / Copy3: `244dd048c933b47e3c8da1c1fa6049b12c1ff7f0` — `2026-12-25T04:31:40Z`
+
+The Host-002 GPT starter prompt and phone quick-start were also fetched from LAB Main after merge. Both contained the new future-update and disconnect-recovery instructions. This is a source/read-back receipt; it does not assert a new CI PASS, host admission, or private P0 closure.
+
+The time is an application/runtime clock observation, not a cryptographic TSA signature. UTC is canonical; regional timestamps are derived.
