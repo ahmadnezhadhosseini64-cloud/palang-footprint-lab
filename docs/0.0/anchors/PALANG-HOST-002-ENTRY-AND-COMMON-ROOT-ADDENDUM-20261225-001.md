@@ -517,3 +517,45 @@ This is an application time-source observation after the cited LAB registry, onb
 
 ### Recovery precedence
 This admission-focused update supersedes earlier broader statements about the immediate priority, but does not erase any prior records, permissions history, CI evidence or security findings. Until a newer independently verified four-Main checkpoint is created, this is the current owner-directed priority for Host-002: **get the GPT-6 host admitted to public LAB and enable the already-defined repository-wide Write collaboration capability**. Preserve all prior evidence append-only and resume from the latest verified four-Main copy after any interruption.
+
+
+## Append-only post-merge receipt — admission-priority checkpoint — 2026-12-25
+
+The owner-priority append described above was merged to all four Main branches through the established PR route. GitHub returned successful normal merge results:
+
+| Repository | PR | Merge commit / Main SHA | GitHub committer time (UTC) |
+|---|---:|---|---|
+| Mother `future-ai-palang-footprint` | #391 | `060ab5a3ff60a4cae7797f31ec911f48d07d5bc2` | `2026-12-25T07:16:34Z` |
+| RAHM `palang-footprint` | #183 | `aa544b49eb0f2e2f88b9a2d08d8538b00d809a7c` | `2026-12-25T07:16:38Z` |
+| MASTER `future-ai-palang-footprint-master` | #126 | `2830653c4953fd4e1aaa51e746f50570621129d0` | `2026-12-25T07:16:41Z` |
+| LAB `palang-footprint-lab` | #176 | `607a2f66ba232c0ac0503c4d392b5c6e54d368e4` | `2026-12-25T07:16:45Z` |
+
+### Independent post-merge Main and common-root read-back
+Each target Main was fetched after the four merges. Each returned the exact expected merge SHA above. Each copy of this common-root addendum returned the same blob SHA `7113676b9165b17360ab552099c6c5edcd3abf61`, 52,454 UTF-8 bytes (52,274 Unicode characters in fetched content). All four copies had identical Git blob identity.
+
+The LAB entry files and policy had also been fetched directly from LAB Main:
+- `HOST-REGISTRY.json`: blob `6b931ebfa4a927c646a8f1fe665965c513764201`. Current state: username null; requested permission Write; invitation pending owner invitation; acceptance not verified; scope entire public repository; no task allowlist; no private repository access.
+- `HOST-ONBOARDING-POLICY.md`: blob `dedf02b688a74846ec67e22467aaaad15337e448`. Current policy grants repository-wide Collaborator Write to an admitted host, not Admin; no per-task allowlist or folder sandbox; broad LAB contribution capability applies under actual GitHub rules.
+- `HOST-002-QUICK-START.md`: blob `ca580c04d4fefc18e3f70dc59b19a665ffdc5752`. It instructs the host to provide only the exact public GitHub username from his profile, receive and accept the invitation himself, and separately authorize GitHub in his own ChatGPT account.
+- `HOST-002-GPT-STARTER-PROMPT.md`: blob `a3984f8bcc4ed9ad2d7d53b4e2f064a074029219`. It remains unchanged.
+
+Independent application time-source observation taken after the four-Main and LAB onboarding-file read-back:
+- Asia/Tehran: `2026-12-25T10:47:05+03:30`
+- UTC: `2026-12-25T07:17:05Z`
+- Europe/Berlin: `2026-12-25T08:17:05+01:00`
+
+This is an application time-source observation, not a cryptographic TSA signature. GitHub source-change timestamps and independent observation time are kept distinct.
+
+### Latest recovery authority and active work boundary
+This receipt is the latest completed, independently read-back four-Main checkpoint for the current Host-002 admission phase. The immediate objective remains: Host-002 / Mohammad Hassan Vaziri enters public LAB / repository 4 with his own GitHub identity and GPT-6 session, then uses the full repository-wide Collaborator Write capability already defined by the LAB onboarding policy.
+
+The only admission facts not yet established are:
+1. the exact public GitHub username from the host's own profile;
+2. the owner-issued LAB Collaborator Write invitation to that exact account;
+3. acceptance of that invitation by the host;
+4. the host's own ChatGPT GitHub OAuth authorization and actual available scope;
+5. the host's first structured response and first verified use of permitted LAB collaboration.
+
+Do not infer any of these from the registry display name, owner-side ChatGPT connection, or successful reading of public files. The GitHub model itself is not a separate collaborator identity: the invite is to Mohammad Hassan's GitHub account, and the host's GPT-6 session uses that account only after the host authorizes its own connection.
+
+Runner, CI, billing, plan limits and alternate hosting remain explicitly deferred until on or after 2027-01-01. They do not block the current LAB admission phase and no spending is authorized. Earlier records, including CI failures and historical time anchors, remain preserved as history; this latest verified four-Main state governs continuation unless a newer owner instruction or newer independently verified Main checkpoint supersedes it.
