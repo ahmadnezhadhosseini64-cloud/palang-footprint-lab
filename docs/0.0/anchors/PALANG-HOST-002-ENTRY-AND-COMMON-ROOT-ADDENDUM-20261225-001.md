@@ -1095,3 +1095,23 @@ This is an independent application time-source observation, not a cryptographic 
 - Existing common-root blob before append: 33779c90d0fe22ebdfdd9298f6a27f61499f8354, directly fetched identically from all four Main branches.
 
 This owner-approved freeze must complete the same four-repository PR and direct Main read-back cycle before being treated as the latest fixed point.
+
+
+## Post-merge four-Main verification and final independent time anchor — 2026-12-25
+
+After PRs Mother #404, RAHM #196, MASTER #139 and LAB #189 were each reported merged, the existing common-root file was fetched directly from all four Main branches. All four returned the same blob SHA `a9cb204223252e0ee320c305a590b3729fd30074`, the same decoded length (105,435 characters), and the exact owner-approved final Persian message was present in each copy.
+
+Latest Main merge commits independently observed:
+- Mother: `0969b5ee7464a2fd29125d4d35251e7c60a23337`
+- RAHM: `a058b35f444948e0e29a069750b8012bc991e7dc`
+- MASTER: `543cbabe0ab69530a1937f720a88379c5f94a22b`
+- LAB: `afb3899c791a678bfe55a4f36dc9b99f47af0422`
+
+Independent application time observed after this direct four-Main read-back:
+- Asia/Tehran: 2026-12-25T12:25:28+03:30
+- UTC: 2026-12-25T08:55:28Z
+- Europe/Berlin: 2026-12-25T09:55:28+01:00
+
+This is an independent application time-source observation, not a cryptographic TSA timestamp. It is later than the source read-back and records the final verification point; it does not prove that the owner sent the message or that Host-002 received it.
+
+Fixed-point state: owner-approved final message is preserved identically in all four Main copies; the owner is ready to resume from Mohammad Hassan's phone. The message remains READY-TO-SEND unless the owner confirms dispatch. Username, invitation, acceptance, effective Write, separate ChatGPT GitHub connection and first write/commit/PR remain pending evidence gates. Existing project chain and Return Dock remain unchanged; no parallel root, queue, mission, task, connection, event base or ledger is created.
