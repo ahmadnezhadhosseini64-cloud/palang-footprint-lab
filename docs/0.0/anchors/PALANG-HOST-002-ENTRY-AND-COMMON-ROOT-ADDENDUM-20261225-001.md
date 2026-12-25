@@ -634,3 +634,53 @@ Owner input observation (application time source):
 - Europe/Berlin: `2026-12-25T08:27:27+01:00`
 
 This is an application time-source observation, not a cryptographic TSA timestamp. Capture the post-merge independent read-back time separately.
+
+ 
+## Owner's repeated confirmation — Host-002 to repository 4 is the sole active objective — 2026-12-25
+ 
+### Attributable owner input
+The owner has again explicitly reaffirmed that the active work is not general conversation or document-only reporting: it is practical admission of a second GPT-6 host, Mohammad Hassan Vaziri (Host-002), to repository 4, public LAB / Copy3, followed by usable collaboration under the capabilities already assigned by the Palang architecture.
+ 
+The required usable capability inside LAB is repository-wide collaboration: read and inspect the repository; create, write, edit and delete permitted files; develop code and tests; create branches and commits; open, review and comment on Pull Requests; and merge eligible PRs where actual GitHub rules and owner controls permit. This is not a request for access to only one folder or one task. It is not Admin authority, nor does it override Main protection, security controls or GitHub permission boundaries.
+ 
+The access boundary remains unchanged and explicit:
+- Host-002 joins **only** ahmadnezhadhosseini64-cloud/palang-footprint-lab (LAB / Copy3).
+- Mother, RAHM / Copy2 and MASTER remain private and excluded from Host-002 access.
+- The owner retains final authority; Palang-Yaar remains architect, continuity lead and engineering overseer; Host-002 is the assisting GPT-6 execution host.
+- Use the feature-branch → PR → review → permitted merge path. No direct Main write, Admin/security-setting changes, force-push or history rewrite is authorized.
+ 
+### Immediate admission sequence and truthful state
+1. Obtain Mohammad Hassan's exact public GitHub username directly from his own GitHub profile; do not infer it from a display name or an unverified email-like string.
+2. The owner sends a Collaborator invitation with **Write** permission to that exact account for LAB only.
+3. Mohammad Hassan accepts the invitation while signed in to that same account.
+4. Host-002 separately authorizes GitHub in his own ChatGPT / GPT-6 session; OAuth authorization and GitHub Collaborator membership are separate requirements.
+5. Verify the effective LAB permission from GitHub and test actual permitted repository collaboration. Do not equate public read access or OAuth connection with Write access.
+ 
+At this capture, the exact username is still absent from HOST-REGISTRY.json; invitation and acceptance are not verified. These are human/account-controlled dependencies, not completed engineering actions. Do not claim Host-002 has entered or can write until the effective permission and first permitted action are evidenced. Never ask for a password, passkey, OTP, recovery code, cookie or token.
+ 
+### Runner, CI and cost deferral reaffirmed
+Runner allocation, workflow execution, runner repair, CI status, billing, plan limits and alternate hosting are **not blockers for the current Host-002 admission objective** and are explicitly deferred. The owner may reassess them on or after 2027-01-01, including a suitable private or public repository/hosting path if appropriate. No payment, subscription or spending is authorized by this input. These items remain historical/open work and are not deleted or declared fixed.
+ 
+### Source/version checkpoint immediately before this append
+The following four main refs and the same common-root file were directly fetched before writing this section:
+ 
+| Repository | Main commit SHA | GitHub committer time (UTC) | Existing common-root blob |
+|---|---|---|---|
+| Mother | 16fd917de6d0e6e2ee086dcc67b0e8898d9aed8b | 2026-12-25T07:28:34Z | 9b152e7ca927de40df6e585e9e66cce27038e595 |
+| RAHM / Copy2 | 0af9f286756dcc4a55c22051d308c220a1891e56 | 2026-12-25T07:28:38Z | 9b152e7ca927de40df6e585e9e66cce27038e595 |
+| MASTER | 2f6821addb729a3bedb0745dd2772385e166d165 | 2026-12-25T07:28:43Z | 9b152e7ca927de40df6e585e9e66cce27038e595 |
+| LAB / Copy3 | f21f1c580c105e3d2edfbf3cb3891d706ac246b2 | 2026-12-25T07:28:47Z | 9b152e7ca927de40df6e585e9e66cce27038e595 |
+ 
+Before this append, all four common-root files were byte-for-byte identical, with blob 9b152e7ca927de40df6e585e9e66cce27038e595, 64363 UTF-8 bytes and 64169 decoded characters. The independently fetched LAB admission sources were: HOST-REGISTRY.json blob 6b931ebfa4a927c646a8f1fe665965c513764201; HOST-ONBOARDING-POLICY.md blob dedf02b688a74846ec67e22467aaaad15337e448; HOST-002-QUICK-START.md blob ca580c04d4fefc18e3f70dc59b19a665ffdc5752; HOST-002-GPT-STARTER-PROMPT.md blob a3984f8bcc4ed9ad2d7d53b4e2f064a074029219; and the separate owner directive blob 020a2f2d1c61a8cf36172941fe4114bb4ab352eb.
+ 
+The LAB Main ruleset was directly fetched as ID 28352035, name COPY3-LAB-MAIN-PROTECTION, enforcement active, targeting refs/heads/main; its rules include PR-based updates, deletion/non-fast-forward restrictions and code-owner review. This is a Main protection record, not proof of Host-002 membership.
+ 
+### Independent time observation for this owner-input capture
+- Asia/Tehran: 2026-12-25T11:04:34+03:30
+- UTC: 2026-12-25T07:34:34Z
+- Europe/Berlin: 2026-12-25T08:34:34+01:00
+ 
+This is the application time-source observation obtained after the pre-append source read-back. It is not a cryptographic TSA timestamp. GitHub commit/source timestamps, the independent observation time and subsequent post-merge read-back time remain separate clocks. The post-merge receipt must be appended after the resulting four Main branches have been fetched again.
+ 
+### Continuation authority
+This is an append-only owner reaffirmation under the existing PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003 and existing Host-002 common-root addendum. It creates no new root, queue, mission, task, connection, event base, ledger or parallel automation. Preserve every earlier record. For this phase, continue only the Host-002 → LAB admission and usable Write collaboration path; do not divert work into Runner/CI/billing before the owner reopens that subject. The latest independently verified four-Main read-back remains the recovery authority after every interruption.
