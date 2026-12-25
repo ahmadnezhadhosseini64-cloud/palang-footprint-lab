@@ -24,10 +24,11 @@ You can read it without an invitation because it is public.
 Start with these files:
 1. `README.md`
 2. `HOST-002-QUICK-START.md` (this guide)
-3. `HOST-002-GPT-STARTER-PROMPT.md`
-4. `HOST-ONBOARDING-POLICY.md`
-5. `docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md`
-6. `docs/0.0/anchors/PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md`
+3. `HOST-002-ARCHITECTURE-MAP.md` (what exists, source tests and limits)
+4. `HOST-002-GPT-STARTER-PROMPT.md`
+5. `HOST-ONBOARDING-POLICY.md`
+6. `docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md`
+7. `docs/0.0/anchors/PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md`
 
 ## C. Connect GitHub to your own ChatGPT account
 
