@@ -1,0 +1,89 @@
+# Host-002 architecture tour — what exists, what is tested, what is not
+
+This guide is a public, synthetic/sanitized map for Host-002. It is an index of files and source-level test inventory, not a claim that every workflow passed on the current Main SHA.
+
+## 1. The four-repository architecture
+
+- **Mother** — private canonical owner root and final decision authority.
+- **RAHM / Copy2** — private implementation, full-fidelity event ledger, owner INPUT/OUTPUT custody and execution evidence.
+- **MASTER** — private sanitized architecture archive.
+- **LAB / Copy3** — public synthetic models, sanitized contracts, reusable examples and host projects.
+
+Host-002's intended access is **public LAB only**. This four-repository map does not authorize access to Mother, RAHM or MASTER. Do not copy private event rows, private SHAs, owner text, secrets or production adapters into LAB.
+
+The governing chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`. There is one existing NEXT-051 queue. A new host project under LAB is a separate child project, not a new Palang root or queue.
+
+## 2. Public components already present in LAB
+
+| Component | Source location | What it provides | Boundary |
+|---|---|---|---|
+| Host admission and PR safety scan | `HOST-ONBOARDING-POLICY.md`, `.github/workflows/host2-pr-gate.yml`, `.github/scripts/host2_pr_gate.py` | Collaborator Write policy for LAB and read-only changed-file secret-pattern scan | Scan does not execute contributor code; not a full security audit |
+| Host gate unit tests | `.github/scripts/test_host2_pr_gate.py`, `.github/workflows/host2-gate-tests.yml` | 10 source test methods for PR context, target branch, paths and secret-pattern rejection | Source count is not a latest CI PASS |
+| Public task lifecycle model | `task_engine_model/task_lifecycle.py` | Fail-closed task states, immutable records, exact result/read-back, compensation and separate delivery ACK state | Synthetic in-memory fixtures; no production ledger adapter |
+| Public scheduler model | `task_engine_model/daily_scheduler.py`, `config/palang_daily_schedule.json` | A/B/C slot validation, explicit assignment projection, compensation and C-after-B evidence gate | Does not run the private scheduler or create production tasks |
+| Task model tests | `tests/test_public_task_lifecycle.py`, `tests/test_public_daily_scheduler.py` | 14 lifecycle + 32 scheduler test methods in current source | The current task-engine-model CI workflow runs the scheduler suite; lifecycle suite has its own local command in the model README |
+| Copy2 portable synthetic snapshot | `portable/copy2-delivery-gate/` | Sanitized custody/runtime, worker, daily mission, evidence anchor and delivery reference models | No private RAHM credentials, owner payloads or live network/production transport |
+| Copy2 portable regression suites | Six `test_*.py` files in `portable/copy2-delivery-gate/` | Current source counts: 59 custody/runtime + 10 task-engine parity + 11 evidence-anchor + 28 daily model = 108 test methods | Workflow runs these suites and repeats from a clean source snapshot; do not infer a current PASS from test count |
+| Standalone event/time-anchor model | `portable/event-anchor-contract/` | Synthetic append-only event, independent time and two-phase handoff contracts | 18 + 11 = 29 source test methods; no private event stream |
+| Asset identity verifier | `scripts/asset_identity_verify.py`, `tests/test_asset_identity_verify.py` | Binary and pixel identity checks for image assets | 9 source test methods; not proof of any private asset delivery |
+| Daily schedule configuration | `config/palang_daily_schedule.json` | One public synthetic schedule source and Mother temporal-root pointer | Current base entries: A 00:01, B 01:01, C last-configured 22:59; activation marks A/B active and C paused pending owner time |
+
+## 3. Current schedule — read the machine-readable source
+
+The current LAB configuration is `config/palang_daily_schedule.json`:
+- Timezone: Asia/Tehran.
+- Base phase entries: A 00:01, B 01:01, C 22:59.
+- Activation state: A ACTIVE; B ACTIVE; C `time: null`, `PAUSED_PENDING_OWNER_TIME`; 22:59 is last-configured metadata only.
+- The C gate requires qualifying B evidence and at least 60 full minutes after B's actual qualifying completion.
+- A scheduler trigger alone is not task assignment, execution, RESULT, quota use, delivery or ACK.
+
+Some older prose in the repository described B=06:00 or C=16:00 and is historical. The current JSON config and its `phase_activation` block take precedence. Do not change scheduler times from this tour; only the owner may change the existing canonical schedule through its existing process.
+
+## 4. Test inventory versus test results
+
+These are current source test-method counts read from the test files:
+- Task lifecycle: 14.
+- Public daily scheduler: 32.
+- Host-2 PR gate: 10.
+- Asset identity: 9.
+- Copy2 portable synthetic suites: 108 total (59 + 10 + 11 + 28).
+- Standalone event/time-anchor suites: 29 total (18 + 11).
+
+A test method existing in source is not a test result. A workflow configured in YAML is not proof that it ran. A historical PASS applies only to its exact historical tested SHA. For every change, inspect the current run, tested SHA, job steps, conclusion and clean-snapshot result. If the run failed before any step, classify it as infrastructure/runner unknown, not as a Python assertion failure and not as PASS.
+
+The public model and Copy2 portable suites validate synthetic contracts only. They do not prove private RAHM runner availability, real ChatGPT transport, GPR, delivery, receiver ACK, owner ACK, production quota or private P0 closure.
+
+## 5. Existing continuity and recovery documents
+
+Read in this order:
+1. `docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md`
+2. `docs/0.0/anchors/PALANG-COMMON-ROOT-RECONCILIATION-20261212-001.md`
+3. `docs/0.0/anchors/PALANG-0.0-CONTINUITY-RESUME-PROTOCOL-20261214-001.md`
+4. `docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md`
+5. The live LAB README and the host's own open PRs.
+
+The Golden Bloom child return point PR #111 was merged on 2026-12-18; the file is on LAB main. Do not describe that item as still awaiting PR #111.
+
+## 6. Host-002 admission state
+
+- Display name in registry: Mohammad Hassan Vaziri.
+- Host ID: `PALANG-HOST-002-66e938b0b97f`.
+- First experiment ID: `PALANG-EXP-001-9e0a350edc62`.
+- GitHub username: null / not verified.
+- Collaborator Write invitation: pending owner action.
+- Invitation acceptance: not verified.
+- ChatGPT GitHub OAuth: owner reports the app connection has been enabled; Host-002 must authorize their own GitHub identity and test the actual available read/write scope.
+- Actual live branch-protection settings: not independently verified by the current integration.
+
+## 7. Recommended Host-002 workflow
+
+1. Read the quick start and this map.
+2. Sign in to the host's own GitHub account and send Ahmad the exact public username.
+3. Accept the LAB Collaborator Write invitation when it arrives.
+4. Connect that same GitHub account to the host's own ChatGPT account.
+5. Ask the GPT to read the live public LAB README and explain the architecture before changing anything.
+6. For an independent project, create a clearly separated LAB folder with README, scope, architecture, synthetic-data boundary and tests.
+7. Work on a feature branch, open a PR to LAB main, attach test/evidence details and wait for review/merge.
+8. After disconnect, recover from current main, this map, the common-root addendum, the continuity protocol and the host's open PR history. Never guess inaccessible private state.
+
+No host credential or owner private data belongs in this public package.
