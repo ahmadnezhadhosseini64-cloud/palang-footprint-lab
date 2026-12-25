@@ -54,3 +54,13 @@ GPR remains **OFF / NOT VERIFIED** until actual bidirectional transfer and all r
 - GPR remains `OFF / NOT VERIFIED`; automatic merge/promotion is disabled.
 
 **Status:** public Copy3 entry and unit-tested intake gate are prepared. This does not admit a host or grant access to private repositories.
+
+
+## Additive child — independent IN/OUT timestamp registration — 2026-12-06
+
+- Child point: [PALANG-0.0-IN-OUT-INDEPENDENT-TIME-20261206-001](./PALANG-0.0-IN-OUT-INDEPENDENT-TIME-20261206-001.md).
+- Stable goal: `GOAL-INOUT-INDEPENDENT-TIME-20261206-001`.
+- Canonical root, CURRENT-145, sole NEXT-051 and existing Connection ID remain unchanged.
+- Every IN and OUT is a separate message event with its own runtime capture timestamp; missing source time falls back to the assistant/runtime capture clock, never to an invented send time.
+- PL tracking remains under existing [Issue #218](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/218); implementation/recovery remains under [Issue #20](https://github.com/ahmadnezhadhosseini64-cloud/future-ai-palang-footprint/issues/20).
+- This append-only reference does not assert live ChatGPT capture, four-main-branch synchronization, or GPR transfer. Those require exact-SHA, CI, host-adapter and read-back evidence.
