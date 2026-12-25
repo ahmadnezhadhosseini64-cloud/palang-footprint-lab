@@ -319,3 +319,22 @@ Application time source returned `2026-12-25T09:45:26+03:30` (Asia/Tehran), `202
 
 ### Status at preparation
 The canonical starter prompt is to be updated in LAB and the common-root record synchronized to all four Main branches by PR. This entry does not grant Host-002 access, prove OAuth connection, verify branch protection, or close private P0 obligations.
+
+
+## Independent post-merge read-back anchor — 2026-12-25
+
+After the owner directive and revised Host-002 prompt were merged, all four Main branches and this common-root file were fetched directly. The observed Main heads in that verification batch were:
+
+- Mother: `0fa4bacefbd4c39a0381c1b99b04da58ecafbb5e` (GitHub committer time `2026-12-25T06:16:37Z`)
+- RAHM: `3ddeee6b27e87de94f46426a553248a941cc543b` (GitHub committer time `2026-12-25T06:16:41Z`)
+- MASTER: `40bec8ec5b55dd3671688fbdb47bb9b061ca715a` (GitHub committer time `2026-12-25T06:16:45Z`)
+- LAB: `50b3e0edf8fdf76da80619048ac626ce8f48e616` (GitHub committer time `2026-12-25T06:16:00Z`)
+
+The common-root file was byte-for-byte identical in all four repositories at blob `37e5d0a1bb8217982b80b2252d76efbfba928cdc`, 28,360 bytes. The revised LAB starter prompt was independently read from LAB Main at blob `a3984f8bcc4ed9ad2d7d53b4e2f064a074029219`, 6,165 bytes.
+
+Independent application time-source sample immediately after that verification batch:
+- Asia/Tehran: `2026-12-25T09:46:57+03:30`
+- UTC: `2026-12-25T06:16:57Z`
+- Europe/Berlin: `2026-12-25T07:16:57+01:00`
+
+This is an application time-source observation, not a cryptographic TSA signature. This append-only anchor is itself propagated through PRs; therefore the Main heads will advance once more. The post-merge verification of the resulting four-way identical blob is recorded by the current conversation's direct read-back and must not be confused with the pre-anchor Main-head snapshot above.
