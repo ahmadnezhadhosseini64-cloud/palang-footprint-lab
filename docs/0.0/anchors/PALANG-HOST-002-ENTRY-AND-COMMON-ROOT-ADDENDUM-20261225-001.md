@@ -461,3 +461,59 @@ This owner clarification is a newer attributable input and takes precedence over
 This is an application time-source observation accompanying registration of the owner clarification, not a cryptographic TSA timestamp. Repository commit timestamps and the subsequent independent post-merge read-back time must be captured separately.
 
 Status at preparation: owner clarification read and registered in the existing common-root append path. The four Main branches must be updated by the established PR process and re-fetched before this clarification becomes the latest verified four-repository continuation point.
+
+
+## Latest admission-focused operating state — Host-002 to LAB (repository 4) — 2026-12-25
+
+### Active objective, narrowed by latest owner instruction
+The current phase has one primary objective: make Host-002 / Mohammad Hassan Vaziri, using his own GitHub identity and GPT-6 session, an effective collaborator in the fourth repository, public LAB / Copy3. Do not divert this phase into runner repair, CI execution, billing, plan limits, or alternative hosting. Those topics are explicitly deferred until on or after 2027-01-01, when the owner may reassess them using current facts. No subscription or spending is authorized by this entry.
+
+### Effective LAB permission model — as specified by the live onboarding policy
+The live LAB `HOST-ONBOARDING-POLICY.md` defines repository-wide Collaborator **Write** for each admitted host. No per-task allowlist, folder sandbox, fork-only workflow, special branch prefix, separate task ID, or per-change authorization is required. After actual invitation and acceptance, Host-002's intended work capability spans the entire public LAB repository: read/inspect files; create, edit and delete files; develop code and tests; create branches and commits; create, review and comment on PRs; and merge eligible PRs under actual GitHub rules. This is repository-wide Write collaboration, not Admin access.
+
+This permission is confined to LAB. It does not grant Mother, RAHM/Copy2 or MASTER access; it does not grant repository Admin, permission/ruleset/security-setting changes, force-push, history rewrite, or direct writes to Main. The operational path is branch → PR → review → merge under live rules. The owner remains final authority for sensitive architecture, policy changes and promotion outside LAB.
+
+### Live LAB Main protection read-back
+The public LAB repository exposes active ruleset `COPY3-LAB-MAIN-PROTECTION`, ID `28352035`, targeting `refs/heads/main`. Its current rules include pull-request changes to Main, prohibition of deletion and non-fast-forward updates, code-owner review, and `current_user_can_bypass=never`. Allowed merge methods are merge, squash and rebase. This confirms why branch/PR is the required route; it does not remove Host-002's repository-wide Write capability on the rest of LAB.
+
+### Direct source read-back — current host admission record
+From LAB Main, the following exact source files were fetched:
+- `HOST-REGISTRY.json`, blob `6b931ebfa4a927c646a8f1fe665965c513764201`: Host-002 display name Mohammad Hassan Vaziri; Host ID `PALANG-HOST-002-66e938b0b97f`; first experiment ID `PALANG-EXP-001-9e0a350edc62`; `github_username: null`; `requested_permission: write`; `invitation_status: PENDING_OWNER_INVITATION`; `acceptance_status: NOT_VERIFIED`; `activity_scope: ENTIRE_PUBLIC_REPOSITORY`; `task_allowlist_required: false`; `private_repositories_access: false`.
+- `HOST-ONBOARDING-POLICY.md`, blob `dedf02b688a74846ec67e22467aaaad15337e448`: repository-wide LAB Collaborator Write policy and the unrestricted-within-LAB contribution model stated above.
+- `HOST-002-QUICK-START.md`, blob `ca580c04d4fefc18e3f70dc59b19a665ffdc5752`: phone/browser onboarding, own-account GitHub sign-in, exact username retrieval from profile URL, owner invitation, host acceptance, and separate OAuth authorization from the host's own ChatGPT account.
+- `HOST-002-GPT-STARTER-PROMPT.md`, blob `a3984f8bcc4ed9ad2d7d53b4e2f064a074029219`: current host GPT operating prompt; unchanged by this owner clarification.
+
+No username is inferred from the unverified display text or email-like label. The owner invitation cannot be sent to the correct account until Host-002 supplies the exact public GitHub handle from his own profile. The host must accept it himself. ChatGPT GitHub OAuth from his own ChatGPT account is separate from Collaborator membership; its actual exposed scope must be confirmed in his session. Never request credentials or authentication codes.
+
+### Current phase checklist
+- Public LAB is readable: confirmed by direct source fetch.
+- Repository-wide Write policy for admitted hosts: confirmed in source.
+- LAB Main ruleset active: confirmed by direct ruleset read.
+- Host registry identity record exists: confirmed.
+- Exact GitHub login: missing / not verified.
+- Owner-issued LAB Collaborator Write invitation: pending exact username and owner action.
+- Invitation acceptance: not verified; host action.
+- Host's own ChatGPT GitHub OAuth and actual scope: not verified; host action.
+- First structured host response and actual use of the granted LAB capability: pending admission and host action.
+- Mother, RAHM and MASTER remain private and excluded from Host-002 access.
+
+### Four-Main source checkpoint before this admission-focused append
+The latest source Main heads that this append extends are:
+| Repository | Main SHA | GitHub committer time (UTC) |
+|---|---|---|
+| Mother | `eeae00e0f603c93bd55b4f56b58dd7d1bc831fc9` | `2026-12-25T07:13:12Z` |
+| RAHM | `e8ee4c118db0afb251e162e530defa1c7c01ec9b` | `2026-12-25T07:13:17Z` |
+| MASTER | `d81c3e4d2f3371dc3548a2316ae214f7c9fee385` | `2026-12-25T07:13:20Z` |
+| LAB | `9f0ffe621bc3b4f6fe9b9f6895551bed86e7ac08` | `2026-12-25T07:13:24Z` |
+
+At that source checkpoint, the common-root addendum blob across all four Main copies was `397d2d771d9301224ab9b4e0a4130d472d8a6592`. This admission-focused section is appended on top; it must be propagated by the existing four-repository PR route and then directly re-fetched from all four resulting Main branches.
+
+### Independent time-source observation at this admission-focused read-back
+- Asia/Tehran: `2026-12-25T10:44:46+03:30`
+- UTC: `2026-12-25T07:14:46Z`
+- Europe/Berlin: `2026-12-25T08:14:46+01:00`
+
+This is an application time-source observation after the cited LAB registry, onboarding-policy, quick-start and Main source checks, not a cryptographic TSA timestamp. GitHub commit timestamps and the post-merge independent read-back timestamp must remain separate.
+
+### Recovery precedence
+This admission-focused update supersedes earlier broader statements about the immediate priority, but does not erase any prior records, permissions history, CI evidence or security findings. Until a newer independently verified four-Main checkpoint is created, this is the current owner-directed priority for Host-002: **get the GPT-6 host admitted to public LAB and enable the already-defined repository-wide Write collaboration capability**. Preserve all prior evidence append-only and resume from the latest verified four-Main copy after any interruption.
