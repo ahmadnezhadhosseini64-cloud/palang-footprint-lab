@@ -606,3 +606,31 @@ This is an application time-source observation, not a cryptographic TSA timestam
 Current working priority remains Host-002 admission to public LAB / repository 4 only. Registry still records the exact GitHub username as null, invitation as pending owner invitation, acceptance as not verified, and the host's own ChatGPT GitHub OAuth scope as not verified. The one unresolved human admission input is the host's exact public GitHub username; after that, owner invitation and host acceptance/authorization must be completed and directly confirmed. No credentials or authentication codes are to be shared in chat.
 
 Runner, CI, billing, plan limits and alternate hosting remain explicitly deferred until on or after 2027-01-01. No spending is authorized. Earlier history is preserved; this newest verified checkpoint and any later verified owner input govern continuation.
+
+
+## Latest owner reaffirmation — Host-002 entry is the sole active objective — 2026-12-25
+
+The owner has reaffirmed that the only active objective in this phase is the practical entry of Host-002 (Mohammad Hassan Vaziri), using his own GPT-6 session and GitHub account, into repository 4: public LAB / Copy3.
+
+The desired outcome is usable collaboration with the capabilities already authorized for Host-002 in LAB: read the repository, create and edit files, develop, create branches and commits, and open Pull Requests, subject to the actual GitHub permission model and active repository controls. Do not reduce this to passive viewing or document-only participation. Do not claim that a GitHub OAuth connection alone grants repository Write permission.
+
+Scope remains exact:
+- LAB / Copy3 is the only repository Host-002 is to join.
+- Mother, RAHM/Copy2 and MASTER remain private owner repositories and are not granted to Host-002.
+- The owner retains final authority; Palang-Yaar manages architecture, continuity and engineering review; Host-002 is the assisting execution host.
+- No direct Main write, security-setting changes, force push, or history rewrite is authorized.
+
+The active sequence is: obtain Host-002's exact public GitHub username directly from Mohammad Hassan; owner issues the LAB-only Collaborator invitation; Host-002 accepts it while signed into that same GitHub account; Host-002 separately authorizes GitHub in his own ChatGPT/GPT-6 session; then verify the effective LAB access and begin work. No password, passkey, OTP, recovery code, cookie, or token is to be requested or shared.
+
+The exact public GitHub username remains unverified and is the one immediate human dependency. Previous approximate search text is not an identity and must not be used to invite anyone. The public repository can be read without invitation, but repository-wide collaborator Write access cannot be presumed until the invitation is accepted and verified. Connector/OAuth access and GitHub Collaborator permission are distinct.
+
+Runner allocation, CI execution, test-runner repair, billing, plan limits and alternate hosting are explicitly deferred; they are not current-phase blockers. The owner may revisit them on or after 2027-01-01. No purchase or spending is authorized by this instruction.
+
+This reaffirmation supersedes earlier broader priorities for the current phase, while preserving all earlier records and findings. The latest complete independently verified four-Main checkpoint remains the recovery base until this append is merged and independently read back from all four Main branches. All subsequent owner or Host-002 inputs must be appended to this same common-root chain and ordered by the latest source change plus independent read-back evidence.
+
+Owner input observation (application time source):
+- Asia/Tehran: `2026-12-25T10:57:27+03:30`
+- UTC: `2026-12-25T07:27:27Z`
+- Europe/Berlin: `2026-12-25T08:27:27+01:00`
+
+This is an application time-source observation, not a cryptographic TSA timestamp. Capture the post-merge independent read-back time separately.
