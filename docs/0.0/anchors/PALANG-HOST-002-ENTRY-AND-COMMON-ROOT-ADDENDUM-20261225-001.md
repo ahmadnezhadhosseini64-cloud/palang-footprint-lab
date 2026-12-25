@@ -925,3 +925,44 @@ Host-002 is not yet admitted. The only immediate human dependency is still the e
 Runner, CI, billing, plan limits and alternate hosting remain explicitly outside this phase and deferred until on or after 2027-01-01; no spending is authorized. This package update does not claim those matters fixed and does not let them block Host-002 entry.
 
 This update is append-only under the existing PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md and the existing owner Return Dock. It creates no new root, task, queue, mission, connection, event base or parallel ledger. The updated package becomes authoritative after the current LAB and four-repository PR merges, followed by direct Main/file read-back and a new independent time observation.
+
+
+## Final Host-002 package merge and four-Main source-readback receipt — 2026-12-25
+
+This append-only receipt closes the latest onboarding-document correction cycle. The preceding four-repository merges completed and the current source files were fetched directly from each repository's Main branch.
+
+### Exact Main heads observed before this receipt
+- Mother Main: 56246e00faeac469ae5369994a936328f5a7f1f1
+- RAHM / Copy2 Main: bad2ae667df2ca357c8fac7120aeb12521974617
+- MASTER Main: ad49e383995c79afc1de53a39b7fbf14de78e297
+- LAB / Copy3 Main: 8d5147a711102f26d1ae41470be139f5b934bf0d
+
+### Four-repository equality and LAB participant-source read-back
+- Existing common-root addendum path: `docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md`.
+- Common-root blob fetched from all four Main branches before this append: `f8995462ea6a9c8298c26d8a44ed4da503c75feb`.
+- Exact decoded content length in each copy: 95,445 characters.
+- Equality of blob SHA and decoded content across Mother, RAHM, MASTER and LAB: true.
+- LAB `HOST-002/participants/mohammad-hassan-vaziri/INVITATION-MESSAGE.md` was fetched from Main; blob: `3d1c7d09c66b525431a04804320b2fb23a9f28ff`.
+- LAB participant `CHATGPT-STARTER-PROMPT.md` was fetched from Main; blob: `11a65ef9718777728193b7f731769b1235c77aa2`.
+- LAB `HOST-002/CONTRIBUTION-CONTRACT.md` was fetched from Main; blob: `4f1026666ef357833ca84abf95fa601670e9042d`.
+- LAB `HOST-REGISTRY.json` was fetched from Main; blob: `6b931ebfa4a927c646a8f1fe665965c513764201`. It truthfully remains: GitHub username null, requested permission Write, invitation PENDING_OWNER_INVITATION, acceptance NOT_VERIFIED, entire public LAB scope, private repository access false.
+
+### Actual merged onboarding corrections
+- Mother PR #402; RAHM PR #194; MASTER PR #137; LAB PR #187 — all reported merged by GitHub.
+- The LAB PR corrects participant-facing instructions so Host-002 is not wrongly restricted to proposal-only, a dedicated folder, task assignment, allowlists or per-change approval. Direct repository-wide engineering after effective Write is verified is the intended model.
+- The old proposal relay is now optional fallback only. Two-way collaboration and independent branch/commit/PR work are explicit.
+- No test execution is claimed for this documentation-only package.
+
+### Current admission state — do not overstate
+Host-002 is not yet admitted. No verified GitHub username, owner-issued invitation, host acceptance, effective Collaborator Write, or Host-002 OAuth connection has been evidenced. The only immediate human input is the exact public GitHub username copied by Mohammad Hassan from his own GitHub profile. After receipt, the owner invites that exact account as Collaborator Write to LAB only; the host accepts using the same account; then separately connects GitHub in his own ChatGPT/GPT-6 session. The first permitted write action must be observed and read back before admission is marked complete.
+
+The LAB Main ruleset previously directly fetched as ID 28352035 remains the governing Main control: PR and Code Owner Review required, deletion and non-fast-forward restricted, merge/squash/rebase available, no bypass actor configured. This is a Main protection observation, not proof of Host-002 membership. Three private repositories remain outside Host-002 access.
+
+### Independent time observation after the source read-back
+- Asia/Tehran: 2026-12-25T11:55:42+03:30
+- UTC: 2026-12-25T08:25:42Z
+- Europe/Berlin: 2026-12-25T09:25:42+01:00
+
+This is an independent application time-source observation taken after the four-Main/common-root and LAB participant-file read-back, not a cryptographic TSA timestamp. GitHub commit timestamps, direct source read-back and application time observation are separate evidence. Owner-device send time was not exposed and is not inferred.
+
+This receipt is appended to the same existing Host-002 addendum under the existing owner Return Dock and existing project chain. No new root, queue, mission, task, connection, event base or parallel ledger is created. The receipt itself must complete the existing four-repository PR path and direct Main read-back before it is treated as the latest fixed point.
