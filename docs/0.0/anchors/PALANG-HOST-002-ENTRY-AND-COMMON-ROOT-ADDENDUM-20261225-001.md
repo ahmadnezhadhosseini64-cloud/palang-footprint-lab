@@ -1277,3 +1277,12 @@ At that read-back, each branch's common-root file had identical blob SHA `76d619
 - LAB Collaborator Write: NOT VERIFIED; last independently observed permission was `read`.
 - Direct-LAB branch/commit/PR by Host-002: NOT RECEIVED.
 - This is an append-only continuation in the existing Host-002 child anchor; no new root, queue, mission, task, connection, event base, or ledger is created.
+
+
+### Final post-write verification receipt
+
+- After the report append, all four branch files were independently fetched again and matched: blob SHA `430a446bd5ace936eeffdc755292cae442d178e0`, 119,571 characters, with the incoming report and its timestamp present.
+- The four existing PRs remain open and unmerged: Mother #406, RAHM #198, MASTER #141, LAB #192; all point to the just-read feature-branch heads, not Main.
+- A fresh LAB collaborator-permission query for `mohamadhaanvaziri-wq` returned `read`. Direct Write and invitation acceptance are therefore still NOT VERIFIED.
+- Post-write independent read-back / permission observation time: Asia/Tehran `2026-12-25T13:46:55+03:30`; UTC `2026-12-25T10:16:55Z`; Europe/Berlin `2026-12-25T11:16:55+01:00`.
+- Runtime clock observation, not cryptographic TSA timestamp.
