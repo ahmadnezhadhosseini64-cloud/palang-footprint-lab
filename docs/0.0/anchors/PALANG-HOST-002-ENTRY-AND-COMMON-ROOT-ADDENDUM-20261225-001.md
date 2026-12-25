@@ -156,3 +156,72 @@ Append the following after the four Main updates and direct read-back; do not fi
 - Exact content-equality result across the four files.
 - Independent read-back observation time (UTC, with derived Tehran/Berlin).
 - PR numbers, merge SHAs, and any source that did not merge or could not be read.
+
+
+## Append-only permanent update-readiness and source reconciliation — 2026-12-25
+
+### Purpose and authority
+
+This section extends this existing common-root child and the existing owner Return Dock. It creates no new root, queue, mission, connection, event base, or parallel ledger. The existing chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`; `NEXT-051` remains the sole queue; `EVT-0398` remains the existing event stream.
+
+This record is the durable continuation anchor for future owner updates and Host-002 proposals. It is not a substitute for live source inspection. Every continuation must begin from the latest independently fetched Main, open PRs, and the latest append-only record.
+
+### Reconciliation of the four copies
+
+A direct source read on 2026-12-25 found that the common-root file was not identical across all four Main branches:
+- Mother: blob `7a9956faeb73a32567ee8f63764de426dc780643`, 13,665 bytes; Main `561aed81d4b8f9f0bcaa2a5027f0906ac859ab31`, GitHub committer time `2026-12-25T04:31:30Z`.
+- RAHM: blob `7a9956faeb73a32567ee8f63764de426dc780643`, 13,665 bytes; Main `8f54e534e35da1a923473e16f8529f76efdba1f4`, GitHub committer time `2026-12-25T04:31:33Z`.
+- MASTER: blob `9fa701b958d4ae93c0b36b0c28d6b2f936ab1468`, 8,193 bytes; Main `85ee7b0e0b233d929700bf706c38cda72d706bc7`, GitHub committer time `2026-12-25T04:11:13Z`.
+- LAB: blob `9fa701b958d4ae93c0b36b0c28d6b2f936ab1468`, 8,193 bytes; Main `f8bbaa57c3c6818343256f2a343cc5aa454d174d`, GitHub committer time `2026-12-25T04:13:45Z`.
+
+The Mother/RAHM copy contains additional append-only host-continuation material absent from MASTER/LAB. This discrepancy is recorded, not erased. The full Mother version is the source selected for a four-repository synchronization PR round. Synchronization is not complete until each resulting Main is fetched again and exact content/blob equality is demonstrated. Do not claim equality before that read-back.
+
+### Permanent update protocol — mandatory on every continuation
+
+For each source independently (repository Main, branch, PR, workflow, file, manifest, ledger, or external host input), record:
+1. Exact source identity and path/ref.
+2. Source's own latest changed/updated timestamp, in its original timezone/format where available.
+3. Independent observation/read-back timestamp, separately recorded in UTC, Asia/Tehran, and Europe/Berlin.
+4. Commit SHA, blob SHA, version, byte count, and parent/base SHA where applicable.
+5. State: `ADVANCED`, `UNCHANGED`, `BEHIND`, `DIVERGED`, `SUPERSEDED`, or `UNKNOWN`, with the comparison basis.
+6. Whether it is Main, branch, draft PR, open PR, merged PR, or historical evidence.
+7. Exact evidence and unresolved dependencies. Missing or inaccessible evidence remains `UNKNOWN`; never infer success.
+
+The latest source timestamp and latest independent observation timestamp are separate clocks. A newer observation of an older source does not make that source newer. A commit timestamp does not replace the observation timestamp. Conversation time does not replace either. Never move a source state backwards or silently overwrite a newer record.
+
+All updates are append-only. Preserve earlier observations and corrections. A correction supersedes only the exact field it identifies; it must not delete or rewrite historical evidence.
+
+### Future owner updates and Host-002 input acceptance
+
+- Accept new owner instructions and Host-002 proposals as separate, attributable inputs; preserve the exact text, sender role, received time, source reference, and resulting decision.
+- Owner instructions have authority over Palang scope and shared-root changes. Host-002 may independently develop its own clearly named project inside public LAB and may submit proposals by PR.
+- Host-002's GPT must fetch this common-root file from live LAB Main before relying on a cached copy. It must compare the version, source timestamp, blob SHA, and its own read-back time.
+- For any future common-root update, prepare a proposed append-only change against the latest canonical copy, review the impact, and open the established four-repository PR round when the change belongs in all four. A LAB-only host project or sanitized public guide remains LAB-only unless the owner explicitly directs promotion.
+- Do not silently synchronize stale copies over newer content. If sources diverge, preserve both provenance records, identify the latest valid source by source timestamp and direct read-back, then reconcile through PRs.
+- After every merge, fetch each target Main again; verify merge commit SHA, file blob SHA, byte count, and exact content equality. If any repository cannot be read or merged, state that repository as open/unknown and leave the other repositories' state explicit.
+- On interruption, resume by reading live Main heads, this anchor, all relevant open PRs and their latest updates. Check whether each branch, commit, PR or merge already exists before retrying; do not duplicate work.
+- Never allocate a new event base or queue to record routine updates. Use the existing append-only record conventions under the existing root.
+
+### Host-002 operating and security contract
+
+Host-002 may use public LAB as its engineering workspace, read the public/sanitized common-root material, create a clearly separated project folder, work on feature branches, run tests, and submit PRs. Host-002 may not access or infer Mother, RAHM, or MASTER private content. Host-002 does not self-authorize private access, Admin, Palang-root or queue changes, four-repository promotion, or merge of owner-governed changes. The owner/authorized reviewer decides merge and promotion.
+
+The GitHub account sign-in, OAuth consent, Collaborator invitation, and invitation acceptance are human-controlled steps. Never ask for passwords, passkeys, fingerprints, recovery codes, or one-time codes in chat. The approximate display name supplied for Host-002 is not a verified GitHub username.
+
+### Explicit open items at this anchor
+
+- Host-002 exact GitHub login: not verified.
+- LAB Collaborator Write invitation and acceptance: not verified.
+- Host's own ChatGPT GitHub OAuth authorization and actual exposed repository/action scope: not verified.
+- Live LAB Main branch-protection/ruleset settings: not independently verified by the current integration.
+- Private P0, Sequence 11, and unresolved identity conflicts: remain separate, open owner-engineering work; this host onboarding record does not close them.
+- No current CI PASS, private execution, delivery, receiver ACK, owner ACK, or quota use is implied by this documentation update.
+
+### Independent time-source observation preceding this reconciliation round
+
+The application time source returned:
+- Asia/Tehran: `2026-12-25T08:01:30+03:30`
+- UTC: `2026-12-25T04:31:30Z`
+- Europe/Berlin: `2026-12-25T05:31:30+01:00`
+
+This is an application time-source observation, not a cryptographic TSA signature. The GitHub commit timestamps and the subsequent direct Main read-back observations must be recorded separately.
