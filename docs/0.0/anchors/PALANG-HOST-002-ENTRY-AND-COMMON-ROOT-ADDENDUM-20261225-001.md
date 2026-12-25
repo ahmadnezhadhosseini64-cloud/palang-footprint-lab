@@ -850,3 +850,28 @@ The refreshed Host-002 starter prompt now instructs the second GPT-6 host to mov
 Runner, CI execution/repair, billing, plan limits and alternate hosting remain explicitly deferred until on or after 2027-01-01. No spending is authorized. This receipt does not mark those items fixed, and they are not current-phase blockers.
 
 This receipt is appended to the same existing common-root file under the existing owner Return Dock. It creates no new root, queue, mission, task, connection, event base or parallel ledger. All earlier content remains preserved. This receipt becomes the latest fixed point only after its own four PR merges and another direct Main/common-root read-back.
+
+
+## Final live-time and fixed-point receipt — Host-002 LAB launch refresh — 2026-12-25
+
+This entry permanently captures the post-merge read-back of the preceding receipt and the latest independent application time observation then available. The immediately preceding four-Main read-back showed:
+
+| Repository | Main SHA | GitHub committer time (UTC) | Previous common-root blob |
+|---|---|---|---|
+| Mother | 830bd22fe6a66ebb2f1c081ba7fb2d1a8fcbd3e8 | 2026-12-25T08:03:49Z | 9d310769317cb938901b1038eaa8a38f5c9d149b |
+| RAHM / Copy2 | f19a8b1b81624d944f496429c5689723bb23c113 | 2026-12-25T08:03:53Z | 9d310769317cb938901b1038eaa8a38f5c9d149b |
+| MASTER | 9bd814eb2ff0820169ae2c2eee30d130de931bdc | 2026-12-25T08:03:57Z | 9d310769317cb938901b1038eaa8a38f5c9d149b |
+| LAB / Copy3 | 70898bfeb8653d8d5f818fcfd8eba09218cfb127 | 2026-12-25T08:04:01Z | 9d310769317cb938901b1038eaa8a38f5c9d149b |
+
+All four previously fetched root copies were exactly equal: blob 9d310769317cb938901b1038eaa8a38f5c9d149b, 86,914 decoded characters.
+
+After that direct read-back, the independent application time source returned:
+- Asia/Tehran: 2026-12-25T11:35:26+03:30
+- UTC: 2026-12-25T08:05:26Z
+- Europe/Berlin: 2026-12-25T09:05:26+01:00
+
+This is an application time-source observation, not a cryptographic TSA timestamp. Source commit timestamps and independent observation time remain distinct.
+
+The preceding post-merge source read-back confirmed the current LAB starter prompt blob c26e92b33035fdf23ec1562aa1e27059c0e073a8, architecture-map blob 51829f4400d907ad588b3d35ab097f7313aee322, onboarding-policy blob 8ea921e737f1e1ab63cd44862d3aaa88ab72beee, unchanged registry blob 6b931ebfa4a927c646a8f1fe665965c513764201, and unchanged owner-directive blob 020a2f2d1c61a8cf36172941fe4114bb4ab352eb. The registry still records username null, owner invitation pending and acceptance not verified; actual Host-002 entry is therefore not claimed complete.
+
+This final time/fixed-point receipt is appended to the same existing common-root child and must itself be merged via the existing four-repository PR path and independently read back. No new root, queue, mission, task, connection, event base or parallel ledger is created.
