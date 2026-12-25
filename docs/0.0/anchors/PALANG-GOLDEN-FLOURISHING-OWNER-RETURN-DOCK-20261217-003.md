@@ -806,3 +806,15 @@ This public mirror contains no private owner payloads, private source files, exa
 - Independent runtime observation/readback sample: `2026-12-25T05:44:28+03:30` Asia/Tehran / `2026-12-25T02:14:28Z` UTC / `2026-12-25T03:14:28+01:00` Europe/Berlin.
 - GitHub source-change/merge timestamps remain separately recorded in the source receipts; this observer time is not substituted for them.
 - This is an append-only continuation under the existing Return Dock and existing POINT-0/GOLDEN → CURRENT-145 → NEXT-051 chain. No new root, queue, task, mission, Connection, or EVT-0398 revision is allocated. No external RFC 3161 timestamp-authority token is claimed.
+
+
+## Independent live-Main reconciliation — 2026-12-25
+
+Observation time: 2026-12-25T02:23:30Z UTC / 2026-12-25T05:53:30+03:30 Asia/Tehran / 2026-12-25T03:23:30+01:00 Europe/Berlin. This observer timestamp is separate from each source commit timestamp below; owner device/send time remains NOT_EXPOSED.
+
+- Mother Main: `51f7a24e58d8e25ca5063c9152688896138e43a5` (source commit time 2026-12-25T02:16:43Z).
+- RAHM Main: `79fc5660a8ac6cbc6b61d5ef20a9879206c09a36` (source commit time 2026-12-25T02:16:46Z).
+- MASTER Main: `326e9564edcaf5a246e8e08c40b13f6fe97b10ec` (source commit time 2026-12-25T02:16:50Z).
+- LAB Main: `7e6ec3868c3493268b23b28b3c1e5bb315430562` (source commit time 2026-12-25T02:16:53Z).
+
+This repository's Manifest JSON remains a role-safe 2026-12-23 capture; it is not falsely refreshed to today's Main. This reconciliation entry supplies the newer independent readback. The authoritative full-fidelity ledger and operational manifest remain in private RAHM. Existing obligations remain open. No new root, queue, task, mission, Connection, or EVT-0398 revision is created.

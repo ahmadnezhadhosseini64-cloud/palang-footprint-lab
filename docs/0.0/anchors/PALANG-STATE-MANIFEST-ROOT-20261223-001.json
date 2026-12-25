@@ -1,0 +1,51 @@
+{
+  "manifest_id": "PALANG-STATE-MANIFEST-ROOT-20261223-001",
+  "logical_root": "POINT-0/GOLDEN",
+  "return_dock": "PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003",
+  "repository_role": "LAB_PUBLIC_SYNTHETIC_ONLY",
+  "privacy_profile": "PUBLIC_SYNTHETIC_SANITIZED",
+  "capture": {
+    "utc": "2026-12-23T09:38:20.303Z",
+    "asia_tehran": "2026-12-23T13:08:20.303+03:30",
+    "europe_berlin": "2026-12-23T10:38:20.303+01:00",
+    "owner_device_send_time": "NOT_EXPOSED"
+  },
+  "objects": [
+    {
+      "object_id": "main",
+      "kind": "repository_ref",
+      "source_changed_at": null,
+      "source_time_status": "NOT_EXPOSED",
+      "observed_at": "2026-12-23T09:38:20.303Z",
+      "sha": "d2f8b4933babc751f7f46b9a5ef6569c1b11a673",
+      "status": "UNCHANGED",
+      "evidence_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/commit/d2f8b4933babc751f7f46b9a5ef6569c1b11a673"
+    },
+    {
+      "object_id": "return-dock",
+      "kind": "source_file",
+      "source_changed_at": null,
+      "source_time_status": "NOT_EXPOSED",
+      "observed_at": "2026-12-23T09:38:20.303Z",
+      "sha": "1a77ccab6964881b10ffb2485f23924c35b9308f",
+      "status": "ADVANCED",
+      "evidence_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/blob/palang-state-manifest-root-registration-20261223/docs/0.0/anchors/PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.md"
+    }
+  ],
+  "open_obligations": [
+    {
+      "id": "IDENTITY_POLICY_SYNCHRONIZATION",
+      "state": "OPEN / TRACKED_IN_RAHM"
+    },
+    {
+      "id": "DETERMINISTIC_REDUCER",
+      "state": "OPEN / TRACKED_IN_RAHM"
+    },
+    {
+      "id": "CI_EVIDENCE",
+      "state": "OPEN / TRACKED_IN_RAHM"
+    }
+  ],
+  "authoritative_manifest": "RAHM canonical full-fidelity manifest; do not duplicate private ledger evidence here",
+  "privacy_boundary": "Repository-local role-safe snapshot. No private RAHM ledger rows/hashes or CI logs included."
+}
