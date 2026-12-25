@@ -1115,3 +1115,76 @@ Independent application time observed after this direct four-Main read-back:
 This is an independent application time-source observation, not a cryptographic TSA timestamp. It is later than the source read-back and records the final verification point; it does not prove that the owner sent the message or that Host-002 received it.
 
 Fixed-point state: owner-approved final message is preserved identically in all four Main copies; the owner is ready to resume from Mohammad Hassan's phone. The message remains READY-TO-SEND unless the owner confirms dispatch. Username, invitation, acceptance, effective Write, separate ChatGPT GitHub connection and first write/commit/PR remain pending evidence gates. Existing project chain and Return Dock remain unchanged; no parallel root, queue, mission, task, connection, event base or ledger is created.
+
+
+## Append-only Host-002 response, owner-side preparation, and write-verification checkpoint — 2026-12-25
+
+This entry extends the existing Host-002 child record and existing owner Return Dock. It creates no new root, queue, mission, task, connection, event base, or parallel ledger.
+
+### Host-002 input received
+
+The owner supplied Host-002's response reporting:
+- GitHub login: `mohamadhaanvaziri-wq`.
+- Public LAB repository is readable from the host's connected ChatGPT GitHub integration.
+- An attempted branch creation from that integration returned `403 — Resource not accessible by integration`.
+- The host's own message therefore does not establish effective Write access.
+
+### Independent owner-side GitHub observations
+
+- Repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab`.
+- Collaborator-permission lookup for `mohamadhaanvaziri-wq` returned `read`, not `write`.
+- The live LAB registry before this update had `github_username: null`, `invitation_status: PENDING_OWNER_INVITATION`, and `acceptance_status: NOT_VERIFIED`.
+- The owner-side update records the username supplied by Host-002 but deliberately preserves invitation and acceptance as pending/unverified.
+- Active LAB Main ruleset: `COPY3-LAB-MAIN-PROTECTION`, ID `28352035`; Main protection remains active. No bypass actor is configured and the current owner connection cannot bypass it.
+- The previous PR #135 remains open and GitHub reports it as `mergeable: false` / `mergeable_state: dirty`; it was not altered or force-merged.
+
+### Owner-side preparation actually merged in LAB
+
+- PR: `https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/191`.
+- Purpose: register the supplied Host-002 username while preserving pending invitation state, and publish the exact first-write verification procedure.
+- Merge result: successful squash merge.
+- Merge commit: `2db7b0e002bf51d8ae2353b5f4da82529e2c9aa3`.
+- Parent Main SHA: `4a6f7d7309af3f36149a5aae31054f4b210419ac`.
+- GitHub committer time: `2026-12-25T09:58:11Z`.
+- Registry blob after merge: `f39b4b4a36a3af2a05b1acfbc60a844710e789cd`.
+- Verification-protocol blob after merge: `64cc2b96067df609908a066c9bcfd4678f1c8c99`.
+- The `scan` and `runner-probe` workflow checks completed successfully. These are not application test-suite results; no application tests were claimed or run for this documentation/registry-only change.
+- Direct post-merge Main read-back confirmed the merge commit and both exact file blobs above.
+
+### First-write test now published
+
+The LAB Main file `HOST-002/FIRST-WRITE-VERIFICATION.md` defines a bounded, reproducible proof:
+1. Host-002 must use the exact GitHub account `mohamadhaanvaziri-wq`.
+2. After owner invitation and acceptance, create an independently named feature branch from current Main.
+3. Create the prescribed original proof file, with branch name, UTC time, inspected files, a concrete engineering observation, validation status, and explicit private-data boundary.
+4. Commit as the Host-002 account and open a PR to Main.
+5. The owner/Palang-Yaar independently verifies branch, commit author, file blob, PR head/base, and no direct Main push.
+
+A successful OAuth connection or read-only access is not a pass. A 403, absent commit, wrong author, or absent PR remains fail/incomplete.
+
+### Four-repository source checkpoint before this append
+
+The common-root file was directly fetched from all four Main branches. All four copies had identical blob SHA `0d540ffcb4c54c2c384b72df3f22e6e662fb939a` and decoded length 107,108 characters.
+
+Main heads and GitHub committer timestamps observed:
+- Mother: `6eb931bacecdfc3c76d3b704b0522c33b1fd1eb3` — `2026-12-25T08:56:20Z`.
+- RAHM / Copy2: `b0c4ad60d745a3c734a79ec896026f540b02c4fa` — `2026-12-25T08:56:23Z`.
+- MASTER: `2b4c9263713ea030a9b409602380a8eaba646116` — `2026-12-25T08:56:26Z`.
+- LAB / Copy3: `2db7b0e002bf51d8ae2353b5f4da82529e2c9aa3` — `2026-12-25T09:58:11Z`.
+
+### Independent time observation
+
+- Application time source: `2026-12-25T13:28:43+03:30` Asia/Tehran.
+- Equivalent UTC: `2026-12-25T09:58:43Z`.
+- Equivalent Europe/Berlin: `2026-12-25T10:58:43+01:00`.
+- This is an application/runtime clock observation, not a cryptographic TSA timestamp. GitHub commit timestamps and independent read-back times remain separate.
+
+### Exact remaining gates
+
+- Owner must send Collaborator / Write invitation to `mohamadhaanvaziri-wq` for LAB only.
+- Host-002 must accept the invitation using the same account.
+- Recheck effective permission; it must return `write`.
+- Host-002 must complete the published first-write test from its own account. Until independent branch/commit/file/PR evidence is fetched, Host-002 admission and actual host-authored writing remain NOT VERIFIED.
+- Mother, RAHM/Copy2, and MASTER remain private and outside Host-002 access.
+
+This entry records owner-side preparation only. It does not claim that the owner invitation was sent, that Host-002 accepted it, or that Host-002 has written to LAB.
