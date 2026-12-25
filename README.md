@@ -143,3 +143,11 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 - Continue only the existing open obligations at this point; do not create a new root, queue, mission, task, scheduler or Connection.
 - This public file is sanitized architecture/evidence metadata only. Private owner INPUT/OUTPUT payloads, private JSONL rows, secrets and runtime credentials remain excluded.
 - The point is a continuity anchor, not proof of private runtime, CI, Runner, GPR, delivery or ACK completion.
+
+
+## Host-002 and common-root recovery
+
+- [Host-002 entry and common-root recovery addendum](docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md).
+
+- [Host-002 phone + ChatGPT quick start](HOST-002-QUICK-START.md).
+- [Host-002 GPT-6-family starter prompt](HOST-002-GPT-STARTER-PROMPT.md).
