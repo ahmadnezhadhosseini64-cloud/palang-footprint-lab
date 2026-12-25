@@ -253,3 +253,23 @@ Application time-source sample taken immediately after the completed read-back b
 The sample is an application time-source observation bracketing the completed read-back batch, not a cryptographic TSA signature. GitHub committer times above are source-change times and are not substituted for the independent observation time.
 
 Status: `FOUR_MAIN_SYNCED_AND_READ_BACK`. Host-002 human admission and OAuth remain open; P0 remains open. This receipt closes only the four-copy common-root synchronization and read-back operation.
+
+
+## Append-only latest observation anchor — 2026-12-25
+
+After the four receipt PRs (#383, #175, #118, #168) were merged, the four target Main branches and this file were fetched again. The fetched copies were byte-for-byte identical and returned blob `462f9e0763a606e8803b964f2b28ef4f81fc5e7f`, 22,685 bytes.
+
+Main heads observed in that final verification batch:
+- Mother: `3a26b2f6a1cd9c820db55ea2ff55c8d37c3e68d7`
+- RAHM: `d80b72e4c294ce23b0dd629b1f15ae22a7fc7e92`
+- MASTER: `63f9d7bbe6fa7e353af3dbde998f3d4aeebe6f0e`
+- LAB: `819ff96d297caac5d77dae37cee161d8a9216c9a`
+
+Immediately after that completed verification batch, the application time source returned:
+- Asia/Tehran: `2026-12-25T08:05:01+03:30`
+- UTC: `2026-12-25T04:35:01Z`
+- Europe/Berlin: `2026-12-25T05:35:01+01:00`
+
+This is the latest independent application time-source anchor for the verification batch, not a cryptographic TSA signature. Source commit times remain separately available from GitHub and must not be conflated with this observation time.
+
+Status at this anchor: `FOUR_MAIN_EQUAL_BLOB_AND_CONTENT_READ_BACK`. This confirms common-root synchronization and read-back only; it does not confirm Host-002 account admission, invitation acceptance, OAuth scope, CI PASS, or private P0 closure.
