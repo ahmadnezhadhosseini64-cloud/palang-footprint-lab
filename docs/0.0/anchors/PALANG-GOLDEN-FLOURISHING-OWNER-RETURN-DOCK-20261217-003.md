@@ -757,3 +757,29 @@ This public mirror contains no private owner payloads, private source files, exa
 - Independent runtime observer sample: `2026-12-25T05:10:14+03:30` Asia/Tehran / `2026-12-25T01:40:14Z` UTC / `2026-12-25T02:40:14+01:00` Europe/Berlin. This observer sample is distinct from GitHub source-change/commit time.
 - Boundary: this change concerns only public LAB admission-scan consistency. It does not grant or prove Host-002's account invitation, acceptance, or ChatGPT write-capable connector. The Host-002 username remains unprovided and the collaborator invitation remains pending. Private repositories and private operational payloads were not exposed.
 - Event/root discipline: appended beneath the existing Return Dock and existing chain only; no new root, queue, task, mission, Connection, or EVT-0398 revision is allocated. No external RFC 3161 timestamp token is claimed.
+
+
+---
+
+## Host-002 four-Main merge reconciliation and workflow disposition — 2026-12-25
+
+### Four-Main source reconciliation
+- Mother PR #372 merged as `5df27f679e6780475fd2d854dad4340c52750c93`; GitHub Main read-back at `2026-12-25T01:41:28Z` returned the same `main` SHA. Return Dock blob: `7c67dc63b5fcd41032f76910a64eb408fd3ebede`.
+- RAHM PR #162 merged as `cd238139f337675e0de23caf5d78b43a12680858`; GitHub Main read-back at `2026-12-25T01:41:31Z` returned the same `main` SHA. Return Dock blob: `963d8ff8426ffc46610e89b7713bf3f2a2445222`.
+- MASTER PR #107 merged as `c3591cb44fef41fb0143c855989542953dc49314`; GitHub Main read-back at `2026-12-25T01:41:35Z` returned the same `main` SHA. Return Dock blob: `41034bdcf5c04b925071ff36f4d64b8d2c441103`.
+- LAB PR #155 merged as `568e498e76ba7eb580e39670644b6f5e94aa6a38`; GitHub Main read-back at `2026-12-25T01:41:38Z` returned the same `main` SHA. Return Dock blob: `02bfc9478395369279a75bea9d2d829c1d7b29ab`.
+- All four Return Dock files were independently fetched from their default `main` branches after merge; the exact Host-002 gate follow-through section was present in each. All PR merges used GitHub's normal merge endpoint with an expected head SHA; no force push or bypass was used.
+
+### Workflow evidence and non-evidence
+- LAB PR #154 exact-head security scan: run `51703273360`, job `159829547790`, SUCCESS; log reported `HOST2_PR_CONTEXT_AND_SECRET_SCAN_PASS`, `secret_scan=PASS`, one changed path scanned.
+- LAB PR #154 Host-002 unit suite: PR run `51703273331`, job `159829546525`, SUCCESS; log reported `Ran 10 tests`. Push-triggered duplicate run `51703266487`, job `159829525617`, also SUCCESS.
+- LAB Return Dock PR #155 safety scan: run `51703466480`, job `159830162189`, SUCCESS.
+- RAHM PR #162: runs `51703470944` (PL Git Runtime Prototype Tests), `51703471096` (hosted-runner probe), `51703470960` (GPR fail-closed gate), `51703471039` (task-engine validation), and `51703471040` (anchor-event validation) ended `failure`. One authorized rerun was accepted for each job; latest job IDs `159830694665`, `159830677504`, `159830699994`, `159830686827`, and `159830708622` returned zero steps. Classification: `INFRA_UNKNOWN / TESTS_NOT_EXECUTED`; this is not a code-test failure and is not a PASS.
+- MASTER PR #107: run `51703476313` / job `159830196684` failed before any step. One rerun was accepted; latest job `159830722159` also returned zero steps. Classification: `INFRA_UNKNOWN / TESTS_NOT_EXECUTED`; no MASTER validation PASS is claimed.
+- Mother PR #372 returned no PR-triggered workflow runs through the available read-back; no CI PASS is claimed.
+- The cross-repository receipt changes are documentation-only. GitHub accepted their normal merges, but the RAHM/MASTER zero-step job failures remain open infrastructure evidence and are not represented as successful tests.
+
+### Time qualification and unchanged boundaries
+- Independent runtime observer sample: `2026-12-25T05:11:56+03:30` Asia/Tehran / `2026-12-25T01:41:56Z` UTC / `2026-12-25T02:41:56+01:00` Europe/Berlin. GitHub Main source-change times above are separate source timestamps.
+- Host-002 GitHub username remains unprovided; Write invitation and acceptance are still pending. No private-repository access or ChatGPT write-capable connector is granted or proven by this work.
+- Existing Return Dock, root, NEXT-051 and EVT-0398 lineage remain unchanged. No new root, queue, task, mission, Connection, or event revision is allocated. No external RFC 3161 timestamp-authority token is claimed.
