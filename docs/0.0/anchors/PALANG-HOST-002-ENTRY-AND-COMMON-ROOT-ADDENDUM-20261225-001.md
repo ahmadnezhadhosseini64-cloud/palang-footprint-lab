@@ -225,3 +225,31 @@ The application time source returned:
 - Europe/Berlin: `2026-12-25T05:31:30+01:00`
 
 This is an application time-source observation, not a cryptographic TSA signature. The GitHub commit timestamps and the subsequent direct Main read-back observations must be recorded separately.
+
+
+## Append-only post-merge independent read-back receipt — 2026-12-25
+
+The four-repository synchronization PR round is complete. Each target Main was fetched after merge. All four copies returned the same file blob SHA, byte count, and exact UTF-8 content.
+
+| Repository | PR | Merge/Main SHA | GitHub committer time (UTC) | Addendum blob |
+|---|---:|---|---|---|
+| Mother | #381 | `356b0efaeaab8f998806e9487ebc93d02a1598b8` | `2026-12-25T04:32:42Z` | `b924c6d35fb9818440737f76bd60c2c8b0251d4c` |
+| RAHM | #173 | `3091f2522d69f0a68c1d4dd9d51037c5dad5ee5a` | `2026-12-25T04:32:46Z` | `b924c6d35fb9818440737f76bd60c2c8b0251d4c` |
+| MASTER | #116 | `84283066c333114d4a5d15498ffa2d2defe73001` | `2026-12-25T04:32:49Z` | `b924c6d35fb9818440737f76bd60c2c8b0251d4c` |
+| LAB | #167 | `6646329931d64e59c9e793a92ca987dc7874264a` | `2026-12-25T04:33:12Z` | `b924c6d35fb9818440737f76bd60c2c8b0251d4c` |
+
+- File path: `docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md`
+- Exact common blob SHA: `b924c6d35fb9818440737f76bd60c2c8b0251d4c`
+- Exact size in each Main: 20,703 bytes
+- Exact content equality across four fetched Main copies: TRUE
+- Merge method: normal GitHub merge; no force push.
+- Independent read-back batch: completed after all four merges and before the following application time-source sample.
+
+Application time-source sample taken immediately after the completed read-back batch:
+- Asia/Tehran: `2026-12-25T08:03:26+03:30`
+- UTC: `2026-12-25T04:33:26Z`
+- Europe/Berlin: `2026-12-25T05:33:26+01:00`
+
+The sample is an application time-source observation bracketing the completed read-back batch, not a cryptographic TSA signature. GitHub committer times above are source-change times and are not substituted for the independent observation time.
+
+Status: `FOUR_MAIN_SYNCED_AND_READ_BACK`. Host-002 human admission and OAuth remain open; P0 remains open. This receipt closes only the four-copy common-root synchronization and read-back operation.
