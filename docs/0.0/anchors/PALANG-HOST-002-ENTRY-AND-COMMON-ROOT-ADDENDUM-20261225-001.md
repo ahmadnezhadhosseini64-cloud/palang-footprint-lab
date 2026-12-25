@@ -273,3 +273,24 @@ Immediately after that completed verification batch, the application time source
 This is the latest independent application time-source anchor for the verification batch, not a cryptographic TSA signature. Source commit times remain separately available from GitHub and must not be conflated with this observation time.
 
 Status at this anchor: `FOUR_MAIN_EQUAL_BLOB_AND_CONTENT_READ_BACK`. This confirms common-root synchronization and read-back only; it does not confirm Host-002 account admission, invitation acceptance, OAuth scope, CI PASS, or private P0 closure.
+
+
+## Append-only current-main reconciliation observation — 2026-12-25
+
+This entry supplements the prior observation anchor. The prior anchor records the completed read-back batch before the latest-observation append PRs. The following is the subsequent direct Main snapshot after those four PRs were merged:
+
+| Repository | Main SHA | GitHub committer time (UTC) |
+|---|---|---|
+| Mother | `8d1cef7bdb90dd906f1b6b84a62efa5b0512c6d7` | `2026-12-25T04:35:45Z` |
+| RAHM | `ae4e998d1b7fead9e3b8eb8ebb095e4cedbd1226` | `2026-12-25T04:35:49Z` |
+| MASTER | `ba49e197aa92dca2250d5549563878624234d3da` | `2026-12-25T04:35:53Z` |
+| LAB | `01f544e8caf3ff60fd517dca41b013d6612c7cbf` | `2026-12-25T04:35:58Z` |
+
+Each Main was fetched directly; each contained this addendum at blob `38223f8f8319f6bc546f8b15562c597ad9e53b2c`, 23,955 bytes, with exact content equality across the four repositories.
+
+Independent application time-source sample taken immediately after that Main read-back batch:
+- Asia/Tehran: `2026-12-25T08:06:12+03:30`
+- UTC: `2026-12-25T04:36:12Z`
+- Europe/Berlin: `2026-12-25T05:36:12+01:00`
+
+This observation supersedes no historical record; it adds a newer snapshot. It is an application time-source observation, not a cryptographic TSA signature. The four Main heads will advance when this append-only observation itself is merged; the next read-back must verify the resulting common blob again.
