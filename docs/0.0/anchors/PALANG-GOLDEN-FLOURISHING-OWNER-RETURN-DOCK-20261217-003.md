@@ -723,3 +723,21 @@ This public mirror contains no private owner payloads, private source files, exa
 - Independent runtime observer sample: `2026-12-25T04:31:05+03:30` Asia/Tehran / `2026-12-25T01:01:05Z` UTC / `2026-12-25T02:01:05+01:00` Europe/Berlin. This is distinct from Git source-change time.
 - Timestamp qualification: no external RFC 3161 timestamp-authority token was obtained in this operation. GitHub commit timestamps and post-merge readback are recorded separately; this observer sample is not a cryptographic TSA receipt.
 - Implementation state at registration: changes are being prepared as a branch/PR against the directly read Main. No merge or host invitation/acceptance is claimed until GitHub reports and fresh Main readback confirm them.
+
+---
+
+## SANITIZED HOST-002 LAB ADMISSION / MERGE READBACK — 2026-12-25
+
+- Owner decision: Host-002 is authorized for unrestricted engineering activity throughout the public LAB repository using a separate GitHub identity and Collaborator Write permission.
+- LAB PR #152: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/152
+- LAB PR #152 merge commit / current LAB Main at first post-merge readback: `f3e53275bfba2d767b03d1357167724f4e37660d`.
+- GitHub merge/source-change time: `2026-12-25T01:07:49Z`.
+- Direct post-merge LAB Main readback confirmed the Main ref equals the merge commit above; the repository tree directly contains the revised Host-002 policy, non-blocking task-policy record, host registry, reusable onboarding policy, revised PR gate, tests, and workflows.
+- Test evidence: GitHub Actions run `51699153965`, job `159816075223`, 10/10 Host-002 gate unit tests PASS; independent Python execution in the assistant runtime also returned 10/10 PASS.
+- Bootstrap note: the new PR safety workflow intentionally skips the one-time PR that introduces the workflow and scanner. Its first applicable run is on a subsequent LAB PR; the scanner is read-only and does not execute contributor code. An earlier bootstrap run used the old Main scanner and failed on the old fork-only rule; that historical failed run is retained and is not represented as a passing scan.
+- Stable host/experiment IDs remain unchanged: `PALANG-HOST-002-66e938b0b97f` and `PALANG-EXP-001-9e0a350edc62`.
+- No access is granted to Mother, RAHM/Copy2, MASTER, private ledgers, owner raw inputs, credentials, or private secrets. Future hosts reuse `HOST-ONBOARDING-POLICY.md`; no new admission architecture is required.
+- Independent runtime observer sample: `2026-12-25T04:37:57+03:30` Asia/Tehran / `2026-12-25T01:07:57Z` UTC / `2026-12-25T02:07:57+01:00` Europe/Berlin. This observer time is separate from GitHub source-change time.
+- Timestamp qualification: no external RFC 3161 TSA token was obtained; the runtime observer sample and GitHub commit time are separately identified.
+- Event-custody qualification: the latest directly confirmed stable EVT-0398 child remains `.462` in the existing Mother/RAHM source trees. The canonical 870-row RAHM JSONL ledger was not located in the current RAHM Main tree during this operation, so no new EVT-0398 revision is allocated or claimed here. This append is a Return Dock continuity/readback receipt, not a claim that the private JSONL append is complete.
+- Next owner action: obtain Host-002's exact GitHub username, send the Write Collaborator invitation, and verify acceptance/permission. Until then, host account admission remains PENDING; repository policy is merged and ready.
