@@ -1,31 +1,23 @@
-# `pr.mh.v` — proposal relay format
+# pr.mh.v — کانال اختیاری انتقال متن و پیشنهاد
 
-Host 2 can submit plain text. No GitHub operation is required from the host.
+این فایل فقط یک مسیر جایگزین برای انتقال متن است؛ **دروازهٔ ورود، فهرست مجاز Task، شرط شروع کار یا جایگزین همکاری مستقیم GitHub نیست.**
 
-Suggested message:
+Host-002 پس از پذیرش Collaborator Write می‌تواند بدون Task ID یا تأیید جداگانهٔ هر تغییر عادی، در تمام LAB کار مهندسی کند و Branch، Commit و PR بسازد. این مسیر اصلی است.
 
-```text
+از pr.mh.v فقط وقتی استفاده کن که:
+- فعلاً به GitHub دسترسی نوشتن نداری؛
+- Connector در ChatGPT تو فقط خواندنی است و نمی‌خواهی از مرورگر GitHub استفاده کنی؛
+- می‌خواهی یک سؤال، ایده یا متن را برای بررسی سریع به مالک/پلنگ‌یار منتقل کنی.
+
+قالب اختیاری:
+~~~text
 pr.mh.v
 موضوع:
-ایده یا پیشنهاد:
-چه مسئله‌ای را حل می‌کند:
-نمونه یا خروجی مورد انتظار:
-محدودیت‌ها یا نگرانی‌ها:
-```
+ایده یا مسئله:
+شواهد یا مسیر فایل (اگر هست):
+خروجی مورد انتظار:
+~~~
 
-The host may leave fields blank and write naturally. Palang-Yaar will preserve the submitted text, associate it with the existing Host-2 workspace and existing Palang root/queue, then decide whether it is:
-- feasible and ready for PL review;
-- incomplete and needs clarification;
-- conflicting with an existing architectural invariant;
-- out of scope or unsafe.
+می‌توانی آزادانه و طبیعی بنویسی و هر فیلدی را خالی بگذاری. مالک/پلنگ‌یار متن اصلی را حفظ می‌کند و آن را برای بررسی یا تصمیم لازم منتقل می‌کند. اما وجود این نشانگر به معنی ثبت تغییر کد، ساخت Commit، ایجاد PR یا تأیید معماری نیست.
 
-Palang-Yaar—not Host 2—collects and curates any GitHub PR. A proposal does not become a code change merely because the marker is present.
-
-## Owner relay envelope
-
-When the owner forwards a Host-2 response to Palang-Yaar, preserve the original text and add only:
-- source: Mohammad Hassan Vaziri / Host 2;
-- relay date/time if known;
-- whether this is a question, idea, proposal, or requested message.
-
-Do not rewrite the host's original wording before intake. Any interpretation or normalized version must be stored separately from the original.
+Host-002 خودش صاحب GitHub فعالیت خویش است؛ هیچ‌کس به‌جای او با حسابش Commit نمی‌کند. هر PR باید با حساب خودش یا حساب مجاز همان مشارکت‌کننده ساخته شود.
