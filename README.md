@@ -24,7 +24,7 @@ The public Lab now carries a sanitized, synthetic-only regression snapshot for t
 
 The current owner-authorized admission policy is [HOST-ONBOARDING-POLICY.md](HOST-ONBOARDING-POLICY.md). Each admitted host receives their own GitHub identity and Collaborator **Write** permission to this public LAB repository. Work is unrestricted across repository paths; no task allowlist, special folder, fork, branch prefix, PR manifest, or per-change authorization is required.
 
-The `main` branch remains PR-protected. Hosts may create branches, commit, open/review/comment on PRs, and merge eligible PRs under GitHub's actual repository rules. The read-only safety workflow scans changed files without executing contributor code.
+The required operating practice is branch → PR → review → merge. Live `main` branch-protection settings could not be independently read by the current integration, so do not claim a protection-rule read-back. Hosts must not push directly to `main`; the owner should verify the actual GitHub rule settings in repository Settings. The read-only safety workflow scans changed files without executing contributor code.
 
 The three private repositories, private ledgers, owner raw inputs, credentials, and private secrets remain outside host access. Historical fork-only and task-scoped onboarding text is superseded by the current policy.
 
