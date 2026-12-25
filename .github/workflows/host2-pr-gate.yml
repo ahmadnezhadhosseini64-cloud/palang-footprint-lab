@@ -8,7 +8,6 @@ permissions:
   pull-requests: read
 jobs:
   scan:
-    if: github.event.pull_request.head.ref != 'owner/host2-open-collaborator-admission-20261225-001'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout trusted base branch only
