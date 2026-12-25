@@ -11,7 +11,7 @@ This folder is a public, synthetic-only test lane for the private Copy2 candidat
 
 `daily_engine_model.py` is a small executable reference model for the same architectural contract:
 - one synthetic task ID and one synthetic OPEN / zero-quota compensation carried across A/B/C;
-- one shared schedule source at `config/palang_daily_schedule.json`, currently synchronized to A 00:01, B 06:00, C 22:59 Asia/Tehran; both model implementations load the same revision and accept an explicit override for change tests;
+- one shared schedule source at `config/palang_daily_schedule.json`, current base entries are A 00:01, B 01:01, C last-configured 22:59 Asia/Tehran; the config activation block marks C PAUSED_PENDING_OWNER_TIME with no active time; both model implementations load the same revision and accept an explicit override for change tests;
 - a source-role claim is available only to the matching phase; an A-role compensation cannot be dispatched by B or C;
 - unverified historical compensations remain quarantined and are not dispatchable;
 - unassigned scheduler slots create neither a task nor a compensation;
@@ -38,3 +38,6 @@ The public workflow runs:
 7. the same compilation and four test suites from an exact clean source snapshot.
 
 A PASS proves only that these exact source files pass the included portable regression suite in the public Lab runner. It does **not** prove that the private GitHub Actions runner allocated, that a live ChatGPT-app transport adapter exists, or that a user-visible delivery/ACK occurred. GPR remains OFF.
+
+
+Current source inventory by test file: custody/runtime 59 (34 + 12 + 13), task-engine parity 10, evidence-anchor 11, and daily model 28, for 108 test methods. This count describes current source only; it is not a claim that the latest workflow run passed.
