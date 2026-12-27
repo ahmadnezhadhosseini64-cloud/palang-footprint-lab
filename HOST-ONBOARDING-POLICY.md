@@ -4,8 +4,21 @@ Each host uses their own GitHub identity as a Collaborator in `ahmadnezhadhossei
 
 An admitted host may work throughout the entire public LAB: inspect, create, modify, delete, test, document, develop projects, create branches/commits, open/review/comment on PRs and merge eligible PRs under actual GitHub rules. No Task ID, allowlist, folder restriction, branch prefix, fork, PR manifest or per-change approval is required for ordinary work. `authorized-tasks.json` is non-blocking, not an allowlist.
 
-## Main policy — live Ruleset
-Ruleset `COPY3-LAB-MAIN-PROTECTION` ID `28352035` is active on Main. Live rules: `deletion` and `non_fast_forward` only; no PR requirement and no bypass actors. Owner explicitly authorizes Host-002 to make normal direct fast-forward Main pushes. Main deletion and force/non-fast-forward updates remain prohibited. Branch/PR is recommended for work that benefits from review. Future hosts must receive separate direct-Main authorization; otherwise use branch/PR.
+## Main policy — security hold pending technical enforcement
+
+Ruleset `COPY3-LAB-MAIN-PROTECTION` ID `28352035` is active on Main. Latest direct Ruleset read-back: only `deletion` and `non_fast_forward`; there is no `pull_request` rule and no required approving review. The live rule therefore still permits a collaborator with Write to push a normal fast-forward directly to Main.
+
+**Owner-directed security hold (2026-12-27):** the prior direct-Main authorization is suspended. Host-002 and all future hosts must use a feature branch and PR only; no direct push to Main is authorized under the current security hold. This is a governance instruction and is **not yet a technical lock**: the collaborator's effective Write permission remains active and the existing Ruleset still does not block a direct fast-forward. Do not describe Main as protected against direct pushes until the Ruleset is updated and read back.
+
+Required Ruleset target:
+- Require a pull request before merging Main.
+- Require at least one approval and require CODEOWNERS review.
+- Dismiss stale approvals on new commits; require approval of the most recent push.
+- Require review conversations to be resolved.
+- Do not configure bypass actors; retain no-bypass behavior.
+- Require the Host-2 PR safety scan and Host-2 gate tests as status checks after they are confirmed stable.
+
+`.github/CODEOWNERS` is review routing only until the Ruleset enforces it. The PR scanner is defense-in-depth, not a Main write barrier. The GitHub connection used in this session exposes Ruleset reads but no Ruleset mutation action; the technical lock remains an external Settings → Rules → `COPY3-LAB-MAIN-PROTECTION` action.
 
 ## Privacy
 This policy applies only to public LAB. Mother, RAHM/Copy2, MASTER, private ledgers, raw owner INPUT/OUTPUT, credentials, tokens and private secrets remain outside host access. Never copy private hashes, private PR/branch identifiers, production adapters or private CI evidence into LAB.
