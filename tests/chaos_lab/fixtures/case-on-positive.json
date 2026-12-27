@@ -1,0 +1,10 @@
+{
+  "case_id": "SYN-ON-POSITIVE-001",
+  "mode": "ON",
+  "data_scope": "SYNTHETIC",
+  "execution_target": "DISPOSABLE",
+  "hypothesis": "valid synthetic interaction is accepted",
+  "expected_outcome": "PASS",
+  "actual_outcome": "PASS",
+  "write_requested": false
+}
