@@ -41,3 +41,14 @@ Keep the existing chain and sole NEXT-051 queue. Re-read sources, preserve failu
 LAB PR #198 is the owner-account post-merge reconciliation after Host-002 PR #197. Its PR author, merger, and all eight commit author/committer identities are the owner GitHub account. The branch name contains `palang-yar`, but that is a self-declared claim, not independent identity proof; classify it as `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED`, not Host-002. It is backfilled in `HOST-REGISTRY.json` as `historical:LAB-PR-198` with source SHAs and Main read-back.
 
 The existing `authorized-tasks.json` records `WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION`. Preserve this as a Host-002-session observation; the owner session has not independently reverified the separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API and PR #197. Do not conflate these two capabilities.
+
+
+## Owner-directed repository numbering and PR.MV.v1 — 2026-12-27T18:43:16Z / 2026-12-27 22:13:16 +03:30
+
+Permanent numbering: (1) Mother — sole owner repository, first destination for owner INPUT, canonical root and decision authority; (2) MASTER — private curated architecture/reference; (3) RAHM/Copy2 — private engineering executor, production implementation and full-fidelity ledger; (4) LAB/Copy3 — public think-tank, synthetic laboratory and host workspace. The safe promotion sequence is 4 discovery → 3 implementation → 2 curated architecture → 1 owner verification and root anchoring. Owner INPUT always enters 1 first. LAB has no authority over the private repositories.
+
+PR.MV.v1 is the LAB owner-facing read-only review envelope. Every PR uses .github/PULL_REQUEST_TEMPLATE.md and CODEOWNERS requests owner review. The owner reads diff/metadata and replies in the PR thread; no contributor code is run merely because a PR arrived. Non-PR questions and decisions use .github/ISSUE_TEMPLATE.md; owner replies in the same issue. Both channels are public and accept sanitized content only. Gmail is a secondary channel pending owner connection and address verification; no email automation is active.
+
+Live Ruleset 28352035 currently protects deletion and non-fast-forward only; it does not enforce PR-only or owner approval. Host-002 direct fast-forward Main push remains previously owner-authorized. CODEOWNERS routes review but does not enforce a merge block. A direct Main push bypasses PR.MV review. This is a recorded limitation; it must not be described as a hard security gate.
+
+No LAB PR, Issue, scan result, review request or merge automatically authorizes promotion. Any private promotion requires separate read-before-write in repositories 3, 2 and 1, exact SHA/diff, privacy review, test evidence, independent source/read-back times and append-only receipts in the existing root/NEXT-051. No parallel root, queue, event ledger or register is created.
