@@ -53,5 +53,11 @@
   "first_write_pr_merged_at": "2026-12-27T07:50:49Z",
   "first_write_pr_merge_method": "squash",
   "first_write_pr_merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
-  "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb"
+  "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+  "post_merge_reconciliation_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/198",
+  "post_merge_reconciliation_pr_state": "MERGED",
+  "post_merge_reconciliation_pr_merged_at": "2026-12-27T07:52:21Z",
+  "post_merge_reconciliation_pr_merge_commit_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
+  "main_head_readback_after_reconciliation_pr": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
+  "main_head_readback_time": "2026-12-27T11:22:24+03:30"
 }
