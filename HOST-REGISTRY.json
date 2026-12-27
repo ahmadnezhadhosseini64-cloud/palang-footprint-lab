@@ -95,7 +95,36 @@
         "time_source": "independent application time source; not a cryptographic TSA",
         "verification_basis": "GitHub open pull request search returned zero results after the 22 closures; merged PR #197/#201/#202/#203 remain historical merged records."
       },
-      "direct_main_push_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST"
+      "direct_main_push_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST",
+      "github_connector_status_assessment": "SESSION_REPORTED_NOT_INDEPENDENTLY_REVERIFIED_BY_OWNER_SESSION",
+      "github_connector_status_required_for_github_write": false,
+      "github_connector_status_note": "The existing value WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION is preserved as a host-session observation. The owner-side session has not independently reverified that separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API read-back and PR #197.",
+      "latest_permission_api_readback": {
+        "permission": "write",
+        "observed_at_utc": "2026-12-27T18:22:29.563Z",
+        "source": "GitHub collaborator permission endpoint",
+        "independent_readback": true
+      },
+      "direct_main_push_status": "NOT_OBSERVED",
+      "workspace_scope": "ENTIRE_PUBLIC_LAB_REPOSITORY",
+      "first_write_evidence": {
+        "pr_number": 197,
+        "pr_author": "mohamadhaanvaziri-wq",
+        "commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
+        "commit_author": "mohamadhaanvaziri-wq",
+        "commit_committer": "mohamadhaanvaziri-wq",
+        "merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+        "merged_by": "ahmadnezhadhosseini64-cloud"
+      },
+      "post_merge_reconciliation": {
+        "pr_number": 198,
+        "pr_author": "ahmadnezhadhosseini64-cloud",
+        "merged_by": "ahmadnezhadhosseini64-cloud",
+        "merge_commit_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
+        "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+        "executor_claim": "PALANG-YAAR (branch name/PR title only)",
+        "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED"
+      }
     }
   ],
   "attribution_policy": {
@@ -378,6 +407,73 @@
       "readback_main_sha": "5b4f32090b7588351ae04de7b8e96657bcff78d9",
       "readback_registry_blob_sha": "080a82160a03064cfc4c6f8b7d47dd14eb7262b8",
       "readback_timestamp_utc": "2026-12-27T18:09:41.482995+00:00"
+    },
+    {
+      "receipt_id": "historical:LAB-PR-198",
+      "event_type": "historical_pr_lifecycle_backfill",
+      "source": "GitHub REST API read-back; backfilled into the single existing host register",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "actor_role": "OWNER_GITHUB_ACCOUNT",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "executor_claim": "PALANG-YAAR (branch name palang-yar/post-merge-reconcile-pr197-20261227 and PR title)",
+      "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "pull_request_number": 198,
+      "title": "palang: reconcile Host-002 PR #197 post-merge state",
+      "state": "closed",
+      "merged": true,
+      "author_login": "ahmadnezhadhosseini64-cloud",
+      "merged_by_login": "ahmadnezhadhosseini64-cloud",
+      "head_ref": "palang-yar/post-merge-reconcile-pr197-20261227",
+      "head_sha": "f4fbd42fbc974eb6821a637140dc74a2a4142243",
+      "merge_commit_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
+      "created_at": "2026-12-27T07:52:01Z",
+      "merged_at": "2026-12-27T07:52:21Z",
+      "commits": [
+        {
+          "sha": "d8d4d7b0eeb7a1f0bbb1b9eff533e6718657a7a4",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "f2e61224efd9f7d5158460b44ef70f9e6b603250",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "69efd85d022fc8ccaea506e40839d46c5a19f7c9",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "24a3123f338c5dd30fbece76939766f970041383",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "c4ffd81775e79b768aa8c01023e75c877b814844",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "b9f9afff01613618a62ceaf98c2c7908b0149d33",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "886e5542a965b8a9417f48d2ee50f9fe3a911996",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        },
+        {
+          "sha": "f4fbd42fbc974eb6821a637140dc74a2a4142243",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud"
+        }
+      ],
+      "readback_status": "VERIFIED",
+      "readback_main_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
+      "readback_timestamp": "2026-12-27T11:22:24+03:30",
+      "recorded_at_utc": "2026-12-27T18:22:29.563Z"
     }
   ],
   "attribution_corrections": [
@@ -469,6 +565,17 @@
       },
       "reason": "This receipt represents a feature-branch push, not a Main update. The original workflow did not complete its read-back. The exact source commit is retained in the preserved PR #217 branch ancestry, but it was never merged; do not interpret its pending Main read-back as success.",
       "recorded_at_utc": "2026-12-27T18:10:43.984Z",
+      "append_only": true
+    }
+  ],
+  "host_status_corrections": [
+    {
+      "correction_id": "HOST-STATUS-CORR-20261227-001",
+      "target": "hosts[mohamadhaanvaziri-wq].github_connector_status",
+      "prior_value": "WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION",
+      "current_assessment": "SESSION_REPORTED_NOT_INDEPENDENTLY_REVERIFIED_BY_OWNER_SESSION",
+      "reason": "Preserve the previous session-level observation without treating it as independently verified by the owner's session. This connector status is separate from GitHub collaborator Write, which is independently proven.",
+      "recorded_at_utc": "2026-12-27T18:22:29.563Z",
       "append_only": true
     }
   ]
