@@ -295,6 +295,51 @@
       "readback_main_sha": "e75f22d5b670991e858bc85deb90c2a13f645398",
       "readback_registry_blob_sha": "4853462181c6c38c4f99b4a2c8cc499ab73ef957",
       "readback_timestamp_utc": "2026-12-27T17:48:31.356561+00:00"
+    },
+    {
+      "receipt_id": "push:52147716681:1",
+      "event_type": "push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "event_action": null,
+      "workflow_run_id": 52147716681,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52147716681",
+      "recorded_at_utc": "2026-12-27T17:49:53.430179+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK",
+      "ref": "refs/heads/feat/lab-full-activity-attribution-20261227",
+      "before_sha": "870ed8ecc73f1609e426546711fc4c2420e7bcff",
+      "after_sha": "862d8b9ebaca31e8b2020f46e01f59a061ebc7ce",
+      "head_commit_sha": "862d8b9ebaca31e8b2020f46e01f59a061ebc7ce",
+      "source_timestamp": "2026-12-27T21:19:41+03:30",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "commits": [
+        {
+          "sha": "862d8b9ebaca31e8b2020f46e01f59a061ebc7ce",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "ahmadnezhadhosseini64-cloud",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "ahmad.nezhadhosseini64@gmail.com",
+          "author_timestamp": "2026-12-27T17:49:41Z",
+          "committer_timestamp": "2026-12-27T17:49:41Z",
+          "message": "feat(lab-attribution): capture branch pushes and PR lifecycle\n\nExecutor: PALANG-YAAR\nAuthorization: owner-directed",
+          "metadata_status": "READ"
+        }
+      ],
+      "associated_pull_requests": [
+        {
+          "number": 217,
+          "title": "feat(lab-attribution): capture branch pushes and PR lifecycle",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "merged_by_login": null,
+          "merged_at": null,
+          "head_ref": "feat/lab-full-activity-attribution-20261227",
+          "head_sha": "d6e3d7ddf140fdd020ac595959d334e24274dd6b",
+          "base_ref": "main",
+          "merge_commit_sha": "34313c964b37c044b9c58b27e5caee187c54c366",
+          "body": "## Executor\nPALANG-YAAR — owner-directed.\n\n## Why\nThe first attribution implementation captured pushes to Main and associated merged PR metadata, but it did not independently record feature-branch pushes or PR lifecycle events. That was narrower than the public onboarding policy and insufficient to audit Host-002 activity before merge.\n\n## Changes\n- Capture pushes to every branch (while ignoring registry-only receipt commits to avoid loops).\n- Capture PR lifecycle events with `pull_request_target` for the Main-bound PR lifecycle.\n- Always check out trusted Main; never check out a contributor branch or execute contributor-controlled code.\n- Record PR author, event actor, merger, head repository/branch/SHA, base ref/SHA, commit authors/committers and source timestamps.\n- Serialize receipt writes and preserve append-only, idempotent event IDs.\n- Continue strict JSON writing and independent Main read-back.\n- Update the existing onboarding policy; no new ledger or registry.\n\n## Security\nThe privileged PR event only reads GitHub metadata and trusted Main. No PR code, actions, scripts, or artifacts from the contributor branch are executed. Host-002 remains confined to public LAB; private repositories are not touched.\n\n## Validation\nExact-head safety scan and runner probe must pass. After merge, a real branch/PR event must produce a valid JSON receipt and independently verified Main read-back."
+        }
+      ],
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
     }
   ]
-}
+}\n
