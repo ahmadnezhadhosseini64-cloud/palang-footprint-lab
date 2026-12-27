@@ -18,7 +18,7 @@ def validate_workflow_privilege_boundary(path, raw):
  if re.search(r"(?m)^\s*repository_dispatch\s*:",text): raise Host2GateError("PRIVILEGED_REPOSITORY_DISPATCH_FORBIDDEN:"+path)
  if not re.search(r"(?m)^permissions\s*:",text): raise Host2GateError("EXPLICIT_TOP_LEVEL_PERMISSIONS_REQUIRED:"+path)
  if re.search(r"(?im)^\s*permissions\s*:\s*write-all\b",text): raise Host2GateError("WRITE_ALL_PERMISSIONS_FORBIDDEN:"+path)
- if re.search(r"(?im)^\s*(?:contents|issues|pull-requests|actions|checks|statuses|deployments|packages|id-token)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+ if re.search(r"(?im)^\s*(?:actions|attestations|checks|contents|deployments|discussions|id-token|issues|organization-projects|packages|pages|pull-requests|repository-projects|security-events|statuses|workflows)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
  if re.search(r"(?im)^\s*persist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
  if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
 
