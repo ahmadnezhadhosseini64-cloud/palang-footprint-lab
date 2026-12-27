@@ -88,3 +88,33 @@ The invitation flow was performed correctly for a personal-account repository. N
 - https://docs.github.com/en/rest/collaborators/invitations
 - https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
 
+
+
+## Append-only personal-repository permission-model confirmation — 2026-12-27
+
+### Direct source and official-document reconciliation
+- LAB repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab`.
+- Repository owner type read from GitHub: `User` (personal account); repository visibility: `public`.
+- Main source head at this audit start: `28874a45ba9bf7cbdef1d333bf91898a0482d9c3`.
+- Existing invitation state remains the owner-observed `Pending Invite / Awaiting mohamadhaanvaziri-wq’s response`; acceptance is not verified.
+- Official personal-repository invite flow matches the owner's actual steps: Settings → Collaborators → Add people → select exact account → Add NAME to REPOSITORY.
+- Official GitHub Collaborators API documentation says the `permission` body parameter for Add a repository collaborator is only valid on organization-owned repositories; its documented default is `push`. Personal-account collaborators can pull and push. This confirms that absence of a Write role selector in this personal-repository UI is expected, not a missing step.
+- The pending invitation object's own `permissions` field remains `NOT_DIRECTLY_READ` by the current connector; no value is invented.
+- Collaborator permission API read-back for `mohamadhaanvaziri-wq` previously returned `read`; this remains recorded as a raw observation only. It is not the pending invitation object and does not prove the pending invitation is read-only.
+- No invitation was cancelled, resent, edited, or otherwise changed during this audit.
+
+### Current decision and next proof
+The owner followed the correct GitHub personal-repository invitation route. Do not remove or resend the existing invitation. The only immediate human action is acceptance by `mohamadhaanvaziri-wq`. After acceptance, independently verify accepted collaborator membership and effective `write`; then require the host's own-account first-write branch/commit/PR proof. GitHub-to-ChatGPT OAuth is a separate connection and is not a substitute for repository membership or Write.
+
+### Independent observation
+- Time-source observation after the Main/file read-back: `2026-12-27T07:49:04+03:30`.
+- UTC: `2026-12-27T04:19:04Z`.
+- Europe/Berlin: `2026-12-27T05:19:04+01:00`.
+- This is an application time-source observation, not a cryptographic TSA timestamp.
+
+### Official references
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- https://docs.github.com/en/rest/collaborators/collaborators#add-a-repository-collaborator
+- https://docs.github.com/en/rest/collaborators/invitations
+- https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
