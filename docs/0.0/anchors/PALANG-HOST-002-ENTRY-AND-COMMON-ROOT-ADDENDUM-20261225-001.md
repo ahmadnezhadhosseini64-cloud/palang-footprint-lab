@@ -1146,3 +1146,15 @@ This receipt updates the immediately preceding Host-002 first-write receipt usin
 - Scope remains public LAB only. No action was taken in Mother, RAHM/Copy2 or MASTER.
 
 The existing project chain and Return Dock remain unchanged. This receipt is append-only within the same Host-002 continuity addendum; no parallel root, queue, mission, task, connection, event base or ledger is created.
+
+
+## Additive publication receipt for PR #198 — 2026-12-27
+
+- PR #198, which reconciled the current status after PR #197, was merged by squash.
+- GitHub merged_at: `2026-12-27T07:52:21Z` UTC.
+- PR #198 merge commit and direct LAB Main read-back immediately after merge: `8bbae94fba55ce5f2852155b069ffa13ef61066d`.
+- The correction updated current-state references and appended the post-merge read-back to the existing first-write anchor; earlier open-PR statements remain historical snapshots.
+- Independent application time observation after the PR #198/Main read-back: `2026-12-27T11:22:24+03:30` Asia/Tehran; not a cryptographic TSA timestamp.
+- Scope remained LAB public only; Mother, RAHM and MASTER were not changed.
+
+This is an append-only continuation of the same Host-002 return chain.

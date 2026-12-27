@@ -76,3 +76,17 @@ The prior sections above record the state at their original observation time, wh
 - Automated application/unit tests remain NOT RUN; the successful PR workflow was a read-only secret scan, and the runner probe established allocation only.
 
 This is a post-merge status addendum to the same anchor and existing Host-002 chain. It creates no new root, queue, mission, task, connection, event base or private ledger.
+
+
+## Additive post-merge reconciliation publication receipt — 2026-12-27
+
+The status correction in PR [#198](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/198) was itself merged after the PR #197 receipt above:
+
+- PR #198: CLOSED / MERGED by squash.
+- GitHub-reported merged_at: `2026-12-27T07:52:21Z`.
+- PR #198 merge commit and direct `refs/heads/main` read-back immediately after merge: `8bbae94fba55ce5f2852155b069ffa13ef61066d`.
+- The merged correction reconciles the quick-start, README, participant status, machine-readable registry and this existing continuity record with PR #197's actual merged state.
+- Independent application time observation after PR #198 and Main read-back: `2026-12-27T11:22:24+03:30` (Asia/Tehran); not a cryptographic TSA timestamp.
+- No application/unit tests are claimed. PR #198's read-only safety scan and hosted-runner allocation probe both completed successfully; runner allocation is not an engineering test.
+
+This publication receipt remains within the same Host-002 anchor and existing chain; no new root, queue, mission, task, connection, event base or private ledger is created.
