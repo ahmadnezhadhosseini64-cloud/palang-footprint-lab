@@ -248,6 +248,50 @@
       "readback_main_sha": "6b9a182ab5283dbcd831c67fb3a709b86e5694a6",
       "readback_registry_blob_sha": "4b659bcdadca2b844da5ce3127b6f2f1fa9f9b5a",
       "readback_timestamp_utc": "2026-12-27T17:37:09.944062+00:00"
+    },
+    {
+      "receipt_id": "push:52147556872:1",
+      "event_type": "main_push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "PALANG-YAAR",
+      "ref": "refs/heads/main",
+      "before_sha": "fdb782c5fa7a17f5ee3eb2ca7f75d8bbbaba616e",
+      "after_sha": "de7af90f93cde55e5381fb34c7a48373621752cb",
+      "head_commit_sha": "de7af90f93cde55e5381fb34c7a48373621752cb",
+      "source_timestamp": "2026-12-27T21:18:18+03:30",
+      "commits": [
+        {
+          "sha": "de7af90f93cde55e5381fb34c7a48373621752cb",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "web-flow",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "GitHub",
+          "author_timestamp": "2026-12-27T17:48:18Z",
+          "committer_timestamp": "2026-12-27T17:48:18Z",
+          "message": "fix(lab-attribution): preserve valid JSON registry\n\nRepair the JSON newline writer and restore strict JSON validity without losing the first attribution receipt.\n\nExecutor: PALANG-YAAR\nAuthorization: owner-directed",
+          "metadata_status": "READ"
+        }
+      ],
+      "associated_pull_requests": [
+        {
+          "number": 216,
+          "title": "fix(lab-attribution): preserve valid JSON registry",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "merged_by_login": null,
+          "merged_at": "2026-12-27T17:48:18Z",
+          "head_ref": "fix/lab-attribution-json-newline-20261227",
+          "head_sha": "786e8797e83e6e832caf49211ff2dab9ca0e0c1a",
+          "base_ref": "main",
+          "merge_commit_sha": "de7af90f93cde55e5381fb34c7a48373621752cb",
+          "body": "## Executor\nPALANG-YAAR — owner-directed.\n\n## Defect found by independent read-back\nThe first successful attribution workflow run appended the two literal characters `\\\\n` after the JSON document rather than a JSON whitespace newline. The receipt data and read-back markers were present, but strict JSON parsing failed.\n\n## Repair\n- Remove only the two erroneous trailing characters from the current registry and restore a real newline.\n- Correct the workflow writer to emit a real newline for subsequent receipts.\n- Preserve the existing receipt and all registry records.\n- No history rewrite, force-push, or private repository data.\n\n## Validation\nStrict JSON parse of the repaired registry and workflow-source inspection are required before merge. The next live Main event must prove another successful receipt and strict JSON read-back."
+        }
+      ],
+      "workflow_run_id": 52147556872,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52147556872",
+      "recorded_at_utc": "2026-12-27T17:48:29.226365+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK"
     }
   ]
 }
