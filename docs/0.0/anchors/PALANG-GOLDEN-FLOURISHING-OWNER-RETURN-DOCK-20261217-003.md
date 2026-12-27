@@ -73,3 +73,10 @@ This append supersedes the older embedded LAB Main snapshot above; the earlier v
 - Public-history note remains unchanged: the current Return Dock is sanitized, but older Git history may retain earlier content. No force-push/history rewrite was performed.
 
 No private repository data, private ledger records, credentials, or raw owner INPUT/OUTPUT are added by this append. The common root, Return Dock, HOST-REGISTRY and Owner Inbox remain the existing paths; no parallel root, queue or ledger is created.
+
+
+## Public LAB workflow privilege boundary correction — 2026-12-27T18:56:45Z / 2026-12-27T22:26:45+03:30
+
+The prior public activity workflow used contents:write with pull_request_target; the GPR receiver used issues:write with pull_request_target. Since Host-002 has LAB Write and direct fast-forward Main was previously authorized, those workflows were not safe to treat as owner-trusted. The activity workflow has been reduced to push-only/contents:read and emits a read-only summary; it no longer writes HOST-REGISTRY. The GPR ACK workflow has been removed while GPR remains OFF. Historical HOST-REGISTRY receipts remain unchanged; future receipts require owner/Palang-Yaar manual append after direct API read-back.
+
+The Host-2 PR scanner now rejects privileged triggers, write permissions, secrets references, credential persistence and unpinned actions in changed workflows. It is advisory/defense-in-depth only. Current Ruleset limitations remain: no PR requirement or owner approval, and direct fast-forward Main is still authorized. This remains a residual external ruleset-control item.
