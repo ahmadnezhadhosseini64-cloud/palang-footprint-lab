@@ -103,3 +103,16 @@ This publication receipt remains within the same Host-002 anchor and existing ch
 - Scope remained public LAB only; no action was taken in Mother, RAHM/Copy2 or MASTER.
 
 This receipt is appended to the existing Host-002 connection/first-write anchor and creates no parallel root, queue, mission, task, connection, event base or ledger.
+
+
+## Latest LAB Main read-back receipt — PR #202 — 2026-12-27
+
+- PR [#202](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/202): CLOSED / MERGED by squash.
+- GitHub-reported merged_at: `2026-12-27T07:58:52Z`.
+- Merge commit and Main head read-back: `4ba5062efb69c76fea74513e24621f71220e4f41`.
+- Direct Main read-back confirmed the updated registry, architecture map and this existing anchor.
+- Registry JSON parses successfully.
+- Independent application time observation after PR #202/Main/file read-back: `2026-12-27T11:29:00+03:30` (Asia/Tehran); not a cryptographic TSA timestamp.
+- Scope remained public LAB only; no action was taken in Mother, RAHM/Copy2 or MASTER.
+
+This receipt continues the same Host-002 connection/first-write anchor and creates no parallel root, queue, mission, task, connection, event base or ledger.
