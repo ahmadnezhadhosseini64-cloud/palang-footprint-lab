@@ -52,3 +52,8 @@ PR.MV.v1 is the LAB owner-facing read-only review envelope. Every PR uses .githu
 Live Ruleset 28352035 currently protects deletion and non-fast-forward only; it does not enforce PR-only or owner approval. Host-002 direct fast-forward Main push remains previously owner-authorized. CODEOWNERS routes review but does not enforce a merge block. A direct Main push bypasses PR.MV review. This is a recorded limitation; it must not be described as a hard security gate.
 
 No LAB PR, Issue, scan result, review request or merge automatically authorizes promotion. Any private promotion requires separate read-before-write in repositories 3, 2 and 1, exact SHA/diff, privacy review, test evidence, independent source/read-back times and append-only receipts in the existing root/NEXT-051. No parallel root, queue, event ledger or register is created.
+
+
+## Stable LAB Owner Inbox pointer — 2026-12-27T18:50:55Z / 2026-12-27 22:20:55 +03:30
+
+The public read-and-reply channel for Host-002 and future LAB hosts is Owner Inbox Issue #222: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/issues/222. PR-specific communication remains in each PR conversation under PR.MV.v1. These are public, non-executable surfaces; only sanitized content is permitted. No private repository write or promotion is implied.
