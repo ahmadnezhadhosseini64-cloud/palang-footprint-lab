@@ -196,9 +196,9 @@ jobs:
 
           joined = "\n".join(messages)
           host_logins = {host.get("github_username") for host in registry.get("hosts", []) if host.get("github_username")}
-          if re.search(r"Executor:\\s*Palang-Yaar", joined, re.I):
+          if re.search(r"Executor:\s*Palang-Yaar", joined, re.I):
               executor = "PALANG-YAAR"
-          elif re.search(r"Executor:\\s*Owner", joined, re.I):
+          elif re.search(r"Executor:\s*Owner", joined, re.I):
               executor = "OWNER"
           elif host_logins.intersection(set(filter(None, actors))):
               executor = "HOST_CONTRIBUTOR"
@@ -215,7 +215,7 @@ jobs:
               receipts.append(receipt)
               with open(path, "w", encoding="utf-8") as handle:
                   json.dump(registry, handle, ensure_ascii=False, indent=2)
-                  handle.write("\\n")
+                  handle.write("\n")
 
           subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
           subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
@@ -263,7 +263,7 @@ jobs:
           receipt["readback_timestamp_utc"] = datetime.now(timezone.utc).isoformat()
           with open(path, "w", encoding="utf-8") as handle:
               json.dump(registry, handle, ensure_ascii=False, indent=2)
-              handle.write("\\n")
+              handle.write("\n")
           PY
           git add HOST-REGISTRY.json
           git commit -m "chore(host-registry): confirm read-back $RECEIPT_ID"
