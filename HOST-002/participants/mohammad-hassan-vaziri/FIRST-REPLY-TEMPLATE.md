@@ -1,27 +1,28 @@
-# پاسخ اول Host-002 — فقط دادهٔ عمومی و غیرمحرمانه
+# پاسخ فعلی Host-002 — فقط دادهٔ عمومی و غیرمحرمانه
 
-## وضعیت فعلی HOST-002 — 2026-12-27
+## وضعیت تأییدشده — 2026-12-27
 
-Username دقیق قبلاً دریافت شده و دعوت Collaborator برای LAB ارسال شده است. اکنون فقط پذیرش دعوت با همان حساب لازم است. بلوک «قبل از دعوت» پایین صفحه فقط برای میزبان‌های بعدی و استفادهٔ مجدد از قالب حفظ شده است؛ برای HOST-002 دوباره Username نفرست.
+- Username: `mohamadhaanvaziri-wq`
+- Collaborator Write در LAB: فعال و از API تأیید شده.
+- اولین Write واقعی: PR #197؛ نویسنده و commit author/committer میزبان؛ ادغام توسط حساب مالک.
+- Commit: `fa009a245d862710a8efc174d07c368a84a20167`
+- Merge: `5ecdd7542370ce63dda8245c56808cbd36f69beb`
+- دسترسی به سه مخزن خصوصی: ندارد.
+- direct fast-forward Main push از سوی مالک مجاز شده؛ هنوز push مستقیم میزبان به Main مشاهده نشده.
 
-## پاسخ همین حالا، قبل از دعوت
+دعوت و پذیرش دیگر اقدام باز نیست. اگر در نشست خودت کار تازه‌ای انجام دادی، گزارش زیر را با لینک عمومی ارائه کن:
+
 ~~~text
-HOST2-IDENTITY
-نام نمایشی: Mohammad Hassan Vaziri
-GitHub username دقیق از URL پروفایل:
+HOST2-ACTIVITY-RECEIPT
+GitHub actor:
+Repository:
+Branch / ref:
+Commit SHA:
+PR URL (if any):
+Tests: PASS / FAIL / NOT RUN
+Workflow run URL (if any):
 ~~~
 
-فقط Username عمومی را بفرست؛ رمز، ایمیل خصوصی، کد ورود یا اطلاعات حساب لازم نیست.
+اتصال GitHub در ChatGPT حساب خودت از Collaborator Write جداست. رجیستر موجود، مشاهدهٔ قابلیت نوشتن در نشست GPT میزبان را گزارش کرده؛ این مشاهده از نشست مالک مستقلاً بازتأیید نشده. اگر خواستی وضعیت اتصال نشست خودت را اعلام کن، فقط YES / NO / NOT SURE؛ هیچ رمز، Passkey، OTP، Token، Cookie یا Recovery Code ارسال نکن.
 
-## پاسخ پس از دریافت و پذیرش دعوت
-~~~text
-HOST2-ACCESS-CHECK
-دعوت Collaborator Write برای LAB دریافت شد: YES / NO
-دعوت با همان حساب پذیرفته شد: YES / NO
-GitHub در حساب ChatGPT خودم متصل شد: YES / NO
-GPT-6 من توانست LAB را از منبع بخواند: YES / NO
-توانستم Branch / Commit / PR واقعی ایجاد کنم: YES / NO
-لینک PR یا Commit قابل بازخوانی (اگر ایجاد شده):
-~~~
-
-این دو مرحله را با هم اشتباه نگیر: OAuth و GitHub Collaborator Write مجوزهای جدا هستند. هیچ رمز، Passkey، OTP، Recovery Code، Cookie یا Token ارسال نکن.
+برای میزبان‌های بعدی، Username عمومی و پذیرش دعوت در فرایند جداگانهٔ onboarding انجام می‌شود؛ این مراحل را برای Host-002 تکرار نکن.

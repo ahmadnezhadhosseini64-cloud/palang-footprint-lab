@@ -11,4 +11,4 @@
 
 در تمام LAB می‌توانی کد، تست، مستندات، workflow عمومی و پروژهٔ مستقل ایجاد/ویرایش/حذف کنی. Task ID، allowlist، پوشهٔ محدود، fork، branch prefix و تأیید جداگانه برای هر تغییر عادی لازم نیست. `authorized-tasks.json` مانع کار نیست.
 
-`HOST-REGISTRY.json` تنها رجیستر عمومی هویت و فعالیت میزبان است. workflow، pushهای Main و رویدادهای PR را ثبت می‌کند. پلنگ‌یار از اتصال GitHub مالک استفاده می‌کند؛ تغییر پلنگ‌یار باید نشانگر `Executor: Palang-Yaar` و تغییر دستی مالک `Executor: Owner` داشته باشد. بدون نشانگر، عامل اجرایی حساب مالک unresolved است.
+`HOST-REGISTRY.json` تنها رجیستر عمومی هویت و فعالیت میزبان است. workflow، pushهای Main و رویدادهای PR را ثبت می‌کند. عامل اجرایی با GitHub actor، PR author، merger و commit author/committer تفکیک می‌شود. نشانگر `Executor:` فقط ادعای خوداظهاری است، نه احراز هویت؛ فعالیت حساب مالک تا زمان ایجاد هویت مستقل `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED` می‌ماند. مسیر Main-push یک بار با read-back موفق شده؛ مسیر PR-lifecycle هنوز به‌علت startup failure پیش از Step اثبات نشده است.

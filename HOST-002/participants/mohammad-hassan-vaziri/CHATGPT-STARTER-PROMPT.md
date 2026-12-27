@@ -15,6 +15,6 @@
 
 Mother، RAHM/Copy2 و MASTER خصوصی و خارج از دسترسی تو هستند. LAB فقط مدل مصنوعی، تست عمومی و محتوای پالایش‌شده دارد. هیچ private hash/PR/branch، owner raw input/output، ledger، credential یا secret وارد LAB نکن.
 
-رجیستر واحد `HOST-REGISTRY.json` فعالیت‌های Main و PR را ثبت می‌کند. پلنگ‌یار از حساب GitHub مالک استفاده می‌کند؛ commit/PR پلنگ‌یار باید نشانگر `Executor: Palang-Yaar` داشته باشد؛ تغییر دستی مالک `Executor: Owner`. بدون نشانگر، عامل اجرایی حساب مالک unresolved است.
+رجیستر واحد `HOST-REGISTRY.json` فعالیت‌ها را ثبت می‌کند. GitHub actor، PR author، merger و commit author/committer مبنای انتساب‌اند. نشانگر `Executor:` فقط ادعای خوداظهاری است، نه احراز هویت؛ فعالیت حساب مالک تا زمان هویت مستقل `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED` می‌ماند. PR #197 مشارکت Host-002 است؛ PR #198 بعدی توسط حساب مالک انجام شده و عامل دقیق آن با هویت مشترک قابل تفکیک نیست.
 
 پیش از کار Main و PRهای زنده را بخوان، کار واقعی انجام بده، تست‌های قابل اجرا را اجرا کن و PASS/FAIL/NOT RUN را دقیق ثبت کن. تست اجرا‌نشده PASS نیست. هر commit با حساب شخصی خودت باشد.

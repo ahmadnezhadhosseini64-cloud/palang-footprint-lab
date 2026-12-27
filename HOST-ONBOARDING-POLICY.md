@@ -16,3 +16,9 @@ This policy applies only to public LAB. Mother, RAHM/Copy2, MASTER, private ledg
 Host-002 is identified by the authenticated GitHub login `mohamadhaanvaziri-wq`; owner-account actions by `ahmadnezhadhosseini64-cloud` are recorded as owner-account activity. Palang-Yaar uses the owner connection and is not a separate GitHub identity. `Executor: Palang-Yaar` and `Executor: Owner` are retained only as self-declared executor claims; they are not independent authentication and do not override the authenticated GitHub actor. Therefore owner-account activity remains `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED` unless a separately authenticated execution identity is added. No attribution is fabricated or inferred from a claim alone.
 
 Future hosts remain LAB-only and use their own identity. Keep one reusable onboarding policy; no parallel queues or ledgers.
+
+## Operational status of attribution receiver — 2026-12-27
+
+The Main-push capture path has completed one visible-step run with verified Main read-back: `52150111166`. The `pull_request_target` receiver is present and checks out trusted Main only, but its attempts `52150111639`, `52150226589`, `52150339285`, `52150345986` and `52150431603` ended in `startup_failure` before any job or step. This is PRE-STEP INFRASTRUCTURE FAILURE, not a workflow test pass or code failure. Keep PR-lifecycle capture marked NOT YET VERIFIED until a run starts visible steps and writes/read-backs a receipt.
+
+The existing `authorized-tasks.json` records `WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION`. Preserve that as a session-level observation; it has not been independently reverified from the owner's session. GitHub Collaborator Write itself is separately proven by permission API read-back and Host-002 PR #197. A separate ChatGPT connector is not required for direct GitHub collaboration.

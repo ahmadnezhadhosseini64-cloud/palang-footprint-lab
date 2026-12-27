@@ -59,5 +59,14 @@
   "post_merge_reconciliation_pr_merged_at": "2026-12-27T07:52:21Z",
   "post_merge_reconciliation_pr_merge_commit_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
   "main_head_readback_after_reconciliation_pr": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
-  "main_head_readback_time": "2026-12-27T11:22:24+03:30"
+  "main_head_readback_time": "2026-12-27T11:22:24+03:30",
+  "github_connector_status_assessment": "SESSION_REPORTED_NOT_INDEPENDENTLY_REVERIFIED_BY_OWNER_SESSION",
+  "github_connector_status_required_for_github_write": false,
+  "github_connector_status_note": "Preserve WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION as a session-level observation. Owner-side independent re-verification of that separate ChatGPT connector is unavailable. GitHub Collaborator Write is independently verified by permission API and Host-002 PR #197.",
+  "permission_api_latest_readback": "write",
+  "permission_api_latest_readback_time_utc": "2026-12-27T18:22:29.563Z",
+  "direct_main_push_status": "NOT_OBSERVED",
+  "post_merge_reconciliation_pr_author": "ahmadnezhadhosseini64-cloud",
+  "post_merge_reconciliation_pr_execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+  "post_merge_reconciliation_pr_executor_claim": "PALANG-YAAR (branch name/PR title only; self-declared)"
 }
