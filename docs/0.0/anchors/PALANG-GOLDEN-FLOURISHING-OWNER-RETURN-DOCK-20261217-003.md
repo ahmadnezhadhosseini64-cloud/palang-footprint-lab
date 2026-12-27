@@ -107,3 +107,19 @@ Settings URL: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-la
 Required Main Ruleset: require a pull request; require at least one approval; require CODEOWNERS review; dismiss stale approvals; require approval of the most recent push by someone other than the pusher; require all review conversations resolved; configure no bypass actors; retain deletion and non-fast-forward protections. Status checks should be required only after their stability is proven.
 
 No change to Main or promotion is made by this branch. Keep `OPEN_END = TRUE`; the existing Golden Flourishing Return Dock and NEXT-051 remain the only continuity location.
+
+
+## Public LAB follow-up read-back — Main hold / sanitized runner fallback — 2026-12-28
+
+Independent observer time: 2026-12-28T00:11:04+03:30 / 2026-12-27T20:41:04Z / 2026-12-27T21:41:04+01:00 (independent application time source; not a cryptographic TSA).
+
+- LAB Main remains `e7794e7308636377f6360e4d49d75bef9cfeb990`; this PR branch is not Main and no promotion occurred.
+- The current live Ruleset `COPY3-LAB-MAIN-PROTECTION` ID `28352035` is active, with only `deletion` and `non_fast_forward`, no bypass actors, no mandatory PR and no required approval. Host-002 effective Collaborator permission remains `write` for the whole public repository. Direct fast-forward Main remains technically possible; the owner authorization suspension is a governance hold, not a technical lock.
+- LAB has no active `.github/workflows/gpr-receiver-ack.yml`; GPR remains OFF. This branch adds an explicit file-absence assertion to the existing read-only receiver-verifier test workflow. No automatic ACK is enabled.
+- The prior public candidate SHA `273de81932fb09ecad92eea421dbf8bfe10bf29f` produced four successful public jobs: runner probe `52167058992`, portable synthetic regression `52167058940`, daily model `52167058945`, and Host-2 safety scan `52167058905`. Those PASS results belong to that exact earlier SHA only. This append changes the branch; new PR checks must run before updated-head test claims.
+- This record contains only public LAB facts. It excludes private repository identifiers, private Main SHAs, private PR numbers, private runner IDs and private event/ledger data.
+
+External Main Ruleset enforcement remains OPEN. Settings action still required at:
+https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/settings/rules/28352035
+
+Keep this item in the existing Return Dock / NEXT-051 chain; do not create a new public queue or root. `OPEN_END = TRUE`.
