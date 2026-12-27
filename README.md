@@ -163,3 +163,12 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 - [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md) records the current effective Collaborator `write` read-back and the first account-attributed Branch/Commit/PR.
 - First-write PR [#197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197) was merged by squash into LAB `main`; merge commit and current Main HEAD: `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
 - The independent application time observation and separate GitHub commit timestamp are recorded in the anchor; neither is represented as a cryptographic TSA signature.
+
+
+## Owner-facing intake and safe PR review — current authority (2026-12-27T18:43:16Z / 2026-12-27 22:13:16 +03:30)
+
+The permanent numbering is Mother (1), MASTER (2), RAHM/Copy2 (3), LAB/Copy3 (4). Mother is the only owner repository and first destination for owner INPUT. LAB is the public think-tank/test lab and Host-002 workspace only. Private promotion follows 4 → 3 → 2 → 1 and is never automatic.
+
+PR.MV.v1 is implemented by .github/PULL_REQUEST_TEMPLATE.md and .github/CODEOWNERS. Every PR requests owner review; the owner reads the public diff and replies in the PR thread without executing contributor code. Non-PR questions/decisions use .github/ISSUE_TEMPLATE.md. Full contract: HOST-002/OWNER-INBOX-PROTOCOL.md.
+
+Correction to older README prose: live Ruleset 28352035 was directly read and currently contains only deletion and non_fast_forward. It does not require PRs or owner approval; Host-002's direct fast-forward Main authorization remains in effect. CODEOWNERS is review routing only. Therefore PR.MV is a communication/review channel, not a hard merge gate; direct Main pushes bypass it. No LAB content is automatically promoted to any private repository. Gmail remains pending connection and address confirmation.
