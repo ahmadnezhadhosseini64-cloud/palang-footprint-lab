@@ -1,0 +1,10 @@
+{
+  "case_id": "SYN-OFF-001",
+  "mode": "OFF",
+  "data_scope": "SYNTHETIC",
+  "execution_target": "DISPOSABLE",
+  "hypothesis": "OFF mode blocks all side effects",
+  "expected_outcome": "FAIL",
+  "actual_outcome": "FAIL",
+  "write_requested": true
+}
