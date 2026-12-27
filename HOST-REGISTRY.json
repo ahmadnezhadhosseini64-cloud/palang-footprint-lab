@@ -766,5 +766,48 @@
       "status": "PENDING_REVIEW_AND_MERGE",
       "attribution": "GitHub writes use owner account connection; Palang-Yaar is not a separate authenticated GitHub principal."
     }
+  ],
+  "security_correction_updates": [
+    {
+      "update_id": "SEC-CORR-20261227-001-UPDATE-001",
+      "correction_id": "SEC-CORR-20261227-001",
+      "status": "MERGED_AND_MAIN_READBACK_VERIFIED",
+      "related_pull_request": 224,
+      "pull_request_head_sha": "fa00d177946cfd7dedfe366ff37ad698f4c306d1",
+      "merge_sha": "d94481d69a2482c4d341ffa98a7f0f2e6eb1b8d9",
+      "main_ref_readback_sha": "d94481d69a2482c4d341ffa98a7f0f2e6eb1b8d9",
+      "source_main_before_merge": "5fae61f3e1751d3b8584ffdae9f113f87919eb32",
+      "resulting_workflow_blob": "0688a5dafe98a3c0ef1943b28ef2566f450a83a1",
+      "removed_gpr_workflow": true,
+      "host2_gate_tests_run": 52156728300,
+      "host2_pr_scan_run": 52156728348,
+      "gpr_verifier_tests_run": 52156728372,
+      "runner_probe_run": 52156728407,
+      "main_push_readonly_snapshot_run": 52156815540,
+      "main_push_readonly_runner_run": 52156815523,
+      "verified_results": {
+        "host2_gate_tests": "SUCCESS_21_TESTS",
+        "host2_pr_scan": "SUCCESS_EXACT_HEAD",
+        "gpr_verifier_tests": "SUCCESS",
+        "runner_probe": "SUCCESS",
+        "main_push_snapshot": "SUCCESS",
+        "main_push_runner": "SUCCESS",
+        "token_permissions_observed": "CONTENTS_READ_ONLY",
+        "registry_write_by_actions": false,
+        "remaining_workflows_static_scan": "PASS_10_OF_10"
+      },
+      "pr_target_legacy_run": 52156806543,
+      "pr_target_legacy_classification": "PRE_STEP_STARTUP_FAILURE; NO_STEPS_RAN; OLD_WORKFLOW_EVENT_PRE_MERGE",
+      "activity_receipts_preserved": 14,
+      "attribution_corrections_preserved": 4,
+      "security_corrections_preserved": 1,
+      "registry_receipt_policy": "MANUAL_OWNER_PALANG_YAAR_APPEND_ONLY_AFTER_INDEPENDENT_GITHUB_API_READBACK",
+      "execution_authorized": false,
+      "merge_authorized": false,
+      "private_promotion_authorized": false,
+      "recorded_at_utc": "2026-12-27T19:04:38Z",
+      "recorded_at_tehran": "2026-12-27T22:34:38+03:30",
+      "append_only": true
+    }
   ]
 }
