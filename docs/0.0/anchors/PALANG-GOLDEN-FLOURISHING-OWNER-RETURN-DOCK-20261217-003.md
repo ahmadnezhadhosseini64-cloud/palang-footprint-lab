@@ -80,3 +80,12 @@ No private repository data, private ledger records, credentials, or raw owner IN
 The prior public activity workflow used contents:write with pull_request_target; the GPR receiver used issues:write with pull_request_target. Since Host-002 has LAB Write and direct fast-forward Main was previously authorized, those workflows were not safe to treat as owner-trusted. The activity workflow has been reduced to push-only/contents:read and emits a read-only summary; it no longer writes HOST-REGISTRY. The GPR ACK workflow has been removed while GPR remains OFF. Historical HOST-REGISTRY receipts remain unchanged; future receipts require owner/Palang-Yaar manual append after direct API read-back.
 
 The Host-2 PR scanner now rejects privileged triggers, write permissions, secrets references, credential persistence and unpinned actions in changed workflows. It is advisory/defense-in-depth only. Current Ruleset limitations remain: no PR requirement or owner approval, and direct fast-forward Main is still authorized. This remains a residual external ruleset-control item.
+
+
+## Public NEXT-051 CI failover contract and exact LAB runner receipt — 2026-12-28
+
+Independent observer time: 2026-12-28T00:33:58+03:30 / 2026-12-27T21:03:58Z / 2026-12-27T22:03:58+01:00 (independent application time source; not a cryptographic TSA). Public/synthetic contract: `docs/0.0/anchors/NEXT-051-CI-FAILOVER-CONTRACT-20261228-PUBLIC.md`.
+
+The LAB candidate PR #227 exact head `0fbe9bfef369d5451efdb02cde7998ebcf4bd9f1` passed six public hosted jobs with visible steps and runner allocations: runner probe `52168511321` / job `161317828697` / runner `1000096756`; Host-2 scan `52168511313` / `161317828531` / `1000096755`; Host-2 gate tests `52168511329` / `161317828266` / `1000096753`; daily synthetic model `52168511323` / `161317829005` / `1000096757`; synthetic portable regression `52168512744` / `161317833485` / `1000096758`; GPR verifier/receiver-absence guard `52168511343` / `161317828524` / `1000096754`. All six concluded success. This is PUBLIC_SYNTHETIC_PASS_ONLY for that exact SHA; it is not proof of any private implementation or test.
+
+Live Ruleset `28352035` remains technically insufficient: only deletion/non-fast-forward, no PR/approval requirement; Host-002 permission remains Write. This record and contract do not promote the candidate or lock Main.
