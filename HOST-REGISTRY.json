@@ -550,6 +550,41 @@
       "readback_main_sha": "62487b610ba4ce47daf2b2b37574c5a48ea30b26",
       "readback_registry_blob_sha": "1ff329b8b0f09e95ed59826e15e30d8754ed22a1",
       "readback_timestamp_utc": "2026-12-27T18:45:14.798288+00:00"
+    },
+    {
+      "receipt_id": "push:52155399402:1",
+      "event_type": "push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "event_action": null,
+      "workflow_run_id": 52155399402,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52155399402",
+      "recorded_at_utc": "2026-12-27T18:52:33.202622+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK",
+      "ref": "refs/heads/main",
+      "before_sha": "db68f0eb47aff6d064c52b84974fdf3e886a2de1",
+      "after_sha": "830da9c56e5398eb22e9326b709dae524b0d6a37",
+      "head_commit_sha": "830da9c56e5398eb22e9326b709dae524b0d6a37",
+      "source_timestamp": "2026-12-27T22:22:20+03:30",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "commits": [
+        {
+          "sha": "830da9c56e5398eb22e9326b709dae524b0d6a37",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "web-flow",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "GitHub",
+          "author_timestamp": "2026-12-27T18:52:20Z",
+          "committer_timestamp": "2026-12-27T18:52:20Z",
+          "message": "docs(lab): anchor shared owner inbox and latest sanitized Main snapshot\n\nAppend current sanitized LAB Main and owner inbox read-back to the existing common-root and Return Dock paths.\n\nExecutor: owner-account connection; Palang-Yaar orchestration (not independently authenticated).",
+          "metadata_status": "READ"
+        }
+      ],
+      "commit_metadata_status": "READ_EVENT_COMMIT_LIST",
+      "actor_role": "OWNER_GITHUB_ACCOUNT",
+      "executor_claim": "OWNER",
+      "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
     }
   ],
   "attribution_corrections": [
