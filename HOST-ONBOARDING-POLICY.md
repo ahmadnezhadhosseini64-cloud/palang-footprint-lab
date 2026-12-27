@@ -33,3 +33,10 @@ Every PR to LAB Main is a public untrusted proposal. The PR template implements 
 For non-PR questions, decisions, blockers or security concerns, use the public Owner Inbox issue template at .github/ISSUE_TEMPLATE.md; owner replies in the same issue thread. This is a public read-and-reply channel, not an execution or promotion channel. Gmail is a secondary channel only after the owner connects the Gmail integration and confirms the destination address; no email automation or message sending is active before that.
 
 No PR, issue, passing scan, owner comment or public LAB merge authorizes any private write. Private promotion must be separately reviewed and executed through the established route, with read-before-write against each destination Main, exact diff and SHA, privacy checks, test evidence, independent timestamps and read-back. Host-002 remains LAB-only. Preserve the existing common root, Return Dock, NEXT-051 and HOST-REGISTRY; do not create parallel roots, queues or ledgers.
+
+
+## Public workflow privilege boundary — 2026-12-27T18:56:45Z / 2026-12-27T22:26:45+03:30
+
+No public LAB workflow may use pull_request_target, workflow_run, repository_dispatch, write-capable GITHUB_TOKEN permissions, repository secrets or persist-credentials:true. Third-party Actions must be pinned to full commit SHAs. The host PR scanner checks these conditions on changed workflow files as defense-in-depth; it does not create an enforced merge gate.
+
+The prior activity workflow's contents:write path and the GPR receiver's issues:write path have been removed. The activity workflow is now read-only and push-only; it cannot modify HOST-REGISTRY. GPR ACK automation is disabled/removed while GPR remains OFF. Existing registry receipts are preserved; future receipts are owner/Palang-Yaar manual append-only records after independent GitHub API read-back. Do not treat workflow summaries as canonical receipts or identity proof.
