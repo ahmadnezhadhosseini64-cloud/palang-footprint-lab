@@ -41,3 +41,21 @@ Official API references:
 5. Keep GitHub-to-ChatGPT OAuth separate from repository membership; neither proves the other.
 
 Do not mark acceptance, effective Write, or admission complete before the corresponding read-back. If the pending invitation object cannot be read, record its `permissions` metadata as `NOT_DIRECTLY_READ`; rely on the documented personal-repository collaborator model for the expected post-acceptance permission, then verify the effective `write` result after acceptance.
+
+
+## Why no Write dropdown is required for a personal-repository collaborator
+
+The current LAB owner is a personal GitHub user account (`owner.type = User`), not an organization. GitHub's official personal-repository guide documents the exact UI flow used by the owner: Settings → Collaborators → Add people → select the exact username → **Add NAME to REPOSITORY**. It does not include an organization-style role picker.
+
+The official Collaborators REST API reference further distinguishes the repository types: the `permission` body parameter for `Add a repository collaborator` is **only valid on organization-owned repositories**, and its documented default is `push`. For personal-account repositories, GitHub defines the collaborator permission model directly: collaborators can pull (read) and push (write). Therefore, for this LAB personal repository, the owner does not have a separate Write dropdown to select; accepting the collaborator invitation is the step that activates collaborator access, and the expected permission is repository-wide Write (Push), not Admin.
+
+Official references:
+- Personal repository invitation flow: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository
+- Personal repository collaborator capabilities: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- Add collaborator API; `permission` applies only to organization-owned repositories and defaults to `push`: https://docs.github.com/en/rest/collaborators/collaborators#add-a-repository-collaborator
+- Pending invitation object and its own `permissions` field: https://docs.github.com/en/rest/collaborators/invitations
+- Effective collaborator permission API: https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+
+### Admission verification is still mandatory
+
+The owner-visible `Pending Invite / Awaiting response` state proves that the invitation was created and is awaiting the invitee; it does not prove that the invitee accepted or that Write is active. The invitation object's `permissions` field is a separate API field and has not been directly read through the current GitHub connector. After acceptance, verify the accepted collaborator entry and the effective permission, then complete the first-write branch/commit/PR proof. Do not infer successful admission from public read access or from an OAuth connection.
