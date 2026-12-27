@@ -3,16 +3,14 @@ name: LAB contribution attribution
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'HOST-REGISTRY.json'
   pull_request_target:
     types: [opened, reopened, synchronize, closed]
 
 permissions:
   contents: write
   pull-requests: read
-
-concurrency:
-  group: lab-contribution-attribution-main
-  cancel-in-progress: false
 
 jobs:
   append-attribution:
@@ -69,8 +67,8 @@ jobs:
               prdata={"number":number,"action":event.get("action"),"title":pr.get("title"),"author_login":(pr.get("user") or {}).get("login"),"merged_by_login":(pr.get("merged_by") or {}).get("login"),"merged":pr.get("merged"),"head_ref":(pr.get("head") or {}).get("ref"),"head_sha":(pr.get("head") or {}).get("sha"),"base_ref":(pr.get("base") or {}).get("ref"),"base_sha":(pr.get("base") or {}).get("sha"),"merge_commit_sha":pr.get("merge_commit_sha"),"created_at":pr.get("created_at"),"updated_at":pr.get("updated_at"),"merged_at":pr.get("merged_at"),"commit_metadata_status":state}
               payload={"pull_request":prdata,"commits":commits}
           joined="\n".join(messages)
-          if re.search(r"Executor:\\s*Palang-Yaar",joined,re.I): executor="PALANG-YAAR"
-          elif re.search(r"Executor:\\s*Owner",joined,re.I): executor="OWNER"
+          if re.search(r"Executor:\s*Palang-Yaar",joined,re.I): executor="PALANG-YAAR"
+          elif re.search(r"Executor:\s*Owner",joined,re.I): executor="OWNER"
           elif any((h.get("github_username") in actors) for h in registry.get("hosts",[])): executor="HOST_CONTRIBUTOR"
           elif "github-actions[bot]" in actors: executor="AUTOMATION"
           elif "ahmadnezhadhosseini64-cloud" in actors: executor="OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
@@ -87,8 +85,22 @@ jobs:
           PY
       - name: Push receipt and independently read back Main
         run: |
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Each event has its own run. Retry a non-fast-forward race; never force-push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "ATTRIBUTION_REBASE_CONFLICT=FAILED"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "ATTRIBUTION_PUSH_RETRIES_EXHAUSTED=FAILED"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
           git fetch origin main
           MAIN_SHA="$(git rev-parse origin/main)"
           REGISTRY_BLOB="$(git rev-parse origin/main:HOST-REGISTRY.json)"
