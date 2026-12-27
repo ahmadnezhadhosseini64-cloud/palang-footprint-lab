@@ -1,11 +1,17 @@
 # محمدحسن وزیری — Host-002
 
+## Current admission state — 2026-12-27
+
+The owner has already sent the Collaborator invitation to `mohamadhaanvaziri-wq` for LAB. The next action is for Mohammad Hassan to accept it while signed into that exact account. No re-invitation is needed. After acceptance, effective `write` and the first real branch/commit/PR will be independently verified.
+
 - Host ID: PALANG-HOST-002-66e938b0b97f
 - First experiment: PALANG-EXP-001-9e0a350edc62
 - Repository: ahmadnezhadhosseini64-cloud/palang-footprint-lab
-- GitHub username: هنوز از پروفایل خود Host تأیید نشده.
-- Collaborator Write invitation: در انتظار اقدام مالک.
-- Acceptance: هنوز تأیید نشده.
+- GitHub username: `mohamadhaanvaziri-wq` — confirmed.
+- Collaborator invitation: sent; owner Settings read-back showed `Pending Invite / Awaiting response`.
+- Acceptance: pending Host-002 action.
+- Expected permission after acceptance under personal-repository collaborator rules: `write`.
+- Pending invitation `permissions` metadata: `NOT_DIRECTLY_READ` by the current connector; do not confuse this with the collaborator permission endpoint.
 
 این فایل رکورد هویت و استمرار است، نه محدودیت پوشه. محدودهٔ کار Host-002 تمام مخزن عمومی LAB است.
 

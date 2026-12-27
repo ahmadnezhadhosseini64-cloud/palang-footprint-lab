@@ -1,11 +1,15 @@
 # Host-002 — شروع سریع
 
-1. با حساب GitHub خودت وارد شو و Username دقیق پروفایلت را برای مالک بفرست.
-2. مالک برای همان حساب، فقط در ahmadnezhadhosseini64-cloud/palang-footprint-lab دعوت Collaborator با سطح Write می‌فرستد.
-3. دعوت را با همان حساب Accept کن.
+## وضعیت کنونی — 2026-12-27
+
+Username تأییدشده: `mohamadhaanvaziri-wq`. دعوت Collaborator برای مخزن `palang-footprint-lab` ارسال شده و در صفحهٔ مالک `Pending Invite / Awaiting response` دیده شده است. اقدام بعدی محمدحسن: پذیرش دعوت با همان حساب. فعلاً دعوت مجدد یا حذف آن لازم نیست. پس از پذیرش، مجوز مؤثر `write` و اولین مشارکت واقعی جداگانه تأیید می‌شوند.
+
+1. با حساب `mohamadhaanvaziri-wq` وارد GitHub شو و دعوت ارسال‌شدهٔ LAB را از Notifications یا ایمیل GitHub باز کن.
+2. مطمئن شو حساب فعال همان `mohamadhaanvaziri-wq` است و دعوت را Accept کن.
+3. پس از پذیرش، مالک/پلنگ‌یار مجوز مؤثر Collaborator را مستقل بررسی می‌کنند؛ مقدار مورد انتظار `write` است.
 4. سپس GitHub را در حساب ChatGPT / GPT-6 خودت جداگانه Authorize کن؛ این اتصال با Write عضویت GitHub یکی نیست.
-5. بعد از تأیید Write، در کل LAB و بدون انتظار برای Task assignment یا تأیید جداگانهٔ هر تغییر عادی کار کن.
-6. برای به‌روزرسانی Main، شاخهٔ مستقل و PR بساز؛ Main مستقیم ممنوع است. PRهای واجد شرایط را مطابق قواعد واقعی GitHub می‌توانی Merge کنی.
+5. پس از تأیید Write، اولین Branch/Commit/PR واقعی را طبق `HOST-002/FIRST-WRITE-VERIFICATION.md` انجام بده.
+6. بعد از آن، در کل LAB و بدون انتظار برای Task assignment یا تأیید جداگانهٔ هر تغییر عادی کار کن. برای Main از شاخهٔ مستقل و PR استفاده کن؛ Push مستقیم به Main ممنوع است.
 
 هیچ fork، task ID، allowlist، محدودیت پوشه، branch prefix، PR manifest، plugin، extension یا تأیید مالک برای هر تغییر لازم نیست. HOST-002/authorized-tasks.json فقط رکورد غیرمسدودکنندهٔ وضعیت است، نه allowlist.
 

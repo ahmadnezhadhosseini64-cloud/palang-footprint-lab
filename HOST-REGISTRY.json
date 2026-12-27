@@ -12,12 +12,18 @@
       "requested_permission": "write",
       "invitation_status": "SENT_PENDING_ACCEPTANCE",
       "acceptance_status": "PENDING_NOT_ACCEPTED",
-      "last_independent_observation": "2026-12-27T07:29:36+03:30",
+      "last_independent_observation": "2026-12-27T07:43:08+03:30",
       "observed_permission_api_value": "read",
       "write_permission_verified": false,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
       "task_allowlist_required": false,
-      "private_repositories_access": false
+      "private_repositories_access": false,
+      "observed_permission_api_endpoint": "GET /repos/ahmadnezhadhosseini64-cloud/palang-footprint-lab/collaborators/mohamadhaanvaziri-wq/permission",
+      "observed_permission_api_observation_time": "2026-12-27T07:43:08+03:30",
+      "observed_permission_api_interpretation": "This endpoint checks current collaborator permission; it is not the pending invitation object and does not expose the invitation's permissions field. Do not treat this read result as proof that the pending invitation is read-only.",
+      "pending_invitation_permission": "NOT_DIRECTLY_READ",
+      "expected_permission_after_acceptance": "write",
+      "permission_basis": "GitHub personal-account repository collaborator model: collaborators can pull and push"
     }
   ]
 }

@@ -24,3 +24,15 @@ OAuth حساب ChatGPT با عضویت Collaborator Write یکی نیست؛ هر
 - First experiment: PALANG-EXP-001-9e0a350edc62
 
 پس از تکمیل دسترسی، همکاری مستقیم مهندسی با پلنگ‌یار را آغاز می‌کنی؛ مسیر ارسال پیشنهاد متنی فقط راه جایگزین است، نه جایگزین Branch، Commit و PR.
+
+
+## پیوست وضعیت ارسال — 2026-12-27
+
+این متن دعوت اولیه آماده شده بود و اکنون مرحلهٔ دعوت GitHub نیز انجام شده است:
+- حساب تأییدشده: `mohamadhaanvaziri-wq`
+- مخزن: `ahmadnezhadhosseini64-cloud/palang-footprint-lab`
+- اقدام مالک: ارسال دعوت Collaborator از صفحهٔ Settings مخزن
+- بازخوانی مالک: `Pending Invite` / `Awaiting mohamadhaanvaziri-wq’s response`
+- مرحلهٔ باز: پذیرش دعوت توسط محمدحسن با همان حساب GitHub
+
+این پیوست، متن اصلی دعوت را بازنویسی نمی‌کند. پس از پذیرش، مجوز مؤثر `write` و اولین مشارکت واقعی باید مستقل تأیید شوند. اتصال GitHub به ChatGPT نیز جداگانه انجام می‌شود.

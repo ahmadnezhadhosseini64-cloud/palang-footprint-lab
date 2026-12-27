@@ -107,3 +107,37 @@ The current LAB host-specific authority files are:
 - HOST-002/participants/mohammad-hassan-vaziri/PROPOSAL-INTAKE.md — optional fallback text relay only; not a gate and not a substitute for direct GitHub engineering.
 
 After effective Write is verified, Host-002 does not wait for Task assignment or per-change approval for ordinary LAB work. It may independently modify existing code/docs/tests/workflows or start new public LAB projects. Main integration remains PR-based under the live ruleset; sensitive governance/security/canonical changes remain owner-controlled.
+
+
+## 10. Authoritative admission correction — 2026-12-27
+
+This section supersedes the older Host-002 username/invitation state in Sections 6 and 8 for current operations. Earlier entries remain historical snapshots and are not rewritten.
+
+### Current identity and invitation state
+- Repository owner type: `User` (personal account), not an organization.
+- Repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab` (public).
+- Host account: `mohamadhaanvaziri-wq`.
+- Host ID: `PALANG-HOST-002-66e938b0b97f`.
+- Owner-provided Settings read-back: `Pending Invite`; `Awaiting mohamadhaanvaziri-wq’s response`; one invitation, zero accepted collaborators.
+- Current stage: invitation sent; acceptance pending. Do not repeat username collection or resend the invitation.
+
+### Correct GitHub permission interpretation
+GitHub's official personal-account repository guide documents the Add people → select account → Add NAME to REPOSITORY workflow. It does not show an organization-style role selector for this flow. After accepting, a personal-repository collaborator can pull (read) and push (write). The expected post-acceptance collaborator permission is therefore `write`.
+
+The earlier collaborator permission endpoint read-back returned `read`. Do not interpret that as the permission attached to the pending invitation: the collaborator-permission endpoint checks effective collaborator role; the separate open-invitations endpoint returns the invitation object and its `permissions` field. The current connected GitHub tool could not fetch the open-invitations endpoint, so that invitation metadata remains `NOT_DIRECTLY_READ`. Effective `write` must still be verified after acceptance, followed by the independent first-write test.
+
+### Next human action and remaining proof
+1. Mohammad Hassan signs in as `mohamadhaanvaziri-wq`.
+2. He accepts the pending LAB invitation from GitHub Notifications or the invitation email.
+3. The owner/Palang-Yaar independently re-reads collaborator membership and permission; expected value: `write`.
+4. The host separately authorizes GitHub in his own ChatGPT account.
+5. The host completes the first-write branch/commit/PR proof in `HOST-002/FIRST-WRITE-VERIFICATION.md`.
+
+GitHub OAuth is not repository membership. Public read visibility is not Write. A successful collaborator invitation is not proof of acceptance or first-write capability. Mother, RAHM/Copy2 and MASTER remain private and inaccessible to Host-002.
+
+Official references:
+- Invitation flow: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository
+- Personal repository collaborator permissions: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- Repository invitation API: https://docs.github.com/en/rest/collaborators/invitations
+- Collaborator permission API: https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+

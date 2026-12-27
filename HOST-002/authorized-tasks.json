@@ -14,7 +14,16 @@
   "private_repository_access": false,
   "host_id": "PALANG-HOST-002-66e938b0b97f",
   "first_experiment_id": "PALANG-EXP-001-9e0a350edc62",
-  "github_username": null,
-  "invitation_status": "PENDING_OWNER_INVITATION_AND_HOST_ACCEPTANCE",
-  "note": "Non-blocking policy record. Not an allowlist; not read by the PR safety scanner."
+  "github_username": "mohamadhaanvaziri-wq",
+  "invitation_status": "SENT_PENDING_ACCEPTANCE",
+  "note": "Non-blocking policy record. Not an allowlist; not read by the PR safety scanner.",
+  "acceptance_status": "PENDING_NOT_ACCEPTED",
+  "permission_verification_status": "PENDING_ACCEPTANCE",
+  "expected_permission_after_acceptance": "write",
+  "pending_invitation_permission": "NOT_DIRECTLY_READ",
+  "permission_api_readback": "read",
+  "permission_api_readback_time": "2026-12-27T07:43:08+03:30",
+  "permission_api_interpretation": "Collaborator effective-permission endpoint; not the pending invitation object's permissions field.",
+  "permission_semantics": "Requested target permission under the personal-repository collaborator policy; not effective access until invitation acceptance and post-acceptance read-back.",
+  "effective_permission_verified": false
 }
