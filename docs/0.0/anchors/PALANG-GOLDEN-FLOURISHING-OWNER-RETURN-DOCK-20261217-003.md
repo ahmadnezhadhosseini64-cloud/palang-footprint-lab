@@ -80,3 +80,30 @@ No private repository data, private ledger records, credentials, or raw owner IN
 The prior public activity workflow used contents:write with pull_request_target; the GPR receiver used issues:write with pull_request_target. Since Host-002 has LAB Write and direct fast-forward Main was previously authorized, those workflows were not safe to treat as owner-trusted. The activity workflow has been reduced to push-only/contents:read and emits a read-only summary; it no longer writes HOST-REGISTRY. The GPR ACK workflow has been removed while GPR remains OFF. Historical HOST-REGISTRY receipts remain unchanged; future receipts require owner/Palang-Yaar manual append after direct API read-back.
 
 The Host-2 PR scanner now rejects privileged triggers, write permissions, secrets references, credential persistence and unpinned actions in changed workflows. It is advisory/defense-in-depth only. Current Ruleset limitations remain: no PR requirement or owner approval, and direct fast-forward Main is still authorized. This remains a residual external ruleset-control item.
+
+
+## Owner-directed current Main hold and fallback CI probe — 2026-12-27
+
+Independent observer time: 2026-12-27T23:58:26+03:30 / 2026-12-27T20:28:26Z / 2026-12-27T21:28:26+01:00 (independent application time read-back; not cryptographic TSA).
+
+Latest direct public Main read-back before this branch: `e7794e7308636377f6360e4d49d75bef9cfeb990`. This is a sanitized public LAB record; it contains no private RAHM run identifiers, private commit SHAs, owner payloads or private ledger data.
+
+### Corrected current security projection
+- Owner-directed direct-Main authorization remains SUSPENDED. Host-002 and any future collaborator must use a feature branch plus PR until the Main rules are technically enforced and independently read back.
+- The current live Ruleset `COPY3-LAB-MAIN-PROTECTION` (ID `28352035`) remains active but contains only `deletion` and `non_fast_forward`. It has no PR requirement, no required approval and no bypass actors. Effective Host-002 Collaborator Write remains `write` for the whole public LAB workspace.
+- Therefore the procedural hold is NOT a technical lock: a normal fast-forward direct Main push remains technically possible. Do not describe Main as protected against direct pushes.
+- `.github/CODEOWNERS` only routes owner review; without a Ruleset requirement it does not enforce approval.
+- The activity workflow is now read-only (`contents: read`) and does not modify `HOST-REGISTRY.json`. The old GPR ACK workflow is absent; the remaining verifier-test workflow is read-only. GPR remains OFF and no automatic ACK is enabled.
+- The current HOST-REGISTRY projection is corrected on this branch to say direct-Main authorization is suspended and PR-only work is required. Prior values remain preserved in the append-only correction history.
+
+### Fallback runner path
+This branch changes only sanitized public documentation/registry projection and the existing synthetic portable-test README. Its PR is intended to invoke the already-present read-only `runner-probe.yml`, `host2-pr-gate.yml`, and the public synthetic Copy2 portable regression workflow. Any public LAB result proves only the LAB-hosted runner and sanitized fixture tests; it does not prove private RAHM execution or substitute for its exact-head suite.
+
+The private RAHM PR #216 failure/retry details, exact private head and run identifiers remain exclusively in Mother/RAHM. Those private workflows are still NOT VERIFIED because each failed before a runner step and GitHub returned no job logs.
+
+### External technical enforcement still open
+Settings URL: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/settings/rules/28352035
+
+Required Main Ruleset: require a pull request; require at least one approval; require CODEOWNERS review; dismiss stale approvals; require approval of the most recent push by someone other than the pusher; require all review conversations resolved; configure no bypass actors; retain deletion and non-fast-forward protections. Status checks should be required only after their stability is proven.
+
+No change to Main or promotion is made by this branch. Keep `OPEN_END = TRUE`; the existing Golden Flourishing Return Dock and NEXT-051 remain the only continuity location.
