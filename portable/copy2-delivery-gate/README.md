@@ -41,3 +41,10 @@ A PASS proves only that these exact source files pass the included portable regr
 
 
 Current source inventory by test file: custody/runtime 59 (34 + 12 + 13), task-engine parity 10, evidence-anchor 11, and daily model 28, for 108 test methods. This count describes current source only; it is not a claim that the latest workflow run passed.
+
+
+## Operational-authority boundary — public test fixture only
+
+The schedule and identifiers in this public portable model are synthetic test fixtures. They are not the live owner-approved Palang A/B/C schedule, production automation bindings, or a production scheduler source. In particular, the fixture's B=01:01 and C=PAUSED_PENDING_OWNER_TIME values must not be copied into or used to update the private production control plane.
+
+The live operational schedule and automation bindings remain in private RAHM/Copy2 and must be re-read from its current Main and canonical evidence before operational use. Mother remains the owner-facing canonical authority and return point. Public LAB validates a portable synthetic contract only; it cannot authorize, schedule, or execute production work.
