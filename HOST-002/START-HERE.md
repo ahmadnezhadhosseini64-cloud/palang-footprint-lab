@@ -1,6 +1,12 @@
 # Host-002 — شروع سریع
 
-## وضعیت کنونی — 2026-12-27
+## وضعیت جاری و لنگر تأیید — 2026-12-27
+
+دسترسی نوشتن حساب `mohamadhaanvaziri-wq` در GitHub مستقیماً تأیید شده است: collaborator permission=`write` و repository push=`true`. اولین Branch/Commit/PR نیز با همین حساب ایجاد شده است: [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197)، OPEN و هنوز Merge نشده.
+
+لنگر افزایشی: [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](../docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md). مراحل پذیرش دعوت در بخش بعدی، دستورالعمل تاریخی پیش از تأیید Write است و نباید دوباره اجرا شود.
+
+## وضعیت تاریخی پیش از First Write — 2026-12-27
 
 Username تأییدشده: `mohamadhaanvaziri-wq`. دعوت Collaborator برای مخزن `palang-footprint-lab` ارسال شده و در صفحهٔ مالک `Pending Invite / Awaiting response` دیده شده است. اقدام بعدی محمدحسن: پذیرش دعوت با همان حساب. فعلاً دعوت مجدد یا حذف آن لازم نیست. پس از پذیرش، مجوز مؤثر `write` و اولین مشارکت واقعی جداگانه تأیید می‌شوند.
 

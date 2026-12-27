@@ -1115,3 +1115,17 @@ Independent application time observed after this direct four-Main read-back:
 This is an independent application time-source observation, not a cryptographic TSA timestamp. It is later than the source read-back and records the final verification point; it does not prove that the owner sent the message or that Host-002 received it.
 
 Fixed-point state: owner-approved final message is preserved identically in all four Main copies; the owner is ready to resume from Mohammad Hassan's phone. The message remains READY-TO-SEND unless the owner confirms dispatch. Username, invitation, acceptance, effective Write, separate ChatGPT GitHub connection and first write/commit/PR remain pending evidence gates. Existing project chain and Return Dock remain unchanged; no parallel root, queue, mission, task, connection, event base or ledger is created.
+
+
+## Additive Host-002 connection and first-write receipt — 2026-12-27
+
+The child record [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md) supersedes the older pending-admission state for current operations while preserving all earlier entries as historical snapshots.
+
+- Account: `mohamadhaanvaziri-wq`; Host ID: `PALANG-HOST-002-66e938b0b97f`.
+- Current effective collaborator permission: `write`; repository permission read-back: `push=true`, `pull=true`, `admin=false`.
+- First-write commit: `fa009a245d862710a8efc174d07c368a84a20167`, authored/committed as `mohamadhaanvaziri-wq`.
+- Proof PR: [LAB #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197), OPEN and not merged at the time of this receipt.
+- Independent application time observation after permission/PR/commit read-back: `2026-12-27T11:09:49+03:30` (UTC `2026-12-27T07:39:49Z`; Europe/Berlin `2026-12-27T08:39:49+01:00`). This is not a cryptographic TSA timestamp.
+- Tests: NOT RUN. Private repositories and private payloads remain outside scope. LAB `main` remains unchanged pending PR review/merge.
+
+This is an append-only child of the existing Host-002 return/continuity chain; it creates no parallel root, queue, mission, task, connection, event base or ledger.

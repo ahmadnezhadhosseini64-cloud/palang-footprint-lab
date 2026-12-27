@@ -1,0 +1,61 @@
+# PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001
+
+**Anchor ID:** `PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001`  
+**Anchor class:** append-only sanitized Host-002 admission/connection evidence  
+**Record date:** 2026-12-27  
+**Parent continuity record:** `docs/0.0/anchors/PALANG-HOST-002-ENTRY-AND-COMMON-ROOT-ADDENDUM-20261225-001.md`  
+**Existing project chain:** `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`  
+**Publication state:** appended to the existing Host-002 first-write PR branch; pending review and merge to LAB `main`.
+
+## Identity and scope
+
+- Host ID: `PALANG-HOST-002-66e938b0b97f`
+- First experiment ID: `PALANG-EXP-001-9e0a350edc62`
+- GitHub account: `mohamadhaanvaziri-wq`
+- Repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab` (public LAB / Copy3)
+- Scope evidenced here: this repository only. Mother, RAHM/Copy2 and MASTER remain outside Host-002 access.
+
+## Direct GitHub permission read-back
+
+After re-reading the repository and collaborator permission endpoints in the connected GitHub integration:
+
+- Repository permissions for the active connection: `pull=true`, `push=true`, `triage=true`, `maintain=false`, `admin=false`.
+- Effective collaborator permission for `mohamadhaanvaziri-wq`: `write`.
+- This establishes effective repository Write for the named account; it is not Admin authority.
+- The previous `read` result in the pre-admission record is retained as historical evidence. It did not describe the pending invitation object and is superseded for current effective access by this direct `write` read-back.
+
+## First-write evidence
+
+- Branch: `host-002/first-write-proof-20261227`
+- Original first-write commit: `fa009a245d862710a8efc174d07c368a84a20167`
+- Commit author and committer login returned by GitHub: `mohamadhaanvaziri-wq`
+- GitHub commit author/committer time: `2026-12-27T07:36:58Z`
+- Proof file: `HOST-002/participants/mohammad-hassan-vaziri/proofs/first-write-proof.md`
+- Proof-file blob SHA: `defc5d9918e52f4302cd63ce2591c8733c95e9cd`
+- Pull Request: [#197 — host-002: first-write capability proof](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197)
+- PR state at this read-back: `OPEN`, base `main`, author `mohamadhaanvaziri-wq`; not merged.
+- The GitHub commit object reports signature verification as `unsigned`; its SHA and author metadata are repository evidence, not a cryptographic signature.
+
+The successful account-attributed branch, commit and PR operations, together with the effective `write` permission read-back, provide operational evidence that the invitation is no longer pending and the Host-002 account has active write capability. The separate pending-invitations collection was not independently fetched; no claim is made about that endpoint's historical invitation metadata.
+
+## Independent time anchor
+
+An independent application time-source observation was taken immediately after the current GitHub permission, PR and commit read-backs:
+
+- Source-returned timestamp: `2026-12-27T11:09:49+03:30`
+- UTC equivalent: `2026-12-27T07:39:49Z`
+- Europe/Berlin equivalent: `2026-12-27T08:39:49+01:00`
+
+This is an independently obtained application time observation, not a cryptographic TSA timestamp and not a GitHub-signed timestamp. GitHub's commit time above is kept as a separate repository-side record. The two clocks are not conflated.
+
+## Validation and boundaries
+
+- Branch creation, file commit and PR creation: observed successful.
+- Automated tests: `NOT RUN`; this is a documentation/evidence update.
+- LAB `main`: not directly modified; all current changes remain on the feature branch and within PR #197.
+- No private repository, private ledger, owner-private payload, credential, token or secret was accessed or added.
+- This anchor is an additive child of the existing Host-002 continuity record. It creates no new Palang root, queue, mission, scheduler, task, connection, event base or private ledger.
+
+## Current fixed point
+
+Host-002 effective Collaborator Write and the first account-attributed Branch/Commit/PR are verified for public LAB. PR #197 remains open pending required review and merge. GitHub write capability in this connected session is demonstrated; this does not imply Admin access, private-repository access, test execution, PR approval or merge.
