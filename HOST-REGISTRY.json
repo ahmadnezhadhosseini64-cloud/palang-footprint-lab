@@ -11,8 +11,8 @@
       "github_username": "mohamadhaanvaziri-wq",
       "requested_permission": "write",
       "invitation_status": "ACTIVE_COLLABORATOR_WRITE_VERIFIED",
-      "acceptance_status": "OPERATIONALLY_CONFIRMED_BY_EFFECTIVE_PERMISSION_AND_FIRST_WRITE",
-      "last_independent_observation": "2026-12-27T11:29:00+03:30",
+      "acceptance_status": "WRITE_AND_FIRST_BRANCH_PR_VERIFIED",
+      "last_independent_observation": "2026-12-27T20:55:24+03:30",
       "observed_permission_api_value": "write",
       "write_permission_verified": true,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
@@ -27,7 +27,7 @@
       "invitation_flow": "PERSONAL_REPOSITORY_SETTINGS_ADD_PEOPLE",
       "invitation_flow_verified": true,
       "invitation_permission_ui_selector": "NO_ROLE_PICKER_IN_DOCUMENTED_PERSONAL_REPOSITORY_FLOW",
-      "next_required_action": "Continue authorized Host-002 engineering on public LAB. PRs #197, #201, #202 and #203 are merged; historical unmerged LAB PRs identified in the 2026-12-27 retirement record are closed and non-authoritative. Use current main as the only integration base and revalidate all work before any new PR.",
+      "next_required_action": "Continue LAB engineering. Direct fast-forward Main push is owner-authorized; PR is recommended for nontrivial changes. All Main pushes and PR lifecycle events are captured by the existing HOST-REGISTRY workflow. Do not claim a Host-002 direct Main push until observed.",
       "first_write_branch": "host-002/first-write-proof-20261227",
       "first_write_commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
       "first_write_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197",
@@ -94,7 +94,113 @@
         "observed_at_berlin": "2026-12-27T09:03:53+01:00",
         "time_source": "independent application time source; not a cryptographic TSA",
         "verification_basis": "GitHub open pull request search returned zero results after the 22 closures; merged PR #197/#201/#202/#203 remain historical merged records."
-      }
+      },
+      "direct_main_push_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST"
+    }
+  ],
+  "attribution_policy": {
+    "record_location": "HOST-REGISTRY.json.activity_receipts (single existing register)",
+    "source_of_truth": "GitHub push, pull_request_target and commit metadata plus post-push Main read-back",
+    "role_mapping": {
+      "mohamadhaanvaziri-wq": "HOST-002; separate identity; LAB only",
+      "ahmadnezhadhosseini64-cloud": "OWNER_ACCOUNT",
+      "Palang-Yaar": "Assistant executor using owner-authorized GitHub connection; not a separate GitHub identity"
+    },
+    "assistant_distinction": "Palang-Yaar changes carry 'Executor: Palang-Yaar'; owner manual changes should carry 'Executor: Owner'. If neither marker exists for the owner account, executor is unresolved, never guessed.",
+    "capture": "Main pushes and PR lifecycle events; actor, pusher, PR author, merger, commit author/committer logins, branch, SHAs, source times, workflow run URL and post-push read-back.",
+    "security": "Workflow checks out trusted Main only and never checks out or executes contributor code.",
+    "ruleset_readback": {
+      "id": 28352035,
+      "name": "COPY3-LAB-MAIN-PROTECTION",
+      "active": true,
+      "target": "refs/heads/main",
+      "rules": [
+        "deletion",
+        "non_fast_forward"
+      ],
+      "bypass_actors": [],
+      "pull_request_requirement": false,
+      "direct_main_push": "Owner-authorized for Host-002; current ruleset permits fast-forward push.",
+      "observation_date": "2026-12-27"
+    }
+  },
+  "activity_receipts": [
+    {
+      "receipt_id": "historical:LAB-PR-197",
+      "event_type": "pull_request_merged",
+      "github_actor": "mohamadhaanvaziri-wq",
+      "execution_agent": "HOST-002",
+      "pr_number": 197,
+      "pr_author": "mohamadhaanvaziri-wq",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "branch": "host-002/first-write-proof-20261227",
+      "original_commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
+      "head_sha": "3ba7fdfdca4fd1e58e89d0e64b0af91b75954e6c",
+      "merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+      "merged_at": "2026-12-27T07:50:49Z",
+      "interpretation": "Host-002 branch/commit/PR Write is proven; direct Main push is not claimed."
+    },
+    {
+      "receipt_id": "historical:LAB-PR-201",
+      "event_type": "pull_request_merged",
+      "github_actor": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "pr_number": 201,
+      "pr_author": "ahmadnezhadhosseini64-cloud",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "merge_commit_sha": "a0e40f7b76c872b729094671235685a6ff9c7f7f",
+      "merged_at": "2026-12-27T07:58:04Z",
+      "interpretation": "GitHub owner account is recorded; no executor marker existed to distinguish owner vs assistant."
+    },
+    {
+      "receipt_id": "historical:LAB-PR-202",
+      "event_type": "pull_request_merged",
+      "github_actor": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "pr_number": 202,
+      "pr_author": "ahmadnezhadhosseini64-cloud",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "merge_commit_sha": "4ba5062efb69c76fea74513e24621f71220e4f41",
+      "merged_at": "2026-12-27T07:58:52Z",
+      "interpretation": "GitHub owner account is recorded; no executor marker existed to distinguish owner vs assistant."
+    },
+    {
+      "receipt_id": "historical:LAB-PR-203",
+      "event_type": "pull_request_merged",
+      "github_actor": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "pr_number": 203,
+      "pr_author": "ahmadnezhadhosseini64-cloud",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "merge_commit_sha": "61503646634d8f94e88f105aac7fb6c53bbaa069",
+      "merged_at": "2026-12-27T07:59:24Z",
+      "interpretation": "GitHub owner account is recorded; no executor marker existed to distinguish owner vs assistant."
+    },
+    {
+      "receipt_id": "historical:LAB-PR-212",
+      "event_type": "pull_request_merged",
+      "github_actor": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "pr_number": 212,
+      "pr_author": "ahmadnezhadhosseini64-cloud",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "merge_commit_sha": "bdf36c6a6a0e4a0b67987e9d1e8ebe02d72a3147",
+      "merged_at": "2026-12-27T11:17:56Z",
+      "interpretation": "GitHub owner account is recorded; no executor marker existed to distinguish owner vs assistant."
+    },
+    {
+      "receipt_id": "historical:LAB-PR-214",
+      "event_type": "pull_request_merged",
+      "github_actor": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "PALANG-YAAR",
+      "pr_number": 214,
+      "pr_author": "ahmadnezhadhosseini64-cloud",
+      "merged_by": "ahmadnezhadhosseini64-cloud",
+      "branch": "docs/lab-schedule-fixture-boundary-20261227",
+      "head_sha": "3cd4654c2d2307db277c03bcfbeda21346d522bf",
+      "merge_commit_sha": "c74d25efd488a82af1ef2aa7edc5e3eb0d8e69b1",
+      "merged_at": "2026-12-27T17:12:53Z",
+      "evidence_basis": "Current conversation execution record and GitHub read-back."
     }
   ]
 }

@@ -1,0 +1,225 @@
+name: LAB Main contribution attribution
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'HOST-REGISTRY.json'
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  append-main-attribution:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted Main only
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Build attribution receipt from GitHub source metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_ACTOR: ${{ github.actor }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, urllib.request
+          from datetime import datetime, timezone
+
+          repo = os.environ["REPOSITORY"]
+          actor = os.environ["EVENT_ACTOR"]
+          run_id = os.environ["RUN_ID"]
+          attempt = os.environ["RUN_ATTEMPT"]
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          path = "HOST-REGISTRY.json"
+          registry = json.load(open(path, encoding="utf-8"))
+          receipt_id = f"push:{run_id}:{attempt}"
+
+          def api(endpoint):
+              request = urllib.request.Request(
+                  "https://api.github.com" + endpoint,
+                  headers={
+                      "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  },
+              )
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  return json.loads(response.read().decode("utf-8"))
+
+          commits = []
+          associated_prs = []
+          messages = []
+          actors = [actor, (event.get("sender") or {}).get("login")]
+          for item in event.get("commits", []):
+              sha = item.get("id")
+              if not sha:
+                  continue
+              commit_record = {"sha": sha}
+              try:
+                  details = api(f"/repos/{repo}/commits/{sha}")
+                  commit = details.get("commit", {})
+                  author_login = (details.get("author") or {}).get("login")
+                  committer_login = (details.get("committer") or {}).get("login")
+                  message = commit.get("message", "")
+                  commit_record.update({
+                      "author_login": author_login,
+                      "committer_login": committer_login,
+                      "author_name": (commit.get("author") or {}).get("name"),
+                      "committer_name": (commit.get("committer") or {}).get("name"),
+                      "author_timestamp": (commit.get("author") or {}).get("date"),
+                      "committer_timestamp": (commit.get("committer") or {}).get("date"),
+                      "message": message,
+                      "metadata_status": "READ",
+                  })
+                  messages.append(message)
+                  actors.extend([author_login, committer_login])
+                  try:
+                      pulls = api(f"/repos/{repo}/commits/{sha}/pulls")
+                      for pr in pulls:
+                          pr_record = {
+                              "number": pr.get("number"),
+                              "title": pr.get("title"),
+                              "author_login": (pr.get("user") or {}).get("login"),
+                              "merged_by_login": (pr.get("merged_by") or {}).get("login"),
+                              "merged_at": pr.get("merged_at"),
+                              "head_ref": (pr.get("head") or {}).get("ref"),
+                              "head_sha": (pr.get("head") or {}).get("sha"),
+                              "base_ref": (pr.get("base") or {}).get("ref"),
+                              "merge_commit_sha": pr.get("merge_commit_sha"),
+                              "body": pr.get("body"),
+                          }
+                          associated_prs.append(pr_record)
+                          messages.append(pr.get("body") or "")
+                          actors.extend([pr_record["author_login"], pr_record["merged_by_login"]])
+                  except Exception as exc:
+                      commit_record["associated_pr_status"] = "API_READ_FAILED:" + type(exc).__name__
+              except Exception as exc:
+                  commit_record.update({
+                      "metadata_status": "API_READ_FAILED",
+                      "error_class": type(exc).__name__,
+                  })
+              commits.append(commit_record)
+
+          joined = "\n".join(messages)
+          if re.search(r"Executor:\s*Palang-Yaar", joined, re.I):
+              executor = "PALANG-YAAR"
+          elif re.search(r"Executor:\s*Owner", joined, re.I):
+              executor = "OWNER"
+          elif any(host.get("github_username") in actors for host in registry.get("hosts", [])):
+              executor = "HOST_CONTRIBUTOR"
+          elif "github-actions[bot]" in actors:
+              executor = "AUTOMATION"
+          elif "ahmadnezhadhosseini64-cloud" in actors:
+              executor = "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
+          else:
+              executor = "UNCLASSIFIED"
+
+          receipts = registry.setdefault("activity_receipts", [])
+          if not any(item.get("receipt_id") == receipt_id for item in receipts):
+              receipt = {
+                  "receipt_id": receipt_id,
+                  "event_type": "main_push",
+                  "github_event_actor": actor,
+                  "pusher_name": (event.get("pusher") or {}).get("name"),
+                  "execution_agent": executor,
+                  "ref": event.get("ref"),
+                  "before_sha": event.get("before"),
+                  "after_sha": event.get("after"),
+                  "head_commit_sha": (event.get("head_commit") or {}).get("id"),
+                  "source_timestamp": (event.get("head_commit") or {}).get("timestamp"),
+                  "commits": commits,
+                  "associated_pull_requests": associated_prs,
+                  "workflow_run_id": int(run_id),
+                  "workflow_run_attempt": int(attempt),
+                  "workflow_run_url": f"https://github.com/{repo}/actions/runs/{run_id}",
+                  "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
+                  "readback_status": "AWAITING_POST_PUSH_READBACK",
+              }
+              receipts.append(receipt)
+              with open(path, "w", encoding="utf-8") as handle:
+                  json.dump(registry, handle, ensure_ascii=False, indent=2)
+                  handle.write("\n")
+
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add", path], check=True)
+          if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+              raise SystemExit("Receipt already exists; no duplicate write.")
+          subprocess.run(["git", "commit", "-m", f"chore(host-registry): append Main attribution {receipt_id}"], check=True)
+          PY
+      - name: Push receipt and independently read back Main
+        run: |
+          # Retry normal fast-forward races only. Never force-push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "ATTRIBUTION_REBASE_CONFLICT=FAILED"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "ATTRIBUTION_PUSH_RETRIES_EXHAUSTED=FAILED"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
+          git fetch origin main
+          FIRST_READBACK_MAIN_SHA="$(git rev-parse origin/main)"
+          FIRST_READBACK_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
+          RECEIPT_ID="push:${{ github.run_id }}:${{ github.run_attempt }}"
+          git show "origin/main:HOST-REGISTRY.json" | grep -F "$RECEIPT_ID" >/dev/null
+          git reset --hard origin/main
+          export RECEIPT_ID FIRST_READBACK_MAIN_SHA FIRST_READBACK_REGISTRY_BLOB_SHA
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          path = "HOST-REGISTRY.json"
+          with open(path, encoding="utf-8") as handle:
+              registry = json.load(handle)
+          receipt = next((item for item in registry.get("activity_receipts", []) if item.get("receipt_id") == os.environ["RECEIPT_ID"]), None)
+          if receipt is None:
+              raise SystemExit("Exact receipt missing on Main during read-back.")
+          receipt["readback_status"] = "VERIFIED"
+          receipt["readback_main_sha"] = os.environ["FIRST_READBACK_MAIN_SHA"]
+          receipt["readback_registry_blob_sha"] = os.environ["FIRST_READBACK_REGISTRY_BLOB_SHA"]
+          receipt["readback_timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+          with open(path, "w", encoding="utf-8") as handle:
+              json.dump(registry, handle, ensure_ascii=False, indent=2)
+              handle.write("\\n")
+          PY
+          git add HOST-REGISTRY.json
+          git commit -m "chore(host-registry): confirm read-back $RECEIPT_ID"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "ATTRIBUTION_CONFIRM_REBASE_CONFLICT=FAILED"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "ATTRIBUTION_CONFIRM_PUSH_RETRIES_EXHAUSTED=FAILED"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
+          git fetch origin main
+          FINAL_MAIN_SHA="$(git rev-parse origin/main)"
+          FINAL_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
+          git show "origin/main:HOST-REGISTRY.json" | grep -F "$RECEIPT_ID" >/dev/null
+          echo "ATTRIBUTION_READBACK=VERIFIED"
+          echo "FIRST_READBACK_MAIN_SHA=$FIRST_READBACK_MAIN_SHA"
+          echo "FIRST_READBACK_REGISTRY_BLOB_SHA=$FIRST_READBACK_REGISTRY_BLOB_SHA"
+          echo "FINAL_MAIN_SHA=$FINAL_MAIN_SHA"
+          echo "FINAL_HOST_REGISTRY_BLOB_SHA=$FINAL_REGISTRY_BLOB_SHA"
+          echo "WORKFLOW_RUN=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
