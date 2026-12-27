@@ -201,6 +201,50 @@
       "merge_commit_sha": "c74d25efd488a82af1ef2aa7edc5e3eb0d8e69b1",
       "merged_at": "2026-12-27T17:12:53Z",
       "evidence_basis": "Current conversation execution record and GitHub read-back."
+    },
+    {
+      "receipt_id": "push:52146190703:1",
+      "event_type": "main_push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "execution_agent": "PALANG-YAAR",
+      "ref": "refs/heads/main",
+      "before_sha": "c74d25efd488a82af1ef2aa7edc5e3eb0d8e69b1",
+      "after_sha": "1e290d8876d830a82dbb236ae5da4fd9d7cc336e",
+      "head_commit_sha": "1e290d8876d830a82dbb236ae5da4fd9d7cc336e",
+      "source_timestamp": "2026-12-27T21:06:53+03:30",
+      "commits": [
+        {
+          "sha": "1e290d8876d830a82dbb236ae5da4fd9d7cc336e",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "web-flow",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "GitHub",
+          "author_timestamp": "2026-12-27T17:36:53Z",
+          "committer_timestamp": "2026-12-27T17:36:53Z",
+          "message": "governance(lab): isolate Host-002 workspace and attribute contributions\n\nSanitize public LAB boundaries, correct Host-002 workspace policy, and establish trusted Main attribution with read-back receipts.\n\nExecutor: Palang-Yaar\nAuthorization: owner-directed",
+          "metadata_status": "READ"
+        }
+      ],
+      "associated_pull_requests": [
+        {
+          "number": 215,
+          "title": "governance(lab): isolate Host-002 workspace and attribute contributions",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "merged_by_login": null,
+          "merged_at": "2026-12-27T17:36:54Z",
+          "head_ref": "governance/host2-workspace-attribution-boundary-20261227",
+          "head_sha": "a0d797c6d1d9bf0f7841a21096075a9febce01e1",
+          "base_ref": "main",
+          "merge_commit_sha": "1e290d8876d830a82dbb236ae5da4fd9d7cc336e",
+          "body": "## Executor and authority\nExecutor: Palang-Yaar\nAuthorization: owner-directed\n\n## Purpose\nCorrect stale Host-002 instructions against live GitHub settings, make the LAB workspace and four-repository isolation explicit, and establish reliable actor attribution in the existing HOST-REGISTRY.json.\n\n## Changes\n- Sanitize the current public LAB common-root, Host-002 addendum and Golden Return Dock views. Former public versions remain in Git history; no history rewrite or force-push.\n- Correct Host-002 policy to match the live Ruleset: deletion + non-fast-forward only; no PR requirement or bypass actor. Direct fast-forward Main push is owner-authorized for Host-002; future hosts need separate authorization.\n- Reconcile Host-002 status: effective Write and first branch/commit/PR proven; direct Main push not yet observed.\n- Add a trusted attribution workflow for Main pushes and PR lifecycle events. It checks out trusted Main only and does not execute contributor code.\n- Extend the existing HOST-REGISTRY.json as the single host/activity register. No parallel ledger, queue or root.\n- Distinguish Palang-Yaar from owner actions using explicit executor markers; ambiguous owner-account actions remain unresolved rather than guessed.\n\n## Validation boundary\nDocumentation, registry and workflow change. No application tests are claimed. Existing synthetic model tests are not changed. The new workflow requires a first live event after merge; its run log must show exact Main and registry blob read-back SHAs.\n\n## Security\nLAB remains public and synthetic. No private Mother/RAHM/MASTER payloads, private operational SHAs, private PR/branch identifiers, credentials or private ledger rows are added. No direct Main write is performed by this PR."
+        }
+      ],
+      "workflow_run_id": 52146190703,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52146190703",
+      "recorded_at_utc": "2026-12-27T17:37:07.668038+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK"
     }
   ]
 }
