@@ -692,5 +692,79 @@
       "recorded_at_utc": "2026-12-27T18:22:29.563Z",
       "append_only": true
     }
+  ],
+  "security_corrections": [
+    {
+      "correction_id": "SEC-CORR-20261227-001",
+      "correction_type": "PUBLIC_WORKFLOW_LEAST_PRIVILEGE_REPAIR",
+      "related_pull_request": 224,
+      "source_main_sha": "5fae61f3e1751d3b8584ffdae9f113f87919eb32",
+      "branch_head_before_registry_append": "5d1e7ae8b104f08a908bfab320b42f7ca28e89b0",
+      "prior_workflows": [
+        {
+          "path": ".github/workflows/host-contribution-attribution.yml",
+          "blob": "79c88ffd43c9e19796cb15a50afb578013c3e9dc",
+          "triggers": [
+            "push:main",
+            "pull_request_target"
+          ],
+          "permissions": [
+            "contents:write"
+          ],
+          "risk": "Host-controlled Main workflow could execute with repository write token and mutate HOST-REGISTRY."
+        },
+        {
+          "path": ".github/workflows/gpr-receiver-ack.yml",
+          "blob": "5ff7a9f28e2f3f3ffc5d62b4da3c481de1245a1d",
+          "triggers": [
+            "pull_request_target"
+          ],
+          "permissions": [
+            "contents:read",
+            "pull-requests:read",
+            "issues:write"
+          ],
+          "risk": "Privileged PR-target ACK workflow remained enabled while GPR was OFF."
+        }
+      ],
+      "corrected_workflows": [
+        {
+          "path": ".github/workflows/host-contribution-attribution.yml",
+          "blob": "0688a5dafe98a3c0ef1943b28ef2566f450a83a1",
+          "triggers": [
+            "push:main"
+          ],
+          "permissions": [
+            "contents:read"
+          ],
+          "registry_write": false
+        },
+        {
+          "path": ".github/workflows/gpr-receiver-ack.yml",
+          "status": "REMOVED_WHILE_GPR_OFF",
+          "historical_blob_preserved": "5ff7a9f28e2f3f3ffc5d62b4da3c481de1245a1d"
+        }
+      ],
+      "guard_changes": {
+        "host2_pr_gate_blob": "54e8fb3ef644fb125f63d7e0d99b4096e15db106",
+        "host2_pr_gate_tests_blob": "f2a395ea6a82c040f433cc860bee79da0dabb2d5",
+        "host2_pr_gate_workflow_blob": "a4bc7df85fef30e00a48dcb3ad3803ddf56dd3d5",
+        "host2_gate_tests_workflow_blob": "8ab0e2c517886808940004a0adf380c6543b30c7",
+        "local_test_methods": 21,
+        "local_test_failures": 0,
+        "local_test_errors": 0,
+        "all_remaining_workflows_static_scan": "PASS_10_OF_10"
+      },
+      "registry_policy": "Existing activity receipts and attribution corrections are preserved. Future activity receipts are owner/Palang-Yaar manual append-only records after independent GitHub API source read-back; no public Actions workflow may write HOST-REGISTRY.",
+      "gpr_status": "OFF",
+      "execution_authorized": false,
+      "merge_authorized": false,
+      "private_promotion_authorized": false,
+      "recorded_at_utc": "2026-12-27T19:03:12Z",
+      "recorded_at_tehran": "2026-12-27T22:33:12+03:30",
+      "append_only": true,
+      "status": "PENDING_REVIEW_AND_MERGE",
+      "attribution": "GitHub writes use owner account connection; Palang-Yaar is not a separate authenticated GitHub principal."
+    }
   ]
 }
