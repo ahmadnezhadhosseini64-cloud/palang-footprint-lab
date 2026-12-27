@@ -59,3 +59,20 @@ This is an independently obtained application time observation, not a cryptograp
 ## Current fixed point
 
 Host-002 effective Collaborator Write and the first account-attributed Branch/Commit/PR are verified for public LAB. PR #197 remains open pending required review and merge. GitHub write capability in this connected session is demonstrated; this does not imply Admin access, private-repository access, test execution, PR approval or merge.
+
+
+## Additive post-merge Main read-back — 2026-12-27
+
+The prior sections above record the state at their original observation time, when PR #197 was still open. The subsequent GitHub merge event supersedes that open-PR state for current operations; the earlier observation is preserved as historical evidence.
+
+- PR: [#197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197) — CLOSED and MERGED.
+- GitHub-reported merged_at: `2026-12-27T07:50:49Z`.
+- Merge method: squash.
+- Merge commit: `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
+- Direct post-merge `refs/heads/main` read-back returned the same SHA: `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
+- Direct Main file read-back: this anchor is present; registry JSON parses successfully; the Host-002 safety workflow remains present.
+- Independent application time observation after PR/Main/file read-back: `2026-12-27T11:21:10+03:30` (Asia/Tehran). This is an application time observation, not a cryptographic TSA timestamp.
+- The first-write PR is no longer pending. The initial account-attributed commit remains `fa009a245d862710a8efc174d07c368a84a20167`; final PR head before merge was `3ba7fdfdca4fd1e58e89d0e64b0af91b75954e6c`.
+- Automated application/unit tests remain NOT RUN; the successful PR workflow was a read-only secret scan, and the runner probe established allocation only.
+
+This is a post-merge status addendum to the same anchor and existing Host-002 chain. It creates no new root, queue, mission, task, connection, event base or private ledger.
