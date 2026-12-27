@@ -2,9 +2,9 @@
 
 ## وضعیت جاریِ تأییدشده — 2026-12-27
 
-اتصال GitHub در این نشست توانست با حساب `mohamadhaanvaziri-wq` روی LAB عملیات نوشتن انجام دهد. بازخوانی تازه: مجوز مؤثر Collaborator برابر `write` و مجوز مخزن `push=true`، `admin=false`. نخستین Branch/Commit/PR در [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197) ثبت شده؛ PR باز و هنوز ادغام نشده است.
+اتصال GitHub در این نشست توانست با حساب `mohamadhaanvaziri-wq` روی LAB عملیات نوشتن انجام دهد. بازخوانی تازه: مجوز مؤثر Collaborator برابر `write` و مجوز مخزن `push=true`، `admin=false`. نخستین Branch/Commit/PR در [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197) ثبت و با روش Squash ادغام شده است؛ SHA ادغام و Main فعلی: `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
 
-لنگر افزایشی و زمان مستقل: [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md). بخش‌های Pending Invite در ادامه، عکس تاریخی پیش از این read-back هستند و نیازی به پذیرش مجدد یا ارسال دعوت دوباره نیست.
+راهنمای پذیرش دعوت و اتصال اولیه در ادامه، سابقهٔ تاریخی تکمیل‌شده است؛ دعوت مجدد یا پذیرش دوباره لازم نیست. لنگر افزایشی و زمان مستقل: [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md). بخش‌های Pending Invite در ادامه، عکس تاریخی پیش از این read-back هستند و نیازی به پذیرش مجدد یا ارسال دعوت دوباره نیست.
 
 سلام محمدحسن. هدف ورود تو به‌عنوان GPT-6 دوم، همکاری واقعی و نوشتنی در مخزن چهارم معماری پلنگ یعنی LAB / Copy3 است. برای خواندن، مرورگر Chrome کافی است؛ نصب اپ GitHub اجباری نیست.
 

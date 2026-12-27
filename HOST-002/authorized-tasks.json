@@ -42,12 +42,16 @@
   "first_write_proof_path": "HOST-002/participants/mohammad-hassan-vaziri/proofs/first-write-proof.md",
   "first_write_proof_blob_sha": "defc5d9918e52f4302cd63ce2591c8733c95e9cd",
   "first_write_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197",
-  "first_write_pr_state": "OPEN_NOT_MERGED",
+  "first_write_pr_state": "MERGED",
   "independent_time_anchor": {
     "source": "independent application time source",
     "local": "2026-12-27T11:09:49+03:30",
     "utc": "2026-12-27T07:39:49Z",
     "berlin": "2026-12-27T08:39:49+01:00"
   },
-  "test_execution": "NOT_RUN"
+  "test_execution": "NOT_RUN",
+  "first_write_pr_merged_at": "2026-12-27T07:50:49Z",
+  "first_write_pr_merge_method": "squash",
+  "first_write_pr_merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+  "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb"
 }

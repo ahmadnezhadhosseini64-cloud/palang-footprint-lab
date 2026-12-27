@@ -1129,3 +1129,20 @@ The child record [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](PA
 - Tests: NOT RUN. Private repositories and private payloads remain outside scope. LAB `main` remains unchanged pending PR review/merge.
 
 This is an append-only child of the existing Host-002 return/continuity chain; it creates no parallel root, queue, mission, task, connection, event base or ledger.
+
+
+## Additive LAB first-write PR merge and Main read-back receipt — 2026-12-27
+
+This receipt updates the immediately preceding Host-002 first-write receipt using the later GitHub merge event and direct Main read-back. The earlier statement that PR #197 was open and Main unchanged remains preserved as a historical snapshot at its observation time; it is no longer the current state.
+
+- LAB PR #197: CLOSED / MERGED.
+- Merge time reported by GitHub: `2026-12-27T07:50:49Z` UTC.
+- Merge method: squash.
+- Merge commit SHA: `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
+- Direct `refs/heads/main` read-back after merge: `5ecdd7542370ce63dda8245c56808cbd36f69beb` (matches merge commit).
+- The new first-write anchor, Host registry and onboarding/current-state files were fetched directly from Main after merge; registry JSON parses successfully.
+- Independent application time observation after the direct PR/Main/file read-back: `2026-12-27T11:21:10+03:30` Asia/Tehran; not a cryptographic TSA timestamp.
+- Automated application/unit tests: NOT RUN. The PR safety scan passed; runner diagnostic passed allocation only.
+- Scope remains public LAB only. No action was taken in Mother, RAHM/Copy2 or MASTER.
+
+The existing project chain and Return Dock remain unchanged. This receipt is append-only within the same Host-002 continuity addendum; no parallel root, queue, mission, task, connection, event base or ledger is created.
