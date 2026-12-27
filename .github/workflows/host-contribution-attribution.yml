@@ -140,7 +140,7 @@ jobs:
                   "workflow_run_attempt": int(attempt),
                   "workflow_run_url": f"https://github.com/{repo}/actions/runs/{run_id}",
                   "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
-                  "readback_status": "PENDING",
+                  "readback_status": "AWAITING_POST_PUSH_READBACK",
               }
               receipts.append(receipt)
               with open(path, "w", encoding="utf-8") as handle:
@@ -173,10 +173,53 @@ jobs:
             sleep "$attempt"
           done
           git fetch origin main
-          MAIN_SHA="$(git rev-parse origin/main)"
-          REGISTRY_BLOB="$(git rev-parse origin/main:HOST-REGISTRY.json)"
-          git show "origin/main:HOST-REGISTRY.json" | grep -F "push:${{ github.run_id }}:${{ github.run_attempt }}" >/dev/null
+          FIRST_READBACK_MAIN_SHA="$(git rev-parse origin/main)"
+          FIRST_READBACK_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
+          RECEIPT_ID="push:${{ github.run_id }}:${{ github.run_attempt }}"
+          git show "origin/main:HOST-REGISTRY.json" | grep -F "$RECEIPT_ID" >/dev/null
+          git reset --hard origin/main
+          export RECEIPT_ID FIRST_READBACK_MAIN_SHA FIRST_READBACK_REGISTRY_BLOB_SHA
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          path = "HOST-REGISTRY.json"
+          with open(path, encoding="utf-8") as handle:
+              registry = json.load(handle)
+          receipt = next((item for item in registry.get("activity_receipts", []) if item.get("receipt_id") == os.environ["RECEIPT_ID"]), None)
+          if receipt is None:
+              raise SystemExit("Exact receipt missing on Main during read-back.")
+          receipt["readback_status"] = "VERIFIED"
+          receipt["readback_main_sha"] = os.environ["FIRST_READBACK_MAIN_SHA"]
+          receipt["readback_registry_blob_sha"] = os.environ["FIRST_READBACK_REGISTRY_BLOB_SHA"]
+          receipt["readback_timestamp_utc"] = datetime.now(timezone.utc).isoformat()
+          with open(path, "w", encoding="utf-8") as handle:
+              json.dump(registry, handle, ensure_ascii=False, indent=2)
+              handle.write("\\n")
+          PY
+          git add HOST-REGISTRY.json
+          git commit -m "chore(host-registry): confirm read-back $RECEIPT_ID"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "ATTRIBUTION_CONFIRM_REBASE_CONFLICT=FAILED"
+              exit 1
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "ATTRIBUTION_CONFIRM_PUSH_RETRIES_EXHAUSTED=FAILED"
+              exit 1
+            fi
+            sleep "$attempt"
+          done
+          git fetch origin main
+          FINAL_MAIN_SHA="$(git rev-parse origin/main)"
+          FINAL_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
+          git show "origin/main:HOST-REGISTRY.json" | grep -F "$RECEIPT_ID" >/dev/null
           echo "ATTRIBUTION_READBACK=VERIFIED"
-          echo "MAIN_SHA=$MAIN_SHA"
-          echo "HOST_REGISTRY_BLOB_SHA=$REGISTRY_BLOB"
+          echo "FIRST_READBACK_MAIN_SHA=$FIRST_READBACK_MAIN_SHA"
+          echo "FIRST_READBACK_REGISTRY_BLOB_SHA=$FIRST_READBACK_REGISTRY_BLOB_SHA"
+          echo "FINAL_MAIN_SHA=$FINAL_MAIN_SHA"
+          echo "FINAL_HOST_REGISTRY_BLOB_SHA=$FINAL_REGISTRY_BLOB_SHA"
           echo "WORKFLOW_RUN=https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
