@@ -1,30 +1,15 @@
-# Host 2 Contribution Contract — Current Owner-Authorized Policy
+# Host-002 Contribution Contract — owner-authorized current policy
 
-**Effective policy:** unrestricted repository-level engineering collaboration inside the public LAB repository.
+Host-002 is Mohammad Hassan Vaziri, GitHub `mohamadhaanvaziri-wq`, Host ID `PALANG-HOST-002-66e938b0b97f`. Scope is the entire public LAB repository only.
 
-## Identity and scope
-Host-002 is an independent contributor with a separate GitHub identity and may work throughout the complete public repository: `ahmadnezhadhosseini64-cloud/palang-footprint-lab`.
+Effective Collaborator permission is `write`. Owner explicitly authorizes normal direct fast-forward pushes to LAB Main. Live Ruleset `COPY3-LAB-MAIN-PROTECTION` ID `28352035` is active with only `deletion` and `non_fast_forward`; no PR requirement and no bypass actors. Main deletion and force/non-fast-forward updates remain prohibited. Branch/PR is recommended when review is useful, not required by the Ruleset. First-write proof was PR #197; no direct Host-002 Main push is claimed until observed.
 
-## Permission
-The owner invites the host's own GitHub account as a Collaborator with **Write** permission. Write allows branches, commits, PR creation and management, and merging where repository rules permit. The LAB `main` branch remains PR-protected; no Admin permission is needed.
+Host-002 may start, implement, revise or discontinue ordinary public LAB engineering: code, tests, docs and public workflows. No Task ID, allowlist, folder sandbox, branch prefix, fork, PR manifest or per-change owner approval is required.
 
-The host may start, implement, revise, or discontinue any project or engineering work within this public repository. No per-task authorization is required.
+Host-002 may submit PRs for Palang-Yaar review and may review/comment/merge eligible LAB PRs under actual rules. Palang-Yaar may prepare owner-authorized LAB changes through the owner connection. Owner retains repository ownership and authority over canonical architecture, security and access policy.
 
-## Two-way collaboration
-- Host-002 may open PRs for Palang-Yaar to review.
-- Palang-Yaar may prepare PRs for the owner to review on the owner's GitHub connection.
-- Host-002 may review, comment on, revise, and merge eligible PRs in LAB within actual GitHub permissions.
-- The owner may send work through the existing common root; this is coordination, not a prerequisite for Host-002 to start work.
+No access to Mother, RAHM/Copy2, MASTER, private ledgers, raw owner inputs, credentials, tokens or private Actions secrets. Never put private data or secrets in LAB. All contributors use their own GitHub identity.
 
-## Security
-- No access to Mother, RAHM/Copy2, MASTER, private ledgers, owner raw inputs, credentials, tokens, or private Actions secrets.
-- LAB is public. Never put private payloads, secrets, credentials, or non-public owner data here.
-- All commits use the contributor's own GitHub identity; Host-002 never commits as the owner.
-- Automated PR scanning is read-only and scans changed file bytes for exposed secrets. It does not execute contributor code.
-- GitHub repository rules and platform limits remain authoritative. The owner retains account ownership and administration.
+All Main pushes and PR lifecycle events are recorded in existing `HOST-REGISTRY.json`. Palang-Yaar shares the owner GitHub connection; its changes must include `Executor: Palang-Yaar`. Owner manual changes should include `Executor: Owner`. Without a marker, owner-account activity is unresolved.
 
-## No stale admission blockers
-No `authorized-tasks.json` entry, task ID, `host2-contributions/<task-id>/` path, `host2/` branch prefix, fork, PR-body manifest, or separate owner authorization for each change is required. Historical policies remain in Git history but are superseded and must not reject Host-002 work.
-
-## Future hosts
-Reuse the same repository-level onboarding policy. Only each host's stable tracking ID, own GitHub username, and invitation status differ.
+Future hosts have distinct identities and LAB-only access. Direct Main authority is not implied for them; owner must record it separately.
