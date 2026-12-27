@@ -88,7 +88,12 @@
         "merge_performed_by_retirement": false,
         "branches_and_commits_deleted": false,
         "required_reactivation": "Explicit owner direction, current-main comparison, fresh validation and a new PR; closed historical PRs are not current work or evidence.",
-        "open_pr_search_after_retirement": "ZERO_RESULTS"
+        "open_pr_search_after_retirement": "ZERO_RESULTS",
+        "observed_at_tehran": "2026-12-27T11:33:53+03:30",
+        "observed_at_utc": "2026-12-27T08:03:53Z",
+        "observed_at_berlin": "2026-12-27T09:03:53+01:00",
+        "time_source": "independent application time source; not a cryptographic TSA",
+        "verification_basis": "GitHub open pull request search returned zero results after the 22 closures; merged PR #197/#201/#202/#203 remain historical merged records."
       }
     }
   ]
