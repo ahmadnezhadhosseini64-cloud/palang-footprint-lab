@@ -1,320 +1,76 @@
-name: LAB trusted activity attribution
+name: LAB Main push metadata snapshot (read-only)
 
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'HOST-REGISTRY.json'
-  pull_request_target:
-    types: [opened, reopened, synchronize, closed, ready_for_review, converted_to_draft]
 
 permissions:
-  contents: write
-  pull-requests: read
+  contents: read
 
 jobs:
-  capture-trusted-activity:
-    if: github.event_name != 'pull_request_target' || github.event.pull_request.base.ref == 'main'
+  main-metadata-snapshot:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
-      - name: Checkout trusted Main only
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: true
-
-      - name: Build receipt from GitHub metadata only
+      - name: Read authenticated GitHub push metadata only
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT_ACTOR: ${{ github.actor }}
-          EVENT_NAME: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
-          RUN_ATTEMPT: ${{ github.run_attempt }}
           REPOSITORY: ${{ github.repository }}
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, re, urllib.request
-          from datetime import datetime, timezone
+          import json, os, urllib.request
 
           repo = os.environ["REPOSITORY"]
-          actor = os.environ["EVENT_ACTOR"]
-          event_name = os.environ["EVENT_NAME"]
-          run_id = os.environ["RUN_ID"]
-          attempt = os.environ["RUN_ATTEMPT"]
           event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
-          registry = json.load(open("HOST-REGISTRY.json", encoding="utf-8"))
-          receipt_id = f"{event_name}:{run_id}:{attempt}"
-
-          def api(endpoint):
+          commits = []
+          for item in event.get("commits", []):
+              sha = item.get("id")
+              if not sha:
+                  continue
               request = urllib.request.Request(
-                  "https://api.github.com" + endpoint,
+                  "https://api.github.com/repos/" + repo + "/commits/" + sha,
                   headers={
                       "Authorization": "Bearer " + os.environ["GH_TOKEN"],
                       "Accept": "application/vnd.github+json",
                       "X-GitHub-Api-Version": "2022-11-28",
                   },
               )
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  return json.loads(response.read().decode("utf-8"))
-
-          commits = []
-          messages = []
-          receipt = {
-              "receipt_id": receipt_id,
-              "event_type": event_name,
-              "github_event_actor": actor,
-              "event_action": event.get("action"),
-              "workflow_run_id": int(run_id),
-              "workflow_run_attempt": int(attempt),
-              "workflow_run_url": f"https://github.com/{repo}/actions/runs/{run_id}",
-              "recorded_at_utc": datetime.now(timezone.utc).isoformat(),
-              "readback_status": "AWAITING_POST_PUSH_READBACK",
-          }
-
-          if event_name == "push":
-              receipt.update({
-                  "ref": event.get("ref"),
-                  "before_sha": event.get("before"),
-                  "after_sha": event.get("after"),
-                  "head_commit_sha": (event.get("head_commit") or {}).get("id"),
-                  "source_timestamp": (event.get("head_commit") or {}).get("timestamp"),
-                  "pusher_name": (event.get("pusher") or {}).get("name"),
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  details = json.loads(response.read().decode("utf-8"))
+              commit = details.get("commit", {})
+              commits.append({
+                  "sha": sha,
+                  "author_login": (details.get("author") or {}).get("login"),
+                  "committer_login": (details.get("committer") or {}).get("login"),
+                  "author_timestamp": (commit.get("author") or {}).get("date"),
+                  "committer_timestamp": (commit.get("committer") or {}).get("date"),
+                  "message": commit.get("message"),
               })
-              for item in event.get("commits", []):
-                  sha = item.get("id")
-                  if not sha:
-                      continue
-                  try:
-                      details = api(f"/repos/{repo}/commits/{sha}")
-                      commit = details.get("commit", {})
-                      author = details.get("author") or {}
-                      committer = details.get("committer") or {}
-                      message = commit.get("message", "")
-                      commits.append({
-                          "sha": sha,
-                          "author_login": author.get("login"),
-                          "committer_login": committer.get("login"),
-                          "author_name": (commit.get("author") or {}).get("name"),
-                          "committer_name": (commit.get("committer") or {}).get("name"),
-                          "author_timestamp": (commit.get("author") or {}).get("date"),
-                          "committer_timestamp": (commit.get("committer") or {}).get("date"),
-                          "message": message,
-                          "metadata_status": "READ",
-                      })
-                      messages.append(message)
-                  except Exception as exc:
-                      commits.append({"sha": sha, "metadata_status": "API_READ_FAILED", "error_class": type(exc).__name__})
-              receipt["commits"] = commits
-              receipt["commit_metadata_status"] = "READ_EVENT_COMMIT_LIST"
 
-          elif event_name == "pull_request_target":
-              number = event["pull_request"]["number"]
-              pr = api(f"/repos/{repo}/pulls/{number}")
-              head = pr.get("head") or {}
-              base = pr.get("base") or {}
-              user = pr.get("user") or {}
-              merged_by = pr.get("merged_by") or {}
-              head_repo = head.get("repo") or {}
-              head_owner = head_repo.get("owner") or {}
-              receipt.update({
-                  "event_type": "pull_request_lifecycle",
-                  "pull_request_number": number,
-                  "title": pr.get("title"),
-                  "state": pr.get("state"),
-                  "draft": pr.get("draft"),
-                  "author_login": user.get("login"),
-                  "merged_by_login": merged_by.get("login"),
-                  "created_at": pr.get("created_at"),
-                  "updated_at": pr.get("updated_at"),
-                  "closed_at": pr.get("closed_at"),
-                  "merged_at": pr.get("merged_at"),
-                  "head_repository": head_repo.get("full_name"),
-                  "head_owner_login": head_owner.get("login"),
-                  "head_ref": head.get("ref"),
-                  "head_sha": head.get("sha"),
-                  "base_ref": base.get("ref"),
-                  "base_sha": base.get("sha"),
-                  "merge_commit_sha": pr.get("merge_commit_sha"),
-                  "source_timestamp": pr.get("updated_at"),
-              })
-              messages.append(pr.get("body") or "")
-              page = 1
-              while page <= 10:
-                  items = api(f"/repos/{repo}/pulls/{number}/commits?per_page=100&page={page}")
-                  for item in items:
-                      commit = item.get("commit") or {}
-                      author = item.get("author") or {}
-                      committer = item.get("committer") or {}
-                      message = commit.get("message") or ""
-                      commits.append({
-                          "sha": item.get("sha"),
-                          "author_login": author.get("login"),
-                          "committer_login": committer.get("login"),
-                          "author_name": (commit.get("author") or {}).get("name"),
-                          "committer_name": (commit.get("committer") or {}).get("name"),
-                          "author_timestamp": (commit.get("author") or {}).get("date"),
-                          "committer_timestamp": (commit.get("committer") or {}).get("date"),
-                          "message": message,
-                          "metadata_status": "READ",
-                      })
-                      messages.append(message)
-                  if len(items) < 100:
-                      break
-                  page += 1
-              receipt["commits"] = commits
-              receipt["commit_metadata_status"] = "READ" if page <= 10 else "PAGINATION_LIMIT_REACHED"
-
-          else:
-              raise SystemExit("Unsupported GitHub event: " + event_name)
-
-          host_logins = {
-              host.get("github_username")
-              for host in registry.get("hosts", [])
-              if host.get("github_username")
+          snapshot = {
+              "snapshot_type": "READ_ONLY_MAIN_PUSH_METADATA",
+              "registry_write": False,
+              "owner_readback_required": True,
+              "workflow_run_id": int(os.environ["RUN_ID"]),
+              "repository": repo,
+              "ref": event.get("ref"),
+              "before_sha": event.get("before"),
+              "after_sha": event.get("after"),
+              "authenticated_github_actor": os.environ["EVENT_ACTOR"],
+              "source_timestamp": (event.get("head_commit") or {}).get("timestamp"),
+              "commits": commits,
+              "execution_agent": "NOT_AUTHENTICATED_BY_GITHUB_EVENT",
+              "private_promotion_authorized": False,
           }
-          if actor in host_logins:
-              actor_role = "HOST_CONTRIBUTOR"
-          elif actor == "ahmadnezhadhosseini64-cloud":
-              actor_role = "OWNER_GITHUB_ACCOUNT"
-          elif actor.endswith("[bot]"):
-              actor_role = "AUTOMATION"
-          else:
-              actor_role = "OTHER_GITHUB_ACTOR"
-
-          joined = "\n".join(messages)
-          claim = None
-          if re.search(r"Executor:\s*Palang-Yaar", joined, re.I):
-              claim = "PALANG-YAAR"
-          elif re.search(r"Executor:\s*Owner", joined, re.I):
-              claim = "OWNER"
-
-          receipt["actor_role"] = actor_role
-          receipt["executor_claim"] = claim
-          receipt["executor_claim_authenticity"] = "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED" if claim else "NO_CLAIM"
-          receipt["execution_agent"] = (
-              "HOST-002" if actor_role == "HOST_CONTRIBUTOR" and actor == "mohamadhaanvaziri-wq"
-              else "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED" if actor_role == "OWNER_GITHUB_ACCOUNT"
-              else actor_role
-          )
-
-          with open("activity-receipt.json", "w", encoding="utf-8") as handle:
-              json.dump(receipt, handle, ensure_ascii=False, indent=2)
-              handle.write("\n")
-          PY
-
-      - name: Append receipt and verify Main read-back
-        env:
-          RECEIPT_ID: ${{ github.event_name }}:${{ github.run_id }}:${{ github.run_attempt }}
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          appended=0
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
-            python - <<'PY'
-          import json
-          with open("HOST-REGISTRY.json", encoding="utf-8") as f:
-              registry = json.load(f)
-          with open("activity-receipt.json", encoding="utf-8") as f:
-              receipt = json.load(f)
-          receipts = registry.setdefault("activity_receipts", [])
-          if not any(item.get("receipt_id") == receipt["receipt_id"] for item in receipts):
-              receipts.append(receipt)
-              with open("HOST-REGISTRY.json", "w", encoding="utf-8") as f:
-                  json.dump(registry, f, ensure_ascii=False, indent=2)
-                  f.write("\n")
-          PY
-            git add HOST-REGISTRY.json
-            if git diff --cached --quiet; then
-              git show origin/main:HOST-REGISTRY.json > /tmp/registry.json
-              python - <<'PY'
-          import json, os
-          with open("/tmp/registry.json", encoding="utf-8") as f:
-              registry = json.load(f)
-          if not any(item.get("receipt_id") == os.environ["RECEIPT_ID"] for item in registry.get("activity_receipts", [])):
-              raise SystemExit("Receipt is absent from Main.")
-          PY
-              appended=1
-              break
-            fi
-            git commit -m "chore(host-registry): append activity $RECEIPT_ID"
-            if git push origin HEAD:main; then
-              appended=1
-              break
-            fi
-            sleep "$attempt"
-          done
-          if [ "$appended" -ne 1 ]; then
-            echo "ACTIVITY_APPEND_RETRIES_EXHAUSTED=FAILED"
-            exit 1
-          fi
-
-          git fetch origin main
-          FIRST_READBACK_MAIN_SHA="$(git rev-parse origin/main)"
-          FIRST_READBACK_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
-          git show origin/main:HOST-REGISTRY.json > /tmp/registry-first.json
-          export FIRST_READBACK_MAIN_SHA FIRST_READBACK_REGISTRY_BLOB_SHA
-          python - <<'PY'
-          import json, os
-          with open("/tmp/registry-first.json", encoding="utf-8") as f:
-              registry = json.load(f)
-          receipt = next((item for item in registry.get("activity_receipts", []) if item.get("receipt_id") == os.environ["RECEIPT_ID"]), None)
-          if receipt is None:
-              raise SystemExit("Receipt missing from independent Main read-back.")
-          PY
-
-          verified=0
-          for attempt in 1 2 3 4 5; do
-            git fetch origin main
-            git reset --hard origin/main
-            python - <<'PY'
-          import json, os
-          from datetime import datetime, timezone
-          with open("HOST-REGISTRY.json", encoding="utf-8") as f:
-              registry = json.load(f)
-          receipt = next((item for item in registry.get("activity_receipts", []) if item.get("receipt_id") == os.environ["RECEIPT_ID"]), None)
-          if receipt is None:
-              raise SystemExit("Receipt missing before verification append.")
-          receipt["readback_status"] = "VERIFIED"
-          receipt["readback_main_sha"] = os.environ["FIRST_READBACK_MAIN_SHA"]
-          receipt["readback_registry_blob_sha"] = os.environ["FIRST_READBACK_REGISTRY_BLOB_SHA"]
-          receipt["readback_timestamp_utc"] = datetime.now(timezone.utc).isoformat()
-          with open("HOST-REGISTRY.json", "w", encoding="utf-8") as f:
-              json.dump(registry, f, ensure_ascii=False, indent=2)
-              f.write("\n")
-          PY
-            git add HOST-REGISTRY.json
-            git commit -m "chore(host-registry): verify Main read-back $RECEIPT_ID"
-            if git push origin HEAD:main; then
-              verified=1
-              break
-            fi
-            sleep "$attempt"
-          done
-          if [ "$verified" -ne 1 ]; then
-            echo "ACTIVITY_READBACK_RETRIES_EXHAUSTED=FAILED"
-            exit 1
-          fi
-
-          git fetch origin main
-          FINAL_MAIN_SHA="$(git rev-parse origin/main)"
-          FINAL_REGISTRY_BLOB_SHA="$(git rev-parse origin/main:HOST-REGISTRY.json)"
-          git show origin/main:HOST-REGISTRY.json > /tmp/registry-final.json
-          export FINAL_MAIN_SHA FINAL_REGISTRY_BLOB_SHA
-          python - <<'PY'
-          import json, os
-          with open("/tmp/registry-final.json", encoding="utf-8") as f:
-              registry = json.load(f)
-          receipt = next((item for item in registry.get("activity_receipts", []) if item.get("receipt_id") == os.environ["RECEIPT_ID"]), None)
-          if receipt is None or receipt.get("readback_status") != "VERIFIED":
-              raise SystemExit("Final read-back verification is absent.")
-          print("ATTRIBUTION_READBACK=VERIFIED")
-          print("FINAL_MAIN_SHA=" + os.environ["FINAL_MAIN_SHA"])
-          print("FINAL_HOST_REGISTRY_BLOB_SHA=" + os.environ["FINAL_REGISTRY_BLOB_SHA"])
+          print(json.dumps(snapshot, ensure_ascii=False, sort_keys=True))
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              summary.write("## LAB Main push metadata snapshot (read-only)\n\n")
+              summary.write("- Read-only GitHub event metadata; no repository write token.\n")
+              summary.write("- HOST-REGISTRY is not modified by Actions; owner/Palang-Yaar must independently read back and append any receipt.\n")
+              summary.write("- GitHub actor metadata does not authenticate Palang-Yaar as a separate principal.\n")
+              summary.write("- No private-repository promotion or execution is authorized.\n\n")
+              summary.write("```json\n" + json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n```\n")
           PY

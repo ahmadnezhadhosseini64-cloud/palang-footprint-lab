@@ -57,3 +57,10 @@ No LAB PR, Issue, scan result, review request or merge automatically authorizes 
 ## Stable LAB Owner Inbox pointer — 2026-12-27T18:50:55Z / 2026-12-27 22:20:55 +03:30
 
 The public read-and-reply channel for Host-002 and future LAB hosts is Owner Inbox Issue #222: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/issues/222. PR-specific communication remains in each PR conversation under PR.MV.v1. These are public, non-executable surfaces; only sanitized content is permitted. No private repository write or promotion is implied.
+
+
+## Public LAB workflow least-privilege correction — 2026-12-27T18:56:45Z / 2026-12-27T22:26:45+03:30
+
+A security audit found that the former public activity workflow had contents:write + pull_request_target and the GPR receiver had issues:write + pull_request_target. Both privileged paths are removed: the activity workflow is now push-only/read-only and cannot update HOST-REGISTRY; the GPR ACK workflow is deleted while GPR remains OFF. Existing receipts remain preserved. Future public host activity receipts are manually appended only after independent GitHub API read-back and source/hash/time verification.
+
+The LAB Host-2 PR scanner now rejects privileged triggers, write token scopes, secrets references, credential persistence and unpinned third-party Actions in changed workflows. It is defense-in-depth, not a merge gate. The live Ruleset still does not require PRs or owner approval; direct fast-forward Main remains previously owner-authorized. This residual risk is explicit and not masked by CODEOWNERS.

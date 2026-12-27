@@ -48,3 +48,12 @@ Owner replies are one of: ACKNOWLEDGED, QUESTION, DECISION_REQUIRED, APPROVED_FO
 ## Stable shared mailbox link — 2026-12-27T18:50:55Z / 2026-12-27 22:20:55 +03:30
 
 The single shared owner-facing mailbox is https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/issues/222. Add one sanitized comment per non-PR message; the owner reads and replies in that same thread. PR-specific questions stay in the PR conversation. This issue is a communication surface only, not a task queue, execution endpoint, merge authorization or private-repository bridge.
+
+
+## Privileged workflow removal and manual receipt boundary — 2026-12-27T18:56:45Z / 2026-12-27T22:26:45+03:30
+
+Security correction: the previous public activity workflow had contents:write and pull_request_target; the GPR receiver workflow had issues:write and pull_request_target. Because Host-002 has LAB Write and direct fast-forward Main was previously authorized, a Main contributor could alter a workflow that later ran with a write-capable token. This was an unsafe trust assumption.
+
+The activity workflow is now read-only, Main-push-only, and has contents:read; it emits metadata to the workflow summary and does not commit or update HOST-REGISTRY. The privileged GPR ACK workflow is removed while GPR remains OFF. Existing HOST-REGISTRY receipts are preserved unchanged. Future receipts must be appended manually by the owner/Palang-Yaar only after direct GitHub API source read-back, exact SHA/blob checks, independent time observation and actor-attribution classification. No workflow write token is trusted in the public host workspace.
+
+The Host-2 PR scanner now rejects pull_request_target, workflow_run, repository_dispatch, GitHub token write scopes, write-all, secrets references, persist-credentials:true and unpinned third-party Actions in changed workflow files. It is defense-in-depth only: it is not a hard merge gate while the live Ruleset does not require PR review and Host-002 retains direct Main fast-forward authorization. No code from PRs is executed by the scanner.

@@ -8,6 +8,22 @@ SECRET_PATTERNS=(
  re.compile(rb"(?i)\bBearer\s+[A-Za-z0-9._~+/-]{24,}"))
 REPO=re.compile(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"); SHA=re.compile(r"[0-9a-f]{40}")
 class Host2GateError(ValueError): pass
+def validate_workflow_privilege_boundary(path, raw):
+ if not path.startswith(".github/workflows/") or not path.lower().endswith((".yml",".yaml")):
+  return
+ try: text=raw.decode("utf-8")
+ except UnicodeDecodeError as exc: raise Host2GateError("WORKFLOW_NOT_UTF8:"+path) from exc
+ if re.search(r"\bpull_request_target\s*:",text): raise Host2GateError("PRIVILEGED_PULL_REQUEST_TARGET_FORBIDDEN:"+path)
+ if re.search(r"\bworkflow_run\s*:",text): raise Host2GateError("PRIVILEGED_WORKFLOW_RUN_FORBIDDEN:"+path)
+ if re.search(r"\brepository_dispatch\s*:",text): raise Host2GateError("PRIVILEGED_REPOSITORY_DISPATCH_FORBIDDEN:"+path)
+ if not re.search(r"(?m)^permissions\s*:",text): raise Host2GateError("EXPLICIT_TOP_LEVEL_PERMISSIONS_REQUIRED:"+path)
+ if re.search(r"(?im)\bpermissions\s*:\s*write-all\b",text): raise Host2GateError("WRITE_ALL_PERMISSIONS_FORBIDDEN:"+path)
+ if re.search(r"(?im)\b(?:actions|attestations|checks|contents|deployments|discussions|id-token|issues|organization-projects|packages|pages|pull-requests|repository-projects|security-events|statuses|workflows)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+ if re.search(r"(?im)\bpersist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
+ if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
+ for action_ref in re.findall(r"\buses:\s*([^\s,#}]+)",text):
+  if not action_ref.startswith("./") and not re.search(r"@[0-9a-f]{40}$",action_ref): raise Host2GateError("ACTION_NOT_SHA_PINNED:"+path)
+
 def validate_host2_submission(event,changed_paths,content_lookup):
  if not isinstance(event,dict): raise Host2GateError("GITHUB_EVENT_INVALID")
  pr,repository=event.get("pull_request"),event.get("repository")
@@ -32,6 +48,7 @@ def validate_host2_submission(event,changed_paths,content_lookup):
   if raw is None: deleted.append(path); continue
   if not isinstance(raw,bytes): raise Host2GateError("FILE_CONTENT_NOT_BYTES:"+path)
   if any(p.search(raw) for p in SECRET_PATTERNS): raise Host2GateError("SECRET_PATTERN_DETECTED:"+path)
+  validate_workflow_privilege_boundary(path,raw)
   scanned.append(path)
  user=pr.get("user") if isinstance(pr.get("user"),dict) else {}
  return {"status":"HOST2_PR_CONTEXT_AND_SECRET_SCAN_PASS","base_repository":base_repo,
@@ -40,7 +57,8 @@ def validate_host2_submission(event,changed_paths,content_lookup):
   "scanned_path_count":len(scanned),"deleted_paths":deleted,"secret_scan":"PASS",
   "private_repository_access":False,"scope":"PUBLIC_LAB_REPOSITORY_ONLY",
   "task_allowlist_required":False,"path_allowlist_required":False,"fork_required":False,
-  "branch_prefix_required":False,"merge_authority":"GITHUB_COLLABORATOR_PERMISSION_AND_REPOSITORY_RULES"}
+  "branch_prefix_required":False,"workflow_privilege_scan":"PASS",
+  "merge_authority":"GITHUB_COLLABORATOR_PERMISSION_AND_REPOSITORY_RULES"}
 def _git(*args): return subprocess.check_output(["git",*args],stderr=subprocess.STDOUT)
 def main():
  try:

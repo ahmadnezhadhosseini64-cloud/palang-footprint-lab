@@ -172,3 +172,10 @@ The permanent numbering is Mother (1), MASTER (2), RAHM/Copy2 (3), LAB/Copy3 (4)
 PR.MV.v1 is implemented by .github/PULL_REQUEST_TEMPLATE.md and .github/CODEOWNERS. Every PR requests owner review; the owner reads the public diff and replies in the PR thread without executing contributor code. Non-PR questions/decisions use .github/ISSUE_TEMPLATE.md. Full contract: HOST-002/OWNER-INBOX-PROTOCOL.md.
 
 Correction to older README prose: live Ruleset 28352035 was directly read and currently contains only deletion and non_fast_forward. It does not require PRs or owner approval; Host-002's direct fast-forward Main authorization remains in effect. CODEOWNERS is review routing only. Therefore PR.MV is a communication/review channel, not a hard merge gate; direct Main pushes bypass it. No LAB content is automatically promoted to any private repository. Gmail remains pending connection and address confirmation.
+
+
+## Public workflow least-privilege boundary (2026-12-27T18:56:45Z / 2026-12-27T22:26:45+03:30)
+
+The former activity workflow's write-capable pull_request_target path and the GPR receiver's issues:write pull_request_target path were removed. Main-push metadata is now read-only; HOST-REGISTRY is no longer modified by Actions. GPR remains OFF and its ACK workflow is removed. Existing receipts are preserved; future receipts require owner/Palang-Yaar manual source read-back and append-only registration.
+
+The Host-2 PR scanner rejects privileged triggers, write scopes, repository secrets, persisted checkout credentials and unpinned Actions in changed workflow files. This is defense-in-depth only, not a hard merge gate under the current Ruleset. Direct Main fast-forward remains previously owner-authorized.
