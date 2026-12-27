@@ -209,3 +209,8 @@ The following 22 historical PRs were closed, not merged: #193, #192, #135, #119,
 6. This policy applies to public LAB only and grants no access to Mother, RAHM/Copy2 or MASTER.
 
 This is an append-only continuation of the existing Host-002 connection/first-write anchor chain. No new root, queue, mission, task, connection, event base or private ledger is created.
+
+
+### Independent observation time for the retirement
+- Independent application-time observation after closing the 22 stale PRs and after GitHub's open-PR search returned zero results: `2026-12-27T11:33:53+03:30` (UTC `2026-12-27T08:03:53Z`; Europe/Berlin `2026-12-27T09:03:53+01:00`).
+- This is an application time observation, not a cryptographic TSA timestamp. GitHub PR/merge timestamps and exact Main commit/blob read-backs remain separate source evidence.
