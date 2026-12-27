@@ -5,7 +5,7 @@
 ## وضعیت عملیاتی تأییدشده — 2026-12-27
 
 - حساب `mohamadhaanvaziri-wq` در بازخوانی زنده GitHub مجوز مؤثر `write` دارد؛ مجوز مخزن `push=true` و `admin=false` است.
-- اولین Branch/Commit/PR با همین حساب ثبت شده است: [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197)، وضعیت OPEN و در انتظار بازبینی/ادغام.
+- اولین Branch/Commit/PR با همین حساب ثبت و ادغام شده است: [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197)، merge commit و Main فعلی `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
 - لنگر افزایشی و زمان مستقل: [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](../docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).
 - وضعیت‌های Pending Invite در بخش‌های بعدی، عکس تاریخی پیش از اثبات دسترسی‌اند و برای وضعیت جاری ملاک نیستند.
 
