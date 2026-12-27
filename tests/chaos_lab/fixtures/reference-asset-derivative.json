@@ -1,0 +1,10 @@
+{
+  "asset_id": "SYN-REF-001",
+  "original_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "current_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "reference_locked": true,
+  "transform_authorized": true,
+  "derivative_asset_id": "SYN-REF-001-D1",
+  "derivative_parent_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "original_reference_still_present": true
+}

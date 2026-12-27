@@ -129,3 +129,12 @@ Keep this item in the existing Return Dock / NEXT-051. `OPEN_END = TRUE`.
 - Contract: ON/OFF excavation; positive and negative test design; root-cause repair and regression prevention; immutable chained time observations; role-specific evidence boundaries; four distinct repository roots; no new queue/root/event family.
 - State: proposed on branch; not yet Main-accepted. Preserve this distinction until merge and independent Main read-back.
 - NEXT-051 remains the sole queue; OPEN_END = TRUE.
+
+
+## NEXT-051 ON/OFF adversarial hypothesis engine — 2026-12-28
+
+Public/synthetic LAB implementation proposal: `scripts/chaos_lab/case_contract.py`, tests `tests/chaos_lab/test_case_contract.py`, fixtures under `tests/chaos_lab/fixtures/`, read-only Actions workflow `.github/workflows/palang-chaos-case-contract.yml`, contract `docs/0.0/anchors/NEXT-051-ON-OFF-EXCAVATION-HYPOTHESIS-ENGINE-20261228-PUBLIC.md`.
+
+The contract permits ON only for SYNTHETIC/SANITIZED fixtures on DISPOSABLE targets; OFF blocks all execution/mutation; expected failures are preserved as learning evidence; unexpected outcomes require excavation; no public result gains write/promotion authority. Immutable reference assets require exact original SHA-256; any authorized transformation is a separate derivative with parent hash while original bytes remain unchanged. No real owner image or private payload is used.
+
+This is a proposal branch only until its own exact-head hosted tests and Main read-back. Proof ceiling is PUBLIC_SYNTHETIC_ONLY. NEXT-051 remains sole queue; OPEN_END = TRUE.
