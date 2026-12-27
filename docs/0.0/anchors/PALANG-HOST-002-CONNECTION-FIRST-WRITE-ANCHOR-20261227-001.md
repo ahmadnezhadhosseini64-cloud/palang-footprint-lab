@@ -116,3 +116,27 @@ This receipt is appended to the existing Host-002 connection/first-write anchor 
 - Scope remained public LAB only; no action was taken in Mother, RAHM/Copy2 or MASTER.
 
 This receipt continues the same Host-002 connection/first-write anchor and creates no parallel root, queue, mission, task, connection, event base or ledger.
+
+
+## Additive latest Main publication and stale-PR retirement receipt — 2026-12-27
+
+### PR #203 publication
+- PR [#203](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/203) is CLOSED / MERGED by squash.
+- GitHub-reported `merged_at`: `2026-12-27T07:59:24Z`.
+- Merge commit and Main head after publication: `61503646634d8f94e88f105aac7fb6c53bbaa069`.
+- PR #203 published the PR #202 Main read-back receipt. It was documentation/receipt-only; no application/unit tests are claimed.
+
+### Historical open-PR retirement
+The following 22 stale, unmerged LAB PRs were closed with a retirement comment: #193, #192, #135, #119, #118, #117, #104, #61, #59, #43, #28, #24, #23, #22, #10, #8, #7, #6, #5, #4, #3 and #2.
+
+- All 22 were closed, not merged. Their branches and commits were retained; no proposal content was deleted by closure.
+- GitHub open-PR search after closure returned zero results.
+- PRs #197, #201, #202 and #203 remain CLOSED / MERGED historical evidence and are not active work.
+- Old PR descriptions, base SHAs, branch heads and historical status prose are not authoritative. Current state comes from live GitHub state plus direct Main read-back.
+- Any work still needed from a retired proposal must be compared with current Main, reapplied to a fresh branch, validated at its exact head and submitted as a new PR. Reopening an old PR requires explicit owner direction.
+
+### Independent observation time
+- After the 22 closures and the zero-open-PR search, the independent application time source returned `2026-12-27T11:33:53+03:30` (UTC `2026-12-27T08:03:53Z`; Europe/Berlin `2026-12-27T09:03:53+01:00`).
+- This is an application time observation, not a cryptographic TSA timestamp. GitHub server merge times and exact commit/blob read-backs are recorded separately.
+
+This receipt is appended to the existing Host-002 connection/first-write anchor and creates no parallel root, queue, mission, task, connection, event base or private ledger. Scope remains public LAB only; Mother, RAHM/Copy2 and MASTER are untouched.
