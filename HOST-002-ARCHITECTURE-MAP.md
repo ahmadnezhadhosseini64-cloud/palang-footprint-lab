@@ -64,7 +64,7 @@ Read in this order:
 
 The Golden Bloom child return point PR #111 was merged on 2026-12-18; the file is on LAB main. Do not describe that item as still awaiting PR #111.
 
-## 6. Host-002 admission state
+## 6. Historical Host-002 admission snapshot — before Write acceptance
 
 - Display name in registry: Mohammad Hassan Vaziri.
 - Host ID: `PALANG-HOST-002-66e938b0b97f`.
@@ -89,7 +89,7 @@ The Golden Bloom child return point PR #111 was merged on 2026-12-18; the file i
 No host credential or owner private data belongs in this public package.
 
 
-## 8. Current admission and Main-rule reconciliation — 2026-12-25
+## 8. Historical admission and Main-rule reconciliation — 2026-12-25
 
 The live registry still records username null, owner invitation pending, acceptance not verified, and private repository access false. The exact public username, invitation, acceptance and the host's own OAuth connection remain distinct steps. Public read access is not proof of Write.
 
@@ -141,3 +141,16 @@ Official references:
 - Repository invitation API: https://docs.github.com/en/rest/collaborators/invitations
 - Collaborator permission API: https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
 
+
+
+## 11. Current verified Host-002 connection and first-write receipt — 2026-12-27
+
+This section is the latest operational read-back and supersedes the pending-invitation wording in Sections 6, 8 and 10. Those sections remain preserved as dated historical snapshots.
+
+- GitHub account: `mohamadhaanvaziri-wq`; Host ID: `PALANG-HOST-002-66e938b0b97f`; experiment ID: `PALANG-EXP-001-9e0a350edc62`.
+- Fresh effective collaborator permission read-back: `write`. Repository metadata read-back: `pull=true`, `push=true`, `admin=false`, `maintain=false`.
+- Successful first-write evidence: branch `host-002/first-write-proof-20261227`; commit `fa009a245d862710a8efc174d07c368a84a20167`, author/committer `mohamadhaanvaziri-wq`; proof file `HOST-002/participants/mohammad-hassan-vaziri/proofs/first-write-proof.md`.
+- PR [#197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197) targets `main`; it is OPEN and not merged. Main remains protected; no direct Main update was made.
+- Current GitHub connector session demonstrated write capability. No Admin or private-repository access is implied. Mother, RAHM/Copy2 and MASTER remain outside Host-002 scope.
+- Independent application time observation after permission/PR/commit read-back: `2026-12-27T11:09:49+03:30` (UTC `2026-12-27T07:39:49Z`; Europe/Berlin `2026-12-27T08:39:49+01:00`). This is not a cryptographic TSA timestamp.
+- Tests: `NOT RUN`. The current evidence and anchor are documented in [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).

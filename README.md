@@ -156,3 +156,10 @@ The three private repositories, private ledgers, owner raw inputs, credentials, 
 ## Host-002 architecture tour
 
 - [What exists, source inventory, current schedule, test boundaries and recovery order](HOST-002-ARCHITECTURE-MAP.md).
+
+
+## Host-002 connection and first-write anchor — 2026-12-27
+
+- [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md) records the current effective Collaborator `write` read-back and the first account-attributed Branch/Commit/PR.
+- Evidence is on Host-002 branch `host-002/first-write-proof-20261227` and PR [#197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197), still OPEN pending review/merge. LAB `main` is not directly changed.
+- The independent application time observation and separate GitHub commit timestamp are recorded in the anchor; neither is represented as a cryptographic TSA signature.

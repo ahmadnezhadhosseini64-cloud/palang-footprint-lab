@@ -1,12 +1,19 @@
 # HOST-002 — میزبان مهندسی مستقل
 
-هدف جاری: ورود عملی محمدحسن وزیری با GPT-6 خودش به مخزن عمومی LAB / Copy3 و همکاری نوشتنی در کل آن.
+هدف جاری: همکاری نوشتنی مستقل محمدحسن وزیری در مخزن عمومی LAB / Copy3.
 
-## وضعیت فعلی ورود — 2026-12-27
+## وضعیت عملیاتی تأییدشده — 2026-12-27
+
+- حساب `mohamadhaanvaziri-wq` در بازخوانی زنده GitHub مجوز مؤثر `write` دارد؛ مجوز مخزن `push=true` و `admin=false` است.
+- اولین Branch/Commit/PR با همین حساب ثبت شده است: [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197)، وضعیت OPEN و در انتظار بازبینی/ادغام.
+- لنگر افزایشی و زمان مستقل: [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](../docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).
+- وضعیت‌های Pending Invite در بخش‌های بعدی، عکس تاریخی پیش از اثبات دسترسی‌اند و برای وضعیت جاری ملاک نیستند.
+
+## عکس تاریخی وضعیت پذیرش پیش از اثبات First Write — 2026-12-27
 
 دعوت برای حساب `mohamadhaanvaziri-wq` از مخزن LAB ارسال شده است. اکنون فقط باید محمدحسن با همان حساب GitHub وارد شود و دعوت را از Notifications یا ایمیل GitHub بپذیرد. دعوت را حذف یا دوباره ارسال نکنید. پس از پذیرش، مجوز مؤثر `write` و اولین Branch/Commit/PR جداگانه بررسی می‌شوند.
 
-## مراحل ورود — مرحلهٔ جاری: پذیرش دعوت
+## مراحل ورود — دستورهای تاریخی پیش از اثبات دسترسی
 - Username دقیق `mohamadhaanvaziri-wq` قبلاً دریافت و ثبت شده است.
 - مالک دعوت Collaborator را فقط برای `ahmadnezhadhosseini64-cloud/palang-footprint-lab` ارسال کرده؛ وضعیت Settings: `Pending Invite / Awaiting response`.
 - اکنون محمدحسن باید دعوت را با همان حساب بپذیرد.
