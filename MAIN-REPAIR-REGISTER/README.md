@@ -54,3 +54,28 @@
 - No current blocked Main-bound LAB PR is confirmed. Recheck live Main and open PRs at every update.
 - Public-only/synthetic evidence boundary continues. This folder does not grant Host-002 access to private repositories.
 - `OPEN_END = TRUE`: keep this register append-only and available for future blocked items.
+
+
+## Latest live LAB Main reconciliation — 2026-12-27T12:25:18+03:30
+
+**Observer time:** `2026-12-27T12:25:18+03:30` / `2026-12-27T08:55:18Z` / `2026-12-27T09:55:18+01:00` (application-time observation, not TSA).  
+**Current LAB Main:** `029480184ba7d3851b8bc7df26f5be99b613dcf7`; source commit time `2026-12-27T08:46:53Z`.  
+**Register blob on current Main:** `8d22fee60c16f7a2cbb4ce346476c63898760086`.  
+**Golden Return Dock blob on current Main:** `d1b8fe1197b046ae28291c95e98a0e826fea642d`; `OPEN_END = TRUE`.
+
+### Live PR and repair status
+
+- Open PR search returned **0** results at this observation.
+- PR #210 is merged and retained as publication history.
+- PR #209 remains closed/unmerged duplicate history; no branch or commit is claimed deleted.
+- No currently open LAB PR is confirmed as blocked. Re-scan on every continuation because this result is time-bound.
+- The one canonical folder remains `MAIN-REPAIR-REGISTER/README.md`; add future blocked Main-bound work there only.
+
+### Public-only restriction
+
+Keep LAB content synthetic/sanitized. No private RAHM event rows, owner raw inputs, private hashes, private CI logs or credentials. Host-002 scope remains LAB only.
+
+### Disposition
+
+Documentation-only status refresh. No application test or private-engineering validation is claimed. Keep this register OPEN_END / append-only and use the exact current Main SHA as the next comparison base.
+
