@@ -10,6 +10,6 @@ Host-002 may submit PRs for Palang-Yaar review and may review/comment/merge elig
 
 No access to Mother, RAHM/Copy2, MASTER, private ledgers, raw owner inputs, credentials, tokens or private Actions secrets. Never put private data or secrets in LAB. All contributors use their own GitHub identity.
 
-All Main pushes and PR lifecycle events are recorded in existing `HOST-REGISTRY.json`. Palang-Yaar shares the owner GitHub connection; its changes must include `Executor: Palang-Yaar`. Owner manual changes should include `Executor: Owner`. Without a marker, owner-account activity is unresolved.
+`HOST-REGISTRY.json` is the single activity register. It records authenticated GitHub actor, PR author, merger, commit author/committer, exact SHAs and read-back. `Executor:` markers are self-declared claims, not authentication. Owner-account activity remains `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED` because Palang-Yaar shares the owner GitHub connection. Main-push capture has one successful verified run; PR-lifecycle capture remains unverified after repeated pre-step startup failures.
 
 Future hosts have distinct identities and LAB-only access. Direct Main authority is not implied for them; owner must record it separately.
