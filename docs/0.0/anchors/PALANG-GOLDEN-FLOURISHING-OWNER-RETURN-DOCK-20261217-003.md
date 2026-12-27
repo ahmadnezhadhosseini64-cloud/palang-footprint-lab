@@ -922,3 +922,10 @@ Safety boundary: deleting `refs/heads/main` remains prohibited; force-push/non-f
 Implementation status: direct read of active Ruleset `COPY3-LAB-MAIN-PROTECTION` (ID `28352035`) shows that its `pull_request` rule is still active, alongside deletion and non-fast-forward rules; no bypass actors are configured. The owner authorization is effective as a decision, but direct Main push is **NOT YET ENABLED**. Required GitHub settings change is to remove only the `pull_request` rule and retain deletion + non-fast-forward protection. The available GitHub connection supports Ruleset read-back but not mutation, so no settings change is claimed. Re-read the exact Ruleset after an authorized settings edit before marking this complete.
 
 This is an append-only update to this same Return Dock. Keep `OPEN_END = TRUE`; no new root, queue, mission, task, connection, ledger or event sequence.
+
+
+## Post-merge verification — HOST-002 owner authorization — 2026-12-27
+
+Independent observer/read-back time: 2026-12-27T11:18:14.711Z / 2026-12-27T14:48:14.711+03:30 / 2026-12-27T12:18:14.711+01:00 (application/runtime observation, not TSA).
+
+LAB PR #212 is CLOSED / MERGED. Main SHA at direct verification: `bdf36c6a6a0e4a0b67987e9d1e8ebe02d72a3147`; source commit time `2026-12-27T11:17:56Z`. Main read-back blobs: Main Repair Register `2d2dcc9673ac454bdd76e0fe14f3030528e20d2f`; this Golden Return Dock `3bcd768d5e4c5afa4e22522c96871d32a91c13e4`. Both files contain the owner authorization; `OPEN_END = TRUE`. The active Ruleset still requires PR; direct Main push is not yet enabled. Public-only/sanitized boundary remains in force.
