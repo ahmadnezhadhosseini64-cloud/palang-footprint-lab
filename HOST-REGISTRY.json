@@ -340,6 +340,41 @@
         }
       ],
       "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
+    },
+    {
+      "receipt_id": "push:52150111166:1",
+      "event_type": "push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "event_action": null,
+      "workflow_run_id": 52150111166,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52150111166",
+      "recorded_at_utc": "2026-12-27T18:09:38.910882+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK",
+      "ref": "refs/heads/main",
+      "before_sha": "e90c45039e13d8cf348ab96846ff8124fd15c68e",
+      "after_sha": "c76c535e317df2b43f4617f6547756954e361c23",
+      "head_commit_sha": "c76c535e317df2b43f4617f6547756954e361c23",
+      "source_timestamp": "2026-12-27T21:39:13+03:30",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "commits": [
+        {
+          "sha": "c76c535e317df2b43f4617f6547756954e361c23",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "web-flow",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "GitHub",
+          "author_timestamp": "2026-12-27T18:09:13Z",
+          "committer_timestamp": "2026-12-27T18:09:13Z",
+          "message": "security(lab): harden trusted attribution and repair registry JSON\n\nRepair invalid JSON, constrain privileged attribution to trusted Main and PR metadata, and distinguish authenticated GitHub actors from self-declared executor claims.\n\nExecutor: Palang-Yaar\nAuthorization: owner-directed",
+          "metadata_status": "READ"
+        }
+      ],
+      "commit_metadata_status": "READ_EVENT_COMMIT_LIST",
+      "actor_role": "OWNER_GITHUB_ACCOUNT",
+      "executor_claim": "PALANG-YAAR",
+      "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
     }
   ]
 }
