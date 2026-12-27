@@ -25,3 +25,17 @@ Future hosts use distinct GitHub identities and LAB-only access. Direct Main aut
 LAB task-engine/scheduler are synthetic test models only; live A/B/C operations and full-fidelity records remain private in RAHM. Preserve one root and one NEXT-051 queue.
 
 `OPEN_END = TRUE`
+
+## Live owner correction — Host-002 active status — 2026-12-27
+
+This section supersedes earlier pending-status statements. Earlier records remain historical.
+
+- Authenticated login `mohamadhaanvaziri-wq`; effective LAB Collaborator permission `write`.
+- First actual write is proven by LAB PR #197: Host-002 is the PR author and commit author/committer; owner account merged it. Commit `fa009a245d862710a8efc174d07c368a84a20167`; merge `5ecdd7542370ce63dda8245c56808cbd36f69beb`.
+- Host-002 has no access to the three private repositories. Workspace is the entire LAB repository; `HOST-002/` is documentation only, not a sandbox. No task/folder allowlist, required Task ID, fork-only rule, branch-prefix restriction or per-change approval.
+- Owner-authorized direct fast-forward Main pushes are permitted. Ruleset `28352035` only blocks deletion and non-fast-forward; no PR requirement or bypass actor. No Host-002 direct Main push has yet been observed.
+- Separate ChatGPT/GitHub OAuth under Host-002's own ChatGPT account is not independently verified and is not required for GitHub Collaborator Write.
+- Attribution uses authenticated GitHub actor and commit/PR metadata. Executor markers are self-declared, not authentication; owner-account activity is unresolved between owner and Palang-Yaar.
+- The Main-push receipt path succeeded once with independent read-back (run `52150111166`). PR-lifecycle runs have failed before steps; that receiver remains an open infrastructure retry, not a completed control.
+
+No private payloads or private ledger records are included in LAB.
