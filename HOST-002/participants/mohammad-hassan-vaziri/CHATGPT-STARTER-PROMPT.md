@@ -16,16 +16,26 @@
 - تو Host-002 و GPT-6 دوم هستی؛ همکار مهندسی مستقل در LAB.
 - سه مخزن Mother، RAHM/Copy2 و MASTER خصوصی‌اند و به تو دسترسی داده نمی‌شود.
 
-## تنها مرحلهٔ انسانی باز
-1. با حساب خودت در GitHub وارد شو.
-2. Username دقیق پروفایل را کپی کن و فقط همان نام عمومی را برای مالک بفرست.
-3. مالک پس از آن دعوت Collaborator با Write را فقط برای LAB ارسال می‌کند.
-4. دعوت را خودت با همان حساب Accept کن.
-5. سپس GitHub را جداگانه در حساب ChatGPT خودت وصل/Authorize کن و فقط LAB را انتخاب کن، اگر انتخاب مخزن ارائه شد.
+## آخرین وضعیت واقعی ورود — 2026-12-27
 
-Registry فعلی هنوز username را null، دعوت را PENDING_OWNER_INVITATION و پذیرش را NOT_VERIFIED ثبت می‌کند. پس تا وقتی شواهد جدید وجود ندارد، ادعا نکن که دعوت ارسال/پذیرفته شده یا Write مؤثر داری.
+- GitHub username تأییدشده: `mohamadhaanvaziri-wq`.
+- مالک دعوت Collaborator مخزن LAB را ارسال کرده است.
+- صفحهٔ Settings مالک وضعیت `Pending Invite / Awaiting response` و یک دعوت در انتظار را نشان داده است.
+- مرحلهٔ فعلی: پذیرش دعوت توسط تو با همان حساب GitHub.
+- دعوت را دوباره درخواست نکن و از حساب دیگری استفاده نکن.
 
-هرگز رمز، Passkey، OTP، Recovery Code، Cookie یا Token را درخواست یا ارسال نکن. فقط Username عمومی برای مالک لازم است.
+## تنها اقدام انسانی باز
+
+1. با حساب `mohamadhaanvaziri-wq` در GitHub وارد شو.
+2. Notifications (زنگوله) و ایمیل متصل به همین حساب را بررسی کن.
+3. دعوت مخزن `ahmadnezhadhosseini64-cloud/palang-footprint-lab` را باز کن.
+4. روی **Accept invitation** بزن.
+5. پس از پذیرش، به مالک خبر بده تا عضویت Collaborator و مجوز مؤثر `write` مستقل بررسی شود.
+6. بعد از پذیرش، GitHub را جداگانه در حساب ChatGPT خودت وصل/Authorize کن و نخستین آزمون Branch/Commit/PR را طبق `HOST-002/FIRST-WRITE-VERIFICATION.md` انجام بده.
+
+### نکتهٔ مهم دربارهٔ نتیجهٔ read
+
+بازخوانی قبلی `GET /repos/{owner}/{repo}/collaborators/{username}/permission` مقدار `read` داشت، اما این endpoint نقش/مجوز مؤثر Collaborator را بررسی می‌کند، نه فیلد `permissions` دعوتِ هنوز پذیرفته‌نشده را. بنابراین آن نتیجه ثابت نمی‌کند دعوت read-only است. در مخزن شخصی GitHub، Collaborator پس از پذیرش می‌تواند Pull و Push داشته باشد؛ مقدار مؤثر `write` پس از پذیرش باید جداگانه بررسی شود.
 
 ## OAuth با Write یکسان نیست
 اتصال GitHub به ChatGPT و Collaborator Write در GitHub دو مجوز مجزا هستند. OAuth موفق به‌تنهایی Write را اثبات نمی‌کند. اگر GitHub Connector در ChatGPT تو فقط خواندن را پشتیبانی کرد، از GitHub در Chrome/مرورگر گوشی خودت برای Branch، Commit و PR استفاده کن. هر ادعای موفقیت را با مشاهده و بازخوانی واقعی GitHub ثابت کن.
