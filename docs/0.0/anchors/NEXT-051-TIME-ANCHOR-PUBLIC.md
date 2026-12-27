@@ -40,3 +40,13 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Active Ruleset 28352035 still has only deletion and non_fast_forward rules. PR requirement and approving review are absent. Host-002 effective collaborator permission remains write. Governance hold is recorded, but this is not a technical lock. Owner must enable required PR, approving review, CODEOWNERS review and stale-review protections in repository Settings, then request independent live read-back.
 - No private repository names, private source SHAs, private PR/run/job IDs, owner payloads, private ledger content or credentials are recorded in this public projection.
 - OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0006 — public anchor Main read-back
+
+- Previous observation: NT-20261228-0005. Independent observer time: 2026-12-28T03:12:12+03:30 / 2026-12-27T23:42:12Z / 2026-12-28T00:42:12+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main after the NT-0005 update: 83ff1a5c9eb76290167bca3e82beadc83040afc9; source-change time 2026-12-27T23:41:59Z; fixed public time-anchor blob 3b9a91c9f4a2de798d63274b4ecf8a9e067efc9e.
+- The fixed public time-anchor file was fetched again from Main; NT-0005 and NT-0006 are present and the blob SHA matches. The anchor-update PR is merged.
+- Public ON/OFF tests remain PUBLIC_SYNTHETIC_ONLY. Host-002 Main-protection Ruleset gap remains open; governance hold is not a technical lock. No private evidence is copied here.
+- NEXT-051 remains the sole queue; OPEN_END = TRUE.
