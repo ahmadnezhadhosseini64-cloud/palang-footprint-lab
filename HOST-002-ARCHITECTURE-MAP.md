@@ -167,3 +167,15 @@ This section is the latest operational read-back and supersedes the pending-invi
 - Scope remained public LAB only. Mother, RAHM/Copy2 and MASTER were not accessed or changed.
 
 This is an append-only continuation of the existing Host-002 return chain; no new root, queue, mission, task, connection, event base or private ledger is created.
+
+
+## 13. Latest LAB Main read-back — PR #202 — 2026-12-27
+
+- PR [#202](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/202) is CLOSED / MERGED by squash.
+- GitHub-reported merge time: `2026-12-27T07:58:52Z`.
+- Merge commit and Main head read-back: `4ba5062efb69c76fea74513e24621f71220e4f41`.
+- Direct Main file read-back confirmed the registry, architecture map and existing first-write anchor contain the PR #201 reconciliation receipt.
+- Independent application time observation after PR #202/Main/file read-back: `2026-12-27T11:29:00+03:30` (Asia/Tehran); not a cryptographic TSA timestamp.
+- Public LAB only. Mother, RAHM/Copy2 and MASTER were not accessed or changed.
+
+This is the latest append-only receipt in the existing Host-002 chain; no parallel root, queue, mission, task, connection, event base or ledger is created.
