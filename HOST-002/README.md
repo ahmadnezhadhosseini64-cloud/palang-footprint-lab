@@ -6,12 +6,12 @@
 
 دعوت برای حساب `mohamadhaanvaziri-wq` از مخزن LAB ارسال شده است. اکنون فقط باید محمدحسن با همان حساب GitHub وارد شود و دعوت را از Notifications یا ایمیل GitHub بپذیرد. دعوت را حذف یا دوباره ارسال نکنید. پس از پذیرش، مجوز مؤثر `write` و اولین Branch/Commit/PR جداگانه بررسی می‌شوند.
 
-## مراحل ورود
-- Username دقیق حساب GitHub خودت را برای مالک بفرست.
-- مالک دعوت Collaborator با سطح Write را فقط برای ahmadnezhadhosseini64-cloud/palang-footprint-lab ارسال می‌کند.
-- دعوت را با همان حساب بپذیر.
-- GitHub را جداگانه در حساب ChatGPT خودت متصل کن.
-- دسترسی مؤثر را با یک اقدام واقعی در Branch و بازخوانی Commit/PR ثابت کن.
+## مراحل ورود — مرحلهٔ جاری: پذیرش دعوت
+- Username دقیق `mohamadhaanvaziri-wq` قبلاً دریافت و ثبت شده است.
+- مالک دعوت Collaborator را فقط برای `ahmadnezhadhosseini64-cloud/palang-footprint-lab` ارسال کرده؛ وضعیت Settings: `Pending Invite / Awaiting response`.
+- اکنون محمدحسن باید دعوت را با همان حساب بپذیرد.
+- پس از پذیرش، مجوز مؤثر `write` مستقل بررسی می‌شود.
+- سپس GitHub در حساب ChatGPT خود Host جداگانه متصل و اولین Branch/Commit/PR واقعی تأیید می‌شود.
 
 ## اختیار مهندسی
 پس از دعوت و پذیرش Write، در تمام LAB اختیار همکاری داری: بررسی، ایجاد، ویرایش، حذف، تست، مستندسازی و توسعهٔ محتوای عمومی؛ توسعهٔ کد موجود و پروژه‌های تازه؛ ساخت Branch و Commit؛ بازکردن، بررسی، نظرگذاری، اصلاح و Merge PRهای واجد شرایط زیر قواعد واقعی GitHub.
@@ -27,9 +27,10 @@
 ## وضعیت هویت
 - Host ID: PALANG-HOST-002-66e938b0b97f
 - First experiment ID: PALANG-EXP-001-9e0a350edc62
-- GitHub username: هنوز از پروفایل خود Host تأیید نشده.
-- دعوت Write: در انتظار اقدام مالک.
-- پذیرش: هنوز تأیید نشده.
+- GitHub username: `mohamadhaanvaziri-wq` — تأیید و ثبت شده.
+- دعوت Collaborator: ارسال شده؛ `Pending Invite / Awaiting response`.
+- پذیرش: در انتظار اقدام محمدحسن.
+- مجوز مؤثر `write`: پس از پذیرش باید مستقل تأیید شود.
 
 ## امنیت
 دسترسی فقط به LAB عمومی است؛ سه مخزن خصوصی Mother، RAHM/Copy2 و MASTER، دفترهای خصوصی، ورودی خام مالک، رمز و Secretها خارج از دسترسی میزبان هستند. تمام Commitها باید با حساب شخصی محمدحسن باشند.
