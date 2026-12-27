@@ -89,3 +89,33 @@ Independent observer time: 2026-12-28T00:33:58+03:30 / 2026-12-27T21:03:58Z / 20
 The LAB candidate PR #227 exact head `0fbe9bfef369d5451efdb02cde7998ebcf4bd9f1` passed six public hosted jobs with visible steps and runner allocations: runner probe `52168511321` / job `161317828697` / runner `1000096756`; Host-2 scan `52168511313` / `161317828531` / `1000096755`; Host-2 gate tests `52168511329` / `161317828266` / `1000096753`; daily synthetic model `52168511323` / `161317829005` / `1000096757`; synthetic portable regression `52168512744` / `161317833485` / `1000096758`; GPR verifier/receiver-absence guard `52168511343` / `161317828524` / `1000096754`. All six concluded success. This is PUBLIC_SYNTHETIC_PASS_ONLY for that exact SHA; it is not proof of any private implementation or test.
 
 Live Ruleset `28352035` remains technically insufficient: only deletion/non-fast-forward, no PR/approval requirement; Host-002 permission remains Write. This record and contract do not promote the candidate or lock Main.
+
+
+## Public LAB direct-Main hold and runner evidence — latest read-back correction — 2026-12-28
+
+Independent observer time: 2026-12-28T00:38:05+03:30 / 2026-12-27T21:08:05Z / 2026-12-27T22:08:05+01:00 (independent application time source; not a cryptographic TSA). This append supersedes any earlier status in this Return Dock that still describes direct Main as owner-authorized or the current candidate tests as pending.
+
+### Exact live state
+- LAB Main at this reconciliation: `755518708cc331e6986d58e62a34881a72e29557`.
+- Owner-directed direct-Main authorization for Host-002 remains SUSPENDED. LAB work must use feature branch + PR. This is a governance hold only and is **not** a technical lock.
+- Fresh Ruleset `COPY3-LAB-MAIN-PROTECTION` ID `28352035`: enforcement active; only `deletion` and `non_fast_forward`; `bypass_actors=[]`; no required PR, no required approving review. Effective Host-002 Collaborator permission remains `write` for the whole public repository. A normal direct fast-forward remains technically possible until Settings is changed.
+- No active `.github/workflows/gpr-receiver-ack.yml` is present; GPR remains OFF. The read-only verifier test workflow on the candidate includes a guard asserting this file remains absent.
+
+### Public PR #227 exact-head proof
+- Candidate exact head: `0fbe9bfef369d5451efdb02cde7998ebcf4bd9f1`; branch `security/nex051-lab-main-hold-runner-retry-20261227`; PR #227 OPEN / DRAFT / UNMERGED at this capture.
+- Six of six hosted public jobs succeeded with positive runner IDs and visible completed steps on that exact head:
+  - runner probe: run `52168511321`, job `161317828697`, runner `1000096756`, 3 steps.
+  - Host-2 safety scan: run `52168511313`, job `161317828531`, runner `1000096755`, 7 steps.
+  - Host-2 gate tests: run `52168511329`, job `161317828266`, runner `1000096753`, 7 steps.
+  - synthetic daily-engine model: run `52168511323`, job `161317829005`, runner `1000096757`, 10 steps.
+  - synthetic portable regression: run `52168512744`, job `161317833485`, runner `1000096758`, 15 steps.
+  - GPR verifier + automatic-ACK absence guard: run `52168511343`, job `161317828524`, runner `1000096754`, 8 steps.
+- Classification: `PASS_EXACT_HEAD / PUBLIC_SYNTHETIC_PASS_ONLY`. This does not prove any private implementation or private CI.
+
+### Main promotion boundary
+This PR records Host-002 direct-Main authorization suspension and public controls, but it does not change the live Ruleset. Do not describe the repository as technically protected until the required Ruleset is saved and independently re-read. No private repository data, private Main SHAs, private PR/run/job IDs or raw owner ledger content are included.
+
+Settings action remains OPEN:
+https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/settings/rules/28352035
+
+Keep this item in the existing Return Dock / NEXT-051. `OPEN_END = TRUE`.

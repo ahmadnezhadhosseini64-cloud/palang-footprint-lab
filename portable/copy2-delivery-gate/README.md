@@ -48,3 +48,10 @@ Current source inventory by test file: custody/runtime 59 (34 + 12 + 13), task-e
 The schedule and identifiers in this public portable model are synthetic test fixtures. They are not the live owner-approved Palang A/B/C schedule, production automation bindings, or a production scheduler source. In particular, the fixture's B=01:01 and C=PAUSED_PENDING_OWNER_TIME values must not be copied into or used to update the private production control plane.
 
 The live operational schedule and automation bindings remain in private RAHM/Copy2 and must be re-read from its current Main and canonical evidence before operational use. Mother remains the owner-facing canonical authority and return point. Public LAB validates a portable synthetic contract only; it cannot authorize, schedule, or execute production work.
+
+
+## Fallback runner probe — 2026-12-27
+
+This documentation-only change intentionally exercises the existing public LAB `copy2-candidate-portable-regression.yml` workflow and the PR runner probe. Its purpose is to test public runner allocation and the sanitized synthetic regression suite after repeated pre-step failures in the private RAHM CI path.
+
+**Strict boundary:** a public LAB PASS is evidence only for the exact public LAB commit, its synthetic fixtures, and the LAB hosted-runner path. It is not a private RAHM result, does not prove private workflow permissions or private runner availability, and cannot authorize production behavior, GPR, delivery or ACK. No private source/payload/ledger is copied into LAB.

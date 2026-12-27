@@ -27,7 +27,7 @@
       "invitation_flow": "PERSONAL_REPOSITORY_SETTINGS_ADD_PEOPLE",
       "invitation_flow_verified": true,
       "invitation_permission_ui_selector": "NO_ROLE_PICKER_IN_DOCUMENTED_PERSONAL_REPOSITORY_FLOW",
-      "next_required_action": "Continue LAB engineering. Direct fast-forward Main push is owner-authorized; PR is recommended for nontrivial changes. All Main pushes and PR lifecycle events are captured by the existing HOST-REGISTRY workflow. Do not claim a Host-002 direct Main push until observed.",
+      "next_required_action": "Continue LAB engineering on feature branches and PRs only. Direct Main pushes are not owner-authorized pending technical Ruleset enforcement and independent read-back. This is a governance hold only: current Ruleset still technically permits direct fast-forward pushes. Keep GPR OFF; no automatic ACK; no private repository access.",
       "first_write_branch": "host-002/first-write-proof-20261227",
       "first_write_commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
       "first_write_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197",
@@ -95,7 +95,7 @@
         "time_source": "independent application time source; not a cryptographic TSA",
         "verification_basis": "GitHub open pull request search returned zero results after the 22 closures; merged PR #197/#201/#202/#203 remain historical merged records."
       },
-      "direct_main_push_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST",
+      "direct_main_push_authorization": "OWNER_AUTHORIZATION_SUSPENDED_PENDING_TECHNICAL_RULESET_ENFORCEMENT",
       "github_connector_status_assessment": "SESSION_REPORTED_NOT_INDEPENDENTLY_REVERIFIED_BY_OWNER_SESSION",
       "github_connector_status_required_for_github_write": false,
       "github_connector_status_note": "The existing value WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION is preserved as a host-session observation. The owner-side session has not independently reverified that separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API read-back and PR #197.",
@@ -149,8 +149,9 @@
       ],
       "bypass_actors": [],
       "pull_request_requirement": false,
-      "direct_main_push": "Owner-authorized for Host-002; current ruleset permits fast-forward push.",
-      "observation_date": "2026-12-27"
+      "direct_main_push": "OWNER_AUTHORIZATION_SUSPENDED; CURRENT_RULESET_STILL_PERMITS_FAST_FORWARD; TECHNICAL_LOCK_PENDING",
+      "observation_date": "2026-12-27",
+      "required_approving_review": false
     }
   },
   "activity_receipts": [
@@ -703,6 +704,26 @@
       "reason": "Preserve full LAB work access while suspending direct Main pushes. Do not equate this governance hold with a technical block.",
       "recorded_at_utc": "2026-12-27T19:23:43.235Z",
       "append_only": true
+    },
+    {
+      "correction_id": "HOST-STATUS-CORR-20261227-003",
+      "target": "hosts[mohamadhaanvaziri-wq].direct_main_push_authorization_and_next_required_action",
+      "prior_value": {
+        "direct_main_push_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST",
+        "next_required_action": "Continue LAB engineering. Direct fast-forward Main push is owner-authorized; PR is recommended for nontrivial changes. All Main pushes and PR lifecycle events are captured by the existing HOST-REGISTRY workflow. Do not claim a Host-002 direct Main push until observed."
+      },
+      "corrected_value": {
+        "direct_main_push_authorization": "OWNER_AUTHORIZATION_SUSPENDED_PENDING_TECHNICAL_RULESET_ENFORCEMENT",
+        "next_required_action": "Continue LAB engineering on feature branches and PRs only. Direct Main pushes are not owner-authorized pending technical Ruleset enforcement and independent read-back. This is a governance hold only: current Ruleset still technically permits direct fast-forward pushes. Keep GPR OFF; no automatic ACK; no private repository access."
+      },
+      "effective_permission": "write",
+      "technical_enforcement": "NOT_YET_ENFORCED_BY_LIVE_RULESET",
+      "required_route": "FEATURE_BRANCH_PLUS_PULL_REQUEST_ONLY",
+      "recorded_at_utc": "2026-12-27T20:28:26Z",
+      "recorded_at_tehran": "2026-12-27T23:58:26+03:30",
+      "recorded_at_berlin": "2026-12-27T21:28:26+01:00",
+      "time_source": "independent application time read-back; not cryptographic TSA",
+      "append_only": true
     }
   ],
   "security_corrections": [
@@ -857,6 +878,31 @@
       "private_promotion_authorized": false,
       "recorded_at_utc": "2026-12-27T19:04:38Z",
       "recorded_at_tehran": "2026-12-27T22:34:38+03:30",
+      "append_only": true
+    },
+    {
+      "update_id": "SEC-CORR-20261227-002-UPDATE-001",
+      "correction_id": "SEC-CORR-20261227-002",
+      "status": "GOVERNANCE_HOLD_REAFFIRMED; TECHNICAL_RULESET_ENFORCEMENT_PENDING",
+      "source_main_sha": "e7794e7308636377f6360e4d49d75bef9cfeb990",
+      "observed_ruleset": {
+        "id": 28352035,
+        "enforcement": "active",
+        "rules": [
+          "deletion",
+          "non_fast_forward"
+        ],
+        "requires_pull_request": false,
+        "required_approving_review": false,
+        "bypass_actors": []
+      },
+      "host2_effective_permission": "write",
+      "required_route": "FEATURE_BRANCH_PLUS_PULL_REQUEST_ONLY",
+      "technical_lock": "NOT_ENFORCED",
+      "recorded_at_utc": "2026-12-27T20:28:26Z",
+      "recorded_at_tehran": "2026-12-27T23:58:26+03:30",
+      "recorded_at_berlin": "2026-12-27T21:28:26+01:00",
+      "time_source": "independent application time read-back; not cryptographic TSA",
       "append_only": true
     }
   ]
