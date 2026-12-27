@@ -43,3 +43,8 @@ Use the existing HOST-REGISTRY.json for public host identity/activity evidence. 
 ## Owner response semantics
 
 Owner replies are one of: ACKNOWLEDGED, QUESTION, DECISION_REQUIRED, APPROVED_FOR_LAB_ONLY, REJECTED, HOLD, or PROMOTION_CANDIDATE. None of these by itself authorizes private-repository writes. Only a separate verified promotion receipt in the private chain can establish that a change reached repositories 3, 2 and 1.
+
+
+## Stable shared mailbox link — 2026-12-27T18:50:55Z / 2026-12-27 22:20:55 +03:30
+
+The single shared owner-facing mailbox is https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/issues/222. Add one sanitized comment per non-PR message; the owner reads and replies in that same thread. PR-specific questions stay in the PR conversation. This issue is a communication surface only, not a task queue, execution endpoint, merge authorization or private-repository bridge.
