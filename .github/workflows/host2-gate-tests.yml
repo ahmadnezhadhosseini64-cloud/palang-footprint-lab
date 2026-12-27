@@ -11,6 +11,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - .github/workflows/**
       - .github/scripts/host2_pr_gate.py
       - .github/scripts/test_host2_pr_gate.py
       - .github/workflows/host2-pr-gate.yml
