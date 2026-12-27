@@ -883,3 +883,27 @@ Private Mother and RAHM commit identifiers and source details are intentionally 
 ### Next continuation
 Resume at `0.0` from the latest verified source state. First re-read the canonical RAHM terminal and all applicable Main refs; reconcile timestamps and SHAs; then continue the existing NEXT-051 work. Preserve all open obligations and report each as DONE WITH EVIDENCE, READY/QUEUED, or BLOCKED BY EXTERNAL ACTION. Keep this return point open after every update.
 
+
+
+## Latest public LAB Main reconciliation — 2026-12-27T12:25:18+03:30
+
+**Independent observer time:** `2026-12-27T12:25:18+03:30` (Asia/Tehran) / `2026-12-27T08:55:18Z` (UTC) / `2026-12-27T09:55:18+01:00` (Europe/Berlin). This is an application-time observation, not a cryptographic TSA timestamp.
+
+### Public source selector
+
+- LAB Main: `029480184ba7d3851b8bc7df26f5be99b613dcf7`; GitHub source commit time `2026-12-27T08:46:53Z`.
+- Golden Return Dock direct-read from current Main before this append: blob `d1b8fe1197b046ae28291c95e98a0e826fea642d`; `OPEN_END = TRUE`.
+- Existing LAB Main Repair Register direct-read from current Main before this append: blob `8d22fee60c16f7a2cbb4ce346476c63898760086`.
+
+### Current LAB pending state
+
+- GitHub live search returned **zero open PRs** at this observation.
+- PR #210 is merged historical publication of the latest LAB Main Repair Register update.
+- PR #209 is CLOSED / UNMERGED as a duplicate path proposal; it was not merged and its history remains preserved.
+- No current blocked open Main-bound LAB PR is confirmed by the present search. This is a time-bounded snapshot, not a perpetual guarantee.
+- The existing `MAIN-REPAIR-REGISTER/README.md` remains the single canonical LAB pending-Main folder. Do not create a second directory for the same purpose.
+
+### Public boundary and continuation
+
+LAB remains a public synthetic/sanitized workspace. No private RAHM ledger, owner payload, private hash or private runner log is copied here. Host-002 remains confined to the public LAB scope; this register grants no private-repository permissions. Keep the return point and register open for future additions; `OPEN_END = TRUE`.
+
