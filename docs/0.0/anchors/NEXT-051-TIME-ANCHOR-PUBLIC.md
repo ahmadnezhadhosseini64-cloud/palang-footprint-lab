@@ -76,3 +76,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - A private execution candidate was re-based onto the latest source lineage and remains open/draft. Its hosted checks failed before visible steps; no private code-test PASS is asserted.
 - This public projection contains no owner text, private identifiers, private repository names, private source/ledger hashes or credentials.
 - Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0010 — public-safe post-NT-0009 read-back
+
+- Previous observation: NT-20261228-0009. Independent observer time: 2026-12-28T03:27:26+03:30 / 2026-12-27T23:57:26Z / 2026-12-28T00:57:26+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main: 26ee0e049ae68819e685fd4968b5d10a86cb2179; source time 2026-12-27T23:57:21Z; anchor blob 40b772c4e8a3b46bb4d9446977a58225d20a3e3a.
+- Public projection records only sanitized status of the private execution candidate; no owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
