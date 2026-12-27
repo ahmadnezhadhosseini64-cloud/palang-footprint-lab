@@ -64,3 +64,10 @@ This is pointer metadata only. It adds no owner payload, private RAHM ledger dat
 - `tests/test_public_task_lifecycle.py`: 14 test methods.
 - `tests/test_public_daily_scheduler.py`: 32 test methods.
 - The current `task-engine-model-ci.yml` workflow runs the scheduler suite and repeats it from a clean source snapshot. The lifecycle suite's local command above is separate. Source counts are not proof of a latest hosted PASS.
+
+
+## Operational-authority boundary — public test fixture only
+
+The schedule values in this repository are **synthetic test-fixture inputs**, not the live owner-approved Palang A/B/C schedule and not a production scheduler source. In particular, this fixture's B=01:01 and C=PAUSED_PENDING_OWNER_TIME are historical model-test values from the 2026-12-16 fixture revision. They must not be copied into, used to update, or treated as a read-back of the private production control plane.
+
+The live operational schedule, automation bindings, phase receipts and production control-plane state remain in the private RAHM/Copy2 repository and must be read from its current Main and canonical evidence before any operational decision. Mother remains the owner-facing canonical authority and return point. This public LAB lane may validate only the synthetic contract; its test fixture never authorizes or changes production execution.
