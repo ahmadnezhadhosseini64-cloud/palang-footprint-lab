@@ -67,3 +67,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - LAB Main: 7c74df03fe6b39b8fb5587d09b2d7ac3cfc8f810; source time 2026-12-27T23:48:27Z; fixed public anchor blob 52ddf0b19e0244e48b33267746016c6cd33f0db3.
 - The public projection records only that the private owner interaction has a sanitized continuity pointer. No owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
 - Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0009 — public-safe private execution status pointer
+
+- Previous observation: NT-20261228-0008. Independent observer time: 2026-12-28T03:23:53+03:30 / 2026-12-27T23:53:53Z / 2026-12-28T00:53:53+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref reads; not a cryptographic TSA.
+- A private execution candidate was re-based onto the latest source lineage and remains open/draft. Its hosted checks failed before visible steps; no private code-test PASS is asserted.
+- This public projection contains no owner text, private identifiers, private repository names, private source/ledger hashes or credentials.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
