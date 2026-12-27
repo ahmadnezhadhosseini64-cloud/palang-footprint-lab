@@ -34,3 +34,23 @@
 - **Source PR:** #206 — https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/206
 - **Merged Main:** `20a765efbff8e05526e07931a9d59cd83dcff2b4`.
 - **Read-back:** the existing canonical anchor was fetched from Main; `OPEN_END = TRUE` confirmed.
+
+
+## Additive independent current-state reconciliation — 2026-12-27
+
+**Independent observer time:** `2026-12-27T12:15:29+03:30` (Asia/Tehran) / `2026-12-27T08:45:29Z` (UTC) / `2026-12-27T09:45:29+01:00` (Europe/Berlin). This is an application time observation, not a cryptographic TSA timestamp.  
+**Main at observation:** `15ae4fd7f919520a281894445ad7e19cf0155bb1` (GitHub source commit time `2026-12-27T08:40:10Z`).  
+**Main Repair Register blob before this append:** `67ecd8c567bf3b9d0956138b066c5fc19949154a`.  
+**Open PR search after retiring duplicate PR #209:** 0 PR(s) returned by GitHub.
+
+### LAB-MAIN-REPAIR-20261227-001 — Golden return point published
+- Remains `RESOLVED / MERGED` by PR #206 at `2026-12-27T08:14:54Z`, Main SHA `20a765efbff8e05526e07931a9d59cd83dcff2b4`; anchor blob `d1b8fe1197b046ae28291c95e98a0e826fea642d`.
+- The Main Repair Register folder itself was subsequently published by PR #207. Current Main contains this file at `MAIN-REPAIR-REGISTER/README.md`.
+- Duplicate PR #209, which proposed a second path for the same register, is `CLOSED / UNMERGED`; no merge was performed and its branch/commit remain retained. Further updates go into this existing Main register only.
+- PR safety scan/runner evidence for #206 passed; the folder is documentation-only. No application/unit tests are claimed.
+
+### Current LAB disposition
+- No open PRs were returned by GitHub at this observation.
+- No current blocked Main-bound LAB PR is confirmed. Recheck live Main and open PRs at every update.
+- Public-only/synthetic evidence boundary continues. This folder does not grant Host-002 access to private repositories.
+- `OPEN_END = TRUE`: keep this register append-only and available for future blocked items.
