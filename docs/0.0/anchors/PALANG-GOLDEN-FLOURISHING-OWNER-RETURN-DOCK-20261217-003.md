@@ -138,3 +138,13 @@ Public/synthetic LAB implementation proposal: `scripts/chaos_lab/case_contract.p
 The contract permits ON only for SYNTHETIC/SANITIZED fixtures on DISPOSABLE targets; OFF blocks all execution/mutation; expected failures are preserved as learning evidence; unexpected outcomes require excavation; no public result gains write/promotion authority. Immutable reference assets require exact original SHA-256; any authorized transformation is a separate derivative with parent hash while original bytes remain unchanged. No real owner image or private payload is used.
 
 This is a proposal branch only until its own exact-head hosted tests and Main read-back. Proof ceiling is PUBLIC_SYNTHETIC_ONLY. NEXT-051 remains sole queue; OPEN_END = TRUE.
+
+
+## Fixed NEXT-051 time anchor and public EVT-0398 status — 2026-12-28
+
+- Stable identity: NEXT-051-TIME-ANCHOR.
+- Public path: docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md; canonical Mother path: docs/architecture/INTEGRATION-QUEUE/NEXT-051-TIME-ANCHOR.md.
+- Public behavior trace: docs/0.0/anchors/EVT-0398-OWNER-CONNECTION-20261228-PUBLIC.md.
+- Independent observer time: 2026-12-28T02:56:47+03:30 / 2026-12-27T23:26:47Z / 2026-12-28T00:26:47+01:00.
+- LAB ON/OFF and immutable reference engine is Main-merged; four exact-head public hosted jobs passed. Proof ceiling PUBLIC_SYNTHETIC_ONLY.
+- No private payload or code is mirrored. Ruleset 28352035 remains an external governance action and is not represented as a technical lock.
