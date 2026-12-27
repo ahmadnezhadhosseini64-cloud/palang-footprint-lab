@@ -907,3 +907,18 @@ Resume at `0.0` from the latest verified source state. First re-read the canonic
 
 LAB remains a public synthetic/sanitized workspace. No private RAHM ledger, owner payload, private hash or private runner log is copied here. Host-002 remains confined to the public LAB scope; this register grants no private-repository permissions. Keep the return point and register open for future additions; `OPEN_END = TRUE`.
 
+
+
+---
+
+## Owner authorization — HOST-002 direct Main contribution boundary — 2026-12-27
+
+**Independent observer sample:** 2026-12-27T11:15:38.632Z / 2026-12-27T14:45:38.632+03:30 / 2026-12-27T12:15:38.632+01:00 (application/runtime observation, not an external cryptographic TSA timestamp). Source commit time and later direct read-back time remain separate.
+
+Owner decision: account `mohamadhaanvaziri-wq` (HOST-002) is authorized to push directly to public LAB `main` without per-change owner approval. This authorization applies only to LAB; it grants no access to private Mother/RAHM and no Admin/ownership transfer.
+
+Safety boundary: deleting `refs/heads/main` remains prohibited; force-push/non-fast-forward updates remain prohibited. Keep the existing deletion and non-fast-forward rules. Keep public LAB sanitized and attribute every change by GitHub account, author, committer, commit SHA, branch/ref, source timestamp and direct Main read-back. Distinguish PR author and merger when applicable.
+
+Implementation status: direct read of active Ruleset `COPY3-LAB-MAIN-PROTECTION` (ID `28352035`) shows that its `pull_request` rule is still active, alongside deletion and non-fast-forward rules; no bypass actors are configured. The owner authorization is effective as a decision, but direct Main push is **NOT YET ENABLED**. Required GitHub settings change is to remove only the `pull_request` rule and retain deletion + non-fast-forward protection. The available GitHub connection supports Ruleset read-back but not mutation, so no settings change is claimed. Re-read the exact Ruleset after an authorized settings edit before marking this complete.
+
+This is an append-only update to this same Return Dock. Keep `OPEN_END = TRUE`; no new root, queue, mission, task, connection, ledger or event sequence.
