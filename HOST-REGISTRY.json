@@ -12,7 +12,7 @@
       "requested_permission": "write",
       "invitation_status": "ACTIVE_COLLABORATOR_WRITE_VERIFIED",
       "acceptance_status": "OPERATIONALLY_CONFIRMED_BY_EFFECTIVE_PERMISSION_AND_FIRST_WRITE",
-      "last_independent_observation": "2026-12-27T11:28:20+03:30",
+      "last_independent_observation": "2026-12-27T11:29:00+03:30",
       "observed_permission_api_value": "write",
       "write_permission_verified": true,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
@@ -45,13 +45,19 @@
       "first_write_pr_merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
       "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
       "first_write_final_pr_head_sha": "3ba7fdfdca4fd1e58e89d0e64b0af91b75954e6c",
-      "main_readback_observation_time": "2026-12-27T11:28:20+03:30",
+      "main_readback_observation_time": "2026-12-27T11:29:00+03:30",
       "post_merge_reconciliation_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/201",
       "post_merge_reconciliation_pr_state": "MERGED",
       "post_merge_reconciliation_pr_merged_at": "2026-12-27T07:58:04Z",
       "post_merge_reconciliation_pr_merge_method": "squash",
       "post_merge_reconciliation_pr_merge_commit_sha": "a0e40f7b76c872b729094671235685a6ff9c7f7f",
-      "verified_main_head_after_reconciliation": "a0e40f7b76c872b729094671235685a6ff9c7f7f"
+      "verified_main_head_after_reconciliation": "a0e40f7b76c872b729094671235685a6ff9c7f7f",
+      "latest_lab_main_receipt_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/202",
+      "latest_lab_main_receipt_pr_state": "MERGED",
+      "latest_lab_main_receipt_pr_merged_at": "2026-12-27T07:58:52Z",
+      "latest_lab_main_receipt_pr_merge_method": "squash",
+      "latest_lab_main_receipt_pr_merge_commit_sha": "4ba5062efb69c76fea74513e24621f71220e4f41",
+      "verified_main_head_after_latest_receipt": "4ba5062efb69c76fea74513e24621f71220e4f41"
     }
   ]
 }
