@@ -101,3 +101,13 @@ Documentation-only status refresh. No application test or private-engineering va
 
 ### Open-ended continuation
 This owner directive is appended under the existing Main Repair Register and existing Golden Return Dock. It creates no new root, queue, mission, task, connection, ledger, or event sequence. Keep `OPEN_END = TRUE`. Any failure to apply the GitHub Ruleset change remains an explicit external/settings blocker until independently read back.
+
+
+## Post-merge verification — HOST-002 owner authorization — 2026-12-27
+
+**Independent observer/read-back time:** 2026-12-27T11:18:14.711Z / 2026-12-27T14:48:14.711+03:30 / 2026-12-27T12:18:14.711+01:00. Application/runtime observation, not an external cryptographic TSA.
+
+- Authorization publication PR #212 is CLOSED / MERGED. Merge SHA and current LAB Main at verification: `bdf36c6a6a0e4a0b67987e9d1e8ebe02d72a3147`; GitHub source commit time: `2026-12-27T11:17:56Z`.
+- Direct fetch from Main confirmed this Main Repair Register blob: `2d2dcc9673ac454bdd76e0fe14f3030528e20d2f`.
+- Direct fetch from Main confirmed the existing Golden Return Dock blob: `3bcd768d5e4c5afa4e22522c96871d32a91c13e4`; `OPEN_END = TRUE`.
+- The owner authorization is present on Main. The Ruleset mutation is still pending and direct Main push is not yet enabled. Public LAB remains sanitized; no private data is copied here.
