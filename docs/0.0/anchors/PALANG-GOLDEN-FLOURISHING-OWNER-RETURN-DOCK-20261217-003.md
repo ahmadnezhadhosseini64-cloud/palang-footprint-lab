@@ -54,3 +54,22 @@ Observation time: 2026-12-27T18:19:50.407Z UTC; 2026-12-27T21:49:50.407+03:30 Te
 LAB PR #198 is the owner-account post-merge reconciliation after Host-002 PR #197. Its PR author, merger, and all eight commit author/committer identities are the owner GitHub account. The branch name contains `palang-yar`, but that is a self-declared claim, not independent identity proof; classify it as `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED`, not Host-002. It is backfilled in `HOST-REGISTRY.json` as `historical:LAB-PR-198` with source SHAs and Main read-back.
 
 The existing `authorized-tasks.json` records `WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION`. Preserve this as a Host-002-session observation; the owner session has not independently reverified the separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API and PR #197. Do not conflate these two capabilities.
+
+
+## Current LAB owner-inbox and Main reconciliation — 2026-12-27T18:50:55Z / 2026-12-27 22:20:55 +03:30
+
+This append supersedes the older embedded LAB Main snapshot above; the earlier values remain historical, not current authority.
+
+- Source Main observed before this append: db68f0eb47aff6d064c52b84974fdf3e886a2de1.
+- Current Return Dock blob at observation: c17b7d1b43084f3297e340d74cbb091add1dec65; 5,320 characters / 57 lines. Direct scan found no private RAHM/Mother/MASTER repository URLs, private PR references, private ledger blob IDs or private Main/branch SHAs. The current public file is sanitized.
+- HOST-REGISTRY blob: 38342074c84557a506022538a5533f5ca79c3d34; 13 activity receipts and 4 append-only attribution corrections.
+- Attribution workflow blob: 79c88ffd43c9e19796cb15a50afb578013c3e9dc.
+- PR template blob: df3dd902facbeb0b4b1c2262e686ef9092a3959e; CODEOWNERS blob: 8330c46fe5403289912f501c4a3a0b7d8c32d2c4; Issue template blob: de9134fb060c642ee857be4d26d29b415f0dce65.
+- Owner Inbox protocol blob: bb7b94c96e700582a7c391c04b523f960c3b7923.
+- LAB PR #221 merged as 8bbf333680ba09a5ea68b8e381b2eaeb6bf6dba9. Its Main-push capture run 52154517278 completed successfully; follow-up receipt verification commit is db68f0eb47aff6d064c52b84974fdf3e886a2de1.
+- Shared public host message thread: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/issues/222. PR-specific questions stay on the PR; non-PR messages can be sent as comments on #222. Owner replies in the same public thread.
+- PR-lifecycle capture remains NOT VERIFIED: pull_request_target runs still fail before job startup. CODEOWNERS review routing is present but is not an enforced merge gate under the current Ruleset. Direct Main pushes remain previously owner-authorized and bypass PR review routing.
+- Gmail remains a pending secondary channel; no email has been sent and no Gmail mailbox automation is active.
+- Public-history note remains unchanged: the current Return Dock is sanitized, but older Git history may retain earlier content. No force-push/history rewrite was performed.
+
+No private repository data, private ledger records, credentials, or raw owner INPUT/OUTPUT are added by this append. The common root, Return Dock, HOST-REGISTRY and Owner Inbox remain the existing paths; no parallel root, queue or ledger is created.
