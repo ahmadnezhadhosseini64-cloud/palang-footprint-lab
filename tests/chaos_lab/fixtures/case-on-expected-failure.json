@@ -1,0 +1,10 @@
+{
+  "case_id": "SYN-ON-NEGATIVE-001",
+  "mode": "ON",
+  "data_scope": "SYNTHETIC",
+  "execution_target": "DISPOSABLE",
+  "hypothesis": "deliberately malformed fixture is rejected",
+  "expected_outcome": "FAIL",
+  "actual_outcome": "FAIL",
+  "write_requested": false
+}
