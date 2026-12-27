@@ -186,9 +186,9 @@ jobs:
 
           joined = "\n".join(messages)
           claim = None
-          if re.search(r"Executor:\\s*Palang-Yaar", joined, re.I):
+          if re.search(r"Executor:\s*Palang-Yaar", joined, re.I):
               claim = "PALANG-YAAR"
-          elif re.search(r"Executor:\\s*Owner", joined, re.I):
+          elif re.search(r"Executor:\s*Owner", joined, re.I):
               claim = "OWNER"
 
           receipt["actor_role"] = actor_role
