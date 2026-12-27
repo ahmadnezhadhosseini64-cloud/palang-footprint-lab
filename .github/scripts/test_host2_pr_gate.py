@@ -47,7 +47,7 @@ class Host2GateTests(unittest.TestCase):
   with self.assertRaisesRegex(Host2GateError,"REPOSITORY_DISPATCH_FORBIDDEN"):
    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"on:\n  repository_dispatch:\n")
  def test_write_scopes_are_forbidden(self):
-  for scope in (b"contents: write",b"issues: write",b"pull-requests: write",b"id-token: write",b"actions: write"):
+  for scope in (b"contents: write",b"issues: write",b"pull-requests: write",b"id-token: write",b"actions: write",b"attestations: write",b"security-events: write",b"workflows: write"):
    with self.subTest(scope=scope), self.assertRaisesRegex(Host2GateError,"WRITE_PERMISSION_FORBIDDEN"):
     validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\n  "+scope+b"\n")
  def test_write_all_is_forbidden(self):
