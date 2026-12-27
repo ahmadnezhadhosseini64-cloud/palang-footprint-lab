@@ -691,6 +691,18 @@
       "reason": "Preserve the previous session-level observation without treating it as independently verified by the owner's session. This connector status is separate from GitHub collaborator Write, which is independently proven.",
       "recorded_at_utc": "2026-12-27T18:22:29.563Z",
       "append_only": true
+    },
+    {
+      "correction_id": "HOST-STATUS-CORR-20261227-002",
+      "target": "hosts[mohamadhaanvaziri-wq].direct_main_push_authorization",
+      "prior_value": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST",
+      "corrected_value": "OWNER_AUTHORIZATION_SUSPENDED_PENDING_TECHNICAL_RULESET_ENFORCEMENT",
+      "effective_permission": "write",
+      "technical_enforcement": "NOT_YET_ENFORCED_BY_LIVE_RULESET",
+      "required_route": "feature_branch_plus_pull_request_only",
+      "reason": "Preserve full LAB work access while suspending direct Main pushes. Do not equate this governance hold with a technical block.",
+      "recorded_at_utc": "2026-12-27T19:23:43.235Z",
+      "append_only": true
     }
   ],
   "security_corrections": [
@@ -765,6 +777,44 @@
       "append_only": true,
       "status": "PENDING_REVIEW_AND_MERGE",
       "attribution": "GitHub writes use owner account connection; Palang-Yaar is not a separate authenticated GitHub principal."
+    },
+    {
+      "correction_id": "SEC-CORR-20261227-002",
+      "correction_type": "MAIN_REVIEW_ENFORCEMENT_GAP_AND_DIRECT_PUSH_SUSPENSION",
+      "related_ruleset_id": 28352035,
+      "source_main_sha": "35ea31f87a641ba91229957b9a6cc6ab3725f104",
+      "observed_ruleset": {
+        "enforcement": "active",
+        "rules": [
+          "deletion",
+          "non_fast_forward"
+        ],
+        "requires_pull_request": false,
+        "required_approving_review": false,
+        "bypass_actors": [],
+        "current_user_can_bypass": "never"
+      },
+      "host2_effective_permission": "write",
+      "prior_direct_main_authorization": "OWNER_AUTHORIZED_AND_RULESET_ALLOWS; NOT_YET_USED_OR_PROVEN_BY_HOST",
+      "new_governance_state": "OWNER_AUTHORIZATION_SUSPENDED_PENDING_TECHNICAL_RULESET_ENFORCEMENT",
+      "technical_lock_status": "NOT_APPLIED; live Ruleset still permits normal collaborator fast-forward pushes",
+      "required_ruleset_target": [
+        "pull_request_required",
+        "at_least_one_approval",
+        "require_code_owner_review",
+        "dismiss_stale_reviews",
+        "require_approval_of_most_recent_push",
+        "require_all_review_conversations_resolved",
+        "no_bypass_actors"
+      ],
+      "workflow_scanner_boundary": "DEFENSE_IN_DEPTH_ONLY_NOT_A_MAIN_MERGE_GATE",
+      "reason": "Host-002 retains effective Write to the entire public LAB workspace. The current Main Ruleset only blocks deletion and non-fast-forward updates. Owner has suspended direct-Main authorization immediately as a governance hold, but enforcement requires a repository Ruleset mutation unavailable through the currently connected GitHub read/write file tools.",
+      "execution_authorized": false,
+      "merge_authorized": false,
+      "private_promotion_authorized": false,
+      "recorded_at_utc": "2026-12-27T19:23:43.235Z",
+      "append_only": true,
+      "status": "GOVERNANCE_HOLD_ACTIVE_TECHNICAL_ENFORCEMENT_PENDING"
     }
   ],
   "security_correction_updates": [
