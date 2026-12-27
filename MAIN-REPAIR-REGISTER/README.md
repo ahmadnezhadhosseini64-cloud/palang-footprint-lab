@@ -79,3 +79,25 @@ Keep LAB content synthetic/sanitized. No private RAHM event rows, owner raw inpu
 
 Documentation-only status refresh. No application test or private-engineering validation is claimed. Keep this register OPEN_END / append-only and use the exact current Main SHA as the next comparison base.
 
+
+
+---
+
+## Owner authorization — HOST-002 direct Main contribution boundary — 2026-12-27
+
+**Independent observer sample:** 2026-12-27T11:15:38.632Z / 2026-12-27T14:45:38.632+03:30 / 2026-12-27T12:15:38.632+01:00. Application/runtime observation, not an external cryptographic TSA timestamp. GitHub source commit time and post-merge read-back time must be recorded separately.
+
+### Owner decision
+- Owner explicitly authorizes GitHub account `mohamadhaanvaziri-wq` (HOST-002) to make direct commits/pushes to the public LAB repository's `main` without requiring a separate owner approval for each change.
+- The authorization is limited to this public LAB repository. It does not grant access to Mother, private RAHM, or private operational data; it does not transfer repository ownership or Admin authority.
+- Deletion of `refs/heads/main` must remain prohibited. Force pushes / non-fast-forward updates must remain prohibited. Preserve the active deletion and non-fast-forward protections.
+- All contributions must remain attributable through GitHub account, author, committer, commit SHA, source branch/ref, source/merge timestamps and direct Main read-back. Record PR actor and merger separately when a PR is used.
+- The public LAB workspace remains sanitized; no private RAHM ledger rows, owner-private payloads, private CI logs, credentials or secrets may be copied into LAB.
+
+### Exact implementation state — do not overstate
+- The currently read Ruleset `COPY3-LAB-MAIN-PROTECTION` (ID `28352035`) is active on `refs/heads/main`; it currently includes a `pull_request` rule and therefore still requires PR-based promotion. It also has deletion and non-fast-forward protections, and no bypass actors.
+- The owner authorization is recorded, but the Ruleset change that removes only the PR requirement has **NOT YET BEEN APPLIED**. The available GitHub connection in this execution supports Ruleset GET/read-back only, not Ruleset mutation. Therefore direct push to Main is **AUTHORIZED BY OWNER / NOT YET ENABLED BY GITHUB SETTINGS**.
+- Required settings outcome: remove the `pull_request` requirement from this Main Ruleset while retaining `deletion` and `non_fast_forward`. Do not add a bypass actor and do not weaken either retained protection. After the change, re-read the exact Ruleset and test the effective permission without attempting to delete or force-update Main.
+
+### Open-ended continuation
+This owner directive is appended under the existing Main Repair Register and existing Golden Return Dock. It creates no new root, queue, mission, task, connection, ledger, or event sequence. Keep `OPEN_END = TRUE`. Any failure to apply the GitHub Ruleset change remains an explicit external/settings blocker until independently read back.
