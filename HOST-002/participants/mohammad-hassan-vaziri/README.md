@@ -2,7 +2,7 @@
 
 ## Current verified connection and first-write status — 2026-12-27
 
-The connected GitHub session has a fresh effective collaborator permission read-back of `write` for `mohamadhaanvaziri-wq`, and the repository permission read-back reports `push=true`, `admin=false`. The first account-attributed branch, commit and PR are recorded in [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197), currently OPEN and not merged. The append-only evidence and independent time anchor are recorded at [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](../../../docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).
+The connected GitHub session has a fresh effective collaborator permission read-back of `write` for `mohamadhaanvaziri-wq`, and the repository permission read-back reports `push=true`, `admin=false`. The first account-attributed branch, commit and PR are recorded in [PR #197](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197), merged by squash into LAB `main` as `5ecdd7542370ce63dda8245c56808cbd36f69beb`. The append-only evidence and independent time anchor are recorded at [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](../../../docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).
 
 The pending-invitation wording below is a historical pre-admission snapshot and is superseded for current operations by this verified evidence.
 
