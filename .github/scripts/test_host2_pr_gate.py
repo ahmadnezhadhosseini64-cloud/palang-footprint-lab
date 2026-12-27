@@ -63,8 +63,8 @@ class Host2GateTests(unittest.TestCase):
   with self.assertRaisesRegex(Host2GateError,"EXPLICIT_TOP_LEVEL_PERMISSIONS_REQUIRED"):
    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"on:\n  push:\n")
  def test_pinned_action_is_allowed(self):
-  validate_workflow_privilege_boundary(".github/workflows/safe.yml",b"permissions:\\n  contents: read\\njobs:\\n  test:\\n    steps:\\n      - uses: actions/checkout@"+b"a"*40+b"\\n")
+  validate_workflow_privilege_boundary(".github/workflows/safe.yml",b"permissions:\n  contents: read\njobs:\n  test:\n    steps:\n      - uses: actions/checkout@"+b"a"*40+b"\n")
  def test_unpinned_action_is_forbidden(self):
   with self.assertRaisesRegex(Host2GateError,"ACTION_NOT_SHA_PINNED"):
-   validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\\n  contents: read\\njobs:\\n  test:\\n    steps:\\n      - uses: actions/checkout@v4\\n")
+   validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\n  contents: read\njobs:\n  test:\n    steps:\n      - uses: actions/checkout@v4\n")
 if __name__=="__main__": unittest.main()
