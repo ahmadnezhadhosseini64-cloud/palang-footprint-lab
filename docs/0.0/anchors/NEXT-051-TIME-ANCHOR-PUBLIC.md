@@ -58,3 +58,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Time source: ChatGPT time service and public GitHub Main/ref read-backs; not a cryptographic TSA.
 - A new owner interaction is recorded in the authorized private behavior-trace layer. This public projection records only that a sanitized continuity pointer exists; it does not publish owner text, private identifiers, private source/ledger hashes, private repository names or credentials.
 - Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open and governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0008 — public-safe continuity read-back
+
+- Previous observation: NT-20261228-0007. Independent observer time: 2026-12-28T03:19:10+03:30 / 2026-12-27T23:49:10Z / 2026-12-28T00:49:10+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main: 7c74df03fe6b39b8fb5587d09b2d7ac3cfc8f810; source time 2026-12-27T23:48:27Z; fixed public anchor blob 52ddf0b19e0244e48b33267746016c6cd33f0db3.
+- The public projection records only that the private owner interaction has a sanitized continuity pointer. No owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
