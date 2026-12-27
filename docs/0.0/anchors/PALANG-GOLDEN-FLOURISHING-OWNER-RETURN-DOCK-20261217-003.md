@@ -47,3 +47,10 @@ The activity register distinguishes authenticated GitHub actors from self-declar
 No private Main SHA, private ledger row or private execution payload is published here.
 
 Observation time: 2026-12-27T18:19:50.407Z UTC; 2026-12-27T21:49:50.407+03:30 Tehran (timezone conversion of the same runtime timestamp; not a separate trusted time source).
+
+
+## Attribution correction — LAB PR #198 and connector-session evidence — 2026-12-27
+
+LAB PR #198 is the owner-account post-merge reconciliation after Host-002 PR #197. Its PR author, merger, and all eight commit author/committer identities are the owner GitHub account. The branch name contains `palang-yar`, but that is a self-declared claim, not independent identity proof; classify it as `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED`, not Host-002. It is backfilled in `HOST-REGISTRY.json` as `historical:LAB-PR-198` with source SHAs and Main read-back.
+
+The existing `authorized-tasks.json` records `WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION`. Preserve this as a Host-002-session observation; the owner session has not independently reverified the separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API and PR #197. Do not conflate these two capabilities.
