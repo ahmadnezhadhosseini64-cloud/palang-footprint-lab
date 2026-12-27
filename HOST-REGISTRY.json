@@ -350,7 +350,7 @@
       "workflow_run_attempt": 1,
       "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52150111166",
       "recorded_at_utc": "2026-12-27T18:09:38.910882+00:00",
-      "readback_status": "AWAITING_POST_PUSH_READBACK",
+      "readback_status": "VERIFIED",
       "ref": "refs/heads/main",
       "before_sha": "e90c45039e13d8cf348ab96846ff8124fd15c68e",
       "after_sha": "c76c535e317df2b43f4617f6547756954e361c23",
@@ -374,7 +374,10 @@
       "actor_role": "OWNER_GITHUB_ACCOUNT",
       "executor_claim": "PALANG-YAAR",
       "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED",
-      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED",
+      "readback_main_sha": "5b4f32090b7588351ae04de7b8e96657bcff78d9",
+      "readback_registry_blob_sha": "080a82160a03064cfc4c6f8b7d47dd14eb7262b8",
+      "readback_timestamp_utc": "2026-12-27T18:09:41.482995+00:00"
     }
   ]
 }
