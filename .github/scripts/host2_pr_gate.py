@@ -21,6 +21,8 @@ def validate_workflow_privilege_boundary(path, raw):
  if re.search(r"(?im)^\s*(?:actions|attestations|checks|contents|deployments|discussions|id-token|issues|organization-projects|packages|pages|pull-requests|repository-projects|security-events|statuses|workflows)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
  if re.search(r"(?im)^\s*persist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
  if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
+ for action_ref in re.findall(r"(?m)^\s*-\s*uses:\s*([^\s#]+)",text):
+  if not action_ref.startswith("./") and not re.search(r"@[0-9a-f]{40}$",action_ref): raise Host2GateError("ACTION_NOT_SHA_PINNED:"+path)
 
 def validate_host2_submission(event,changed_paths,content_lookup):
  if not isinstance(event,dict): raise Host2GateError("GITHUB_EVENT_INVALID")
