@@ -1,0 +1,48 @@
+name: Palang ON-OFF Chaos Case Contract
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/chaos_lab/**"
+      - "tests/chaos_lab/**"
+      - "docs/0.0/anchors/NEXT-051-ON-OFF-EXCAVATION-HYPOTHESIS-ENGINE-20261228-PUBLIC.md"
+      - ".github/workflows/palang-chaos-case-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/chaos_lab/**"
+      - "tests/chaos_lab/**"
+      - "docs/0.0/anchors/NEXT-051-ON-OFF-EXCAVATION-HYPOTHESIS-ENGINE-20261228-PUBLIC.md"
+      - ".github/workflows/palang-chaos-case-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-chaos-case-contract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  synthetic-hypothesis-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run positive and adversarial ON-OFF tests
+        run: python -m unittest discover -s tests/chaos_lab -v
+      - name: Verify the synthetic fixtures
+        run: |
+          python scripts/chaos_lab/case_contract.py --case tests/chaos_lab/fixtures/case-on-positive.json
+          python scripts/chaos_lab/case_contract.py --case tests/chaos_lab/fixtures/case-on-expected-failure.json
+          python scripts/chaos_lab/case_contract.py --case tests/chaos_lab/fixtures/case-off-blocked.json
+          python scripts/chaos_lab/case_contract.py --case tests/chaos_lab/fixtures/case-on-positive.json --asset tests/chaos_lab/fixtures/reference-asset-preserved.json
+          python scripts/chaos_lab/case_contract.py --case tests/chaos_lab/fixtures/case-on-positive.json --asset tests/chaos_lab/fixtures/reference-asset-derivative.json
