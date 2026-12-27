@@ -54,3 +54,37 @@ Public LAB access only. No access to Mother, RAHM/Copy2, MASTER, private ledgers
 ## Append-only continuation rule
 
 This file is the initial invitation-state anchor for HOST-002. Later acceptance, permission, repository-entry, first-write, PR, review, merge, and closeout evidence must be appended as dated sections or linked immutable evidence. Do not overwrite this initial state or backdate later events.
+
+
+## Append-only GitHub documentation audit and permission-semantics correction — 2026-12-27
+
+### Official documentation findings
+- LAB repository owner is a personal GitHub user account (`owner.type = User`), not an organization; repository visibility is public.
+- GitHub's personal repository invitation guide specifies Settings → Collaborators → Add people → select the exact username → Add NAME to REPOSITORY. The documented flow does not present an organization-style role selector.
+- GitHub states personal-repository collaborators can pull (read) and push (write). Thus the owner's observed Add-people action is the correct collaborator invitation flow. Once accepted, the expected collaborator permission is `write`.
+- GitHub's open repository invitation object has its own `permissions` field. The List repository invitations endpoint requires an authenticated repository administrator and the required fine-grained token permission.
+- The Get repository permissions for a user endpoint checks the effective permission/role of a collaborator. It is not the pending invitation object.
+
+### Exact evidence boundary
+- Owner-provided Settings read-back: `Pending Invite`, `Awaiting mohamadhaanvaziri-wq’s response`, 1 invitation, 0 accepted collaborators.
+- Connector collaborator permission read-back at `2026-12-27T07:43:08+03:30`: `read`.
+- That `read` value does **not** prove that the pending invitation is read-only; it is not a direct read of the invitation object's `permissions` field.
+- The current GitHub connector does not expose the `GET /repos/{owner}/{repo}/invitations` endpoint; the invitation's own `permissions` field remains `NOT_DIRECTLY_READ`.
+- No invitation was cancelled, resent, or modified during this audit.
+- Acceptance and effective `write` remain unverified until the host accepts and the active collaborator permission is re-read.
+
+### Operational conclusion
+The invitation flow was performed correctly for a personal-account repository. No missing Write dropdown or second invitation is required. The only immediate human action is acceptance by `mohamadhaanvaziri-wq`. After acceptance, verify active collaborator membership, effective `write`, the separate GitHub OAuth authorization in the host's own ChatGPT account, and the first-write branch/commit/PR proof.
+
+### Independent observation times for this audit
+- API permission read-back time: `2026-12-27T07:43:08+03:30` (Asia/Tehran)
+- UTC equivalent: `2026-12-27T04:13:08Z`
+- Europe/Berlin equivalent: `2026-12-27T05:13:08+01:00`
+- Time source: offset-aware session time source called immediately after the API read-back; application time, not a cryptographic TSA timestamp.
+
+### Official GitHub sources
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- https://docs.github.com/en/rest/collaborators/invitations
+- https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+
