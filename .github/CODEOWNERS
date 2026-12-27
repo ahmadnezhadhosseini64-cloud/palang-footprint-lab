@@ -1,0 +1,3 @@
+# Request owner review on every LAB PR. This routes review/notification only;
+# it is NOT a merge restriction unless the repository Ruleset requires code-owner approval.
+* @ahmadnezhadhosseini64-cloud
