@@ -474,6 +474,41 @@
       "readback_main_sha": "8bbae94fba55ce5f2852155b069ffa13ef61066d",
       "readback_timestamp": "2026-12-27T11:22:24+03:30",
       "recorded_at_utc": "2026-12-27T18:22:29.563Z"
+    },
+    {
+      "receipt_id": "push:52152348723:1",
+      "event_type": "push",
+      "github_event_actor": "ahmadnezhadhosseini64-cloud",
+      "event_action": null,
+      "workflow_run_id": 52152348723,
+      "workflow_run_attempt": 1,
+      "workflow_run_url": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/actions/runs/52152348723",
+      "recorded_at_utc": "2026-12-27T18:27:31.314334+00:00",
+      "readback_status": "AWAITING_POST_PUSH_READBACK",
+      "ref": "refs/heads/main",
+      "before_sha": "34fbf222c505c7d616703311aa84d9b9e421b828",
+      "after_sha": "96d65bae5161f09b3a93584fdf499d7364c8dbe4",
+      "head_commit_sha": "96d65bae5161f09b3a93584fdf499d7364c8dbe4",
+      "source_timestamp": "2026-12-27T21:57:04+03:30",
+      "pusher_name": "ahmadnezhadhosseini64-cloud",
+      "commits": [
+        {
+          "sha": "96d65bae5161f09b3a93584fdf499d7364c8dbe4",
+          "author_login": "ahmadnezhadhosseini64-cloud",
+          "committer_login": "web-flow",
+          "author_name": "ahmad.nezhadhosseini64@gmail.com",
+          "committer_name": "GitHub",
+          "author_timestamp": "2026-12-27T18:27:04Z",
+          "committer_timestamp": "2026-12-27T18:27:04Z",
+          "message": "governance: complete Host-002 workspace and attribution boundary\n\nOwner-authorized governance reconciliation; append-only source corrections.\n\nExecutor: Palang-Yaar\nAuthorization: owner-directed",
+          "metadata_status": "READ"
+        }
+      ],
+      "commit_metadata_status": "READ_EVENT_COMMIT_LIST",
+      "actor_role": "OWNER_GITHUB_ACCOUNT",
+      "executor_claim": "PALANG-YAAR",
+      "executor_claim_authenticity": "SELF_DECLARED_NOT_INDEPENDENTLY_AUTHENTICATED",
+      "execution_agent": "OWNER_ACCOUNT_EXECUTOR_UNRESOLVED"
     }
   ],
   "attribution_corrections": [
