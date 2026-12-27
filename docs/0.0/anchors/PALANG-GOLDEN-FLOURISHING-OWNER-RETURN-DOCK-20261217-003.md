@@ -33,3 +33,17 @@ LAB task-engine/scheduler are synthetic fixtures only, not the live A/B/C schedu
 The current LAB Return Dock is sanitized. Earlier public Git commits may still contain the former version. No force-push, history rewrite or deletion was performed; full public-history scrubbing is not claimed complete.
 
 `OPEN_END = TRUE`
+
+## Current public LAB / Host-002 return-dock correction — 2026-12-27
+
+LAB Main read-back: `34fbf222c505c7d616703311aa84d9b9e421b828`.
+`HOST-REGISTRY.json` blob: `87a4c68ba0519f78d92799eb34e7c3eee168827e`.
+Attribution workflow blob: `79c88ffd43c9e19796cb15a50afb578013c3e9dc`.
+
+Host-002 (`mohamadhaanvaziri-wq`) has effective LAB Write and a merged first contribution (PR #197; commit `fa009a245d862710a8efc174d07c368a84a20167`; merge `5ecdd7542370ce63dda8245c56808cbd36f69beb`). The three private repositories remain outside Host-002's access. The whole LAB repository is the workspace; no folder sandbox or task allowlist applies. Direct fast-forward Main pushes are owner-authorized; no Host-002 direct Main push has yet been observed.
+
+The activity register distinguishes authenticated GitHub actors from self-declared executor claims. Main-push receipt workflow run `52150111166` succeeded with read-back. PR-lifecycle capture remains unverified because its runs failed before job startup.
+
+No private Main SHA, private ledger row or private execution payload is published here.
+
+Observation time: 2026-12-27T18:19:50.407Z UTC; 2026-12-27T21:49:50.407+03:30 Tehran (timezone conversion of the same runtime timestamp; not a separate trusted time source).
