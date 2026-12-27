@@ -47,30 +47,49 @@
 
 این مجوز Admin نیست و مجوز تغییر تنظیمات امنیتی، Ruleset، Branch Protection، مدیریت دسترسی کاربران یا افشای سه مخزن خصوصی را نمی‌دهد.
 
-## ۵) وضعیت فعلی ثبت‌شدهٔ ورود — بدون ادعای تکمیل زودهنگام
+## ۵) وضعیت فعلی ثبت‌شدهٔ ورود — آخرین وضعیت ۲۷ دسامبر ۲۰۲۶
 
-آخرین HOST-REGISTRY.json که در Main عمومی LAB خوانده شده، این وضعیت را ثبت می‌کند:
-- Host ID: PALANG-HOST-002-66e938b0b97f
-- First experiment ID: PALANG-EXP-001-9e0a350edc62
-- GitHub username: null؛ هنوز از پروفایل خودت تأیید نشده است.
-- requested permission: write
-- invitation_status: PENDING_OWNER_INVITATION
-- acceptance_status: NOT_VERIFIED
-- activity_scope: ENTIRE_PUBLIC_REPOSITORY
-- private_repositories_access: false
+آخرین `HOST-REGISTRY.json` در Main این وضعیت را ثبت می‌کند:
+- Host ID: `PALANG-HOST-002-66e938b0b97f`
+- First experiment ID: `PALANG-EXP-001-9e0a350edc62`
+- GitHub username: `mohamadhaanvaziri-wq`
+- Invitation: `SENT_PENDING_ACCEPTANCE`
+- Acceptance: `PENDING_NOT_ACCEPTED`
+- Requested permission: `write`
+- Expected post-acceptance personal-repository collaborator permission: `write`
+- Effective Write verification: `false` until the invite is accepted and independently checked.
+- Private repository access: `false`.
 
-بنابراین هنوز نباید ادعا کنی دعوت ارسال یا پذیرفته شده، Write مؤثر داری، یا ورود کامل شده است. این‌ها مراحل جدا و قابل‌بررسی‌اند.
+مالک در GitHub Settings مشاهده کرده است: `Pending Invite` و `Awaiting mohamadhaanvaziri-wq’s response`. بنابراین دعوت ارسال شده و اکنون اقدام انسانی بعدی پذیرش آن توسط همان حساب است.
 
-## ۶) اقدام انسانی لازم برای بازکردن Write
+### تفسیر صحیح نتیجهٔ API مجوز
 
-۱. با حساب شخصی خودت در https://github.com/login وارد شو.
-۲. صفحهٔ پروفایل خودت را باز کن و Username دقیق را از نشانی پروفایل بردار؛ فقط همان نام عمومی را برای مالک بفرست. عبارت‌های نمایشی یا حدس قبلی Username محسوب نمی‌شوند.
-۳. مالک پس از دریافت Username دقیق، دعوت Collaborator با سطح Write را فقط برای مخزن LAB می‌فرستد.
-۴. دعوت را خودت، در همان حساب GitHub، بپذیر.
-۵. پس از پذیرش، GitHub را جداگانه در حساب ChatGPT خودت متصل/Authorize کن و در صورت نمایش انتخاب مخزن، فقط LAB را انتخاب کن.
-۶. از نشست GPT-6 خودت بخواه با مخزن LAB تعامل واقعی انجام دهد. دسترسی مؤثر را با مشاهدهٔ مجوز Collaborator و یک اقدام نوشتن مجاز در شاخهٔ مستقل و قابل‌بازخوانی اثبات کن.
+در بازخوانی فعلی، endpoint زیر مقدار `read` برگرداند:
+`GET /repos/ahmadnezhadhosseini64-cloud/palang-footprint-lab/collaborators/mohamadhaanvaziri-wq/permission`
 
-هیچ رمز عبور، Passkey، اثرانگشت، کد یک‌بارمصرف، Recovery Code، Cookie یا Token را برای مالک، پلنگ‌یار یا هیچ GPT نفرست. فقط Username عمومی لازم است.
+این endpoint مجوز مؤثر/نقش Collaborator را بررسی می‌کند؛ شیء دعوت باز و فیلد `permissions` آن را مستقیماً نمی‌خواند. بنابراین مقدار `read`، مدرک read-only بودن دعوتِ پذیرفته‌نشده نیست.
+
+GitHub برای دعوت‌های باز endpoint جداگانه‌ای دارد:
+`GET /repos/{owner}/{repo}/invitations`
+که شیء دعوت و فیلد `permissions` آن را برمی‌گرداند. این اتصال فعلی نتوانست آن فهرست را مستقیماً بخواند؛ پس مقدار دعوت ثبت‌شده را جعل یا حدس قطعی نمی‌کنیم.
+
+با این حال، مخزن LAB متعلق به حساب شخصی GitHub است، نه سازمان. مستند رسمی GitHub می‌گوید همکاران مخزن شخصی پس از پذیرش می‌توانند Pull و Push انجام دهند. در مسیر رسمی دعوت مخزن شخصی، انتخاب حساب و زدن `Add NAME to REPOSITORY` مسیر صحیح است و نبودن Role dropdown نقص دعوت محسوب نمی‌شود.
+
+مراجع رسمی:
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository
+- https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository
+- https://docs.github.com/en/rest/collaborators/invitations
+- https://docs.github.com/en/rest/collaborators/collaborators#get-repository-permissions-for-a-user
+
+## ۶) اقدام انسانی لازم در این مرحله
+
+۱. با حساب شخصی `mohamadhaanvaziri-wq` وارد GitHub شو.
+۲. Notifications و ایمیل متصل به همین حساب را برای دعوت `palang-footprint-lab` بررسی کن.
+۳. دعوت را خودت با همان حساب **Accept** کن.
+۴. پس از پذیرش، به مالک/پلنگ‌یار خبر بده تا عضویت و مجوز مؤثر `write` از منبع GitHub بازخوانی شود.
+۵. دعوت را حذف، لغو یا دوباره ارسال نکن؛ در حال حاضر دعوت ثبت‌شده در انتظار پذیرش است.
+
+پذیرش Collaborator و اتصال GitHub به ChatGPT دو اقدام جدا هستند. پس از پذیرش، OAuth حساب خودت را جداگانه برقرار کن و سپس آزمون واقعی اولین Branch/Commit/PR را طبق `HOST-002/FIRST-WRITE-VERIFICATION.md` انجام بده.
 
 ## ۷) OAuth و Write دو چیز جدا هستند
 
