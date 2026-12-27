@@ -194,7 +194,7 @@ jobs:
           receipt["readback_timestamp_utc"] = datetime.now(timezone.utc).isoformat()
           with open(path, "w", encoding="utf-8") as handle:
               json.dump(registry, handle, ensure_ascii=False, indent=2)
-              handle.write("\\n")
+              handle.write("\n")
           PY
           git add HOST-REGISTRY.json
           git commit -m "chore(host-registry): confirm read-back $RECEIPT_ID"
