@@ -25,3 +25,18 @@
 ## Append-only update rule
 
 New observations append with previous ID, local Main SHA/blob, independent read-back timestamp, public runner/test scope, and open public security tasks. Do not copy private event text or source evidence here.
+
+
+## Observation NT-20261228-0005 — public LAB safety and ON/OFF read-back
+
+- Previous LAB observation: NT-20261228-0003. Independent observer time: 2026-12-28T03:10:28+03:30 / 2026-12-27T23:40:28Z / 2026-12-28T00:40:28+01:00.
+- Time source: ChatGPT time service; corroborated by public GitHub Main/ref/blob and workflow read-backs; not a cryptographic TSA.
+- Current LAB Main: 7e4e2f03c0be026e67f5ee30afdac357b31b369d; source commit time 2026-12-27T23:29:22Z; pre-append public anchor blob f37deecda7f3e3d6301e6f5937ff46f63df3451f.
+- Role-anchor PR #229 merged at 7409055f2f1e8fcec58449ae0e7c1d48302421e9; current Main is 2 commits ahead / 0 behind.
+- ON/OFF and immutable-reference engine PR #230 merged at 2d46315513b28b3b49a134ed8c0d137aaf2fd44a. Exact candidate 5c397d044f7b82d9c5d684222098be22db25a654 had successful visible hosted jobs: synthetic ON/OFF contract tests, Host-002 admission tests, PR safety scan and runner probe. Proof scope PUBLIC_SYNTHETIC_ONLY.
+- Current Main read-only metadata snapshot and hosted-runner diagnostic probe both succeeded with visible steps.
+- Host attribution workflow blob 0688a5dafe98a3c0ef1943b28ef2566f450a83a1 declares contents:read only, does not mutate HOST-REGISTRY, and requires independent read-back for receipts.
+- Automatic GPR receiver ACK workflow is absent from Main (GitHub contents read returned 404); the verifier test workflow asserts that it remains absent. GPR remains OFF; no automatic ACK is active.
+- Active Ruleset 28352035 still has only deletion and non_fast_forward rules. PR requirement and approving review are absent. Host-002 effective collaborator permission remains write. Governance hold is recorded, but this is not a technical lock. Owner must enable required PR, approving review, CODEOWNERS review and stale-review protections in repository Settings, then request independent live read-back.
+- No private repository names, private source SHAs, private PR/run/job IDs, owner payloads, private ledger content or credentials are recorded in this public projection.
+- OPEN_END = TRUE.
