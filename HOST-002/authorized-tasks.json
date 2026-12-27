@@ -24,7 +24,7 @@
   "permission_api_readback": "write",
   "permission_api_readback_time": "2026-12-27T11:09:49+03:30",
   "permission_api_interpretation": "Fresh effective collaborator permission endpoint read-back for mohamadhaanvaziri-wq; returned write.",
-  "permission_semantics": "Requested target permission under the personal-repository collaborator policy; not effective access until invitation acceptance and post-acceptance read-back.",
+  "permission_semantics": "Current effective collaborator write is verified by direct permission read-back and successful account-attributed branch/commit/PR; invitation-pending wording is historical and no longer describes current state.",
   "effective_permission_verified": true,
   "historical_pre_admission_permission_api_readback": "read",
   "historical_pre_admission_permission_api_readback_time": "2026-12-27T07:43:08+03:30",
