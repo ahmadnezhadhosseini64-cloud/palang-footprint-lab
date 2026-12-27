@@ -12,7 +12,7 @@
       "requested_permission": "write",
       "invitation_status": "ACTIVE_COLLABORATOR_WRITE_VERIFIED",
       "acceptance_status": "OPERATIONALLY_CONFIRMED_BY_EFFECTIVE_PERMISSION_AND_FIRST_WRITE",
-      "last_independent_observation": "2026-12-27T11:09:49+03:30",
+      "last_independent_observation": "2026-12-27T11:22:50+03:30",
       "observed_permission_api_value": "write",
       "write_permission_verified": true,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
@@ -27,11 +27,11 @@
       "invitation_flow": "PERSONAL_REPOSITORY_SETTINGS_ADD_PEOPLE",
       "invitation_flow_verified": true,
       "invitation_permission_ui_selector": "NO_ROLE_PICKER_IN_DOCUMENTED_PERSONAL_REPOSITORY_FLOW",
-      "next_required_action": "Review PR #197 under the active Main protection rules; merge only after required review and checks.",
+      "next_required_action": "Continue authorized Host-002 engineering on public LAB. PR #197 is merged; future Main changes remain subject to the active Main protection rules and required PR review/checks.",
       "first_write_branch": "host-002/first-write-proof-20261227",
       "first_write_commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
       "first_write_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197",
-      "first_write_pr_state": "OPEN_NOT_MERGED",
+      "first_write_pr_state": "MERGED",
       "github_connector_status": "WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION",
       "independent_time_anchor": {
         "source": "independent application time source",
@@ -39,7 +39,13 @@
         "utc": "2026-12-27T07:39:49Z",
         "berlin": "2026-12-27T08:39:49+01:00"
       },
-      "test_execution": "NOT_RUN"
+      "test_execution": "NOT_RUN",
+      "first_write_pr_merged_at": "2026-12-27T07:50:49Z",
+      "first_write_pr_merge_method": "squash",
+      "first_write_pr_merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+      "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
+      "first_write_final_pr_head_sha": "3ba7fdfdca4fd1e58e89d0e64b0af91b75954e6c",
+      "main_readback_observation_time": "2026-12-27T11:22:50+03:30"
     }
   ]
 }
