@@ -50,3 +50,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The fixed public time-anchor file was fetched again from Main; NT-0005 and NT-0006 are present and the blob SHA matches. The anchor-update PR is merged.
 - Public ON/OFF tests remain PUBLIC_SYNTHETIC_ONLY. Host-002 Main-protection Ruleset gap remains open; governance hold is not a technical lock. No private evidence is copied here.
 - NEXT-051 remains the sole queue; OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0007 — public-safe owner-interaction pointer
+
+- Previous observation: NT-20261228-0006. Independent observer time: 2026-12-28T03:13:43+03:30 / 2026-12-27T23:43:43Z / 2026-12-28T00:43:43+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref read-backs; not a cryptographic TSA.
+- A new owner interaction is recorded in the authorized private behavior-trace layer. This public projection records only that a sanitized continuity pointer exists; it does not publish owner text, private identifiers, private source/ledger hashes, private repository names or credentials.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open and governance hold is not a technical lock. OPEN_END = TRUE.
