@@ -119,3 +119,13 @@ Settings action remains OPEN:
 https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/settings/rules/28352035
 
 Keep this item in the existing Return Dock / NEXT-051. `OPEN_END = TRUE`.
+
+
+## NEXT-051 bidirectional learning and permanent time anchor — 2026-12-28
+
+- Fixed child anchor: `docs/0.0/anchors/NEXT-051-BIDIRECTIONAL-LEARNING-TIME-ANCHOR-20261228-PUBLIC.md`.
+- Draft PR: #229.
+- Independent observer time: 2026-12-28T01:56:56+03:30 / 2026-12-27T22:26:56Z / 2026-12-27T23:26:56+01:00 (application time source; not a cryptographic TSA).
+- Contract: ON/OFF excavation; positive and negative test design; root-cause repair and regression prevention; immutable chained time observations; role-specific evidence boundaries; four distinct repository roots; no new queue/root/event family.
+- State: proposed on branch; not yet Main-accepted. Preserve this distinction until merge and independent Main read-back.
+- NEXT-051 remains the sole queue; OPEN_END = TRUE.
