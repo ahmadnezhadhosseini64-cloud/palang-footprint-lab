@@ -12,7 +12,7 @@
       "requested_permission": "write",
       "invitation_status": "ACTIVE_COLLABORATOR_WRITE_VERIFIED",
       "acceptance_status": "OPERATIONALLY_CONFIRMED_BY_EFFECTIVE_PERMISSION_AND_FIRST_WRITE",
-      "last_independent_observation": "2026-12-27T11:22:50+03:30",
+      "last_independent_observation": "2026-12-27T11:28:20+03:30",
       "observed_permission_api_value": "write",
       "write_permission_verified": true,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
@@ -27,7 +27,7 @@
       "invitation_flow": "PERSONAL_REPOSITORY_SETTINGS_ADD_PEOPLE",
       "invitation_flow_verified": true,
       "invitation_permission_ui_selector": "NO_ROLE_PICKER_IN_DOCUMENTED_PERSONAL_REPOSITORY_FLOW",
-      "next_required_action": "Continue authorized Host-002 engineering on public LAB. PR #197 is merged; future Main changes remain subject to the active Main protection rules and required PR review/checks.",
+      "next_required_action": "Continue authorized Host-002 engineering on public LAB. PR #197 first-write and PR #201 post-merge status reconciliation are merged; ordinary LAB work proceeds through branch, PR, safety scan and applicable Main rules.",
       "first_write_branch": "host-002/first-write-proof-20261227",
       "first_write_commit_sha": "fa009a245d862710a8efc174d07c368a84a20167",
       "first_write_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/197",
@@ -45,7 +45,13 @@
       "first_write_pr_merge_commit_sha": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
       "verified_main_head_after_merge": "5ecdd7542370ce63dda8245c56808cbd36f69beb",
       "first_write_final_pr_head_sha": "3ba7fdfdca4fd1e58e89d0e64b0af91b75954e6c",
-      "main_readback_observation_time": "2026-12-27T11:22:50+03:30"
+      "main_readback_observation_time": "2026-12-27T11:28:20+03:30",
+      "post_merge_reconciliation_pr": "https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/201",
+      "post_merge_reconciliation_pr_state": "MERGED",
+      "post_merge_reconciliation_pr_merged_at": "2026-12-27T07:58:04Z",
+      "post_merge_reconciliation_pr_merge_method": "squash",
+      "post_merge_reconciliation_pr_merge_commit_sha": "a0e40f7b76c872b729094671235685a6ff9c7f7f",
+      "verified_main_head_after_reconciliation": "a0e40f7b76c872b729094671235685a6ff9c7f7f"
     }
   ]
 }
