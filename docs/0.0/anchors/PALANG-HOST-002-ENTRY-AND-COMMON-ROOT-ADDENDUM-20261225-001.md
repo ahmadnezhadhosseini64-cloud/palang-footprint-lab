@@ -39,3 +39,10 @@ This section supersedes earlier pending-status statements. Earlier records remai
 - The Main-push receipt path succeeded once with independent read-back (run `52150111166`). PR-lifecycle runs have failed before steps; that receiver remains an open infrastructure retry, not a completed control.
 
 No private payloads or private ledger records are included in LAB.
+
+
+## Attribution correction — LAB PR #198 and connector-session evidence — 2026-12-27
+
+LAB PR #198 is the owner-account post-merge reconciliation after Host-002 PR #197. Its PR author, merger, and all eight commit author/committer identities are the owner GitHub account. The branch name contains `palang-yar`, but that is a self-declared claim, not independent identity proof; classify it as `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED`, not Host-002. It is backfilled in `HOST-REGISTRY.json` as `historical:LAB-PR-198` with source SHAs and Main read-back.
+
+The existing `authorized-tasks.json` records `WRITE_CAPABILITY_OBSERVED_IN_CURRENT_CONNECTED_SESSION`. Preserve this as a Host-002-session observation; the owner session has not independently reverified the separate ChatGPT connector. GitHub Collaborator Write is separately proven by permission API and PR #197. Do not conflate these two capabilities.
