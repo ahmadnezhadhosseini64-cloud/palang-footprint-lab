@@ -10,8 +10,11 @@
       "first_experiment_id": "PALANG-EXP-001-9e0a350edc62",
       "github_username": "mohamadhaanvaziri-wq",
       "requested_permission": "write",
-      "invitation_status": "PENDING_OWNER_INVITATION",
-      "acceptance_status": "NOT_VERIFIED",
+      "invitation_status": "SENT_PENDING_ACCEPTANCE",
+      "acceptance_status": "PENDING_NOT_ACCEPTED",
+      "last_independent_observation": "2026-12-27T07:29:36+03:30",
+      "observed_permission_api_value": "read",
+      "write_permission_verified": false,
       "activity_scope": "ENTIRE_PUBLIC_REPOSITORY",
       "task_allowlist_required": false,
       "private_repositories_access": false
