@@ -10,4 +10,4 @@
 
 برای تغییر نیازمند review از branch/PR استفاده کن؛ برای تغییر کم‌خطر direct fast-forward Main با حساب Host-002 مجاز است. حذف Main، force-push و non-fast-forward ممنوع است. همهٔ commitها با حساب شخصی خود میزبان باشند؛ تست اجرا‌نشده NOT RUN است.
 
-`HOST-REGISTRY.json` تنها رجیستر عمومی هویت و فعالیت است. پلنگ‌یار باید نشانگر `Executor: Palang-Yaar` و تغییر دستی مالک `Executor: Owner` داشته باشد. بدون نشانگر، عامل اجرایی حساب مالک unresolved می‌ماند.
+`HOST-REGISTRY.json` تنها رجیستر عمومی هویت و فعالیت است. GitHub actor، PR author، merger و commit author/committer مبنای انتساب‌اند. نشانگر `Executor:` فقط ادعای خوداظهاری است و هویت را احراز نمی‌کند؛ رویدادهای حساب مالک تا زمان داشتن هویت مستقل `OWNER_ACCOUNT_EXECUTOR_UNRESOLVED` می‌مانند. Main-push workflow یک بار با read-back موفق شده؛ PR-lifecycle receiver هنوز به‌علت startup failure پیش از Step اثبات نشده است.
