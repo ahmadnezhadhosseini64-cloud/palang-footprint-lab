@@ -179,3 +179,38 @@ This is an append-only continuation of the existing Host-002 return chain; no ne
 - Public LAB only. Mother, RAHM/Copy2 and MASTER were not accessed or changed.
 
 This is the latest append-only receipt in the existing Host-002 chain; no parallel root, queue, mission, task, connection, event base or ledger is created.
+
+
+## 14. Historical PR retirement and current-state authority — 2026-12-27
+
+This section is the current operational rule for old LAB pull requests. It supersedes any older prose, PR body, or proposal branch that appears to describe a still-open or pending state.
+
+### Verified merge chain
+- PR #197: CLOSED / MERGED; first-write proof.
+- PR #201: CLOSED / MERGED; post-merge status reconciliation.
+- PR #202: CLOSED / MERGED; receipt for #201.
+- PR #203: CLOSED / MERGED; publication of the #202 receipt.
+- Latest Main head after PR #203: `61503646634d8f94e88f105aac7fb6c53bbaa069`.
+
+### Retired stale, unmerged PRs
+The following 22 historical PRs were closed, not merged: #193, #192, #135, #119, #118, #117, #104, #61, #59, #43, #28, #24, #23, #22, #10, #8, #7, #6, #5, #4, #3 and #2.
+
+- Each closure received a comment explaining retirement and the revalidation rule.
+- No branch or commit was deleted; closure did not merge or discard proposed code.
+- A post-closure GitHub open-PR search returned zero results.
+- These closed PRs are historical proposals only. Their old base SHA, branch head, review status, descriptions and embedded status claims must never be treated as current Main state, active work, required review, or evidence of a current blocker.
+
+### Permanent LAB PR lifecycle rule
+1. Current operational state is derived from live GitHub PR state and direct read-back from `main`, never from an old PR body or historical prose.
+2. A merged PR is immutable historical evidence; it is not an outstanding task and must not be reintroduced as open.
+3. A closed-unmerged PR is retired history. Its branch may remain for traceability, but it is not an integration candidate.
+4. Any work still needed from a retired proposal must be compared with current `main`, selectively reapplied/rebased on a fresh branch, validated at the exact current head, and submitted as a new PR. Reopening an old PR requires explicit owner direction.
+5. Never merge an old branch merely because its PR once existed or carried a previous approval/check. Re-run applicable safety checks and current tests against the exact proposed head.
+6. This policy applies to public LAB only and grants no access to Mother, RAHM/Copy2 or MASTER.
+
+This is an append-only continuation of the existing Host-002 connection/first-write anchor chain. No new root, queue, mission, task, connection, event base or private ledger is created.
+
+
+### Independent observation time for the retirement
+- Independent application-time observation after closing the 22 stale PRs and after GitHub's open-PR search returned zero results: `2026-12-27T11:33:53+03:30` (UTC `2026-12-27T08:03:53Z`; Europe/Berlin `2026-12-27T09:03:53+01:00`).
+- This is an application time observation, not a cryptographic TSA timestamp. GitHub PR/merge timestamps and exact Main commit/blob read-backs remain separate source evidence.
