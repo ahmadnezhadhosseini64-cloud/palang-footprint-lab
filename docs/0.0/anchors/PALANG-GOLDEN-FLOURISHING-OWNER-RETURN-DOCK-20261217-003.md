@@ -883,3 +883,17 @@ Private Mother and RAHM commit identifiers and source details are intentionally 
 ### Next continuation
 Resume at `0.0` from the latest verified source state. First re-read the canonical RAHM terminal and all applicable Main refs; reconcile timestamps and SHAs; then continue the existing NEXT-051 work. Preserve all open obligations and report each as DONE WITH EVIDENCE, READY/QUEUED, or BLOCKED BY EXTERNAL ACTION. Keep this return point open after every update.
 
+
+
+## Consolidated Main-register checkpoint — 2026-12-27
+
+The single public-safe pending-Main register is `docs/0.0/REGISTERED-PENDING-MAIN-RECONCILIATION/README.md`. The temporary duplicate `MAIN-REPAIR-REGISTER/` has been removed from current Main and must not be recreated.
+
+- Source snapshot before this consolidation: LAB Main `15ae4fd7f919520a281894445ad7e19cf0155bb1`; temporary duplicate-register blob `67ecd8c567bf3b9d0956138b066c5fc19949154a`.
+- Golden anchor remains present at blob `d1b8fe1197b046ae28291c95e98a0e826fea642d` with `OPEN_END = TRUE`.
+- PR #206 published the open-ended return point; PR #207 published the temporary parking register, now consolidated into the single canonical path. PR #208 was closed as a superseded receipt branch.
+- Live open-PR search after closing PR #208 returned zero results at this checkpoint.
+- No unresolved LAB Main-bound work item was confirmed at this snapshot; future blockers must be appended to the canonical register as soon as found.
+- Independent observer checkpoint: `2026-12-27T12:14:15+03:30` (UTC `2026-12-27T08:44:15Z`; Europe/Berlin `2026-12-27T09:44:15+01:00`). Not a cryptographic TSA timestamp.
+
+Keep this single public-safe register open for future LAB Main-bound blocked work.
