@@ -90,3 +90,16 @@ The status correction in PR [#198](https://github.com/ahmadnezhadhosseini64-clou
 - No application/unit tests are claimed. PR #198's read-only safety scan and hosted-runner allocation probe both completed successfully; runner allocation is not an engineering test.
 
 This publication receipt remains within the same Host-002 anchor and existing chain; no new root, queue, mission, task, connection, event base or private ledger is created.
+
+
+## Additive Main reconciliation receipt for PR #201 — 2026-12-27
+
+- PR [#201](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/201): CLOSED / MERGED by squash.
+- GitHub-reported merged_at: `2026-12-27T07:58:04Z`.
+- Merge commit: `a0e40f7b76c872b729094671235685a6ff9c7f7f`.
+- Direct post-merge Main file read-back confirmed the corrected `HOST-REGISTRY.json` and `HOST-002-ARCHITECTURE-MAP.md`; registry JSON parsed successfully.
+- PR safety scan run `52077757367` completed successfully, including the changed-file scan step. Application/unit tests were not run because this was a documentation/status correction.
+- Independent application time observation after PR/Main/file read-back: `2026-12-27T11:28:20+03:30` (Asia/Tehran); not a cryptographic TSA timestamp.
+- Scope remained public LAB only; no action was taken in Mother, RAHM/Copy2 or MASTER.
+
+This receipt is appended to the existing Host-002 connection/first-write anchor and creates no parallel root, queue, mission, task, connection, event base or ledger.

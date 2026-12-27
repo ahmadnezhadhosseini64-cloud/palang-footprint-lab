@@ -154,3 +154,16 @@ This section is the latest operational read-back and supersedes the pending-invi
 - Effective Collaborator `write` for `mohamadhaanvaziri-wq` and the account-attributed first write are evidenced by the permission read-back and PR #197. This is not Admin authority. Mother, RAHM/Copy2 and MASTER remain outside Host-002 scope.
 - Independent application time observation after permission/PR/commit read-back: `2026-12-27T11:09:49+03:30` (UTC `2026-12-27T07:39:49Z`; Europe/Berlin `2026-12-27T08:39:49+01:00`). This is not a cryptographic TSA timestamp.
 - Application/unit tests: `NOT RUN`. The PR safety scan workflow completed successfully (run `52076449996`); the separate runner probe (`52076449986`) confirmed hosted-runner allocation only. The post-merge source evidence is recorded in [PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001](docs/0.0/anchors/PALANG-HOST-002-CONNECTION-FIRST-WRITE-ANCHOR-20261227-001.md).
+
+
+## 12. Current Main read-back after Host-002 post-merge correction — 2026-12-27
+
+- PR [#201](https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/pull/201) is CLOSED / MERGED by squash.
+- GitHub-reported merge time: `2026-12-27T07:58:04Z`.
+- Merge commit: `a0e40f7b76c872b729094671235685a6ff9c7f7f`.
+- Direct Main read-back confirmed `HOST-REGISTRY.json` blob `339e8dc335e7d4e888ba36c8fbdf152c77cec1f2` and this map blob `125cc8fcf5722e678eb01a1bff4dc19dc882a39b` after merge.
+- The PR safety scan run `52077757367` completed successfully, including the changed-file scan step. No application/unit tests were run because this was a documentation/status reconciliation.
+- Independent application time observation after PR/Main/file read-back: `2026-12-27T11:28:20+03:30` (Asia/Tehran); not a cryptographic TSA timestamp.
+- Scope remained public LAB only. Mother, RAHM/Copy2 and MASTER were not accessed or changed.
+
+This is an append-only continuation of the existing Host-002 return chain; no new root, queue, mission, task, connection, event base or private ledger is created.
