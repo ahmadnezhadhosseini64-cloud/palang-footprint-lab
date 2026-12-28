@@ -133,3 +133,13 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Active Main Ruleset 28352035 still has only deletion and non_fast_forward. Required pull request and approving review remain absent. Keep the identity-bearing signer OFF until the owner updates the Ruleset and the live configuration is independently re-read.
 - Public-only synthetic scope remains enforced. No private source, repository identifier, PR/run/job identifier, payload, digest, credential or private log is included.
 - GPR remains OFF. OPEN_END = TRUE.
+
+## Observation NT-20261228-0017 — public Sigstore bundle durability review
+
+- Previous public observation: NT-20261228-0014.
+- Independent observer time: 2026-12-28T04:12:00+03:30 / 2026-12-28T00:42:00Z / 2026-12-28T01:42:00+01:00.
+- Time source: ChatGPT time service and current Sigstore documentation plus GitHub workflow/PR read-back; not a cryptographic TSA.
+- Cosign's default signing configuration uses a TSA when appropriate; the staged verification requires at least one RFC 3161 signed timestamp. The signing job remains skipped on pull_request.
+- The staged workflow retains the Sigstore bundle as a GitHub Actions artifact for 90 days. This is not a permanent local archive. Rekor/TSA evidence is externally verifiable, but the durable bundle-retrieval/archive method still needs proof.
+- Do not solve this by granting broad contents:write to the public workflow. Keep the signer OFF until Main Ruleset 28352035 requires PR + approval and is independently read back. Then test one public-safe bundle, verify offline, and establish a durable receipt-retrieval path that does not expand public workflow write authority.
+- No private data, private identifiers, hashes or credentials are included. No production RFC 3161 token or Sigstore bundle has been generated. OPEN_END = TRUE.
