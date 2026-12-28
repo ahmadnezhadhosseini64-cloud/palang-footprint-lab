@@ -118,3 +118,14 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - On reconnection, resume from this time-anchor identity and the existing Return Dock; re-read Main state and open obligations. No new root, queue, task, mission or event family is created.
 - This record is a sanitized time observation only; no private event rows or payloads are mirrored. OPEN_END = TRUE.
 
+ 
+## Public-safe observation NT-20261228-0032 — Main promotion and read-back confirmed
+
+- Independent observer time: 2026-12-28T15:07:45+03:30 / 2026-12-28T11:37:45Z / 2026-12-28T12:37:45+01:00. Time service corroborated by public Main/ref read-back after promotion; not a cryptographic TSA or always-on daemon.
+- The public-safe owner-return checkpoint, time observation and Pin-and-Follow additions were merged to all four Main branches and independently read back. Private repository names, private refs/SHAs, private PR numbers, private source hashes, private ledger rows and private run identifiers are intentionally withheld.
+- This LAB Main merge commit: 3d222ba15ce1febd93ae70cb5cfda84913b3c300, source time 2026-12-28T11:37:09Z. Its public Return Dock, public NEXT-051 time anchor and common-root Pin-and-Follow baseline were fetched from Main and the appended markers were verified.
+- Private event state was reconciled by the owner/executor sources at EVT-0398 .546. Private ledger details are not mirrored here. The parent P0 obligation remains OPEN / IN_PROGRESS; the historical sequence-11 finding remains preserved as non-blocking and inactive.
+- The 28-Dec A/B chain remains HOLD/STALE because valid same-date OUTPUT/RECEIPT evidence is absent. The 28-Dec C target is pending at this observer point. No private execution result is represented by this public record.
+- The existing daily A/B/C cycle remains recurring with flexible Tehran targets; this public projection does not promote synthetic test evidence into private execution proof.
+- No new root, queue, task, mission, connection, ledger or event family. OPEN_END = TRUE.
+
