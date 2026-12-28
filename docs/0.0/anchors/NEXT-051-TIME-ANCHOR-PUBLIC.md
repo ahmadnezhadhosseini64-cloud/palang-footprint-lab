@@ -121,3 +121,15 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Active Main Ruleset 28352035 currently contains only deletion and non_fast_forward. It does not require pull requests or an approving review. Until those protections are enabled and independently re-read, the identity-bearing signer must remain inactive.
 - Public pilot scope remains synthetic/public-safe only. No private source, private repository identifier, private PR/run/job identifiers, private payload, private digest, credentials or private logs are present here.
 - GPR remains OFF. OPEN_END = TRUE.
+
+## Observation NT-20261228-0014 — public LAB gate and timestamp activation hold
+
+- Previous observation: NT-20261228-0013.
+- Independent observer time: 2026-12-28T04:00:05+03:30 / 2026-12-28T00:30:05Z / 2026-12-28T01:30:05+01:00.
+- Time source: ChatGPT time service and fresh public Main/ref/Ruleset/PR/Actions read-backs; not a cryptographic TSA.
+- LAB Main remains 8d8c8a74f00aeb83f8c8e68f1eaeff21dc9f357f.
+- The timestamp permission-gate regression fixture was corrected on its proposal branch. Exact-commit gate tests and public safety scan passed. This does not merge or activate the proposal.
+- The public timestamp PR's pull_request YAML validation passed; signing job was skipped on the PR event. No RFC 3161 token, signed Sigstore bundle or active production timestamp service is claimed.
+- Active Main Ruleset 28352035 still has only deletion and non_fast_forward. Required pull request and approving review remain absent. Keep the identity-bearing signer OFF until the owner updates the Ruleset and the live configuration is independently re-read.
+- Public-only synthetic scope remains enforced. No private source, repository identifier, PR/run/job identifier, payload, digest, credential or private log is included.
+- GPR remains OFF. OPEN_END = TRUE.
