@@ -142,3 +142,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - A private read-only State Reconciliation implementation is in validation. Hosted jobs failed before visible steps because a runner was not allocated; no test code executed and no PASS is claimed. Private code, event rows, repository names, hashes, PR/run/job IDs and credentials are not published here.
 - The active LAB Ruleset still does not require a pull request or approval. No ruleset bypass or direct Main write was performed. Owner action to save the required PR/review protection and an independent settings readback remain outstanding.
 - Public signer OFF; GPR OFF; public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. OPEN_END = TRUE. Append-only; prior observations unchanged.
+
+
+## Observation NT-20261228-0026 — public sanitized architecture graph pointer
+
+- Observer time: 2026-12-28T07:42:00+03:30 / 2026-12-28T04:12:00Z / 2026-12-28T05:12:00+01:00. Runtime time binding only; not a cryptographic TSA.
+- Canonical architecture graph is maintained only by the private Mother root. This public repository is a synthetic/adversarial test environment and does not become a root, queue or execution authority.
+- Four-role boundary reaffirmed: canonical owner architecture / private execution evidence / private sanitized reference / public synthetic testing.
+- Canonical chain remains POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0. Recovery location and time-evidence register are different node types.
+- A historical progress gap is preserved as an inactive, non-blocking finding; no private event rows or private source evidence are mirrored here. GPR OFF; public signer OFF. OPEN_END = TRUE.
