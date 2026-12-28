@@ -95,3 +95,16 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Host-002 effective permission remains write. Ruleset 28352035 is active but contains only deletion and non_fast_forward; it does not require PR or approval. This leaves direct fast-forward possible and remains an owner Settings action.
 - Host-attribution workflow is read-only; automatic GPR receiver ACK workflow is absent; GPR remains OFF.
 - Public ON/OFF and immutable-reference evidence remains PUBLIC_SYNTHETIC_ONLY. No private data is present. OPEN_END = TRUE.
+
+
+
+## Observation NT-20261228-0012 — public timestamp-service staging and protection boundary
+
+- Previous observation: NT-20261228-0011.
+- Independent observer time: 2026-12-28T03:48:33+03:30 / 2026-12-28T00:18:33Z / 2026-12-28T01:18:33+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref/blob/Ruleset reads; not a cryptographic TSA.
+- LAB Main at read-back: 8d8c8a74f00aeb83f8c8e68f1eaeff21dc9f357f; source commit time 2026-12-28T00:01:31Z; pre-append public anchor blob 587122a586d0031293ae521d582b0781263999c0.
+- Public proof scope remains synthetic/public-safe only. No private owner input/output, private repository names, private source SHAs, private run/job IDs, private ledger rows, payload hashes or credentials are included.
+- Ruleset 28352035 remains active but contains only deletion and non_fast_forward; it does not require PR or approving review. The host write boundary remains insufficient. An identity-bearing automatic signer must not be activated until the owner enables and independently verifies mandatory PR and approval enforcement.
+- A public-only Cosign/Sigstore RFC 3161 timestamp workflow is staged for review. It is designed with contents:read, job-scoped id-token:write, no repository write, no secrets, a public-only anchor input, explicit timestamp verification threshold and a downloadable verification bundle. The workflow is not yet merged or activated; no timestamp token or PASS is claimed.
+- Automatic GPR receiver ACK remains absent; GPR remains OFF. Host attribution remains read-only. OPEN_END = TRUE.
