@@ -108,3 +108,16 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Ruleset 28352035 remains active but contains only deletion and non_fast_forward; it does not require PR or approving review. The host write boundary remains insufficient. An identity-bearing automatic signer must not be activated until the owner enables and independently verifies mandatory PR and approval enforcement.
 - A public-only Cosign/Sigstore RFC 3161 timestamp workflow is staged for review. It is designed with contents:read, job-scoped id-token:write, no repository write, no secrets, a public-only anchor input, explicit timestamp verification threshold and a downloadable verification bundle. The workflow is not yet merged or activated; no timestamp token or PASS is claimed.
 - Automatic GPR receiver ACK remains absent; GPR remains OFF. Host attribution remains read-only. OPEN_END = TRUE.
+
+## Observation NT-20261228-0013 — public-only runner and timestamp pilot state
+
+- Previous observation: NT-20261228-0012.
+- Independent observer time: 2026-12-28T03:57:27+03:30 / 2026-12-28T00:27:27Z / 2026-12-28T01:27:27+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref/blob/Ruleset/Actions reads; not a cryptographic TSA.
+- LAB Main at read-back: 8d8c8a74f00aeb83f8c8e68f1eaeff21dc9f357f; source commit time 2026-12-28T00:01:31Z.
+- Public hosted runner diagnostic and admission-gate unit tests completed with visible steps and success. This proves only public synthetic LAB execution.
+- The narrow timestamp OIDC permission-gate test fixture was corrected on its proposal branch; exact-commit gate unit tests and the public PR safety scan passed. These remain proposal-branch checks, not Main activation.
+- The public timestamp workflow's pull-request YAML validation passed; its signing job was skipped on the PR event as intended. No RFC 3161 token, signed bundle or active timestamp service is claimed.
+- Active Main Ruleset 28352035 currently contains only deletion and non_fast_forward. It does not require pull requests or an approving review. Until those protections are enabled and independently re-read, the identity-bearing signer must remain inactive.
+- Public pilot scope remains synthetic/public-safe only. No private source, private repository identifier, private PR/run/job identifiers, private payload, private digest, credentials or private logs are present here.
+- GPR remains OFF. OPEN_END = TRUE.
