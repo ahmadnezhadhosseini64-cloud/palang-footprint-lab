@@ -119,3 +119,16 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The four-role time-anchor update was merged. This LAB record contains no private repository names, private Main SHAs, private PR/run/job identifiers, private source/payload hashes, owner text, credentials or private logs.
 - Ruleset 28352035 remains active with deletion and non_fast_forward only; it still does not require PR or approval. Keep the public signer OFF until required PR and approval protections are saved and independently re-read.
 - Public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. Private execution validation is not promoted to PASS. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0024 — public-safe owner-directed pause checkpoint
+
+- Previous public LAB observation: NT-20261228-0023.
+- Independent read-back time: 2026-12-28T05:44:58+03:30 / 2026-12-28T02:14:58Z / 2026-12-28T03:14:58+01:00.
+- Time source: ChatGPT live time service, sampled after fresh public Main-ref and fixed-anchor reads; runtime time anchor, not a cryptographic RFC 3161 timestamp.
+- LAB Main at read-back: 4771045ba93392230f30ee9902f810f7be73e305; source commit time 2026-12-28T02:06:44Z.
+- This repository's pre-append fixed anchor blob was a7f19d04454bfe1743f64697d994dcf1a856b113. The public-safe anchor already contained NT-0022 and NT-0023.
+- Public synthetic validation remains PUBLIC_SYNTHETIC_ONLY. Private execution validation is not promoted to PASS. No private source, repository name, PR/run/job identifier, source hash, owner payload or credential is included here.
+- Owner-directed pause: no further engineering, testing, CI, security-rule, runner, publication or code-merge work until new owner guidance arrives. This record only captures the pause and public-safe continuity state.
+- Existing LAB signer remains OFF pending the separately documented ruleset protections. This checkpoint does not change rulesets or bypass settings.
+- No new root, queue, mission, task, connection, ledger or event family. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
