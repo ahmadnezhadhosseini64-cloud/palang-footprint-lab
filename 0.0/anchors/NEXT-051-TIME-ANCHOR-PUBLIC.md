@@ -108,3 +108,14 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - A phone-based self-hosted runner was not activated; a device must be dedicated and isolated before private workflow routing is considered. External CI remains an unconfigured alternative.
 - Ruleset 28352035 remains active with deletion and non_fast_forward only; it still does not require PR or approval. Keep the public signer OFF until required PR and approval protections are saved and independently re-read.
 - Public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0023 — public-safe post-merge Main read-back
+
+- Previous public LAB observation: NT-20261228-0022.
+- Independent observer/read-back time: 2026-12-28T05:34:40+03:30 / 2026-12-28T02:04:40Z / 2026-12-28T03:04:40+01:00.
+- Time source: ChatGPT time service and fresh public LAB Main/ref/commit and fixed anchor/blob read-back; not a cryptographic TSA.
+- LAB Main after the public-safe time-anchor update: 04faec94d02c340db5c4e73d57a89686a50a15fc; source commit time 2026-12-28T02:02:51Z; public-safe anchor PR #241 merged.
+- The four-role time-anchor update was merged. This LAB record contains no private repository names, private Main SHAs, private PR/run/job identifiers, private source/payload hashes, owner text, credentials or private logs.
+- Ruleset 28352035 remains active with deletion and non_fast_forward only; it still does not require PR or approval. Keep the public signer OFF until required PR and approval protections are saved and independently re-read.
+- Public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. Private execution validation is not promoted to PASS. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
