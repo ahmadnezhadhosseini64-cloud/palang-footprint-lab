@@ -151,3 +151,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Four-role boundary reaffirmed: canonical owner architecture / private execution evidence / private sanitized reference / public synthetic testing.
 - Canonical chain remains POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0. Recovery location and time-evidence register are different node types.
 - A historical progress gap is preserved as an inactive, non-blocking finding; no private event rows or private source evidence are mirrored here. GPR OFF; public signer OFF. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0027 — public sanitized post-merge readback
+
+- Observer time: 2026-12-28T07:43:51+03:30 / 2026-12-28T04:13:51Z / 2026-12-28T05:13:51+01:00. Runtime time binding only; not a cryptographic TSA.
+- Shared four-repository Main update has been independently read back. The canonical graph is Mother-owned; this public LAB repository remains only a synthetic/adversarial environment.
+- The root chain and single-queue rule are unchanged. Historical progress gap 11 is preserved as an inactive, non-blocking finding; no private event rows or source evidence are copied to LAB.
+- LAB Ruleset remains active but still lacks required PR and approval. GPR OFF; public signer OFF. OPEN_END = TRUE.
