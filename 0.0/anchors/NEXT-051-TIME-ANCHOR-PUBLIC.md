@@ -159,3 +159,10 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Shared four-repository Main update has been independently read back. The canonical graph is Mother-owned; this public LAB repository remains only a synthetic/adversarial environment.
 - The root chain and single-queue rule are unchanged. Historical progress gap 11 is preserved as an inactive, non-blocking finding; no private event rows or source evidence are copied to LAB.
 - LAB Ruleset remains active but still lacks required PR and approval. GPR OFF; public signer OFF. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0028 — public issue identity correction
+
+- Observer time: 2026-12-28T07:48:59+03:30 / 2026-12-28T04:18:59Z / 2026-12-28T05:18:59+01:00. Runtime time binding only; not a cryptographic TSA.
+- GitHub issue numbers are repository-scoped. The existing Mother #218 is the OPEN NEXT-051 child register; the separate RAHM #218 is CLOSED. No issue, root or queue was created by this correction.
+- This public repository remains a synthetic/adversarial environment only.
