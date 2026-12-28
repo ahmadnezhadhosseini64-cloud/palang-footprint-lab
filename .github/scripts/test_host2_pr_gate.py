@@ -48,8 +48,53 @@ class Host2GateTests(unittest.TestCase):
    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"on:\n  repository_dispatch:\n")
  def test_write_scopes_are_forbidden(self):
   for scope in (b"contents: write",b"issues: write",b"pull-requests: write",b"id-token: write",b"actions: write",b"attestations: write",b"security-events: write",b"workflows: write"):
-   with self.subTest(scope=scope), self.assertRaisesRegex(Host2GateError,"WRITE_PERMISSION_FORBIDDEN"):
-    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\n  "+scope+b"\n")
+   with self.subTest(scope=scope), self.assertRaisesRegex(Host2GateError,"WORKFLOW_WRITE_PERMISSION_FORBIDDEN"):
+    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\\n  "+scope+b"\\n")
+ def test_narrow_public_timestamp_oidc_permission_is_allowed(self):
+  workflow=b"""name: Palang public anchor cryptographic timestamp
+permissions:
+  contents: read
+jobs:
+  sign-and-timestamp-public-anchor:
+    if: github.event_name != 'pull_request' && github.actor == 'ahmadnezhadhosseini64-cloud' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: cosign sign-blob --yes --bundle bundle.json anchor.md
+      - run: cosign verify-blob --bundle bundle.json --timestamp-threshold=1 anchor.md
+"""
+  validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
+ def test_timestamp_oidc_permission_wrong_path_is_rejected(self):
+  workflow=b"""permissions:
+  contents: read
+jobs:
+  sign:
+    if: github.event_name != 'pull_request' && github.actor == 'ahmadnezhadhosseini64-cloud' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: cosign sign-blob
+      - run: cosign verify-blob --timestamp-threshold=1
+"""
+  with self.assertRaisesRegex(Host2GateError,"WORKFLOW_WRITE_PERMISSION_FORBIDDEN"):
+   validate_workflow_privilege_boundary(".github/workflows/other.yml",workflow)
+ def test_timestamp_oidc_without_owner_guard_is_rejected(self):
+  workflow=b"""permissions:
+  contents: read
+jobs:
+  sign:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: cosign sign-blob
+      - run: cosign verify-blob --timestamp-threshold=1
+"""
+  with self.assertRaisesRegex(Host2GateError,"TIMESTAMP_WORKFLOW_OWNER_MAIN_GUARD_MISSING"):
+   validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
  def test_write_all_is_forbidden(self):
   with self.assertRaisesRegex(Host2GateError,"WRITE_ALL_PERMISSIONS_FORBIDDEN"):
    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions: write-all\n")
