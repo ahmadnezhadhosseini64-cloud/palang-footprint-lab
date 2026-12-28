@@ -18,7 +18,20 @@ def validate_workflow_privilege_boundary(path, raw):
  if re.search(r"\brepository_dispatch\s*:",text): raise Host2GateError("PRIVILEGED_REPOSITORY_DISPATCH_FORBIDDEN:"+path)
  if not re.search(r"(?m)^permissions\s*:",text): raise Host2GateError("EXPLICIT_TOP_LEVEL_PERMISSIONS_REQUIRED:"+path)
  if re.search(r"(?im)\bpermissions\s*:\s*write-all\b",text): raise Host2GateError("WRITE_ALL_PERMISSIONS_FORBIDDEN:"+path)
- if re.search(r"(?im)\b(?:actions|attestations|checks|contents|deployments|discussions|id-token|issues|organization-projects|packages|pages|pull-requests|repository-projects|security-events|statuses|workflows)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+ write_scopes=re.findall(r"(?im)^\\s*([a-z][a-z-]*)\\s*:\\s*write\\s*$",text)
+ if write_scopes:
+  if path != ".github/workflows/palang-public-anchor-attestation.yml" or write_scopes != ["id-token"]:
+   raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+  top=re.search(r"(?m)^permissions:\\n((?:^  .*(?:\\n|$))*)",text)
+  if not top or not re.search(r"(?m)^  contents:\\s*read\\s*$",top.group(1)) or re.search(r"(?m)^  id-token:",top.group(1)):
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOP_LEVEL_PERMISSION_INVALID:"+path)
+  job_blocks=re.findall(r"(?m)^    permissions:\\n((?:^      .*(?:\\n|$))*)",text)
+  if not any(re.search(r"(?m)^      contents:\\s*read\\s*$",b) and re.search(r"(?m)^      id-token:\\s*write\\s*$",b) and len(re.findall(r"(?m)^      [a-z-]+:",b))==2 for b in job_blocks):
+   raise Host2GateError("TIMESTAMP_WORKFLOW_JOB_PERMISSION_INVALID:"+path)
+  if not re.search(r"(?m)^    if: github\\.event_name != 'pull_request' && github\\.actor == 'ahmadnezhadhosseini64-cloud' && github\\.ref == 'refs/heads/main'$",text):
+   raise Host2GateError("TIMESTAMP_WORKFLOW_OWNER_MAIN_GUARD_MISSING:"+path)
+  if "cosign sign-blob" not in text or "cosign verify-blob" not in text or "--timestamp-threshold=1" not in text:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_VERIFICATION_REQUIREMENT_MISSING:"+path)
  if re.search(r"(?im)\bpersist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
  if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
  for action_ref in re.findall(r"\buses:\s*([^\s,#}]+)",text):
