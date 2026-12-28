@@ -1,0 +1,110 @@
+# NEXT-051-TIME-ANCHOR — public LAB projection
+
+- Stable anchor identity: NEXT-051-TIME-ANCHOR.
+- Canonical Mother anchor: docs/architecture/INTEGRATION-QUEUE/NEXT-051-TIME-ANCHOR.md.
+- Public doctrine: docs/0.0/anchors/NEXT-051-BIDIRECTIONAL-LEARNING-TIME-ANCHOR-20261228-PUBLIC.md.
+- Fixed Return Dock: PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003.
+- Sole queue: NEXT-051.
+- This fixed path is append-only. It shares a stable identity/schema with Mother and the private/sanitized projections, but stores public-safe facts only.
+- It contains no raw owner input/output, private source SHAs, private branches/PRs, private run/job IDs, event text, payload hashes, credentials or private logs.
+- This is a Git-versioned register, not a cryptographic TSA or always-on daemon.
+
+## Observation NT-20261228-0003
+
+- Independent observer time: 2026-12-28T02:56:47+03:30 / 2026-12-27T23:26:47Z / 2026-12-28T00:26:47+01:00.
+- Time source: ChatGPT time service; corroborated by public GitHub Main/ref read-back; not a cryptographic TSA.
+- Canonical Mother anchor: docs/architecture/INTEGRATION-QUEUE/NEXT-051-TIME-ANCHOR.md.
+- Role map: Mother owner-origin; RAHM private execution; MASTER sanitized reference; this LAB public idea/adversarial environment.
+- LAB Main at branch origin: 2d46315513b28b3b49a134ed8c0d137aaf2fd44a.
+- Main includes the public ON/OFF hypothesis and immutable-reference asset engine, merged after four successful hosted jobs on exact candidate 5c397d044f7b82d9c5d684222098be22db25a654; merge commit is current LAB Main.
+- Public tests cover ON positive case, expected negative case, OFF fail-closed block, no write authority, no promotion, immutable reference hash preservation, and separate derivative parentage.
+- Proof ceiling: PUBLIC_SYNTHETIC_ONLY. No private implementation or private runtime proof is inferred.
+- Live LAB Main Ruleset still needs mandatory PR/approval enforcement; governance hold is not a technical lock. External settings action remains OPEN until saved and re-read.
+- OPEN_END = TRUE.
+
+## Append-only update rule
+
+New observations append with previous ID, local Main SHA/blob, independent read-back timestamp, public runner/test scope, and open public security tasks. Do not copy private event text or source evidence here.
+
+
+## Observation NT-20261228-0005 — public LAB safety and ON/OFF read-back
+
+- Previous LAB observation: NT-20261228-0003. Independent observer time: 2026-12-28T03:10:28+03:30 / 2026-12-27T23:40:28Z / 2026-12-28T00:40:28+01:00.
+- Time source: ChatGPT time service; corroborated by public GitHub Main/ref/blob and workflow read-backs; not a cryptographic TSA.
+- Current LAB Main: 7e4e2f03c0be026e67f5ee30afdac357b31b369d; source commit time 2026-12-27T23:29:22Z; pre-append public anchor blob f37deecda7f3e3d6301e6f5937ff46f63df3451f.
+- Role-anchor PR #229 merged at 7409055f2f1e8fcec58449ae0e7c1d48302421e9; current Main is 2 commits ahead / 0 behind.
+- ON/OFF and immutable-reference engine PR #230 merged at 2d46315513b28b3b49a134ed8c0d137aaf2fd44a. Exact candidate 5c397d044f7b82d9c5d684222098be22db25a654 had successful visible hosted jobs: synthetic ON/OFF contract tests, Host-002 admission tests, PR safety scan and runner probe. Proof scope PUBLIC_SYNTHETIC_ONLY.
+- Current Main read-only metadata snapshot and hosted-runner diagnostic probe both succeeded with visible steps.
+- Host attribution workflow blob 0688a5dafe98a3c0ef1943b28ef2566f450a83a1 declares contents:read only, does not mutate HOST-REGISTRY, and requires independent read-back for receipts.
+- Automatic GPR receiver ACK workflow is absent from Main (GitHub contents read returned 404); the verifier test workflow asserts that it remains absent. GPR remains OFF; no automatic ACK is active.
+- Active Ruleset 28352035 still has only deletion and non_fast_forward rules. PR requirement and approving review are absent. Host-002 effective collaborator permission remains write. Governance hold is recorded, but this is not a technical lock. Owner must enable required PR, approving review, CODEOWNERS review and stale-review protections in repository Settings, then request independent live read-back.
+- No private repository names, private source SHAs, private PR/run/job IDs, owner payloads, private ledger content or credentials are recorded in this public projection.
+- OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0006 — public anchor Main read-back
+
+- Previous observation: NT-20261228-0005. Independent observer time: 2026-12-28T03:12:12+03:30 / 2026-12-27T23:42:12Z / 2026-12-28T00:42:12+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main after the NT-0005 update: 83ff1a5c9eb76290167bca3e82beadc83040afc9; source-change time 2026-12-27T23:41:59Z; fixed public time-anchor blob 3b9a91c9f4a2de798d63274b4ecf8a9e067efc9e.
+- The fixed public time-anchor file was fetched again from Main; NT-0005 and NT-0006 are present and the blob SHA matches. The anchor-update PR is merged.
+- Public ON/OFF tests remain PUBLIC_SYNTHETIC_ONLY. Host-002 Main-protection Ruleset gap remains open; governance hold is not a technical lock. No private evidence is copied here.
+- NEXT-051 remains the sole queue; OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0007 — public-safe owner-interaction pointer
+
+- Previous observation: NT-20261228-0006. Independent observer time: 2026-12-28T03:13:43+03:30 / 2026-12-27T23:43:43Z / 2026-12-28T00:43:43+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref read-backs; not a cryptographic TSA.
+- A new owner interaction is recorded in the authorized private behavior-trace layer. This public projection records only that a sanitized continuity pointer exists; it does not publish owner text, private identifiers, private source/ledger hashes, private repository names or credentials.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open and governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0008 — public-safe continuity read-back
+
+- Previous observation: NT-20261228-0007. Independent observer time: 2026-12-28T03:19:10+03:30 / 2026-12-27T23:49:10Z / 2026-12-28T00:49:10+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main: 7c74df03fe6b39b8fb5587d09b2d7ac3cfc8f810; source time 2026-12-27T23:48:27Z; fixed public anchor blob 52ddf0b19e0244e48b33267746016c6cd33f0db3.
+- The public projection records only that the private owner interaction has a sanitized continuity pointer. No owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0009 — public-safe private execution status pointer
+
+- Previous observation: NT-20261228-0008. Independent observer time: 2026-12-28T03:23:53+03:30 / 2026-12-27T23:53:53Z / 2026-12-28T00:53:53+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref reads; not a cryptographic TSA.
+- A private execution candidate was re-based onto the latest source lineage and remains open/draft. Its hosted checks failed before visible steps; no private code-test PASS is asserted.
+- This public projection contains no owner text, private identifiers, private repository names, private source/ledger hashes or credentials.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0010 — public-safe post-NT-0009 read-back
+
+- Previous observation: NT-20261228-0009. Independent observer time: 2026-12-28T03:27:26+03:30 / 2026-12-27T23:57:26Z / 2026-12-28T00:57:26+01:00.
+- Time source: ChatGPT time service and public GitHub Main/blob read-back; not a cryptographic TSA.
+- LAB Main: 26ee0e049ae68819e685fd4968b5d10a86cb2179; source time 2026-12-27T23:57:21Z; anchor blob 40b772c4e8a3b46bb4d9446977a58225d20a3e3a.
+- Public projection records only sanitized status of the private execution candidate; no owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
+- Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0011 — public final state and Main protection read-back
+
+- Previous observation: NT-20261228-0010. Independent observer time: 2026-12-28T03:29:12+03:30 / 2026-12-27T23:59:12Z / 2026-12-28T00:59:12+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref/Ruleset/collaborator reads; not a cryptographic TSA.
+- LAB Main: 38de988c498f425270711a4489b27b374de63584; source time 2026-12-27T23:59:07Z; pre-append public anchor blob 2e5d4982fb91894ead62c936af957c7c37e12396.
+- Host-002 effective permission remains write. Ruleset 28352035 is active but contains only deletion and non_fast_forward; it does not require PR or approval. This leaves direct fast-forward possible and remains an owner Settings action.
+- Host-attribution workflow is read-only; automatic GPR receiver ACK workflow is absent; GPR remains OFF.
+- Public ON/OFF and immutable-reference evidence remains PUBLIC_SYNTHETIC_ONLY. No private data is present. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0022 — public-safe continuity and security boundary
+
+- Previous public LAB observation: NT-20261228-0011.
+- Independent observer time: 2026-12-28T05:28:37+03:30 / 2026-12-28T01:58:37Z / 2026-12-28T02:58:37+01:00.
+- Time source: ChatGPT time service and public Main/anchor/Ruleset read-back; not a cryptographic TSA.
+- LAB Main at observation: 8d8c8a74f00aeb83f8c8e68f1eaeff21dc9f357f; source commit time 2026-12-28T00:01:31Z.
+- Private execution validation remains open. Latest private hosted jobs stopped before visible Steps; no private code test execution or PASS is asserted. This public projection contains only the sanitized status class.
+- The suggestion to publish private source was rejected; no private source, logs, branch/PR/run/job identifiers, hashes, payloads, credentials or owner text are included here.
+- A phone-based self-hosted runner was not activated; a device must be dedicated and isolated before private workflow routing is considered. External CI remains an unconfigured alternative.
+- Ruleset 28352035 remains active with deletion and non_fast_forward only; it still does not require PR or approval. Keep the public signer OFF until required PR and approval protections are saved and independently re-read.
+- Public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
