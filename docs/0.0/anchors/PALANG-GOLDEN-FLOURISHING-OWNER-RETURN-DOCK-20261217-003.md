@@ -163,3 +163,17 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - On reconnection, re-read this Return Dock, the stable sanitized NEXT-051 time anchor, current Main refs, and public-safe open obligations before continuing. Private evidence must stay in the private repositories.
 - This is a temporary conversation close only; it does not close P0, declare an A/B/C PASS, or disable any automation. OPEN_END = TRUE.
 
+
+
+## Owner-directed confidential sidecar connection — 2026-12-28
+
+- Stable parent: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003` (this existing fixed Return Dock); sole queue remains `NEXT-051`; sole event family remains `EVT-0398`; existing Connection ID remains unchanged.
+- Existing owner project identity: `CERTIFICATE-LIVING-MASTER-2026-11-19-001`. This is an independent, owner-controlled confidential sidecar, not a Palang product or a new Palang project root.
+- Connection mode in this repository: **READ-ONLY / METADATA-ONLY**. This public LAB record intentionally contains no source path, document text, CV text, employment data, personal identifiers, attachments, source-file hashes, private conversation payloads, or private logs. No such content may be copied into LAB, its issues, workflows, or public artifacts.
+- Canonical content remains solely in its owner-controlled private source location. This record is only a sanitized pointer to the existence and governance boundary of that sidecar; it does not grant access or mirror content.
+- Learning boundary: only general, non-identifying architecture patterns may be proposed for Palang after evidence-based review. No personal project content or wording is ingested into Palang architecture. The owner remains the sole approver of any change to the sidecar's documents.
+- Required metadata-promotion path: LAB → private RAHM → sanitized MASTER → canonical Mother. At each stage, preserve the same fixed Return Dock and verify the exact Main read-back. The route applies to this metadata pointer only, never to confidential sidecar contents.
+- Independent observation time before this change: 2026-12-28T17:02:49+03:30 / 2026-12-28T13:32:49Z / 2026-12-28T14:32:49+01:00. Source: ChatGPT time service, corroborated by direct GitHub Main/ref/file reads; application/Git-versioned observation, not a cryptographic TSA.
+- Four Main heads read before this change: RAHM `77725f7358d791fc0eb098e97e8a408fc956fb7e` (commit 2026-12-28T11:39:11Z); Mother `535eaf90c586b4965475529e868e88b5e48be629` (11:39:06Z); MASTER `a0cab1caaf7146e9c4b10f9befa0cef05a24fbb3` (11:39:17Z); LAB `7d9a03251d550fd5b65123c607c2aeefddbf8d71` (11:39:22Z).
+- Initial promotion status: proposed on a LAB branch; PR, merge, and post-merge Main read-back are not yet claimed.
+- No new root, queue, mission, task, connection, ledger, scheduler, automation, or event family is created by this pointer. `OPEN_END = TRUE`.
