@@ -90,3 +90,17 @@ Every meaningful output is checked for incomplete claims, missing evidence, part
 The register is a section of the existing fixed pointer, not a second queue, task, ledger, root or scheduler. RAHM JSONL remains the only private full-fidelity ledger. Closure requires exact evidence and independent read-back; historical OPEN states remain append-only. A/B/C are still phases of the existing mission/task/connection/sole NEXT-051 and must inspect open obligations first.
 
 Initial carried-forward gates: (1) RAHM pointer stale at .196 versus verified RAHM JSONL/Mother .231; reconcile append-only; (2) secure out-of-turn capture adapter NOT IMPLEMENTED; (3) conformance tests NOT RUN; (4) independent A/B/C outputs/receipts NOT VERIFIED. These are status markers in the existing mission, not a new queue. This amendment is proposed until merged and read back in all four main branches.
+
+ 
+## Sanitized pin-and-follow status — owner close point 2026-12-28
+
+- Fixed point: existing Return Dock PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003; stable time identity NEXT-051-TIME-ANCHOR; existing EVT-0398 event family. These are existing fixed identities, not new roots or queues.
+- Pin state: PINNED. Follow state: FOLLOWING. Session close is temporary; the engineering mission remains open. OPEN_END = TRUE.
+- Independent observation: NT-20261228-0031 at 2026-12-28T15:01:12+03:30 / 2026-12-28T11:31:12Z / 2026-12-28T12:31:12+01:00, from the application time service and repository read-backs. Not a cryptographic timestamp.
+- The private canonical cursor was verified by owner/executor sources at EVT-0398 .546; private ledger records, hashes, refs and run identifiers remain excluded from this mirror.
+- P0 remains OPEN / IN_PROGRESS. Historical sequence 11 is preserved and operationally quarantined/inactive with non-blocking effect. No synthetic recovery or history rewrite.
+- The continuing daily cycle is C(previous date) → A 00:01 → B 06:00 → C 22:59 Asia/Tehran, repeating without an end date until explicit owner change/stop. Flexible schedule targets are not exact-minute guarantees.
+- The current 28-Dec A/B chain remains HOLD/STALE because valid same-day OUTPUT/RECEIPT evidence is absent. The C target at 22:59 is pending at this observation. Preserve exact status; never convert HOLD to PASS.
+- On reconnection, re-read the fixed Return Dock, NEXT-051 time anchor, Main refs and public-safe open obligations before work resumes. Continue only within the existing lineage and NEXT-051.
+- This point does not close P0 or any engineering acceptance gate. OPEN_END = TRUE.
+
