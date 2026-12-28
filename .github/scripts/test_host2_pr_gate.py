@@ -49,7 +49,7 @@ class Host2GateTests(unittest.TestCase):
  def test_write_scopes_are_forbidden(self):
   for scope in (b"contents: write",b"issues: write",b"pull-requests: write",b"id-token: write",b"actions: write",b"attestations: write",b"security-events: write",b"workflows: write"):
    with self.subTest(scope=scope), self.assertRaisesRegex(Host2GateError,"WORKFLOW_WRITE_PERMISSION_FORBIDDEN"):
-    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\\n  "+scope+b"\\n")
+    validate_workflow_privilege_boundary(".github/workflows/unsafe.yml",b"permissions:\n  "+scope+b"\n")
  def test_narrow_public_timestamp_oidc_permission_is_allowed(self):
   workflow=b"""name: Palang public anchor cryptographic timestamp
 permissions:
