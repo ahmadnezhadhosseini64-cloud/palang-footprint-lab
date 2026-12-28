@@ -85,3 +85,13 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - LAB Main: 26ee0e049ae68819e685fd4968b5d10a86cb2179; source time 2026-12-27T23:57:21Z; anchor blob 40b772c4e8a3b46bb4d9446977a58225d20a3e3a.
 - Public projection records only sanitized status of the private execution candidate; no owner text, private identifiers, private repository names, private source/ledger hashes or credentials are included.
 - Public ON/OFF evidence remains synthetic-only. Host-002 Main-protection Ruleset enforcement remains open; governance hold is not a technical lock. OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0011 — public final state and Main protection read-back
+
+- Previous observation: NT-20261228-0010. Independent observer time: 2026-12-28T03:29:12+03:30 / 2026-12-27T23:59:12Z / 2026-12-28T00:59:12+01:00.
+- Time source: ChatGPT time service and public GitHub Main/ref/Ruleset/collaborator reads; not a cryptographic TSA.
+- LAB Main: 38de988c498f425270711a4489b27b374de63584; source time 2026-12-27T23:59:07Z; pre-append public anchor blob 2e5d4982fb91894ead62c936af957c7c37e12396.
+- Host-002 effective permission remains write. Ruleset 28352035 is active but contains only deletion and non_fast_forward; it does not require PR or approval. This leaves direct fast-forward possible and remains an owner Settings action.
+- Host-attribution workflow is read-only; automatic GPR receiver ACK workflow is absent; GPR remains OFF.
+- Public ON/OFF and immutable-reference evidence remains PUBLIC_SYNTHETIC_ONLY. No private data is present. OPEN_END = TRUE.
