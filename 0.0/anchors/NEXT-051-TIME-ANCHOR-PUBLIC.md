@@ -132,3 +132,13 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Owner-directed pause: no further engineering, testing, CI, security-rule, runner, publication or code-merge work until new owner guidance arrives. This record only captures the pause and public-safe continuity state.
 - Existing LAB signer remains OFF pending the separately documented ruleset protections. This checkpoint does not change rulesets or bypass settings.
 - No new root, queue, mission, task, connection, ledger or event family. NEXT-051 remains the sole queue; EVT-0398 remains the sole event family; GPR OFF; OPEN_END = TRUE.
+
+
+## Observation NT-20261228-0025 — public-safe owner-authorized resumption
+
+- Previous public observation: NT-20261228-0024. New owner guidance resumes bounded engineering within the existing canonical chain and sole NEXT-051 queue. No new root, queue, task, mission, connection, ledger or event family.
+- Independent public-safe read-back time: 2026-12-28T07:17:52+03:30 / 2026-12-28T03:47:52Z / 2026-12-28T04:47:52+01:00. Live runtime time sampled after public Main, fixed-anchor and Ruleset reads plus private-source status verification. Not a cryptographic timestamp.
+- All four Main refs have advanced beyond the previous checkpoint; private identifiers and SHAs are intentionally omitted.
+- A private read-only State Reconciliation implementation is in validation. Hosted jobs failed before visible steps because a runner was not allocated; no test code executed and no PASS is claimed. Private code, event rows, repository names, hashes, PR/run/job IDs and credentials are not published here.
+- The active LAB Ruleset still does not require a pull request or approval. No ruleset bypass or direct Main write was performed. Owner action to save the required PR/review protection and an independent settings readback remain outstanding.
+- Public signer OFF; GPR OFF; public synthetic evidence remains PUBLIC_SYNTHETIC_ONLY. OPEN_END = TRUE. Append-only; prior observations unchanged.
