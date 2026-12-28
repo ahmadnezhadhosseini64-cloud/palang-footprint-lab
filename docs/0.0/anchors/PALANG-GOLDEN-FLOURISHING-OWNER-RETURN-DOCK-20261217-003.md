@@ -148,3 +148,18 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Independent observer time: 2026-12-28T02:56:47+03:30 / 2026-12-27T23:26:47Z / 2026-12-28T00:26:47+01:00.
 - LAB ON/OFF and immutable reference engine is Main-merged; four exact-head public hosted jobs passed. Proof ceiling PUBLIC_SYNTHETIC_ONLY.
 - No private payload or code is mirrored. Ruleset 28352035 remains an external governance action and is not represented as a technical lock.
+
+ 
+## Owner-directed close point and permanent pin/follow — 2026-12-28 (sanitized)
+
+- Classification: append-only continuation observation under this existing Return Dock; no new root, mission, task, queue, connection, event family or automation.
+- Owner direction: temporarily close this conversation at this recoverable point; on the next owner reconnection, resume from this Return Dock and the existing NEXT-051 time anchor. The existing A/B/C recurring cycle remains active until the owner explicitly changes or stops it.
+- Independent observation time: 2026-12-28T15:01:12+03:30 / 2026-12-28T11:31:12Z / 2026-12-28T12:31:12+01:00. Source: application time service, corroborated by fresh repository Main/ref reads. This is not a cryptographic TSA or always-on daemon.
+- Four repository Main refs were independently read before this append. Private repository names, refs, commit hashes, source hashes and private execution identifiers are intentionally withheld from this sanitized mirror.
+- The private canonical event cursor was independently confirmed by the private owner/executor sources at EVT-0398 revision .546, with 954 valid JSON objects and zero parse errors. No private ledger row, blob hash, payload or event body is copied here.
+- The parent P0 obligation remains OPEN / IN_PROGRESS. Historical sequence 11 is preserved as unrecovered and operationally QUARANTINED_INACTIVE / NON_BLOCKING; no synthetic sequence or history rewrite is permitted.
+- Same-date 2026-12-28 A/B operational chain remains HOLD/STALE because qualifying same-day OUTPUT/RECEIPT evidence is absent. The C phase at the 22:59 Tehran target remains scheduled/pending at this observation. Do not infer completion.
+- Existing daily order and targets remain C(previous date) → A(today, 00:01) → B(today, 06:00) → C(today, 22:59), repeating indefinitely. Times are flexible platform targets, not exact-minute guarantees. HOLD/FAILED/NOT CAPTURED does not cancel the recurrence; propagate exact status and continue the next bounded phase.
+- On reconnection, re-read this Return Dock, the stable sanitized NEXT-051 time anchor, current Main refs, and public-safe open obligations before continuing. Private evidence must stay in the private repositories.
+- This is a temporary conversation close only; it does not close P0, declare an A/B/C PASS, or disable any automation. OPEN_END = TRUE.
+

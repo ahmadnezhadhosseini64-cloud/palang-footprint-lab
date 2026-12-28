@@ -106,3 +106,15 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Public tests remain synthetic-only. Private runner and private ledger evidence are intentionally not mirrored. No private CI PASS or production service is asserted.
 - Public signer OFF; GPR OFF; Partner Service NOT_DEPLOYED; cryptographic TSA NOT_IMPLEMENTED.
 - Numeric maturity percentages are not adopted without a reproducible scoring model. No private identifiers, source hashes, payloads, credentials or private logs are included. OPEN_END = TRUE.
+
+ 
+## Sanitized observation NT-20261228-0031 — owner return point pinned
+
+- Independent observer time: 2026-12-28T15:01:12+03:30 / 2026-12-28T11:31:12Z / 2026-12-28T12:31:12+01:00. Time service corroborated by fresh Main/ref and anchor reads; not a cryptographic TSA or always-on daemon.
+- Four repository Main refs were independently read. Private repository identities, SHAs, branch/PR/run IDs and private source hashes are not included in this projection.
+- Private canonical event state was reconciled by Mother/RAHM as EVT-0398 revision .546; private ledger details remain private. The parent P0 obligation remains OPEN / IN_PROGRESS; historical sequence 11 remains preserved and operationally QUARANTINED_INACTIVE / NON_BLOCKING.
+- The fixed daily A/B/C cycle remains C(previous date) → A 00:01 → B 06:00 → C 22:59 Asia/Tehran, recurring daily without a planned end, until explicit owner change/stop. The scheduler uses flexible targets, not exact-minute guarantees.
+- At this observation, the 28-Dec A/B chain remained HOLD/STALE due to missing qualifying same-date OUTPUT/RECEIPT. The 28-Dec C target had not yet run. This public-safe time record does not claim a private execution result.
+- On reconnection, resume from this time-anchor identity and the existing Return Dock; re-read Main state and open obligations. No new root, queue, task, mission or event family is created.
+- This record is a sanitized time observation only; no private event rows or payloads are mirrored. OPEN_END = TRUE.
+
