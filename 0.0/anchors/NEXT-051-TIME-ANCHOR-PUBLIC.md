@@ -166,3 +166,13 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Observer time: 2026-12-28T07:48:59+03:30 / 2026-12-28T04:18:59Z / 2026-12-28T05:18:59+01:00. Runtime time binding only; not a cryptographic TSA.
 - GitHub issue numbers are repository-scoped. The existing Mother #218 is the OPEN NEXT-051 child register; the separate RAHM #218 is CLOSED. No issue, root or queue was created by this correction.
 - This public repository remains a synthetic/adversarial environment only.
+
+
+## Observation NT-20261228-0029 — public sanitized execution disposition
+
+- Observer time: 2026-12-28T08:05:15+03:30 / 2026-12-28T04:35:15Z / 2026-12-28T05:35:15+01:00. Runtime time binding after public repository/ruleset readback; not a cryptographic TSA.
+- This repository remains the public synthetic/adversarial environment only; canonical architecture remains Mother-owned and private execution evidence remains in RAHM.
+- Historical P0 progress sequence 11 is preserved as an unresolved historical gap and is operationally quarantined/inactive with non-blocking effect under owner direction. No synthetic record, private ledger row or private execution evidence is published.
+- Private hosted CI proposals remain unmerged because runner allocation fails before steps; no test execution or PASS is claimed.
+- This LAB Ruleset is active but still lacks mandatory PR and approval requirements. Owner Settings action remains outstanding. Public signer OFF; GPR OFF. OPEN_END = TRUE.
+- NEXT-051 remains the sole queue. No new root, queue, event family, task, mission or connection.
