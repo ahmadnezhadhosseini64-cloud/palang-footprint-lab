@@ -95,3 +95,14 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Host-002 effective permission remains write. Ruleset 28352035 is active but contains only deletion and non_fast_forward; it does not require PR or approval. This leaves direct fast-forward possible and remains an owner Settings action.
 - Host-attribution workflow is read-only; automatic GPR receiver ACK workflow is absent; GPR remains OFF.
 - Public ON/OFF and immutable-reference evidence remains PUBLIC_SYNTHETIC_ONLY. No private data is present. OPEN_END = TRUE.
+
+ 
+## Public sanitized observation NT-20261228-0030 — architecture and governance status
+
+- Independent observer time: 2026-12-28T08:21:13+03:30 / 2026-12-28T04:51:13Z / 2026-12-28T05:51:13+01:00; programmatic time source, not cryptographic TSA.
+- Public LAB remains the synthetic/adversarial environment only; it is not the authority for private execution or owner decisions. The shared chain remains POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0; NEXT-051 is the sole queue.
+- Historical sequence 11 remains UNRESOLVED_GAP, operationally QUARANTINED_INACTIVE / NON_BLOCKING. No synthetic sequence record or history rewrite is permitted.
+- Public Ruleset 28352035 remains the outstanding owner governance action: require pull request, at least one approval and dismissal of stale approvals; preserve Active/main scope and no bypass. Last successful read found only deletion and non-fast-forward rules; fresh Ruleset API read was restricted in this session, so no new setting change is claimed.
+- Public tests remain synthetic-only. Private runner and private ledger evidence are intentionally not mirrored. No private CI PASS or production service is asserted.
+- Public signer OFF; GPR OFF; Partner Service NOT_DEPLOYED; cryptographic TSA NOT_IMPLEMENTED.
+- Numeric maturity percentages are not adopted without a reproducible scoring model. No private identifiers, source hashes, payloads, credentials or private logs are included. OPEN_END = TRUE.
