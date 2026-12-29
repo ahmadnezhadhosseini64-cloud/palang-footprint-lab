@@ -208,3 +208,14 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - POINT-ESKAN is absorbed as a settlement/closeout function within the fixed Return Dock, not a separate project node or queue.
 - The owner-directed Sequence 11 de-scope has a RAHM code candidate under review; exact-head hosted validation is blocked before visible test steps. No code merge or test PASS is claimed.
 - All unresolved work remains tracked under the existing sole NEXT-051 and the Mother Return Dock. No private ledger payload, owner content, credential, or private source file is included here.
+
+
+## Append-only architecture clarification — POINT-ESKAN acceptance gate retained; Return Dock is sole settlement location — 2026-12-29
+
+- This clarification supersedes only the wording in the preceding 2026-12-29 append that could be read as removing POINT-ESKAN from the canonical chain. It does **not** abolish, rename, or downgrade the permanent POINT-ESKAN acceptance gate.
+- The permanent role separation is: **POINT-ESKAN = acceptance gate under NEXT-051; this .003 Return Dock = the sole recovery/settlement location; 0.0 = execution layer; NEXT-051-TIME-ANCHOR = the separate time/source-version evidence register.**
+- Canonical chain remains: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`. The point of consolidation is that all POINT-ESKAN state, evidence, holds, and re-entry instructions are recorded and recovered from this fixed .003 Return Dock; POINT-ESKAN is not a second storage location or parallel root.
+- The permanent POINT-ESKAN pattern is: (1) evaluate the acceptance gate using exact source/version evidence; (2) release only accepted, evidenced work to 0.0; (3) keep HOLD/BLOCKED/PARTIAL or owner-paused work OPEN under the existing NEXT-051; (4) park its recovery state at this fixed .003 Return Dock; and (5) resume from this same Return Dock by selecting the oldest dependency-ready obligation.
+- `NEXT-051-TIME-ANCHOR` remains a time/source-version register, not a second queue or ledger. EVT-0398 remains the existing append-only event lineage; no parallel event family is created.
+- Historical chain snapshots, prior point names, and all prior source records remain immutable. Older Golden Bloom return IDs are historical ancestors/aliases; the .003 Golden Flourishing Return Dock is the sole current operational recovery target.
+- Time evidence must distinguish source-change/commit time from later independent read-back time, record UTC and Asia/Tehran, and retain SHA/blob identity. GitHub server-side timestamps are independent platform observations, not a cryptographic TSA or owner-device send timestamp.
