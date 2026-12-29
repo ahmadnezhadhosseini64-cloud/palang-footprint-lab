@@ -231,3 +231,14 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Public-safe status: private engineering remains open and blocked before test execution. No private PR identifiers, branch names, code, ledger data, account details or internal diagnostic logs are published in this mirror. Mother is the sole full cross-repository status authority.
 - During the owner's certificate-project focus, no background monitoring or automatic future merge is claimed. At the next active `.اتصال مالک`, re-read current Main and the Mother Return Dock, refresh live blockers, and resume the oldest dependency-ready item under the existing NEXT-051.
 - `OPEN_END = TRUE`. Append-only; earlier snapshots and source history remain unchanged.
+
+
+## Public-safe observation NT-20261229-0053 — scheduled phase resolver and hosted-runner gate
+
+- Observation clock before append: 2026-12-29T23:22:49+03:30 / 2026-12-29T19:52:49Z / 2026-12-29T20:52:49+01:00 Europe/Berlin. This is a time-service observation, not a cryptographic TSA or owner-device timestamp.
+- The private execution lane has a proposed scheduled A/B/C wake-up adapter mapped to the existing Tehran targets 00:01, 06:00 and 22:59. Before invoking its runner, the resolver requires the exact latest verified predecessor READBACK; missing, forked, later-blocked or stale parentage is BLOCKED / NO RUN. The adapter creates no new task, queue, ledger or quota.
+- Nine resolver unit tests passed in the local working environment. Hosted validation did not reach visible test steps; jobs terminated before step execution. No hosted PASS, Main merge or successful phase run is claimed.
+- This proposal addresses only one private execution lane's scheduled wake-up → runner connection. It does not prove four independent scheduled engines or a durable central Return Dock writer. A dedicated restricted central-repository GitHub App credential remains an external dependency.
+- The 29-Dec C phase has no qualifying verified predecessor receipt. The next A phase must remain blocked unless the exact C parent is independently verified. No C receipt, phase PASS, quota use, delivery, acknowledgement or central closure is claimed.
+- This public mirror omits private repository identities, branch/PR/run IDs, code hashes, owner payloads, private ledger rows, secrets and internal diagnostic logs. Mother remains the sole full cross-repository status authority.
+- Existing common root, NEXT-051, daily phase times and fixed .003 Return Dock remain unchanged. No new root, queue, task, mission, connection or event family. OPEN_END = TRUE. Append-only.
