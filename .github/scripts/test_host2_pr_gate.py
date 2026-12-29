@@ -84,7 +84,7 @@ jobs:
   workflow=b"""permissions:
   contents: read
 jobs:
-  sign:
+  sign-and-timestamp-public-anchor:
     if: github.event_name != 'pull_request'
     permissions:
       contents: read
