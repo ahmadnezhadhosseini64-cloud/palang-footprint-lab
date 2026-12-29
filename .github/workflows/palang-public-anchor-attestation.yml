@@ -1,0 +1,105 @@
+name: Palang public anchor cryptographic timestamp
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md"
+      - ".github/workflows/palang-public-anchor-attestation.yml"
+      - "docs/0.0/anchors/NEXT-051-CRYPTOGRAPHIC-TIME-ATTESTATION-PUBLIC.md"
+  push:
+    branches: [main]
+    paths:
+      - "docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md"
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pull-request-policy-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout without credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate workflow YAML syntax
+        run: ruby -e 'require "yaml"; YAML.load_file(".github/workflows/palang-public-anchor-attestation.yml")'
+
+  sign-and-timestamp-public-anchor:
+    if: github.event_name != 'pull_request' && github.actor == 'ahmadnezhadhosseini64-cloud' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Checkout exact Main source without persisted credentials
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+
+      - name: Install pinned Cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab
+        with:
+          cosign-release: v3.1.5
+
+      - name: Hash the public-safe anchor
+        id: digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md"
+          test -s "$file"
+          sha256sum "$file" | tee public-anchor.sha256
+          cosign version
+
+      - name: Create keyless Sigstore signature and signed timestamp
+        shell: bash
+        run: |
+          set -euo pipefail
+          cosign sign-blob --yes --bundle public-anchor.sigstore.json docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md
+
+      - name: Verify signature, transparency inclusion and RFC 3161 signed timestamp
+        shell: bash
+        env:
+          EXPECTED_IDENTITY: https://github.com/ahmadnezhadhosseini64-cloud/palang-footprint-lab/.github/workflows/palang-public-anchor-attestation.yml@refs/heads/main
+          EXPECTED_ISSUER: https://token.actions.githubusercontent.com
+        run: |
+          set -euo pipefail
+          cosign verify-blob \
+            --bundle public-anchor.sigstore.json \
+            --certificate-identity "$EXPECTED_IDENTITY" \
+            --certificate-oidc-issuer "$EXPECTED_ISSUER" \
+            --timestamp-threshold=1 \
+            docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md
+
+      - name: Publish verification summary
+        shell: bash
+        run: |
+          {
+            echo "## Palang public anchor cryptographic timestamp"
+            echo
+            echo "- Source commit: $GITHUB_SHA"
+            echo "- Anchor SHA-256:"
+            cat public-anchor.sha256
+            echo "- Cosign bundle generated and verified with timestamp threshold 1."
+            echo "- Public synthetic anchor only; no private payloads."
+            echo "- No repository write permission was granted."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain bundle and digest for independent retrieval
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: palang-public-anchor-sigstore-bundle
+          path: |
+            public-anchor.sigstore.json
+            public-anchor.sha256
+          if-no-files-found: error
+          retention-days: 90
