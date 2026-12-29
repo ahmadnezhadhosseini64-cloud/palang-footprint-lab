@@ -10,3 +10,14 @@
 - Private run IDs, source payloads, private ledger rows, exact private code hashes, credentials, billing details and personal certificate documents are intentionally omitted. Public LAB receives only this reusable architecture rule and sanitized status.
 - This is a child observation under the existing fixed point, not a new root, queue, task, mission, scheduler, automation, event family or ledger.
 OPEN_END = TRUE. Append-only.
+
+
+## Append-only learning update — missing second-destination integration
+
+- Observer time: 2026-12-29T20:16:12+03:30 / 2026-12-29T16:46:12Z; runtime observation, not cryptographic TSA.
+- Source inspection found a reusable architectural gap: a phase runner may store detailed execution/IN-OUT evidence in an internal ledger and produce a local output file, yet still fail to write a durable observation to the fixed recovery point or deliver a verifiable reference to the next phase.
+- The inspected workflow also lacked a visible schedule-to-runner invocation and had read-only repository permissions. A separate authorized cross-repository write capability is required for a real second destination; absent permission must fail closed and be recorded as an owner dependency.
+- Required contract: same-cycle predecessor validation; idempotent fixed-point append; exact parent/source SHA/payload digest/byte count/timestamps; independent Main read-back; explicit next-phase handoff; no synthetic sequence advancement when the canonical event ledger is fail-closed.
+- C's current task is to verify all callers and implement/test the smallest safe writer or provide the precise permission blocker and reproducible test plan. No code PASS or merge is claimed by this architecture note.
+- Private run IDs, source hashes, ledger rows, credentials, personal certificate documents and private code details remain excluded from MASTER and public LAB.
+- OPEN_END = TRUE. Append-only.
