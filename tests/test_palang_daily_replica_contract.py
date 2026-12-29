@@ -62,6 +62,11 @@ class FourRepoReceiptContractTests(unittest.TestCase):
         self.assertIn(LAB, phase["repositories_missing"])
         self.assertFalse(summary["central_write_performed"])
 
+    def test_four_replicas_share_one_phase_window_but_have_independent_execution_keys(self):
+        rows = [receipt(MOTHER), receipt(RAHM), receipt(MASTER), receipt(LAB)]
+        self.assertEqual(len({row["phase_window_key"] for row in rows}), 1)
+        self.assertEqual(len({row["logical_execution_key"] for row in rows}), 4)
+
     def test_four_consistent_replicas_still_do_not_claim_central_acceptance(self):
         rows = [receipt(MOTHER), receipt(RAHM), receipt(MASTER), receipt(LAB)]
         summary = reconcile_receipts(rows)
