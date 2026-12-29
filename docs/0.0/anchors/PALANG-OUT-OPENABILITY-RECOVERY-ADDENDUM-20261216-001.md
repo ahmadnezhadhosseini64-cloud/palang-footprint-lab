@@ -1,14 +1,15 @@
 # Palang Output Openability and Recovery Addendum
 
 - Addendum ID: `PALANG-OUT-OPENABILITY-RECOVERY-20261216-001`
-- Version: 1.0.0
+- Version: 1.0.1
+- Revision note: 2026-12-29 — aligned the parent pointer to the current fixed Return Dock; recovery semantics unchanged.
 - Parent contract: `PALANG-DURABLE-INTERRUPTION-RECOVERY-20261216-001`
 - Parent root: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`
 - Existing mission: `INTAKE-OWNER-DAILY-ENGINE-AUDIT-20261205-001`
 - Sole queue: `NEXT-051`
 - Existing Connection ID: `PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001`
 - Existing stable event stream: `EVT-0398`
-- Existing Return Dock: `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261216-001`
+- Existing Return Dock: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`
 
 This is a sanitized architecture-only mirror. It contains no owner prompt/output payload, private event-ledger rows, credentials, transport receipts, or runtime secrets. It is an additive recovery rule under the existing contract and creates no parallel root, task, queue, ledger, scheduler, automation, event stream, or connection.
 
