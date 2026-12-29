@@ -177,3 +177,23 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Four Main heads read before this change: RAHM `77725f7358d791fc0eb098e97e8a408fc956fb7e` (commit 2026-12-28T11:39:11Z); Mother `535eaf90c586b4965475529e868e88b5e48be629` (11:39:06Z); MASTER `a0cab1caaf7146e9c4b10f9befa0cef05a24fbb3` (11:39:17Z); LAB `7d9a03251d550fd5b65123c607c2aeefddbf8d71` (11:39:22Z).
 - Initial promotion status: proposed on a LAB branch; PR, merge, and post-merge Main read-back are not yet claimed.
 - No new root, queue, mission, task, connection, ledger, scheduler, automation, or event family is created by this pointer. `OPEN_END = TRUE`.
+
+
+## Common-root Main reconciliation and permanent excavation rule — 2026-12-29
+
+Independent observation time: 2026-12-29T15:11:25+03:30 / 2026-12-29T11:41:25Z. This is an application/Git-versioned observation, not a cryptographic TSA.
+
+- Fixed common return point: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003` under `POINT-0/GOLDEN`.
+- Sole work queue: `NEXT-051`. Existing mission, task, Connection and EVT-0398 stream remain unchanged.
+- Mother is the sole canonical owner-facing cross-repository register: `docs/0.0/REGISTERED-PENDING-MAIN-RECONCILIATION/README.md`, navigated through the fixed Return Dock. This repository's copy is a role-scoped projection, not a second canonical queue or tracker.
+- Every change that fails to register, fails to reach Main, remains in a branch/PR, is closed without merge, becomes stale/diverged, is blocked by permission/CI/review, or cannot be verified must remain visible in the fixed Return Dock lineage and Mother register. This includes failed file edits and incomplete cross-repository mirrors, not only open PRs.
+- On every owner reconnection and at the start of each work session, re-read live Main, the fixed Return Dock, this repository's local register, and the canonical Mother register. During work, refresh them at meaningful handoffs. Never assume a remembered SHA, old PR status or previous read-back is current.
+- For each item, capture the repository role; purpose; path/PR/Issue/branch; exact head SHA; exact current Main SHA; base ref and ahead/behind/divergence; changed paths and blob SHAs; source-change time and independent read-back time; tests/checks and actual logs/steps; proven blocker versus hypothesis; required permission/dependency; exact next safe action; and condition that makes retry eligible.
+- When a blocker clears or a permitted opportunity appears, return to that same entry, excavate the exact source and current Main, reconcile drift/conflicts, run required checks, and merge the still-needed safe delta through the normal approved path. The minimum follow-up is an actual integration attempt when eligible, not a status-only report. Never force-push, bypass a required approval, or merge a stale/diverged or untested candidate.
+- If the exact content already exists in Main, verify the exact blob and classify it as already present/redundant; do not make a duplicate merge. After every change, independently read Main and the changed file back. Do not mark complete before that read-back.
+- Append corrections and new observations; never erase earlier failures or overwrite the history. If this repository cannot accept a record, register the exact reason in Mother and keep the local projection explicitly pending.
+
+### Repository role and privacy boundary
+LAB / Copy3 is the public synthetic workspace only. It may contain public policy, synthetic fixtures and sanitized contracts. It must not contain private Mother/RAHM PR identifiers or SHAs, private branches, owner conversation payloads, private ledger rows, runtime logs, credentials or private source diffs.
+
+This section is an append-only projection under the same Return Dock. It creates no root, queue, mission, task, Connection, event family, scheduler, automation or parallel ledger. `OPEN_END = TRUE`.
