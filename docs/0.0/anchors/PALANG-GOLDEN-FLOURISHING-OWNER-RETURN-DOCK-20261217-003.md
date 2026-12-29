@@ -177,3 +177,15 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Four Main heads read before this change: RAHM `77725f7358d791fc0eb098e97e8a408fc956fb7e` (commit 2026-12-28T11:39:11Z); Mother `535eaf90c586b4965475529e868e88b5e48be629` (11:39:06Z); MASTER `a0cab1caaf7146e9c4b10f9befa0cef05a24fbb3` (11:39:17Z); LAB `7d9a03251d550fd5b65123c607c2aeefddbf8d71` (11:39:22Z).
 - Initial promotion status: proposed on a LAB branch; PR, merge, and post-merge Main read-back are not yet claimed.
 - No new root, queue, mission, task, connection, ledger, scheduler, automation, or event family is created by this pointer. `OPEN_END = TRUE`.
+
+
+## Common-root fixed Return Dock and cross-repository excavation rule — 2026-12-29
+
+- Permanent common point: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`, under `POINT-0/GOLDEN`; sole queue `NEXT-051`; existing mission, task, Connection and EVT-0398 remain unchanged.
+- The full cross-repository register is maintained only in the private Mother Main Return Dock, under the same point ID, section **“Four-repository single-source-of-truth and permanent excavation protocol — 2026-12-29”**. Mother is the source of truth for unmerged, blocked, failed, unregistered and not-yet-read-back work across all four repositories.
+- This LAB Return Dock is a sanitized public pointer and policy copy only. Do not create a public duplicate of the full inventory or owner action register. Do not include private Mother/RAHM PR identifiers, raw owner INPUT/OUTPUT, private ledger rows, personal data, billing/payment data, credentials or runtime secrets.
+- Every LAB change that does not reach Main, every failed/blocked registration or edit, and every open/closed-unmerged PR must be preserved in the Mother canonical fixed point with exact PR/path, branch/head SHA, current Main SHA, base ref, compare result, files/blobs, public test/CI evidence, exact blocker and next safe action.
+- On every owner reconnection and active work session, re-read LAB Main and the canonical Mother Return Dock; refresh all live PR state. An earlier open PR is not assumed to be needed, mergeable or current.
+- When a blocker is removed, revisit that same recorded candidate, compare/test its exact current head, and merge the still-needed safe delta by normal PR when eligible. Do not force-push, bypass protection, or merge stale/diverged content. A merge closes only after direct Main/file read-back.
+- If LAB cannot accept a registration or merge, leave the candidate preserved and record the precise failure in Mother; retry only after a real eligibility change. Keep the item open until verified Main integration or an explicit terminal disposition.
+- `OPEN_END = TRUE`. Append-only; no new root, queue, task, mission, Connection, event family, scheduler, automation or parallel ledger.
