@@ -80,3 +80,14 @@ No user reminder is required to resume this chain.
 - The new current-turn INPUT and final OUTPUT still require separate exact private source capture and independent read-back. The earlier .307–.315 sequence is not reused or rewritten.
 - LAB's single consolidated mirror is PR #111 (OPEN / DRAFT / UNMERGED); PR #112 is closed/superseded.
 - Runtime enforcement remains unproven. This point is a durable return anchor, not a claim that automatic capture, Runner, GPR, tests or delivery are complete.
+
+
+## Permanent Golden Settlement / Return / Acceptance rule — 2026-12-29
+
+- Human-readable settlement name: **نقطهٔ اسکان و بازگشت طلایی پلنگ**.
+- Sole current operational recovery location: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`.
+- Older Golden Bloom return IDs `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261216-001` and `PALANG-GOLDEN-BLOOM-RETURN-DOCK-20261217-001` remain immutable historical ancestors/aliases only, not parallel active return targets.
+- `POINT-ESKAN` remains the distinct acceptance gate under NEXT-051; this Return Dock is the recovery location; `0.0` is the execution layer; `NEXT-051-TIME-ANCHOR` is the separate time/source-version evidence register.
+- Acceptance PASS releases only evidenced work through POINT-ESKAN to 0.0. HOLD/BLOCKED/owner pause/incomplete output leaves its obligation OPEN under NEXT-051 and parks recovery at this same fixed .003 Return Dock. Re-entry begins from this point and the oldest dependency-ready obligation.
+- The mapping applies identically to Mother, RAHM, MASTER and LAB under the existing POINT-0/GOLDEN root. Mother remains the sole full cross-repository authority; other repositories receive only this sanitized architecture contract. No private inventory, ledger row, owner payload or credential is copied to MASTER/LAB.
+- No new root, queue, mission, task, Connection, event family, scheduler, automation or extra return point is created. Existing chain remains `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → POINT-ESKAN → 0.0`.
