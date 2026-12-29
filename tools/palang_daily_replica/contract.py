@@ -74,7 +74,7 @@ def phase_window_key(phase_id: str, parent_receipt_id: str) -> str:
     phase_parts(phase_id)
     if not isinstance(parent_receipt_id, str) or not parent_receipt_id.strip():
         raise ContractError("exact parent receipt ID is required")
-    material = "\\n".join((ROOT_ID, MISSION_ID, TASK_ID, phase_id, parent_receipt_id))
+    material = "\n".join((ROOT_ID, MISSION_ID, TASK_ID, phase_id, parent_receipt_id))
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
 
