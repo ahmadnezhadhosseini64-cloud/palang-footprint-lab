@@ -219,3 +219,15 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - `NEXT-051-TIME-ANCHOR` remains a time/source-version register, not a second queue or ledger. EVT-0398 remains the existing append-only event lineage; no parallel event family is created.
 - Historical chain snapshots, prior point names, and all prior source records remain immutable. Older Golden Bloom return IDs are historical ancestors/aliases; the .003 Golden Flourishing Return Dock is the sole current operational recovery target.
 - Time evidence must distinguish source-change/commit time from later independent read-back time, record UTC and Asia/Tehran, and retain SHA/blob identity. GitHub server-side timestamps are independent platform observations, not a cryptographic TSA or owner-device send timestamp.
+
+
+## Append-only owner pause and fixed Return Dock pin — NT-20261229-0050
+
+- Parent observation: Mother `NT-20261229-0050` at `docs/architecture/INTEGRATION-QUEUE/NT-20261229-0050-PALANG-PAUSE-CERTIFICATE-HANDOFF.md`.
+- Sole fixed recovery/settlement point: `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`. Mother remains the only full cross-repository inventory and owner-action authority.
+- The owner's current bounded handoff state is `PARKED / RESUMABLE / OPEN_END=TRUE`, to allow focus on the separate certificate project. This is not a claim that the full Palang engineering mission or all repository work is complete.
+- Existing common root, `CURRENT-145`, sole queue `NEXT-051`, POINT-ESKAN acceptance role, `0.0` execution layer, existing mission/task/Connection and `EVT-0398` lineage remain unchanged. No parallel root, queue, task, mission, scheduler, automation, event stream, ledger or return point is created.
+- POINT-ESKAN remains the acceptance gate. The .003 Return Dock is the one location for storing/recovering acceptance state, settlement evidence, HOLD/BLOCKED/PARTIAL status and re-entry instructions.
+- A private-engineering change remains open and is not accepted into Main because hosted validation did not expose actual test steps. No code PASS, production readiness or merge is claimed. - A private-engineering work item remains open and blocked before test execution. No private PR identifiers, branch names, code, ledger data, account details or internal diagnostic logs are published in this public mirror. Mother is the sole full cross-repository status authority.
+- During the owner's certificate-project focus, no background monitoring or automatic future merge is claimed. At the next active `.اتصال مالک`, re-read current Main and the Mother Return Dock, refresh live blockers, and resume the oldest dependency-ready item under the existing NEXT-051.
+- `OPEN_END = TRUE`. Append-only; earlier snapshots and source history remain unchanged.
