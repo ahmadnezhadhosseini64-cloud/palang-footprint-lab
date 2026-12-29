@@ -1,0 +1,66 @@
+name: Palang Four-Repository Replica Contract
+
+on:
+  pull_request:
+    paths:
+      - "tools/palang_daily_replica/**"
+      - "tests/test_palang_daily_replica_contract.py"
+      - ".github/workflows/palang-daily-replica-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/palang_daily_replica/**"
+      - "tests/test_palang_daily_replica_contract.py"
+      - ".github/workflows/palang-daily-replica-contract.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-four-repo-replica-contract-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-source-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head or Main source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Assert exact tested source
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          actual="$(git rev-parse HEAD^{commit})"
+          test "$actual" = "$EXPECTED_SHA"
+          echo "TESTED_SOURCE_SHA=$actual"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Compile and run focused replica contract suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile tools/palang_daily_replica/contract.py tests/test_palang_daily_replica_contract.py
+          python -m unittest discover -s tests -p 'test_palang_daily_replica_contract.py' -v
+
+      - name: Repeat from clean exact-source archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          clean_root="$RUNNER_TEMP/palang-replica-clean"
+          mkdir -p "$clean_root"
+          git archive HEAD | tar -x -C "$clean_root"
+          cd "$clean_root"
+          python -m py_compile tools/palang_daily_replica/contract.py tests/test_palang_daily_replica_contract.py
+          python -m unittest discover -s tests -p 'test_palang_daily_replica_contract.py' -v
+          echo "CLEAN_ARCHIVE_TEST=PASS"
