@@ -69,6 +69,15 @@ def expected_parent_phase(phase_id: str) -> str:
     return f"B-{day:%Y%m%d}"
 
 
+def phase_window_key(phase_id: str, parent_receipt_id: str) -> str:
+    """Shared logical identity for the same phase window across all replicas."""
+    phase_parts(phase_id)
+    if not isinstance(parent_receipt_id, str) or not parent_receipt_id.strip():
+        raise ContractError("exact parent receipt ID is required")
+    material = "\n".join((ROOT_ID, MISSION_ID, TASK_ID, phase_id, parent_receipt_id))
+    return hashlib.sha256(material.encode("utf-8")).hexdigest()
+
+
 def logical_execution_key(repository: str, phase_id: str, source_sha: str,
                           parent_receipt_id: str) -> str:
     if repository not in REPOSITORY_ROLES:
@@ -114,6 +123,7 @@ def build_receipt(*, repository: str, phase_id: str, source_sha: str,
         "repository": repository,
         "repository_role": REPOSITORY_ROLES[repository],
         "execution_id": execution_id or str(uuid.uuid4()),
+        "phase_window_key": phase_window_key(phase_id, parent_receipt_id),
         "logical_execution_key": key,
         "source_sha": source_sha,
         "started_at_utc": started.isoformat().replace("+00:00", "Z"),
@@ -138,7 +148,7 @@ def validate_receipt(receipt: dict[str, Any]) -> None:
         "schema_version", "root_id", "return_dock_id", "mission_id", "task_id",
         "queue_id", "connection_id", "phase_id", "expected_parent_phase_id",
         "parent_receipt_id", "repository", "repository_role", "execution_id",
-        "logical_execution_key", "source_sha", "started_at_utc", "completed_at_utc",
+        "phase_window_key", "logical_execution_key", "source_sha", "started_at_utc", "completed_at_utc",
         "started_at_tehran", "completed_at_tehran", "observed_at_utc",
         "observed_at_tehran", "status", "central_acceptance", "reconciliation_state",
     }
@@ -156,6 +166,9 @@ def validate_receipt(receipt: dict[str, Any]) -> None:
     phase_id = receipt["phase_id"]
     if receipt["expected_parent_phase_id"] != expected_parent_phase(phase_id):
         raise ContractError("daily phase parentage mismatch")
+    expected_window_key = phase_window_key(phase_id, receipt["parent_receipt_id"])
+    if receipt["phase_window_key"] != expected_window_key:
+        raise ContractError("shared phase window key mismatch")
     expected_key = logical_execution_key(repository, phase_id, receipt["source_sha"],
                                          receipt["parent_receipt_id"])
     if receipt["logical_execution_key"] != expected_key:
@@ -180,6 +193,8 @@ def validate_receipt(receipt: dict[str, Any]) -> None:
         raise ContractError("observed_at_tehran does not match UTC instant")
     if completed < started:
         raise ContractError("completed_at_utc precedes started_at_utc")
+    if observed < completed:
+        raise ContractError("independent observed_at_utc precedes completed_at_utc")
     if "result_sha256" in receipt and not re.fullmatch(r"[0-9a-f]{64}", receipt["result_sha256"] or ""):
         raise ContractError("invalid result_sha256")
 
@@ -210,6 +225,9 @@ def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
             keys = {r["logical_execution_key"] for r in repo_rows}
             if len(keys) > 1:
                 conflicts.append({"repository": repo, "reason": "LOGICAL_KEY_CONFLICT"})
+        window_keys = {r["phase_window_key"] for r in rows}
+        if len(window_keys) > 1:
+            conflicts.append({"repository": "ALL", "reason": "PHASE_WINDOW_KEY_CONFLICT"})
         all_parents = {r["parent_receipt_id"] for r in rows}
         if len(all_parents) > 1:
             conflicts.append({"repository": "ALL", "reason": "CROSS_REPLICA_PARENT_CONFLICT"})
