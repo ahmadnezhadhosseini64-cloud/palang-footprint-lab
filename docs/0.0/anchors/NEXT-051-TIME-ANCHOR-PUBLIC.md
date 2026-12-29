@@ -140,3 +140,10 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The 29-Dec C phase has no qualifying verified predecessor receipt. The next A phase must remain blocked unless the exact C parent is independently verified. No C receipt, phase PASS, quota use, delivery, acknowledgement or central closure is claimed.
 - This public mirror omits private repository identities, branch/PR/run IDs, code hashes, owner payloads, private ledger rows, secrets and internal diagnostic logs. Mother remains the sole full cross-repository status authority.
 - Existing common root, NEXT-051, daily phase times and fixed .003 Return Dock remain unchanged. No new root, queue, task, mission, connection or event family. OPEN_END = TRUE. Append-only.
+
+
+## Public-safe correction NT-20261229-0053 — documentation-only Main promotion
+
+- The preceding NT-0053 entry was itself promoted to LAB Main as documentation-only content in commit `abac40dfcf89eb6c6dc0917b99793b4f2d92fecb` at `2026-12-29T19:54:24Z`. Main read-back fetched the .003 Return Dock and public NEXT-051 time anchor and verified both markers.
+- Independent time-service read-back after those file reads: `2026-12-29T23:24:35+03:30 / 2026-12-29T19:54:35Z / 2026-12-29T20:54:35+01:00`.
+- This confirms only the sanitized documentation mirror promotion. It does not merge or activate scheduler/runner code, prove a phase execution, enable a Mother writer, or close an obligation. No private repository IDs, PR/run identifiers, code hashes, owner payloads or private ledger rows are disclosed. OPEN_END = TRUE. Append-only.
