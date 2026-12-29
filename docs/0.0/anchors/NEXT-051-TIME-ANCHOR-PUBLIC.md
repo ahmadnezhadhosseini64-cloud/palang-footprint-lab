@@ -129,3 +129,14 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The existing daily A/B/C cycle remains recurring with flexible Tehran targets; this public projection does not promote synthetic test evidence into private execution proof.
 - No new root, queue, task, mission, connection, ledger or event family. OPEN_END = TRUE.
 
+
+
+## Public-safe observation NT-20261229-0053 — scheduled phase resolver and hosted-runner gate
+
+- Observation clock before append: 2026-12-29T23:22:49+03:30 / 2026-12-29T19:52:49Z / 2026-12-29T20:52:49+01:00 Europe/Berlin. This is a time-service observation, not a cryptographic TSA or owner-device timestamp.
+- The private execution lane has a proposed scheduled A/B/C wake-up adapter mapped to the existing Tehran targets 00:01, 06:00 and 22:59. Before invoking its runner, the resolver requires the exact latest verified predecessor READBACK; missing, forked, later-blocked or stale parentage is BLOCKED / NO RUN. The adapter creates no new task, queue, ledger or quota.
+- Nine resolver unit tests passed in the local working environment. Hosted validation did not reach visible test steps; jobs terminated before step execution. No hosted PASS, Main merge or successful phase run is claimed.
+- This proposal addresses only one private execution lane's scheduled wake-up → runner connection. It does not prove four independent scheduled engines or a durable central Return Dock writer. A dedicated restricted central-repository GitHub App credential remains an external dependency.
+- The 29-Dec C phase has no qualifying verified predecessor receipt. The next A phase must remain blocked unless the exact C parent is independently verified. No C receipt, phase PASS, quota use, delivery, acknowledgement or central closure is claimed.
+- This public mirror omits private repository identities, branch/PR/run IDs, code hashes, owner payloads, private ledger rows, secrets and internal diagnostic logs. Mother remains the sole full cross-repository status authority.
+- Existing common root, NEXT-051, daily phase times and fixed .003 Return Dock remain unchanged. No new root, queue, task, mission, connection or event family. OPEN_END = TRUE. Append-only.
