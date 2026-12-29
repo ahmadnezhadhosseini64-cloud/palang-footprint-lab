@@ -189,3 +189,22 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - When a blocker is removed, revisit that same recorded candidate, compare/test its exact current head, and merge the still-needed safe delta by normal PR when eligible. Do not force-push, bypass protection, or merge stale/diverged content. A merge closes only after direct Main/file read-back.
 - If LAB cannot accept a registration or merge, leave the candidate preserved and record the precise failure in Mother; retry only after a real eligibility change. Keep the item open until verified Main integration or an explicit terminal disposition.
 - `OPEN_END = TRUE`. Append-only; no new root, queue, task, mission, Connection, event family, scheduler, automation or parallel ledger.
+
+
+## Permanent architecture rule — POINT-ESKAN absorbed into the fixed Return Dock — 2026-12-29
+
+- The sole fixed recovery and command point remains `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003` in the existing Mother-led four-repository root.
+- Effective from this append, POINT-ESKAN is a **settlement/closeout function inside the fixed Return Dock**, not a separate storage location, root, queue, mission, task, ledger, event stream, scheduler, automation, or independent continuation point.
+- The current operational chain is: `POINT-0/GOLDEN → CURRENT-145 → NEXT-051 → PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003 → 0.0`. The old POINT-ESKAN label and all historical chain snapshots remain unchanged as history; do not rewrite old records or delete their evidence.
+- Permanent POINT-ESKAN settlement pattern: record (1) source/repository/branch/PR, (2) exact Main and candidate SHA plus changed-file blob SHA, (3) source-change time and later independent read-back time in UTC and Asia/Tehran, (4) completed work with direct evidence, (5) every OPEN/PARTIAL/HOLD/BLOCKED item with exact reason, (6) next action and the condition that permits retry, and (7) parent link to this fixed Return Dock and the existing NEXT-051 lineage.
+- Settlement never means deletion or forced closure. A completed item is marked done only after direct read-back; a blocked item stays pinned with its original identity and is re-excavated when its dependency changes; a redundant item is closed only after current-Main equivalence is proven. Historical source material is preserved append-only.
+- Time authority: use the GitHub server-side commit/merge timestamp as source time and a later independent GitHub read-back timestamp as observation time. Record both; do not describe them as a cryptographic TSA or infer an owner-device send time.
+- Mother retains the full private cross-repository inventory and evidence. RAHM retains its private implementation evidence. MASTER and public LAB receive only this sanitized architecture rule and public-safe status; no private ledger rows, raw owner payloads, credentials, or private source artifacts are copied.
+- This is an additive change under the existing root and sole NEXT-051. It creates no parallel root, queue, mission, task, Connection, event family, scheduler, automation, or ledger.
+
+
+## Sanitized settlement status — 2026-12-29
+
+- POINT-ESKAN is absorbed as a settlement/closeout function within the fixed Return Dock, not a separate project node or queue.
+- The owner-directed Sequence 11 de-scope has a RAHM code candidate under review; exact-head hosted validation is blocked before visible test steps. No code merge or test PASS is claimed.
+- All unresolved work remains tracked under the existing sole NEXT-051 and the Mother Return Dock. No private ledger payload, owner content, credential, or private source file is included here.
