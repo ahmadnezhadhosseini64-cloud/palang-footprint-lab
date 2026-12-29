@@ -18,7 +18,43 @@ def validate_workflow_privilege_boundary(path, raw):
  if re.search(r"\brepository_dispatch\s*:",text): raise Host2GateError("PRIVILEGED_REPOSITORY_DISPATCH_FORBIDDEN:"+path)
  if not re.search(r"(?m)^permissions\s*:",text): raise Host2GateError("EXPLICIT_TOP_LEVEL_PERMISSIONS_REQUIRED:"+path)
  if re.search(r"(?im)\bpermissions\s*:\s*write-all\b",text): raise Host2GateError("WRITE_ALL_PERMISSIONS_FORBIDDEN:"+path)
- if re.search(r"(?im)\b(?:actions|attestations|checks|contents|deployments|discussions|id-token|issues|organization-projects|packages|pages|pull-requests|repository-projects|security-events|statuses|workflows)\s*:\s*write\b",text): raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+ write_scopes=re.findall(r"(?im)^\s*([a-z][a-z-]*)\s*:\s*write\s*$",text)
+ if write_scopes:
+  if path != ".github/workflows/palang-public-anchor-attestation.yml" or write_scopes != ["id-token"]:
+   raise Host2GateError("WORKFLOW_WRITE_PERMISSION_FORBIDDEN:"+path)
+  top=re.search(r"(?m)^permissions:\n((?:^  .*(?:\n|$))*)",text)
+  if not top:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOP_LEVEL_PERMISSION_INVALID:"+path)
+  top_pairs=re.findall(r"(?m)^  ([a-z][a-z-]*):\s*([a-z]+)\s*$",top.group(1))
+  if sorted(top_pairs) != [("contents","read")]:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOP_LEVEL_PERMISSION_INVALID:"+path)
+  jobs_match=re.search(r"(?m)^jobs:\n(.*)\Z",text,re.S)
+  if not jobs_match:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_JOBS_MISSING:"+path)
+  jobs_text=jobs_match.group(1)
+  starts=list(re.finditer(r"(?m)^  ([A-Za-z0-9_-]+):\s*$",jobs_text))
+  token_jobs=[]
+  for index,match in enumerate(starts):
+   job_end=starts[index+1].start() if index+1<len(starts) else len(jobs_text)
+   job_block=jobs_text[match.start():job_end]
+   permission_blocks=re.findall(r"(?m)^    permissions:\n((?:^      .*(?:\n|$))*)",job_block)
+   pairs=[]
+   for block in permission_blocks:
+    pairs.extend(re.findall(r"(?m)^      ([a-z][a-z-]*):\s*([a-z]+)\s*$",block))
+   if ("id-token","write") in pairs:
+    token_jobs.append((match.group(1),job_block,permission_blocks,pairs))
+  if len(token_jobs)!=1:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOKEN_JOB_NOT_UNIQUE:"+path)
+  job_name,token_job,permission_blocks,pairs=token_jobs[0]
+  if job_name != "sign-and-timestamp-public-anchor":
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOKEN_JOB_NAME_INVALID:"+path)
+  if len(permission_blocks)!=1 or sorted(pairs) != [("contents","read"),("id-token","write")]:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_JOB_PERMISSION_INVALID:"+path)
+  guard=r"(?m)^    if: github\.event_name != 'pull_request' && github\.actor == 'ahmadnezhadhosseini64-cloud' && github\.ref == 'refs/heads/main'$"
+  if not re.search(guard,token_job):
+   raise Host2GateError("TIMESTAMP_WORKFLOW_TOKEN_JOB_GUARD_MISSING:"+path)
+  if "cosign sign-blob" not in token_job or "cosign verify-blob" not in token_job or "--timestamp-threshold=1" not in token_job:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_VERIFICATION_REQUIREMENT_MISSING:"+path)
  if re.search(r"(?im)\bpersist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
  if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
  for action_ref in re.findall(r"\buses:\s*([^\s,#}]+)",text):
