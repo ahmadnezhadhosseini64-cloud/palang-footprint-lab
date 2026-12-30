@@ -1,0 +1,65 @@
+name: Palang Mother writer bounded policy tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "writer/**"
+      - ".github/workflows/palang-mother-writer-policy-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "writer/**"
+      - ".github/workflows/palang-mother-writer-policy-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-mother-writer-policy-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-source-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head or Main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Verify source SHA, compile and run policy tests
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^{commit})" = "$EXPECTED_SHA"
+          echo "TESTED_SOURCE_SHA=$EXPECTED_SHA"
+          python -m py_compile writer/mother_writer.py writer/test_mother_writer.py
+          python -m unittest -v writer.test_mother_writer
+
+      - name: Repeat in clean source archive
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          clean="$RUNNER_TEMP/palang-mother-writer-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED_SHA" | tar -x -C "$clean"
+          cd "$clean"
+          python -m py_compile writer/mother_writer.py writer/test_mother_writer.py
+          python -m unittest -v writer.test_mother_writer
+          echo "CLEAN_ARCHIVE_TEST=PASS"
+
+      - name: Publish capability boundary
+        if: always()
+        run: echo "Policy planner only; no Mother write or GitHub App token is available in LAB." >> "$GITHUB_STEP_SUMMARY"
