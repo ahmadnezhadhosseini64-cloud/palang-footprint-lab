@@ -306,3 +306,12 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - The public LAB scheduler model is synthetic and public-safe; it is not a private production runner and does not create owner phase receipts. Production A/B/C runtime remains a separate RAHM lane pending independent adapters for each remaining replica.
 - Private hosted allocation, least-privilege central writer and four-replica reconciliation remain open. January 1 is not a guaranteed account billing-cycle reset and does not auto-heal old CI runs.
 - Preserve the existing single project root and NEXT-051 queue. No new task, queue, event or quota is created. `OPEN_END=TRUE`. Append-only.
+
+
+## NT-0065 public Main signed-attestation read-back
+
+- Public anchor Main commit: `6d2cc5413840f330fc6bbdaa606404163f316040`.
+- Main-only Sigstore workflow run: `52775154558`; signer job: `163349678962`; conclusion: `success`.
+- Steps for exact-Main checkout, pinned Cosign install, anchor hash, keyless signing, signed timestamp/transparency verification, summary publication and artifact retention all completed successfully.
+- Public NEXT-051 blob verified by the run: `eec9feaee8d9a07f0f4b81e845edd68c42e6acd9`.
+- This attests only the public-safe LAB time anchor. It is not a private A/B/C phase receipt, does not verify private execution, and does not indicate four production engines. No private payload or credential is mirrored. Append-only.
