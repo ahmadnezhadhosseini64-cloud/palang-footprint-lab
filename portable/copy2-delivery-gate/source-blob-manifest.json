@@ -58,7 +58,7 @@
     },
     {
       "file": "test_daily_engine_model.py",
-      "git_blob_sha": "d364e46ba743e20bb8e72aed241053ed0559a78b",
+      "git_blob_sha": "3fcbd87bac82b808c7666c830608c1643a8ef0b5",
       "scope": "synthetic regression tests"
     },
     {
