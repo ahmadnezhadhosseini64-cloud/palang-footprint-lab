@@ -249,3 +249,11 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - The preceding NT-0053 entry was itself promoted to LAB Main as documentation-only content in commit `abac40dfcf89eb6c6dc0917b99793b4f2d92fecb` at `2026-12-29T19:54:24Z`. Main read-back fetched the .003 Return Dock and public NEXT-051 time anchor and verified both markers.
 - Independent time-service read-back after those file reads: `2026-12-29T23:24:35+03:30 / 2026-12-29T19:54:35Z / 2026-12-29T20:54:35+01:00`.
 - This confirms only the sanitized documentation mirror promotion. It does not merge or activate scheduler/runner code, prove a phase execution, enable a Mother writer, or close an obligation. No private repository IDs, PR/run identifiers, code hashes, owner payloads or private ledger rows are disclosed. OPEN_END = TRUE. Append-only.
+
+
+## Public-safe NT-20261230-0060 — shared contract Main parity
+
+- Detailed sanitized observation: `docs/0.0/anchors/return-dock-observations/NT-20261230-0060-MAINLINE-FOUR-REPO-CONTRACT-AND-ENGINE-PROMOTION.md`. Existing .003 root and NEXT-051 queue remain unchanged; no new root, task, queue, mission, ledger or event family was created.
+- The shared replica receipt contract, focused tests and exact-source validation workflow are byte-identical across all four Main branches. The contract separates one shared phase-window identity from each repo's independent execution role; replica evidence remains pending central reconciliation.
+- A scheduled A/B/C runtime has been promoted to one private execution lane only. This public LAB mirror does not expose private repository names, runner logs, branch identifiers, source hashes or owner payloads. The other three repository-specific engines and secure central Mother writer remain incomplete.
+- Hosted private validation did not reach test steps. No private PASS, A/B/C phase receipt, four-engine completion, central acceptance or delivery is claimed. Public LAB remains sanitized/synthetic only. OPEN_END = TRUE.
