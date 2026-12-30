@@ -96,5 +96,30 @@ class FourRepoReceiptContractTests(unittest.TestCase):
                           observed_at=OBSERVED)
 
 
+    def test_invalid_receipt_does_not_poison_an_unrelated_phase_group(self):
+        valid = receipt(repo=MOTHER, phase="A-20261229")
+        invalid = copy.deepcopy(receipt(repo=RAHM, phase="B-20261229"))
+        invalid["source_sha"] = "not-a-sha"
+        summary = reconcile_receipts([valid, invalid])
+        self.assertEqual(summary["overall_state"], "CONFLICT_UNRESOLVED")
+        self.assertEqual(
+            summary["phases"]["A-20261229"]["state"],
+            "PARTIAL_EVIDENCE_PENDING_RECONCILIATION",
+        )
+
+    def test_duplicate_execution_identity_across_replicas_is_conflict(self):
+        first = receipt(repo=MOTHER)
+        second = receipt(repo=RAHM)
+        first["execution_id"] = "same-execution-id"
+        second["execution_id"] = "same-execution-id"
+        summary = reconcile_receipts([first, second])
+        phase = summary["phases"]["B-20261229"]
+        self.assertEqual(phase["state"], "CONFLICT_UNRESOLVED")
+        self.assertIn(
+            "DUPLICATE_EXECUTION_ID",
+            {item["reason"] for item in phase["conflicts"]},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
