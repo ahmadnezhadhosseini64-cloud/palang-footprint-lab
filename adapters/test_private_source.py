@@ -19,8 +19,9 @@ from adapters.private_source import (
 class FakeTransport:
     def __init__(self, heads: dict[str, str], blobs: dict[str, dict[str, bytes]]) -> None:
         self.heads = dict(heads)
+        self.source_heads = dict(heads)
         self.blobs = {repo: dict(items) for repo, items in blobs.items()}
-        self.calls: list[tuple[str, str, str]] = {}
+        self.calls: list[tuple[str, str, str]] = []
         self.sha_overrides: dict[tuple[str, str], str] = {}
 
     def get_head(self, repo: str, ref: str = "main") -> str:
@@ -31,8 +32,8 @@ class FakeTransport:
     def get_blob(self, repo: str, path: str, ref: str) -> tuple[str, bytes]:
         if repo not in self.blobs or path not in self.blobs[repo]:
             raise KeyError((repo, path))
-        if ref != self.heads[repo]:
-            raise AssertionError("blob read was not pinned to the immutable Main SHA")
+        if ref != self.source_heads[repo]:
+            raise AssertionError("blob read was not pinned to the original immutable plan SHA")
         content = self.blobs[repo][path]
         return self.sha_overrides.get((repo, path), git_blob_sha1(content)), content
 
