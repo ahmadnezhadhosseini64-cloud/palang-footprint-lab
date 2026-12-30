@@ -96,10 +96,8 @@ class LabAdapterTests(unittest.TestCase):
         blobs.pop(CONTRACT_PATHS[-1])
         transport = FakeTransport("a" * 40, blobs)
         adapter = LabAdapter(transport)
-        plan = None
-        with self.assertRaises(KeyError):
-            plan = adapter.plan()
-        self.assertIsNone(plan)
+        with self.assertRaises(AdapterError):
+            adapter.plan()
 
     def test_plan_rejects_a_moving_main_ref_during_snapshot(self):
         head_a = "a" * 40
