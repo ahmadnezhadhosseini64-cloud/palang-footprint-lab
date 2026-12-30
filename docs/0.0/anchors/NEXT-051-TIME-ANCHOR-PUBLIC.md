@@ -174,3 +174,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The public LAB scheduler model is synthetic and public-safe; it is not a private production runner and does not create owner phase receipts. Production A/B/C runtime remains a separate RAHM lane pending independent adapters for each remaining replica.
 - Private hosted allocation, least-privilege central writer and four-replica reconciliation remain open. January 1 is not a guaranteed account billing-cycle reset and does not auto-heal old CI runs.
 - Preserve the existing single project root and NEXT-051 queue. No new task, queue, event or quota is created. `OPEN_END=TRUE`. Append-only.
+
+
+## NT-20261230-0065 — public CI repair and Main promotion follow-up
+
+- The public Host-2 admission-gate scanner and regression tests were updated in PR #281 and merged to Main at `5083738743789e870eb776f1f261dec0d74d0e7d`. The updated gate verifies Cosign bundle use, certificate identity and OIDC issuer; it rejects the unsupported `--timestamp-threshold` option. PR exact-head CI passed.
+- The public anchor attestation Workflow correction was merged in PR #283 at `d2cacc65188a23e398794ead54fafc0d846542e4`. Its verification command no longer uses the unsupported option. Permissions and owner/Main OIDC guard remain unchanged.
+- Post-merge Main checks on the resulting source completed successfully for public Runner probe, Host-2 gate tests and Main metadata snapshot. These do not replace the signed-attestation result.
+- This update changes only the public-safe time anchor to trigger its exact-source Main attestation workflow. It does not create private phase receipts, expose private payloads, change the private runner diagnosis, or claim four production engines. `OPEN_END=TRUE`.
