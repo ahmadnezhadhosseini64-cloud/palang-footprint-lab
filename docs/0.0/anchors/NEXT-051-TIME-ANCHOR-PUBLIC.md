@@ -154,3 +154,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The same shared receipt contract and validation workflow are now present on all four Main branches.
 - Only one private execution lane currently has the scheduled A/B/C resolver. Four independent engines and secure central registration are not complete. Hosted private test execution has not been verified; no phase PASS or receipt is claimed.
 - Keep this public projection sanitized. Mother remains the sole full cross-repository authority. Continue the existing NEXT-051 queue and fixed .003 root. OPEN_END = TRUE.
+
+
+## NT-20261230-0065 — sanitized public architecture continuation
+
+- This is a sanitized public pointer only. Private owner messages, execution ledger rows, internal runner details, billing/account data, credentials and private repository payloads remain in Mother/RAHM.
+- The shared replica receipt contract and focused tests are aligned across the four Main branches. This establishes contract parity, not four production engines.
+- The public LAB scheduler model is synthetic and public-safe; it is not a private production runner and does not create owner phase receipts. Production A/B/C runtime remains a separate RAHM lane pending independent adapters for each remaining replica.
+- Private hosted allocation, least-privilege central writer and four-replica reconciliation remain open. January 1 is not a guaranteed account billing-cycle reset and does not auto-heal old CI runs.
+- Preserve the existing single project root and NEXT-051 queue. No new task, queue, event or quota is created. `OPEN_END=TRUE`. Append-only.
