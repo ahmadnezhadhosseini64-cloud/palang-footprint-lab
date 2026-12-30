@@ -154,3 +154,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The same shared receipt contract and validation workflow are now present on all four Main branches.
 - Only one private execution lane currently has the scheduled A/B/C resolver. Four independent engines and secure central registration are not complete. Hosted private test execution has not been verified; no phase PASS or receipt is claimed.
 - Keep this public projection sanitized. Mother remains the sole full cross-repository authority. Continue the existing NEXT-051 queue and fixed .003 root. OPEN_END = TRUE.
+
+
+## Public-safe NEXT-051 NT-20261230-0065 — private Actions and architecture status
+
+- Continue only the existing NEXT-051 queue under the fixed .003 Return Dock.
+- The shared contract is 4/4 Main, while production scheduled A/B/C execution remains 1/4. The other three independent engines and secure central Mother writer remain open.
+- Private hosted jobs failed before visible steps; public LAB runner smoke succeeded. Root cause remains UNKNOWN. January 1 does not guarantee an Actions reset; account billing-cycle boundary applies. Old failed runs do not rerun or backfill receipts.
+- Keep the private Actions diagnosis, three missing adapters, restricted Mother writer, owner LAB ruleset action, and four-way acceptance open. Public LAB remains sanitized/synthetic only. No phase PASS or central acceptance is claimed. `OPEN_END=TRUE`.
