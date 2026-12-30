@@ -50,7 +50,7 @@ jobs:
       - name: Read and verify the actual current public LAB Main snapshot
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python adapters/lab/live_main_check.py
+        run: python -m adapters.lab.live_main_check
 
       - name: Repeat in clean source archive
         shell: bash
