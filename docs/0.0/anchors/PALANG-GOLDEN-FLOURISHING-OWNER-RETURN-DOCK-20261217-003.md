@@ -315,3 +315,23 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Steps for exact-Main checkout, pinned Cosign install, anchor hash, keyless signing, signed timestamp/transparency verification, summary publication and artifact retention all completed successfully.
 - Public NEXT-051 blob verified by the run: `eec9feaee8d9a07f0f4b81e845edd68c42e6acd9`.
 - This attests only the public-safe LAB time anchor. It is not a private A/B/C phase receipt, does not verify private execution, and does not indicate four production engines. No private payload or credential is mirrored. Append-only.
+
+
+
+## NT-20261231-0003 — public LAB engineering mirror
+
+- Fixed parent remains `PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003`; sole queue remains `NEXT-051`.
+- Public LAB Main at this source boundary: `f1962ae218c6cdeb2ab343b8bc5049b0adbfe2b7`.
+- Four public LAB engineering PRs were merged through normal PR flow:
+  - #287 — read-only, HEAD-pinned LAB contract adapter.
+  - #288 — bounded Mother Writer policy; DRY_RUN only, no production write capability.
+  - #290 — HEAD-locked four-replica POINT-ESKAN evidence gate.
+  - #291 — read-only GitHub Contents transport and live current-LAB-Main integration check.
+- Main-readback verified the adapter, injected read-only transport, live check, bounded writer policy, and POINT-ESKAN harness/tests.
+- Exact post-merge Main live adapter integration: run `52850299606`, job `163605970882`, conclusion SUCCESS. It checked the exact source, unit tests, read-only current LAB Main snapshot, Git blob IDs, clean-archive tests and public-only scope.
+- Shared receipt contract paths remain source-identical across the four repository Main branches. This records contract parity only.
+- POINT-ESKAN is a read-only evidence gate: missing/invalid/duplicate/non-EXECUTED receipts yield HOLD; non-current source HEAD yields STALE; only four same-phase/parent EXECUTED receipts matching current heads yield evidence-readiness PASS. It never writes central acceptance or allocates an EVT.
+- The LAB adapter is read-only and public-only. The Mother writer is intentionally DRY_RUN and cannot write until its owner-side Mother-only GitHub App is installed and independently verified.
+- Private owner payloads, private ledger rows, private automation IDs, private runner diagnostics, billing/account settings and credentials are not present in this public mirror.
+- Four independent production A/B/C engines and central four-replica acceptance are NOT claimed. Open private work remains only in Mother .003 / NEXT-051.
+- No A/B/C phase receipt, no EVT-0398 allocation, no quota use and no GPR activation. `OPEN_END=TRUE`. Append-only sanitized public mirror.
