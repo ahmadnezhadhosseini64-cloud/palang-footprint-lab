@@ -200,7 +200,12 @@ def validate_receipt(receipt: dict[str, Any]) -> None:
 
 
 def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
-    """Read-only summary. Never selects a winner or claims central completion."""
+    """Read-only summary. Never selects a winner or claims central completion.
+
+    Invalid receipts affect the overall gate, but are not attributed to unrelated
+    phase groups. Duplicate execution IDs are conflicts because each replica run
+    must have its own execution identity, even when the phase window is shared.
+    """
     valid: list[dict[str, Any]] = []
     invalid: list[dict[str, str]] = []
     for index, receipt in enumerate(receipts):
@@ -209,14 +214,17 @@ def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
             valid.append(receipt)
         except (ContractError, TypeError, KeyError) as exc:
             invalid.append({"index": str(index), "reason": str(exc)})
+
     groups: dict[str, list[dict[str, Any]]] = {}
     for receipt in valid:
         groups.setdefault(receipt["phase_id"], []).append(receipt)
+
     phase_results: dict[str, Any] = {}
     for phase_id, rows in groups.items():
         by_repo: dict[str, list[dict[str, Any]]] = {}
         for row in rows:
             by_repo.setdefault(row["repository"], []).append(row)
+
         conflicts = []
         for repo, repo_rows in by_repo.items():
             parents = {r["parent_receipt_id"] for r in repo_rows}
@@ -225,18 +233,32 @@ def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
             keys = {r["logical_execution_key"] for r in repo_rows}
             if len(keys) > 1:
                 conflicts.append({"repository": repo, "reason": "LOGICAL_KEY_CONFLICT"})
+
+        execution_ids: dict[str, list[str]] = {}
+        for row in rows:
+            execution_ids.setdefault(row["execution_id"], []).append(row["repository"])
+        for execution_id, repositories in execution_ids.items():
+            if len(repositories) > 1:
+                conflicts.append({
+                    "repository": "ALL",
+                    "reason": "DUPLICATE_EXECUTION_ID",
+                    "execution_id": execution_id,
+                    "repositories": sorted(repositories),
+                })
+
         window_keys = {r["phase_window_key"] for r in rows}
         if len(window_keys) > 1:
             conflicts.append({"repository": "ALL", "reason": "PHASE_WINDOW_KEY_CONFLICT"})
         all_parents = {r["parent_receipt_id"] for r in rows}
         if len(all_parents) > 1:
             conflicts.append({"repository": "ALL", "reason": "CROSS_REPLICA_PARENT_CONFLICT"})
-        if conflicts or invalid:
-            state = "CONFLICT_UNRESOLVED"
-        elif len(by_repo) == len(REPOSITORY_ROLES):
-            state = "FOUR_REPLICA_EVIDENCE_PRESENT_PENDING_CENTRAL_ACCEPTANCE"
-        else:
-            state = "PARTIAL_EVIDENCE_PENDING_RECONCILIATION"
+
+        state = (
+            "CONFLICT_UNRESOLVED" if conflicts
+            else "FOUR_REPLICA_EVIDENCE_PRESENT_PENDING_CENTRAL_ACCEPTANCE"
+            if len(by_repo) == len(REPOSITORY_ROLES)
+            else "PARTIAL_EVIDENCE_PENDING_RECONCILIATION"
+        )
         phase_results[phase_id] = {
             "state": state,
             "repositories_present": sorted(by_repo),
@@ -245,6 +267,7 @@ def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
             "conflicts": conflicts,
             "central_acceptance": "NOT_ACCEPTED",
         }
+
     overall = "CONFLICT_UNRESOLVED" if invalid or any(
         item["state"] == "CONFLICT_UNRESOLVED" for item in phase_results.values()
     ) else ("PENDING_RECONCILIATION" if phase_results else "NO_VALID_EVIDENCE")
@@ -260,7 +283,6 @@ def reconcile_receipts(receipts: Iterable[dict[str, Any]]) -> dict[str, Any]:
         "evt_0398_allocated": False,
         "reducer_status": "NOT_RUN",
     }
-
 
 def canonical_json_sha256(value: dict[str, Any]) -> str:
     encoded = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
