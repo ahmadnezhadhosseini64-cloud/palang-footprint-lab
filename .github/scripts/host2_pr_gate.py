@@ -53,8 +53,12 @@ def validate_workflow_privilege_boundary(path, raw):
   guard=r"(?m)^    if: github\.event_name != 'pull_request' && github\.actor == 'ahmadnezhadhosseini64-cloud' && github\.ref == 'refs/heads/main'$"
   if not re.search(guard,token_job):
    raise Host2GateError("TIMESTAMP_WORKFLOW_TOKEN_JOB_GUARD_MISSING:"+path)
-  if "cosign sign-blob" not in token_job or "cosign verify-blob" not in token_job or "--timestamp-threshold=1" not in token_job:
+  if ("cosign sign-blob" not in token_job or "cosign verify-blob" not in token_job
+      or token_job.count("--bundle") < 2 or "--certificate-identity" not in token_job
+      or "--certificate-oidc-issuer" not in token_job):
    raise Host2GateError("TIMESTAMP_WORKFLOW_VERIFICATION_REQUIREMENT_MISSING:"+path)
+  if "--timestamp-threshold" in token_job:
+   raise Host2GateError("TIMESTAMP_WORKFLOW_UNSUPPORTED_TIMESTAMP_OPTION:"+path)
  if re.search(r"(?im)\bpersist-credentials\s*:\s*true\b",text): raise Host2GateError("PERSIST_CREDENTIALS_TRUE_FORBIDDEN:"+path)
  if re.search(r"\$\{\{\s*secrets\.",text): raise Host2GateError("PUBLIC_WORKFLOW_SECRET_REFERENCE_FORBIDDEN:"+path)
  for action_ref in re.findall(r"\buses:\s*([^\s,#}]+)",text):
