@@ -198,11 +198,12 @@ class DailyMissionProjectionTests(unittest.TestCase):
     def test_active_owner_schedule_matches_canonical_four_repo_windows(self):
         config = load_daily_mission_schedule_config()
         self.assertEqual(
-            [(phase["role"], phase["time"]) for phase in config["phases"]],
+            [(phase[0], phase[1]) for phase in config["phases"]],
             [("A", "00:01"), ("B", "06:00"), ("C", "22:59")],
         )
-        self.assertEqual(config["current_owner_schedule"]["B"]["time"], "06:00")
-        self.assertEqual(config["current_owner_schedule"]["C"]["state"], "ACTIVE")
+        raw = json.loads((ROOT / "config" / "palang_daily_schedule.json").read_text(encoding="utf-8"))
+        self.assertEqual(raw["current_owner_schedule"]["B"]["time"], "06:00")
+        self.assertEqual(raw["current_owner_schedule"]["C"]["state"], "ACTIVE")
 
     def test_schedule_override_changes_every_phase_without_stale_defaults(self):
         custom = {
