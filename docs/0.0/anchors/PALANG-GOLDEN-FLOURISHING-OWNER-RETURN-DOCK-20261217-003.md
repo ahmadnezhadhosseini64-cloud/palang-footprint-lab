@@ -275,3 +275,14 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Exact PR-head hosted validation passed the public scheduler suites (28 and 33 tests), clean-workspace repeat, portable regression suites (59, 10, 11 and 28 tests), clean-source repeat, runner probe and safety scan. Merged to LAB Main.
 - This is synthetic model parity, not a second production engine or phase PASS. Production scheduled runtime remains one lane out of four; central writer remains incomplete.
 - OPEN_END = TRUE.
+
+
+## Public-safe NT-20261230-0063 — shared architecture state and private CI dependency
+
+- Append-only mirror under the existing .003 point and NEXT-051; no new root, queue, task, mission, ledger or event family.
+- Shared four-repository receipt contract and focused validation sources are byte-identical across Mother, RAHM, MASTER and LAB Main. The common schema remains fail-closed and does not self-assert central acceptance.
+- Production scheduled runtime remains RAHM-only (1/4). Mother, MASTER and LAB still require their own independent role-specific A/B/C production adapters. The secure central Mother writer and four-way receipt reconciliation remain incomplete.
+- A minimal private-hosted runner diagnostic was created as a separate read-only diagnostic proposal. Private repositories failed before the first visible step on both supported runner labels; the public LAB runner positive control passed. Private diagnostic details and identifiers remain in the private Mother/RAHM records and are intentionally not mirrored here.
+- Private hosted allocation root cause remains UNKNOWN. The new year is not a guaranteed CI reset: included Actions compute/storage resets at each account's billing-cycle boundary, which need not be January 1. A reset would only help if exhausted included allowance is the cause; account settings and billing-cycle date remain externally unverified. Failed historical runs and missing phase receipts do not automatically become successful.
+- No production phase PASS, central acceptance, new credential path, private event data or owner payload is asserted or copied into this public/sanitized mirror.
+- OPEN: private Actions allocation, Mother-only writer, Mother/MASTER/LAB production adapters, four-replica reconciliation, owner LAB ruleset adjustment. EVT-0398 remains .578 / CONFLICT_UNRESOLVED; .579 not allocated; quota 0/UNUSED; GPR OFF; OPEN_END TRUE.
