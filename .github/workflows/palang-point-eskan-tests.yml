@@ -1,0 +1,67 @@
+name: Palang POINT-ESKAN exact-source harness tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "point_eskan/**"
+      - "tools/palang_daily_replica/**"
+      - ".github/workflows/palang-point-eskan-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "point_eskan/**"
+      - "tools/palang_daily_replica/**"
+      - ".github/workflows/palang-point-eskan-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-point-eskan-tests-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-source-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head or Main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Verify exact source, compile and run harness tests
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^{commit})" = "$EXPECTED_SHA"
+          echo "TESTED_SOURCE_SHA=$EXPECTED_SHA"
+          python -m py_compile point_eskan/harness.py point_eskan/test_harness.py tools/palang_daily_replica/contract.py
+          python -m unittest -v point_eskan.test_harness
+
+      - name: Repeat in clean source archive
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          clean="$RUNNER_TEMP/palang-point-eskan-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED_SHA" | tar -x -C "$clean"
+          cd "$clean"
+          python -m py_compile point_eskan/harness.py point_eskan/test_harness.py tools/palang_daily_replica/contract.py
+          python -m unittest -v point_eskan.test_harness
+          echo "CLEAN_ARCHIVE_TEST=PASS"
+
+      - name: Publish acceptance boundary
+        if: always()
+        run: echo "PASS means four current-HEAD EXECUTED receipts are ready for central review; central acceptance remains NOT_ACCEPTED and no EVT is allocated." >> "$GITHUB_STEP_SUMMARY"
