@@ -286,3 +286,12 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Private hosted allocation root cause remains UNKNOWN. The new year is not a guaranteed CI reset: included Actions compute/storage resets at each account's billing-cycle boundary, which need not be January 1. A reset would only help if exhausted included allowance is the cause; account settings and billing-cycle date remain externally unverified. Failed historical runs and missing phase receipts do not automatically become successful.
 - No production phase PASS, central acceptance, new credential path, private event data or owner payload is asserted or copied into this public/sanitized mirror.
 - OPEN: private Actions allocation, Mother-only writer, Mother/MASTER/LAB production adapters, four-replica reconciliation, owner LAB ruleset adjustment. EVT-0398 remains .578 / CONFLICT_UNRESOLVED; .579 not allocated; quota 0/UNUSED; GPR OFF; OPEN_END TRUE.
+
+
+## NT-20261230-0065 — sanitized public architecture continuation
+
+- This is a sanitized public pointer only. Private owner messages, execution ledger rows, internal runner details, billing/account data, credentials and private repository payloads remain in Mother/RAHM.
+- The shared replica receipt contract and focused tests are aligned across the four Main branches. This establishes contract parity, not four production engines.
+- The public LAB scheduler model is synthetic and public-safe; it is not a private production runner and does not create owner phase receipts. Production A/B/C runtime remains a separate RAHM lane pending independent adapters for each remaining replica.
+- Private hosted allocation, least-privilege central writer and four-replica reconciliation remain open. January 1 is not a guaranteed account billing-cycle reset and does not auto-heal old CI runs.
+- Preserve the existing single project root and NEXT-051 queue. No new task, queue, event or quota is created. `OPEN_END=TRUE`. Append-only.
