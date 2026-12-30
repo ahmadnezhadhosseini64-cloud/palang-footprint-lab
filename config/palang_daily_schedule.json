@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261216-OWNER-DIRECTIVE-001",
+  "schedule_revision": "PALANG-DAILY-SCHEDULE-20261230-FOURREPO-ALIGNMENT-001",
   "timezone": "Asia/Tehran",
   "phases": [
     {
@@ -10,7 +10,7 @@
     },
     {
       "role": "B",
-      "time": "01:01",
+      "time": "06:00",
       "phase": "IMPLEMENT_AND_VALIDATE"
     },
     {
@@ -29,7 +29,7 @@
     "one_existing_task": true,
     "sole_queue": "NEXT-051",
     "minimum_c_after_b_minutes": 60,
-    "owner_time_rule": "C must remain paused until the owner supplies a new time; 22:59 is historical last-configured metadata only."
+    "owner_time_rule": "Current owner-confirmed A/B/C targets are 00:01, 06:00 and 22:59 Asia/Tehran. Historical owner_directive below is preserved as history and is not the active schedule."
   },
   "temporal_root": {
     "root_id": "PALANG-TEMPORAL-ROOT-POINT0-UTC-20261215-001",
@@ -39,20 +39,19 @@
     "repository_role": "PUBLIC_SYNTHETIC_MIRROR"
   },
   "phase_activation": {
-    "effective_local_date": "2026-12-16",
+    "effective_local_date": "2026-12-30",
     "timezone": "Asia/Tehran",
     "A": {
       "time": "00:01",
       "state": "ACTIVE"
     },
     "B": {
-      "time": "01:01",
+      "time": "06:00",
       "state": "ACTIVE"
     },
     "C": {
-      "time": null,
-      "state": "PAUSED_PENDING_OWNER_TIME",
-      "last_configured_time": "22:59"
+      "time": "22:59",
+      "state": "ACTIVE"
     }
   },
   "owner_directive": {
@@ -75,5 +74,25 @@
     "source_interaction": "EVT-0393",
     "private_records_excluded": true,
     "rule": "C remains paused until owner supplies a new time; missing predecessors remain HOLD."
+  },
+  "current_owner_schedule": {
+    "effective_local_date": "2026-12-30",
+    "timezone": "Asia/Tehran",
+    "A": {
+      "time": "00:01",
+      "state": "ACTIVE"
+    },
+    "B": {
+      "time": "06:00",
+      "state": "ACTIVE"
+    },
+    "C": {
+      "time": "22:59",
+      "state": "ACTIVE"
+    },
+    "supersedes_historical_owner_directive": true,
+    "historical_owner_directive_key": "owner_directive",
+    "fixed_return_dock": "PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003",
+    "sole_queue": "NEXT-051"
   }
 }
