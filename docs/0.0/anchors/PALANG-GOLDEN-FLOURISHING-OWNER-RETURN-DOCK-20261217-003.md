@@ -266,3 +266,12 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Exact shared source blobs after promotion: contract.py `ee8398fde841e6e2ac2041c505e0caa899a10ae2`; tests `b540c8d39ea08d3ebe1862213661f5170de8de02`. The source was tested in the public-safe laboratory: 14/14 focused tests passed, including a clean-archive repeat; hosted runner probe and safety scan passed.
 - The common contract is byte-identical across all four Main branches. Scheduled production runtime remains one private lane out of four; the other independent engines and secure central writer remain incomplete. No phase PASS, central acceptance, EVT allocation or private execution evidence is disclosed.
 - OPEN_END = TRUE. Append-only.
+
+
+## Public-safe NT-20261230-0062 — synthetic schedule parity correction
+
+- Under the existing .003 Return Dock and NEXT-051; no new root, queue, task, mission, ledger or event family.
+- Corrected the public synthetic schedule model to A=00:01, B=06:00, C=22:59 Asia/Tehran. Historical configuration evidence is preserved separately from the active schedule.
+- Exact PR-head hosted validation passed the public scheduler suites (28 and 33 tests), clean-workspace repeat, portable regression suites (59, 10, 11 and 28 tests), clean-source repeat, runner probe and safety scan. Merged to LAB Main.
+- This is synthetic model parity, not a second production engine or phase PASS. Production scheduled runtime remains one lane out of four; central writer remains incomplete.
+- OPEN_END = TRUE.
