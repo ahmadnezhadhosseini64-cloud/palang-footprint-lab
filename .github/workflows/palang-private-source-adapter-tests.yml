@@ -1,0 +1,69 @@
+name: Palang private-source read-only adapter fixture tests
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "adapters/private_source.py"
+      - "adapters/test_private_source.py"
+      - ".github/workflows/palang-private-source-adapter-tests.yml"
+      - "tools/palang_daily_replica/**"
+  push:
+    branches: [main]
+    paths:
+      - "adapters/private_source.py"
+      - "adapters/test_private_source.py"
+      - ".github/workflows/palang-private-source-adapter-tests.yml"
+      - "tools/palang_daily_replica/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: palang-private-source-adapters-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  exact-source-fixture-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact PR head or Main
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+
+      - name: Verify exact source, compile and run isolated fixture tests
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^{commit})" = "$EXPECTED_SHA"
+          echo "TESTED_SOURCE_SHA=$EXPECTED_SHA"
+          python -m py_compile adapters/private_source.py adapters/test_private_source.py tools/palang_daily_replica/contract.py
+          python -m unittest -v adapters.test_private_source
+
+      - name: Repeat in clean source archive
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          clean="$RUNNER_TEMP/palang-private-source-clean"
+          mkdir -p "$clean"
+          git archive "$EXPECTED_SHA" | tar -x -C "$clean"
+          cd "$clean"
+          python -m py_compile adapters/private_source.py adapters/test_private_source.py tools/palang_daily_replica/contract.py
+          python -m unittest -v adapters.test_private_source
+          echo "CLEAN_ARCHIVE_TEST=PASS"
+
+      - name: Publish scope boundary
+        if: always()
+        run: echo "Fixture-only source inspection adapters; no private repo network reads, writes, A/B/C execution or canonical receipts occur in LAB." >> "$GITHUB_STEP_SUMMARY"
