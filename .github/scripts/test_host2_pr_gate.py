@@ -62,9 +62,27 @@ jobs:
       id-token: write
     steps:
       - run: cosign sign-blob --yes --bundle bundle.json anchor.md
-      - run: cosign verify-blob --bundle bundle.json --timestamp-threshold=1 anchor.md
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com anchor.md
 """
   validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
+
+ def test_unsupported_cosign_timestamp_threshold_is_rejected(self):
+  workflow=b"""name: Palang public anchor cryptographic timestamp
+permissions:
+  contents: read
+jobs:
+  sign-and-timestamp-public-anchor:
+    if: github.event_name != 'pull_request' && github.actor == 'ahmadnezhadhosseini64-cloud' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - run: cosign sign-blob --yes --bundle bundle.json anchor.md
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com --timestamp-threshold=1 anchor.md
+"""
+  with self.assertRaisesRegex(Host2GateError,"TIMESTAMP_WORKFLOW_UNSUPPORTED_TIMESTAMP_OPTION"):
+   validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
+
  def test_timestamp_oidc_permission_wrong_path_is_rejected(self):
   workflow=b"""permissions:
   contents: read
@@ -76,7 +94,7 @@ jobs:
       id-token: write
     steps:
       - run: cosign sign-blob
-      - run: cosign verify-blob --timestamp-threshold=1
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 """
   with self.assertRaisesRegex(Host2GateError,"WORKFLOW_WRITE_PERMISSION_FORBIDDEN"):
    validate_workflow_privilege_boundary(".github/workflows/other.yml",workflow)
@@ -91,7 +109,7 @@ jobs:
       id-token: write
     steps:
       - run: cosign sign-blob
-      - run: cosign verify-blob --timestamp-threshold=1
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 """
   with self.assertRaisesRegex(Host2GateError,"TIMESTAMP_WORKFLOW_TOKEN_JOB_GUARD_MISSING"):
    validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
@@ -106,7 +124,7 @@ jobs:
       id-token: write
     steps:
       - run: cosign sign-blob --yes --bundle bundle.json anchor.md
-      - run: cosign verify-blob --bundle bundle.json --timestamp-threshold=1 anchor.md
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com anchor.md
   unrelated-owner-guard:
     if: github.event_name != 'pull_request' && github.actor == 'ahmadnezhadhosseini64-cloud' && github.ref == 'refs/heads/main'
     permissions:
@@ -128,7 +146,7 @@ jobs:
       id-token: write
     steps:
       - run: cosign sign-blob
-      - run: cosign verify-blob --timestamp-threshold=1
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 """
   with self.assertRaisesRegex(Host2GateError,"TIMESTAMP_WORKFLOW_TOKEN_JOB_NAME_INVALID"):
    validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
@@ -145,7 +163,7 @@ jobs:
       actions: read
     steps:
       - run: cosign sign-blob
-      - run: cosign verify-blob --timestamp-threshold=1
+      - run: cosign verify-blob --bundle bundle.json --certificate-identity=name@example.com --certificate-oidc-issuer=https://token.actions.githubusercontent.com
 """
   with self.assertRaisesRegex(Host2GateError,"TIMESTAMP_WORKFLOW_JOB_PERMISSION_INVALID"):
    validate_workflow_privilege_boundary(".github/workflows/palang-public-anchor-attestation.yml",workflow)
