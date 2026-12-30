@@ -165,3 +165,12 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Next: owner checks account-side Actions/billing/permissions and actual cycle date; after remediation, rerun exact-head private diagnostics and require visible first steps before code tests. Then complete independent engines, restricted Mother writer and four-way receipt reconciliation.
 - Open: dedicated Mother-only GitHub App with Contents read/write; account-side Actions check; LAB Ruleset adjustment per owner direction (remove only pull_request, retain deletion and non_fast_forward). No secrets are requested or mirrored.
 - No A/B/C receipt/PASS or central acceptance is asserted. EVT-0398 remains .578 / CONFLICT_UNRESOLVED / .579 NOT ALLOCATED / quota 0 UNUSED / GPR OFF / OPEN_END TRUE. OPEN_END=TRUE.
+
+
+## NT-20261230-0065 — sanitized public architecture continuation
+
+- This is a sanitized public pointer only. Private owner messages, execution ledger rows, internal runner details, billing/account data, credentials and private repository payloads remain in Mother/RAHM.
+- The shared replica receipt contract and focused tests are aligned across the four Main branches. This establishes contract parity, not four production engines.
+- The public LAB scheduler model is synthetic and public-safe; it is not a private production runner and does not create owner phase receipts. Production A/B/C runtime remains a separate RAHM lane pending independent adapters for each remaining replica.
+- Private hosted allocation, least-privilege central writer and four-replica reconciliation remain open. January 1 is not a guaranteed account billing-cycle reset and does not auto-heal old CI runs.
+- Preserve the existing single project root and NEXT-051 queue. No new task, queue, event or quota is created. `OPEN_END=TRUE`. Append-only.
