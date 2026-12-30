@@ -120,7 +120,10 @@ class LabAdapter:
         head = self.transport.get_head(self.repository, self.ref)
         if not _valid_sha(head):
             raise AdapterError("Main ref did not resolve to a full 40-character commit SHA")
-        blobs = {path: self._read_blob(path, head) for path in CONTRACT_PATHS}
+        try:
+            blobs = {path: self._read_blob(path, head) for path in CONTRACT_PATHS}
+        except KeyError as exc:
+            raise AdapterError("required contract path is missing at pinned Main head") from exc
         if self.transport.get_head(self.repository, self.ref) != head:
             raise AdapterError("LAB Main moved while the plan snapshot was being read")
         return Plan(
