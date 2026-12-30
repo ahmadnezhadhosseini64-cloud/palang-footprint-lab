@@ -335,3 +335,17 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Private owner payloads, private ledger rows, private automation IDs, private runner diagnostics, billing/account settings and credentials are not present in this public mirror.
 - Four independent production A/B/C engines and central four-replica acceptance are NOT claimed. Open private work remains only in Mother .003 / NEXT-051.
 - No A/B/C phase receipt, no EVT-0398 allocation, no quota use and no GPR activation. `OPEN_END=TRUE`. Append-only sanitized public mirror.
+
+
+
+## NT-20261231-0003 — public source adapter promotion
+
+- Fixed parent remains PALANG-GOLDEN-FLOURISHING-OWNER-RETURN-DOCK-20261217-003; sole queue remains NEXT-051.
+- Public LAB Main at this branch source boundary: 373a596c75aa0e9f9c916155f1045aa35c85ab6c.
+- Public LAB PR #293 merged by normal PR as 373a596c75aa0e9f9c916155f1045aa35c85ab6c. Exact tested PR head was d956c084c0a1cfa0333a774a3b01fe6f6515b854.
+- Nine fixture-based unittest tests passed on the exact PR head (run 52853241841 / job 163615944849), including clean-archive repeat. Public Main push validation also passed on the merged source (run 52853574271). Runner Probe and security scan succeeded.
+- Read-only Mother/MASTER snapshot adapter profiles were added under adapters/private_source.py with fixture tests. They are fixed to the two role-specific anchor paths, pin blob reads to an immutable commit SHA, verify Git blob object IDs against raw bytes, detect Main movement and expose no write method.
+- The adapter tests are fixture-only. They do not access private Mother or MASTER repositories from LAB, do not execute A/B/C, do not emit canonical phase receipts and do not claim central acceptance.
+- The public LAB adapter remains separately available with its live, read-only current-LAB-Main integration check. The bounded Mother writer remains DRY_RUN only; no credential or private payload is stored in LAB.
+- The common four-repository receipt contract remains source-identical 4/4. Production daily A/B/C engines are not claimed to be 4/4.
+- No private owner automation IDs, private ledger rows, private resolver errors, billing/account details, tokens or credentials are mirrored here. No phase receipt, no EVT allocation, no quota use, no GPR change. OPEN_END=TRUE. Append-only public-safe mirror.
