@@ -77,7 +77,6 @@ jobs:
             --bundle public-anchor.sigstore.json \
             --certificate-identity "$EXPECTED_IDENTITY" \
             --certificate-oidc-issuer "$EXPECTED_ISSUER" \
-            --timestamp-threshold=1 \
             docs/0.0/anchors/NEXT-051-TIME-ANCHOR-PUBLIC.md
 
       - name: Publish verification summary
@@ -89,7 +88,7 @@ jobs:
             echo "- Source commit: $GITHUB_SHA"
             echo "- Anchor SHA-256:"
             cat public-anchor.sha256
-            echo "- Cosign bundle generated and verified with timestamp threshold 1."
+            echo "- Cosign bundle generated and verified using Cosign's default signed-timestamp and transparency-inclusion checks."
             echo "- Public synthetic anchor only; no private payloads."
             echo "- No repository write permission was granted."
           } >> "$GITHUB_STEP_SUMMARY"
