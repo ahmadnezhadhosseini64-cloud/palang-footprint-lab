@@ -257,3 +257,12 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - The shared replica receipt contract, focused tests and exact-source validation workflow are byte-identical across all four Main branches. The contract separates one shared phase-window identity from each repo's independent execution role; replica evidence remains pending central reconciliation.
 - A scheduled A/B/C runtime has been promoted to one private execution lane only. This public LAB mirror does not expose private repository names, runner logs, branch identifiers, source hashes or owner payloads. The other three repository-specific engines and secure central Mother writer remain incomplete.
 - Hosted private validation did not reach test steps. No private PASS, A/B/C phase receipt, four-engine completion, central acceptance or delivery is claimed. Public LAB remains sanitized/synthetic only. OPEN_END = TRUE.
+
+
+## Public-safe NT-20261230-0061 — shared replica contract hardening
+
+- Under the existing .003 Return Dock and sole NEXT-051 queue; no new root, task, queue, mission, ledger or event family.
+- The common receipt contract now rejects duplicate execution IDs across replicas and prevents an invalid receipt from incorrectly changing the status of an unrelated valid phase group. Two regression tests were added.
+- Exact shared source blobs after promotion: contract.py `ee8398fde841e6e2ac2041c505e0caa899a10ae2`; tests `b540c8d39ea08d3ebe1862213661f5170de8de02`. The source was tested in the public-safe laboratory: 14/14 focused tests passed, including a clean-archive repeat; hosted runner probe and safety scan passed.
+- The common contract is byte-identical across all four Main branches. Scheduled production runtime remains one private lane out of four; the other independent engines and secure central writer remain incomplete. No phase PASS, central acceptance, EVT allocation or private execution evidence is disclosed.
+- OPEN_END = TRUE. Append-only.
