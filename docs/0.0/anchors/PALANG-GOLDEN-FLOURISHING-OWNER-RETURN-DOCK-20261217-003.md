@@ -286,3 +286,12 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Private hosted allocation root cause remains UNKNOWN. The new year is not a guaranteed CI reset: included Actions compute/storage resets at each account's billing-cycle boundary, which need not be January 1. A reset would only help if exhausted included allowance is the cause; account settings and billing-cycle date remain externally unverified. Failed historical runs and missing phase receipts do not automatically become successful.
 - No production phase PASS, central acceptance, new credential path, private event data or owner payload is asserted or copied into this public/sanitized mirror.
 - OPEN: private Actions allocation, Mother-only writer, Mother/MASTER/LAB production adapters, four-replica reconciliation, owner LAB ruleset adjustment. EVT-0398 remains .578 / CONFLICT_UNRESOLVED; .579 not allocated; quota 0/UNUSED; GPR OFF; OPEN_END TRUE.
+
+
+## Public-safe NT-20261230-0065 — private Actions diagnostic and year-boundary state
+
+- Detailed sanitized mirror: `docs/0.0/anchors/return-dock-observations/NT-20261230-0065-PUBLIC-SAFE-ACTIONS-AND-CONTINUITY.md`.
+- The common receipt contract remains byte-identical across all four Main branches; production scheduled A/B/C runtime remains one private lane out of four.
+- Recent private hosted-runner jobs did not reach visible Steps on either tested runner label. Public LAB's diagnostic steps succeeded, but this is not evidence of private execution. Root cause remains UNKNOWN.
+- January 1 is not a guaranteed included-usage reset; the account billing-cycle boundary controls that reset. Historical failures and missing phase receipts do not self-heal.
+- Open: account-side Actions diagnosis, Mother-only secure writer, independent Mother/MASTER/LAB production adapters, and four-way receipt acceptance. No private runner IDs, hashes, ledger rows, owner payloads or secrets are disclosed. `OPEN_END=TRUE`. Append-only.
