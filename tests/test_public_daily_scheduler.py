@@ -169,8 +169,8 @@ class DailyMissionProjectionTests(unittest.TestCase):
     def test_daily_phase_times_load_from_the_one_shared_config(self):
         from daily_scheduler import DAILY_MISSION_STAGES
         config = load_daily_mission_schedule_config()
-        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "01:01", "22:59"])
-        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261216-OWNER-DIRECTIVE-001")
+        self.assertEqual([x[1] for x in DAILY_MISSION_STAGES], ["00:01", "06:00", "22:59"])
+        self.assertEqual(config["schedule_revision"], "PALANG-DAILY-SCHEDULE-20261230-FOURREPO-ALIGNMENT-001")
 
     def test_canonical_temporal_root_binding_is_loaded_and_pinned(self):
         config = load_daily_mission_schedule_config()
@@ -194,6 +194,15 @@ class DailyMissionProjectionTests(unittest.TestCase):
         config["temporal_root"]["root_id"] = "PALANG-TEMPORAL-ROOT-SECOND"
         with self.assertRaisesRegex(DailySchedulerError, "canonical shared root"):
             load_daily_mission_schedule_config(config)
+
+    def test_active_owner_schedule_matches_canonical_four_repo_windows(self):
+        config = load_daily_mission_schedule_config()
+        self.assertEqual(
+            [(phase["role"], phase["time"]) for phase in config["phases"]],
+            [("A", "00:01"), ("B", "06:00"), ("C", "22:59")],
+        )
+        self.assertEqual(config["current_owner_schedule"]["B"]["time"], "06:00")
+        self.assertEqual(config["current_owner_schedule"]["C"]["state"], "ACTIVE")
 
     def test_schedule_override_changes_every_phase_without_stale_defaults(self):
         custom = {
@@ -266,7 +275,7 @@ class DailyMissionProjectionTests(unittest.TestCase):
         self.assertEqual([x["role"] for x in mission["stages"]], ["A", "B", "C"])
         self.assertEqual([x["scheduled_local"] for x in mission["stages"]], [
             "2026-12-12T00:01:00+03:30",
-            "2026-12-12T01:01:00+03:30",
+            "2026-12-12T06:00:00+03:30",
             "2026-12-12T22:59:00+03:30",
         ])
         self.assertEqual({x["existing_task_id"] for x in mission["stages"]},
