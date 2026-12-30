@@ -154,3 +154,14 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - The same shared receipt contract and validation workflow are now present on all four Main branches.
 - Only one private execution lane currently has the scheduled A/B/C resolver. Four independent engines and secure central registration are not complete. Hosted private test execution has not been verified; no phase PASS or receipt is claimed.
 - Keep this public projection sanitized. Mother remains the sole full cross-repository authority. Continue the existing NEXT-051 queue and fixed .003 root. OPEN_END = TRUE.
+
+
+## NT-20261230-0064 — private Actions allocation boundary and year-cycle clarification
+
+- Append-only mirror under the existing .003 Return Dock and sole NEXT-051; no new root, task, queue, mission, scheduler, automation, ledger or event family. Observation: 2026-12-30T18:11:46+03:30 / 2026-12-30T14:41:46Z / 2026-12-30T15:41:46+01:00 Europe/Berlin (application time source, not a cryptographic TSA).
+- Four Main branches retain byte-identical shared receipt-contract, focused-test and validation-workflow sources. This is contract parity, not four production engines. Scheduled production A/B/C runtime remains one repository lane out of four; three independent role-specific adapters and secure central Mother writer remain incomplete.
+- Private hosted-runner diagnostics in three private repositories failed before visible steps on both supported runner labels; a public-safe LAB control completed successfully. The private root cause remains UNKNOWN. These results do not prove Python tests failed and do not establish Billing as the cause.
+- Account-specific Actions allowance, spending/payment settings and billing-cycle date were not readable by the current connector. January 1 is not a guaranteed Actions allowance reset: included private Actions usage resets at the account billing-cycle boundary, which can differ from the calendar year. A new cycle helps only if included allowance exhaustion is the verified cause. Historical failed runs do not rerun or turn successful automatically; absent phase receipts are not retroactively created.
+- Next: owner checks account-side Actions/billing/permissions and actual cycle date; after remediation, rerun exact-head private diagnostics and require visible first steps before code tests. Then complete independent engines, restricted Mother writer and four-way receipt reconciliation.
+- Open: dedicated Mother-only GitHub App with Contents read/write; account-side Actions check; LAB Ruleset adjustment per owner direction (remove only pull_request, retain deletion and non_fast_forward). No secrets are requested or mirrored.
+- No A/B/C receipt/PASS or central acceptance is asserted. EVT-0398 remains .578 / CONFLICT_UNRESOLVED / .579 NOT ALLOCATED / quota 0 UNUSED / GPR OFF / OPEN_END TRUE. OPEN_END=TRUE.
