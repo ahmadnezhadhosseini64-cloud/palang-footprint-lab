@@ -453,3 +453,11 @@ The fallback is a governance/workflow decision, not a technical repair of any pr
 - LAB Main SHA 73dcb5fa6563e97ae5a6b6b54614abdb8074982e carries the verified-CLAIM adapter blob 39363c9c7fa36010c55a0519fb90401b267a4d89. The same adapter blob is present in Mother, RAHM and MASTER Main; LAB test blob 0779154ab855c04df598f325d3097f9c3c5fa648 is also identical to Mother and MASTER test blobs.
 - Exact-source public run 52992743399 and safety scan 52992743384 passed all steps. The adapter emits only allowlisted STARTED metadata after exact canonical CLAIM read-back; public/synthetic-only boundaries remain.
 - No private payload, production A/B/C receipt, live Langfuse ingestion, or private executor execution is claimed. OPEN_END=TRUE.
+
+
+## NT-20261231 — public readback of four-repository telemetry parity
+
+- Observer readback: 2026-12-31T17:44:00Z UTC / 2026-12-31T21:14:00+03:30 Tehran. Existing Return Dock .003 and public NEXT-051 remain the only anchors.
+- All four Main repositories now carry the same verified-CLAIM telemetry adapter blob: 39363c9c7fa36010c55a0519fb90401b267a4d89. The projection validates exact canonical CLAIM read-back before emitting allowlisted STARTED metadata.
+- Public LAB exact-source run 52992743399 and safety scan 52992743384 passed. Private runtime integration is not claimed; no private PR identifiers, task payloads or credentials are copied here.
+- This does not prove production A/B/C, live Langfuse ingestion, model-driven Inspect scoring or full multi-step AgentBench execution. OPEN_END=TRUE.
