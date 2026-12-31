@@ -99,7 +99,7 @@
         "Included/referenced source datasets may have distinct licenses, access policies or research restrictions"
       ],
       "palang_compatibility_test": "Synthetic Palang-only cases cover duplicate identity, missing sequence, ambiguous parentage, four-engine A/B/C coverage and private-data exclusion.",
-      "engineering_decision": "ADOPT evaluation methodology only at this stage. Do not copy AgentBench datasets, environments, tasks or code until their individual terms are reviewed.",
+      "engineering_decision": "ADOPT evaluation methodology only at this stage. Do not copy AgentBench datasets, environments, tasks or code until each component's licence and access terms are reviewed separately.",
       "code_or_data_copied": false,
       "upstream_watch": {
         "default_branch": "main",
