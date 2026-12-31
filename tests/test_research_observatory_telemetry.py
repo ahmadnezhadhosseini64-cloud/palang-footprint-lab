@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from unittest.mock import patch
 
 from adapters.research_observatory.telemetry import (
-    _parse_otlp_headers, _verified_result_projection, build_otlp_tracer, export_event, export_verified_result, make_event,
+    _parse_otlp_headers, _verified_result_projection, build_otlp_tracer, export_event, export_verified_result, make_event, resolve_otlp_trace_endpoint,
 )
 
 SHA = "a" * 40
@@ -84,6 +84,17 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
         self.assertIsNone(tracer)
         self.assertIsNone(provider)
         self.assertFalse(export_event(tracer, self.event()))
+        self.assertEqual(
+            resolve_otlp_trace_endpoint("https://cloud.langfuse.com/api/public/otel"),
+            "https://cloud.langfuse.com/api/public/otel/v1/traces",
+        )
+        self.assertEqual(
+            resolve_otlp_trace_endpoint(
+                "https://cloud.langfuse.com/api/public/otel",
+                "https://collector.example/v1/traces",
+            ),
+            "https://collector.example/v1/traces",
+        )
         headers = _parse_otlp_headers(
             "Authorization=Bearer secret,langfuse-project-id=project,x-langfuse-ingestion-version=4"
         )
@@ -158,7 +169,9 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
         self.assertTrue(provider.flushed)
         self.assertTrue(provider.closed)
         self.assertEqual(tracer.name, "palang.rahm.B")
-        self.assertEqual(tracer.span.attributes["palang.event_id"], result["event_anchor_id"])
+        self.assertEqual(tracer.span.attributes["palang.canonical_event_id"], result["event_anchor_id"])
+        self.assertNotIn("palang.trace_id", tracer.span.attributes)
+        self.assertNotIn("palang.span_id", tracer.span.attributes)
         self.assertEqual(tracer.span.attributes["palang.gate_state"], "READBACK_VERIFIED")
         self.assertNotIn("quota_count", tracer.span.attributes)
 
@@ -241,7 +254,14 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
         event = self.event()
         self.assertTrue(export_event(tracer, event))
         self.assertEqual(tracer.name, "palang.rahm.B")
-        self.assertEqual(tracer.span.attributes["palang.event_id"], "EVT-0398.411")
+        self.assertEqual(tracer.span.attributes["palang.canonical_event_id"], "EVT-0398.411")
+        self.assertEqual(tracer.span.attributes["palang.canonical_trace_key"], event["trace_id"])
+        self.assertEqual(tracer.span.attributes["palang.canonical_span_key"], event["span_id"])
+        self.assertEqual(tracer.span.attributes["langfuse.observation.type"], "span")
+        self.assertEqual(tracer.span.attributes["langfuse.observation.metadata.canonical_event_id"], "EVT-0398.411")
+        self.assertEqual(tracer.span.attributes["langfuse.observation.metadata.palang_engine"], "RAHM")
+        self.assertNotIn("palang.trace_id", tracer.span.attributes)
+        self.assertNotIn("palang.span_id", tracer.span.attributes)
         self.assertEqual(tracer.span.attributes["palang.test_result"], "PASS")
         self.assertNotIn("prompt", tracer.span.attributes)
 

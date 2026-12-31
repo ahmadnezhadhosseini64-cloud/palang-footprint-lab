@@ -74,7 +74,7 @@ Configure OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_EXPORTER_OTLP_HEADERS as describe
 
 The existing engine/task ledger remains the only durable source of truth. The owning engine must first append and independently read back its normal event/receipt using its existing writer. Only then should the caller create an in-memory projection with make_event(...) and pass it to export_event(...). Do not write a second JSONL file or treat an OTLP/Langfuse acknowledgement as a replacement for the canonical ledger receipt.
 
-The projection preserves duplicate event IDs; it does not deduplicate or persist them. Prompts, model outputs, owner IN/OUT payloads, raw ledger rows, credentials and arbitrary attributes are rejected. Remote export is optional and must not gate or rewrite the canonical execution result.
+The projection preserves duplicate canonical event IDs; it does not deduplicate or persist them. The SDK generates the actual W3C trace_id and span_id for each exported OpenTelemetry span. Palang's deterministic canonical_trace_key and canonical_span_key are separate correlation attributes and are not represented as actual OTEL context IDs. Prompts, model outputs, owner IN/OUT payloads, raw ledger rows, credentials and arbitrary attributes are rejected. Remote export is optional and must not gate or rewrite the canonical execution result.
 
 ## Security and activation boundary
 
