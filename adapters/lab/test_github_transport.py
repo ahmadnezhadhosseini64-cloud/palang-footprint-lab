@@ -34,6 +34,10 @@ class GitHubTransportBoundaryTests(unittest.TestCase):
         self.assertTrue(request.full_url.endswith("/repos/" + LAB_REPOSITORY + "/commits/main"))
         self.assertNotIn("synthetic-test-token", request.full_url)
 
+    def test_live_main_check_is_importable_as_package(self):
+        from adapters.lab.live_main_check import main
+        self.assertTrue(callable(main))
+
     def test_other_repository_and_non_main_ref_are_rejected(self):
         transport = GitHubReadOnlyTransport()
         with self.assertRaises(AdapterError):

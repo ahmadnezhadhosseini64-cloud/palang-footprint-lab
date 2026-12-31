@@ -1,6 +1,7 @@
 name: Palang public LAB adapter exact-source tests
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
