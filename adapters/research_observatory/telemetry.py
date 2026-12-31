@@ -295,6 +295,99 @@ def _verified_result_projection(result_record: Mapping[str, Any],
     )
 
 
+def _verified_claim_projection(claim_record: Mapping[str, Any],
+                                observed_claim: Mapping[str, Any],
+                                *, engine: str, repo_role: str,
+                                run_id: str | None = None) -> dict[str, Any]:
+    """Validate the exact independently read-back CLAIM before emitting STARTED."""
+    if not isinstance(claim_record, Mapping) or not isinstance(observed_claim, Mapping):
+        raise ValueError("canonical CLAIM and independent read-back are required")
+    if claim_record.get("record_type") != "CLAIM" or claim_record.get("status") != "CLAIMED":
+        raise ValueError("source record is not an active canonical CLAIM")
+    if dict(observed_claim) != dict(claim_record):
+        raise ValueError("CLAIM independent read-back mismatch")
+    key = claim_record.get("idempotency_key")
+    attempt = claim_record.get("attempt")
+    claim_id = claim_record.get("record_id")
+    if (
+        not isinstance(key, str) or not re.fullmatch(r"[0-9a-f]{64}", key)
+        or not isinstance(attempt, int) or isinstance(attempt, bool) or attempt < 1
+        or claim_id != f"CLAIM-{key}-{attempt}"
+    ):
+        raise ValueError("canonical CLAIM identity is invalid")
+    phase_id = claim_record.get("phase_id")
+    phase_match = re.fullmatch(r"([ABC])-([0-9]{8})", phase_id) if isinstance(phase_id, str) else None
+    if phase_match is None:
+        raise ValueError("only scheduled A/B/C CLAIMs are observable")
+    if claim_record.get("project_root") != "POINT-0/GOLDEN" or claim_record.get("mission_queue") != "NEXT-051":
+        raise ValueError("CLAIM escaped the canonical root or sole queue")
+    if claim_record.get("connection_id") != "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001":
+        raise ValueError("CLAIM connection identity is invalid")
+    task_id = claim_record.get("task_id")
+    source_sha = claim_record.get("source_sha")
+    event_id = claim_record.get("event_anchor_id")
+    observed_at = claim_record.get("occurred_at_utc")
+    if not isinstance(task_id, str) or not task_id:
+        raise ValueError("canonical task identity is missing")
+    if not isinstance(source_sha, str) or not _SHA_RE.fullmatch(source_sha):
+        raise ValueError("canonical source SHA is invalid")
+    if not isinstance(event_id, str) or not _ID_RE.fullmatch(event_id):
+        raise ValueError("canonical event anchor ID is invalid")
+    trace_seed = f"{task_id}:{phase_match.group(2)}".encode("utf-8")
+    trace_id = hashlib.sha256(trace_seed).hexdigest()[:32]
+    span_id = hashlib.sha256(claim_id.encode("utf-8")).hexdigest()[:16]
+    attributes: dict[str, Any] = {
+        "task_id": task_id,
+        "repo_role": repo_role,
+        "commit_sha": source_sha,
+        "gate_state": "CLAIM_READBACK_VERIFIED",
+    }
+    if run_id:
+        attributes["run_id"] = str(run_id)
+    return make_event(
+        event_id=event_id,
+        engine=engine,
+        phase=phase_match.group(1),
+        status="STARTED",
+        source_sha=source_sha,
+        parent_event_id=claim_record.get("parent_receipt_id"),
+        trace_id=trace_id,
+        span_id=span_id,
+        observed_at=observed_at,
+        attributes=attributes,
+    )
+
+
+def export_verified_claim(claim_record: Mapping[str, Any],
+                          observed_claim: Mapping[str, Any],
+                          *, engine: str, repo_role: str,
+                          run_id: str | None = None) -> str:
+    """Export a verified CLAIM as STARTED; remote failure is non-fatal."""
+    event = _verified_claim_projection(
+        claim_record, observed_claim, engine=engine, repo_role=repo_role, run_id=run_id
+    )
+    provider = None
+    try:
+        tracer, provider = build_otlp_tracer()
+        if tracer is None:
+            return "DISABLED"
+        if not export_event(tracer, event):
+            return "DISABLED"
+        if provider is not None:
+            flushed = provider.force_flush()
+            if flushed is False:
+                raise RuntimeError("OTLP flush did not complete")
+        return "EXPORTED"
+    except Exception as exc:
+        return "EXPORT_FAILED:" + type(exc).__name__
+    finally:
+        if provider is not None:
+            try:
+                provider.shutdown()
+            except Exception:
+                pass
+
+
 def export_verified_result(result_record: Mapping[str, Any],
                            readback_record: Mapping[str, Any],
                            *, engine: str, repo_role: str,
