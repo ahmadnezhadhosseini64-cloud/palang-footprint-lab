@@ -311,7 +311,7 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
             status = export_verified_claim(claim, observed, engine="RAHM", repo_role="executor", run_id="12345")
         self.assertEqual(status, "EXPORTED")
         self.assertEqual(tracer.name, "palang.rahm.B")
-        self.assertEqual(tracer.span.attributes["palang.palang_status"], "STARTED")
+        self.assertEqual(tracer.span.attributes["palang.status"], "STARTED")
         self.assertEqual(tracer.span.attributes["palang.gate_state"], "CLAIM_READBACK_VERIFIED")
         self.assertTrue(provider.flushed)
         self.assertTrue(provider.closed)
