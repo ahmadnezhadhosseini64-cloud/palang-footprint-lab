@@ -10,6 +10,7 @@ on:
       - "adapters/research_observatory/**"
       - "evaluations/research_observatory/**"
       - "tests/test_research_observatory_*.py"
+      - "tests/test_research_stream_*.py"
       - ".github/workflows/palang-lab-adapter-tests.yml"
   push:
     branches: [main]
@@ -19,6 +20,7 @@ on:
       - "adapters/research_observatory/**"
       - "evaluations/research_observatory/**"
       - "tests/test_research_observatory_*.py"
+      - "tests/test_research_stream_*.py"
       - ".github/workflows/palang-lab-adapter-tests.yml"
 
 permissions:
@@ -62,8 +64,8 @@ jobs:
           python -m py_compile adapters/research_observatory/__init__.py adapters/research_observatory/telemetry.py evaluations/research_observatory/inspect_task.py evaluations/research_observatory/source_monitor.py evaluations/research_observatory/research_stream_monitor.py
           python -m unittest discover -s tests -p 'test_research_observatory_*.py' -v
           python -m unittest discover -s tests -p 'test_research_stream_*.py' -v
-          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 5"
-          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and len(s['sources']) == 4"
+          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 8"
+          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and {x['id'] for x in s['sources']} == {'opentelemetry-python','inspect-ai','agentbench','langfuse','transect'}"
           python -c "import json; s=json.load(open('evaluations/research_observatory/research_streams.json')); assert s['schema']=='palang.research-streams.v1' and len(s['sources']) >= 7"
 
       - name: Read and verify the actual current public LAB Main snapshot
@@ -86,8 +88,8 @@ jobs:
           python -m py_compile adapters/research_observatory/__init__.py adapters/research_observatory/telemetry.py evaluations/research_observatory/inspect_task.py evaluations/research_observatory/source_monitor.py evaluations/research_observatory/research_stream_monitor.py
           python -m unittest discover -s tests -p 'test_research_observatory_*.py' -v
           python -m unittest discover -s tests -p 'test_research_stream_*.py' -v
-          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 5"
-          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and len(s['sources']) == 4"
+          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 8"
+          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and {x['id'] for x in s['sources']} == {'opentelemetry-python','inspect-ai','agentbench','langfuse','transect'}"
           python -c "import json; s=json.load(open('evaluations/research_observatory/research_streams.json')); assert s['schema']=='palang.research-streams.v1' and len(s['sources']) >= 7"
           echo "CLEAN_ARCHIVE_TEST=PASS"
           echo "CLEAN_ARCHIVE_TESTED_SOURCE_SHA=$EXPECTED_SHA"
