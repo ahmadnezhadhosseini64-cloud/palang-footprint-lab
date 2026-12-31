@@ -241,3 +241,9 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - LAB Main SHA: 6fbf8d3904ebd16658fba4c426548598c15493cf. Benchmark has 12 unique synthetic cases, including the four safety countertests previously absent after merge.
 - Actions run 52979710704 SUCCESS on that exact SHA; sanitized adapter and observatory tests, public Main readback and clean-archive repeat all completed successfully.
 - Public/synthetic-only scope retained. No private payload, owner data, private A/B/C runtime, quota or GPR claim; OPEN_END=TRUE.
+
+
+## NT-20261231 — LAB synthetic daily-engine model verification
+
+- Public observer readback: 2026-12-31T14:17:54.357Z UTC / 2026-12-31T17:47:54.357Z Tehran. Enabled the existing synthetic daily-engine model CI on LAB Main. Run 52980194137 completed SUCCESS on exact source SHA 2c234806cfe7ba0c5e09d07b3acd397119430941; normal model tests and clean-source-snapshot repeat passed.
+- Synthetic-only model contract; no private data, real transport/ACK, production A/B/C receipts, quota use or GPR. OPEN_END=TRUE.
