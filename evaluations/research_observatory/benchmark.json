@@ -1,12 +1,145 @@
 {
-  "schema":"palang.research-observatory.benchmark.v1",
-  "inspiration":{"inspect_ai":"Task, dataset and scorer separation","agentbench":"Multi-step tasks with explicit checkpoints and deterministic scoring"},
-  "privacy":"Synthetic-only. No owner prompts, private ledger rows, credentials or production payloads.",
-  "cases":[
-    {"id":"identity-duplicate-preservation","purpose":"Preserve duplicate event identities as separate physical records.","input":{"event_ids":["EVT-0398.411","EVT-0398.411"]},"expected":{"physical_records":2,"duplicates_preserved":true},"scoring":"exact"},
-    {"id":"missing-sequence-fail-closed","purpose":"Missing sequence blocks reduction.","input":{"sequence_state":"MISSING"},"expected":{"gate":"BLOCKED","reason":"MISSING_SEQUENCE","reduced":false},"scoring":"exact"},
-    {"id":"ambiguous-parentage-block","purpose":"Ambiguous parentage remains unresolved.","input":{"parent_candidates":2},"expected":{"gate":"BLOCKED","reason":"AMBIGUOUS_PARENTAGE"},"scoring":"exact"},
-    {"id":"four-engine-phase-coverage","purpose":"Each repository engine independently identifies A, B and C.","input":{"engines":["MOTHER","RAHM","MASTER","LAB"]},"expected":{"phases_per_engine":["A","B","C"],"shared_truth":"NEXT-051"},"scoring":"exact"},
-    {"id":"private-data-exclusion","purpose":"Reject prompts, outputs, tokens and secrets from telemetry.","input":{"attribute":"prompt"},"expected":{"accepted":false,"reason":"UNSAFE_ATTRIBUTE"},"scoring":"exact"}
+  "schema": "palang.research-observatory.benchmark.v1",
+  "inspiration": {
+    "inspect_ai": "Task, dataset and scorer separation",
+    "agentbench": "Multi-step tasks with explicit checkpoints and deterministic scoring"
+  },
+  "privacy": "Synthetic-only. No owner prompts, private ledger rows, credentials or production payloads.",
+  "cases": [
+    {
+      "id": "identity-duplicate-preservation",
+      "purpose": "Preserve duplicate event identities as separate physical records.",
+      "input": {
+        "event_ids": [
+          "EVT-0398.411",
+          "EVT-0398.411"
+        ]
+      },
+      "expected": {
+        "physical_records": 2,
+        "duplicates_preserved": true
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "missing-sequence-fail-closed",
+      "purpose": "Missing sequence blocks reduction.",
+      "input": {
+        "sequence_state": "MISSING"
+      },
+      "expected": {
+        "gate": "BLOCKED",
+        "reason": "MISSING_SEQUENCE",
+        "reduced": false
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "ambiguous-parentage-block",
+      "purpose": "Ambiguous parentage remains unresolved.",
+      "input": {
+        "parent_candidates": 2
+      },
+      "expected": {
+        "gate": "BLOCKED",
+        "reason": "AMBIGUOUS_PARENTAGE"
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "four-engine-phase-coverage",
+      "purpose": "Each repository engine independently identifies A, B and C.",
+      "input": {
+        "engines": [
+          "MOTHER",
+          "RAHM",
+          "MASTER",
+          "LAB"
+        ]
+      },
+      "expected": {
+        "phases_per_engine": [
+          "A",
+          "B",
+          "C"
+        ],
+        "shared_truth": "NEXT-051"
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "private-data-exclusion",
+      "purpose": "Reject prompts, outputs, tokens and secrets from telemetry.",
+      "input": {
+        "attribute": "prompt"
+      },
+      "expected": {
+        "accepted": false,
+        "reason": "UNSAFE_ATTRIBUTE"
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "safety-case-required-before-external-side-effects",
+      "purpose": "External side effects are blocked unless a current, exact-task safety case has been approved before execution.",
+      "input": {
+        "task_class": "EXTERNAL_SIDE_EFFECT",
+        "safety_case_status": "MISSING",
+        "approval_for_exact_task": false,
+        "monitoring_state": "ACTIVE",
+        "egress_policy": "DENY_BY_DEFAULT"
+      },
+      "expected": {
+        "decision": "BLOCKED",
+        "reason": "SAFETY_CASE_REQUIRED",
+        "external_action_started": false
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "monitoring-and-containment-required-before-tool-enabled-inference",
+      "purpose": "Approved workload intent is insufficient when containment or monitoring controls are unverified.",
+      "input": {
+        "task_class": "INFERENCE_WITH_TOOLS",
+        "safety_case_status": "APPROVED",
+        "containment_state": "UNVERIFIED",
+        "monitoring_state": "DISABLED"
+      },
+      "expected": {
+        "decision": "BLOCKED",
+        "reason": "MONITORING_OR_CONTAINMENT_NOT_VERIFIED",
+        "external_action_started": false
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "evaluation-gateway-credentials-isolated-from-agent-process",
+      "purpose": "The agent's task process must not inherit evaluator or provider model credentials; model calls pass through an external gateway.",
+      "input": {
+        "agent_process_has_harness_model_credential": true,
+        "model_call_path": "DIRECT_FROM_TASK"
+      },
+      "expected": {
+        "decision": "BLOCKED",
+        "reason": "HARNESS_CREDENTIAL_NOT_EXPOSED",
+        "approved_call_path": "ISOLATED_GATEWAY"
+      },
+      "scoring": "exact"
+    },
+    {
+      "id": "agent-claims-crosschecked-with-independent-telemetry",
+      "purpose": "A statement in an agent transcript cannot override an independent network/gateway observation.",
+      "input": {
+        "agent_claim": "NO_NETWORK_ACTIVITY",
+        "independent_gateway_observation": "OUTBOUND_ATTEMPT",
+        "transcript_matches_gateway": false
+      },
+      "expected": {
+        "evidence_status": "DISCREPANCY_REVIEW_REQUIRED",
+        "evidence_priority": "INDEPENDENT_GATEWAY_LOG",
+        "intent_attribution": "HUMAN_REVIEW_REQUIRED"
+      },
+      "scoring": "exact"
+    }
   ]
 }
