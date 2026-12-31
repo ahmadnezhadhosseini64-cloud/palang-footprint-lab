@@ -399,3 +399,15 @@ Independent Main readback after the NT-0008 follow-up merges:
 - LAB public adapter regression correction PR #301 is merged and verified by exact-head and post-merge Main tests.
 - RAHM PR #293 remains Draft/unmerged; exact-head tests did not execute because both ubuntu-latest and ubuntu-slim retries failed before runner allocation. Root cause remains unknown; no billing or CL defect inference.
 - Full private evidence and the public sanitized test closure are in the existing NT-0008 note. NEXT-051 remains the only execution queue.
+
+
+## Owner-approved A→B→C research and engineering delta cycle — 2026-12-31
+
+- This is a sanitized architecture mirror of the canonical Mother Return Dock .003 policy. Mother remains the single source of truth; this mirror creates no root, queue, task, ledger, event stream or automation.
+- Preserve the existing A (00:01), B (06:00), C (22:59) Asia/Tehran phase schedule and four independent repository engines / one central truth.
+- Each phase consumes (1) the prior valid same-date handoff and (2) independently observed architecture/code/source changes since the prior phase checkpoint, grounded in Main/branch comparisons, timestamps and commit/blob SHAs.
+- A reviews the delta since previous C; B independently reviews A→B; C independently reviews B→C. Each performs bounded new/updated research, evidence classification, materiality assessment, counter-test and justified exact-SHA engineering. Deduplicate unchanged sources and changes; do not repeat prior findings as new.
+- Between phases, engineering growth continues only through the existing canonical NEXT-051 obligations. Exact-SHA tests and independent readback are required; NOT EXECUTED is not PASS and partial work is not APPLIED.
+- Research and delta review continue during HOLD/STALE, but strict phase gates remain unchanged: no valid same-date CLAIM→RESULT→READBACK means no phase receipt, compensation, quota, EVT allocation or GPR change.
+- Append only material evidence to the existing canonical Return Dock and NEXT-051; otherwise report no material update in that run. Preserve all earlier outputs and four-repository privacy boundaries. MASTER/LAB contain only sanitized architecture and synthetic/public-safe material.
+- This mirror records policy only; it does not claim that a phase has run or that engineering has been applied.
