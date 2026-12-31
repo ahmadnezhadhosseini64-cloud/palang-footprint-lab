@@ -178,6 +178,24 @@ class ResearchStreamMonitorTests(unittest.TestCase):
         self.assertEqual(statuses["aisi"], "BASELINE_CANDIDATE")
         self.assertIn("FETCH_OR_PARSE_FAILED", as_markdown(report))
 
+    def test_registry_includes_new_independent_research_and_standards_streams(self):
+        registry_path = Path(__file__).parents[1] / "evaluations" / "research_observatory" / "research_streams.json"
+        registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        sources = {item["id"]: item for item in registry["sources"]}
+        self.assertEqual(registry["schema"], "palang.research-streams.v1")
+        expected = {
+            "aisi-blog-updates": "GOVERNMENT_EVALUATION_RESEARCH",
+            "metr-updates": "INDEPENDENT_EVALUATION",
+            "nist-si-rmf-2-draft": "STANDARD_OR_FRAMEWORK",
+        }
+        for source_id, evidence_class in expected.items():
+            self.assertEqual(sources[source_id]["kind"], "html_snapshot")
+            self.assertEqual(sources[source_id]["evidence_class"], evidence_class)
+            self.assertIsNone(sources[source_id]["baseline_sha256"])
+            self.assertTrue(sources[source_id]["review_rule"])
+        self.assertIn("draft", sources["nist-si-rmf-2-draft"]["review_rule"].lower())
+        self.assertIn("partner", sources["metr-updates"]["review_rule"].lower())
+
     def test_invalid_registry_is_rejected(self):
         with self.assertRaisesRegex(ResearchStreamError, "schema"):
             observe({"schema": "wrong", "sources": []}, now=NOW)
