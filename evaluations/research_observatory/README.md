@@ -86,3 +86,16 @@ The adapter is not yet wired into production A/B/C entrypoints. Wiring each engi
 - Langfuse OTLP ingestion: https://langfuse.com/integrations/native/opentelemetry
 - Inspect tasks and scorers: https://inspect.aisi.org.uk/tasks.html and https://inspect.aisi.org.uk/scorers
 - AgentBench: https://github.com/THUDM/AgentBench
+
+
+## Public research-stream contract test mirror
+
+The public LAB copy includes the metadata-only research stream monitor and registry for deterministic, synthetic-only contract tests. It does **not** run scheduled feed polling; Mother owns the canonical weekly source/research watch.
+
+The monitor's sources are official OpenAI and GitHub feeds, arXiv preprint feeds, Crossref journal metadata candidates, METR and AISI evaluation/research pages, and the NIST framework-development page. Evidence labels are intentionally conservative: arXiv is a preprint, Crossref metadata does not prove peer review, and evaluator reports require per-report independence/methodology review.
+
+Run the offline contract tests with:
+
+python -m unittest discover -s tests -p 'test_research_stream_*.py' -v
+
+The LAB workflow checks exact source and repeats the suite from a clean archive. No feed is contacted by these unit tests; no live feed result is inferred. The monitor does not persist a cursor, source baseline, queue or ledger, and it does not download article bodies.
