@@ -422,3 +422,12 @@ A pre-step runner failure means NOT EXECUTED, not PASS. The merge result must be
 
 The fallback is a governance/workflow decision, not a technical repair of any private Runner allocation problem.
 
+
+
+## LAB public research integration — 2026-12-31
+
+- Observer readback time: 2026-12-31T14:06:07.124Z; GitHub source-change time for merge: 2026-12-31T14:04:39Z.
+- PR #311 merged to Main. Merge commit / current Main at readback: 47a65879560c593826a1aa8072fc57dd7e2c09c6. This is a two-parent merge commit preserving latest Main and the PR branch.
+- Includes Transect source/licence boundary, expanded research stream coverage, synthetic benchmark and monitorability tests. Public/synthetic-only boundary remains; no private payloads or credentials are mirrored.
+- PR exact-head public tests passed before merge; the final two-parent merge commit was not separately tested. Status: MERGED; PR-HEAD TESTS PASS; MERGE-COMMIT TEST NOT RUN. Do not represent this as post-merge exact-SHA PASS.
+- No production A/B/C engine or live feed schedule is claimed in LAB; OPEN_END=TRUE.
