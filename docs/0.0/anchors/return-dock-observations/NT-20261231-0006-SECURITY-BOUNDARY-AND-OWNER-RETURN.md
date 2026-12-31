@@ -33,3 +33,19 @@ The public LAB repository remains a contribution/experiment boundary. Contributo
 - Credential migration and private-repository access controls: private owner-controlled follow-up; no credential values, App identifiers, private repository implementation details, or private settings are published in this LAB mirror.
 - Do not reintroduce a public-LAB workflow that consumes credentials for private repositories.
 - Continue under the existing fixed root and sole queue `NEXT-051`; no parallel root or queue.
+
+
+## Owner cleanup confirmation and superseding status — 2026-12-31
+
+Application observation time: 2026-12-31T02:27:36Z (UTC) / 2026-12-31T05:57:36+03:30 (Tehran). Application timestamp only; not a cryptographic TSA timestamp.
+
+The owner confirms that the repository secret previously used by the removed private-credential workflow was deleted from LAB Settings. The connected GitHub API does not expose secret deletion readback, so this is recorded as owner-confirmed, not independently API-verified. No secret value is recorded.
+
+- LAB credential-consuming workflow remains absent from Main (404 readback).
+- PR #297 remains merged at `0aae9bafcc660e2a1e22941871bc3f1c9bb33c22`.
+- The owner confirms the LAB secret was deleted.
+- No private credential was transferred into LAB or exposed in this record.
+- The proposed private-credential migration is stopped; no further LAB credential setup is required.
+- Do not reintroduce a LAB workflow that consumes private-repository credentials or add private Mother credentials to LAB.
+
+This addendum supersedes the earlier statement that LAB secret deletion was still open. Continue under the existing fixed root and sole queue `NEXT-051`; no parallel root or queue is created.
