@@ -225,3 +225,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - Public LAB adapters remain read-only evidence tools; the bounded Mother writer remains DRY_RUN. Fixture or adapter tests are not production A/B/C receipts.
 - Four independent production A/B/C engines and central four-replica acceptance are NOT claimed. No A/B/C phase receipt, no EVT allocation, no quota use, no GPR activation. OPEN_END=TRUE.
 - No new root, queue, task, ledger or event family. Append-only public-safe mirror.
+
+
+## NT-20261231 — LAB public Main integration readback
+
+- Fixed Return Dock .003 and sole queue NEXT-051 remain unchanged; observer time 2026-12-31T14:06:07.124Z.
+- LAB PR #311 merged; current Main readback SHA 47a65879560c593826a1aa8072fc57dd7e2c09c6; source-change time 2026-12-31T14:04:39Z.
+- Public PR-head exact-source/clean-archive tests passed before merge. Final two-parent merge commit was not separately tested. Public/synthetic-only boundary remains; no private payloads, production A/B/C receipt or live feed run is claimed.
+- Continue under the same public-safe mirror; OPEN_END=TRUE.
