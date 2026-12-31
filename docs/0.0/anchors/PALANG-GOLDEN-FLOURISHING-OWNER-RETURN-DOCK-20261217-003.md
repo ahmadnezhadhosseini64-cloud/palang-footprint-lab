@@ -358,3 +358,13 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Public LAB adapters remain read-only evidence tools; the bounded Mother writer remains DRY_RUN. Fixture or adapter tests are not production A/B/C receipts.
 - Four independent production A/B/C engines and central four-replica acceptance are NOT claimed. No A/B/C phase receipt, no EVT allocation, no quota use, no GPR activation. OPEN_END=TRUE.
 - No new root, queue, task, ledger or event family. Append-only public-safe mirror.
+
+
+## NT-20261231-0006 — Security boundary and owner return
+
+- Append-only observation: [NT-20261231-0006](../anchors/return-dock-observations/NT-20261231-0006-SECURITY-BOUNDARY-AND-OWNER-RETURN.md).
+- LAB PR #297 merged; verified LAB Main merge commit: `0aae9bafcc660e2a1e22941871bc3f1c9bb33c22`; removed public workflow path returns 404.
+- LAB public credential consumer is removed. LAB Repository Secret deletion/transfer is NOT verified; owner migration remains open.
+- Host collaborator permission readbacks: Mother/RAHM/MASTER `none`; LAB `write`. This is repository collaborator evidence only, not a full account/App audit.
+- Mother bounded writer exists but its production App installation and secret boundary are NOT independently verified. Do not dispatch it. Its token requests Contents: write and Pull requests: write; do not label it read-only.
+- Continue only under the existing fixed root and sole queue `NEXT-051`; no parallel root or queue.
