@@ -30,6 +30,7 @@ class FakeTransport:
         return self.heads[repo]
 
     def get_blob(self, repo: str, path: str, ref: str) -> tuple[str, bytes]:
+        self.calls.append((repo, path, ref))
         if repo not in self.blobs or path not in self.blobs[repo]:
             raise KeyError((repo, path))
         if ref != self.source_heads[repo]:
@@ -92,6 +93,11 @@ class PrivateSourceAdapterTests(unittest.TestCase):
         result = adapter.verify(plan)
         self.assertFalse(result.verified)
         self.assertTrue(any("differs from the plan" in reason for reason in result.reasons))
+        self.assertTrue(transport.calls)
+        self.assertEqual(
+            {ref for repo, _path, ref in transport.calls if repo == MOTHER_REPOSITORY},
+            {plan.head},
+        )
 
     def test_missing_anchor_is_a_controlled_error(self):
         transport = make_transport()
