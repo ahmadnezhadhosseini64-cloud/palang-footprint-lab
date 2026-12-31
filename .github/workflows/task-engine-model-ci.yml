@@ -11,6 +11,7 @@ on:
       - ".github/workflows/task-engine-model-ci.yml"
   push:
     branches:
+      - main
       - foundation/out-delivery-state-machine-20261207-001
       - fix/daily-model-ci-portable-path-20261212
       - simulation/align-daily-scheduler-targets-20261212
