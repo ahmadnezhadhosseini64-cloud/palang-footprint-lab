@@ -164,6 +164,59 @@
       ],
       "baseline_sha256": null,
       "review_rule": "Distinguish published standards/frameworks from drafts, concept notes and open consultations. Preserve publication date, comment deadline, version and voluntary/mandatory status."
+    },
+    {
+      "id": "aisi-blog-updates",
+      "title": "UK AI Security Institute Blog — engineering, monitorability, safety cases and incident research",
+      "kind": "html_snapshot",
+      "url": "https://www.aisi.gov.uk/blog",
+      "evidence_class": "GOVERNMENT_EVALUATION_RESEARCH",
+      "trust_tier": "T2_GOVERNMENT_RESEARCH_INSTITUTE",
+      "relevance": [
+        "agent-safety",
+        "monitorability",
+        "engineering",
+        "incident-investigation",
+        "evaluation-methodology",
+        "safety-cases"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "A page change is only a review signal. For every candidate post, capture its exact publication date and distinguish the Institute's own evaluation from cited or partner work. Review methods, limitations, testing conditions, and stated uncertainty. Do not infer behavior outside the tested conditions."
+    },
+    {
+      "id": "metr-updates",
+      "title": "METR Updates — agent evaluations, monitoring and incident investigation",
+      "kind": "html_snapshot",
+      "url": "https://metr.org/blog/",
+      "evidence_class": "INDEPENDENT_EVALUATION",
+      "trust_tier": "T2_INDEPENDENT_EVALUATOR",
+      "relevance": [
+        "long-horizon-agent-evaluations",
+        "agent-observability",
+        "monitoring",
+        "incident-investigation",
+        "capability-measurement"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "A page change is a review signal, not proof of independent validation for every item. Distinguish research notes, independent evaluations, partner assessments, funding and organisational updates; preserve review level, evaluator role, method and limitations."
+    },
+    {
+      "id": "nist-si-rmf-2-draft",
+      "title": "NIST SI Risk Management Framework 2.0 — draft and public-comment tracking",
+      "kind": "html_snapshot",
+      "url": "https://www.nist.gov/itl/si-risk-management-framework",
+      "evidence_class": "STANDARD_OR_FRAMEWORK",
+      "trust_tier": "T1_STANDARDS_BODY",
+      "relevance": [
+        "risk-governance",
+        "risk-documentation",
+        "monitoring",
+        "evaluation",
+        "assurance",
+        "standards"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "Treat the current SI RMF 2.0 material as a draft until NIST publishes a final version. Record version, publication date, public-comment deadline, scope and voluntary status. Do not describe a draft as an adopted or mandatory standard."
     }
   ]
 }
