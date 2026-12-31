@@ -121,7 +121,8 @@ def resolve_otlp_trace_endpoint(base_endpoint: str | None = None,
     base_endpoint = base_endpoint or os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
     if not base_endpoint:
         return None
-    return base_endpoint.rstrip("/") + "/v1/traces"
+    base = base_endpoint.rstrip("/")
+    return base if base.endswith("/v1/traces") else base + "/v1/traces"
 
 
 def build_otlp_tracer(*, endpoint: str | None = None, headers: str | None = None,
