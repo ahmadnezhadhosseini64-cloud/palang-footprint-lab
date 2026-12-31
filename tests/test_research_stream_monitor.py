@@ -55,11 +55,16 @@ class ResearchStreamMonitorTests(unittest.TestCase):
         self.assertEqual(items[0]["url"], "https://arxiv.org/abs/2612.00001")
         self.assertEqual(items[0]["peer_review_status"], "UNVERIFIED_PREPRINT")
 
-    def test_dtd_and_entity_declarations_are_rejected(self):
-        hostile = b'<!DOCTYPE feed [<!ENTITY x "boom">]><rss><channel><item><title>&x;</title></item></channel></rss>'
+    def test_dtd_and_entity_declarations_are_rejected_even_after_padded_prolog(self):
+        hostile = b" " * 5000 + b'<!DOCTYPE feed [<!ENTITY x "boom">]><rss><channel><item><title>&x;</title></item></channel></rss>'
         with self.assertRaisesRegex(ResearchStreamError, "DTD_OR_ENTITY"):
             parse_feed(hostile, source_id="x", evidence_class="PREPRINT_UNREVIEWED",
                        now=NOW, lookback_days=21, maximum_items=10)
+
+    def test_malformed_port_in_public_source_url_is_rejected(self):
+        from evaluations.research_observatory.research_stream_monitor import _validate_https_url
+        with self.assertRaisesRegex(ResearchStreamError, "invalid port"):
+            _validate_https_url("https://example.org:not-a-port/feed.xml")
 
     def test_crossref_journal_article_metadata_does_not_claim_peer_review(self):
         payload = {
