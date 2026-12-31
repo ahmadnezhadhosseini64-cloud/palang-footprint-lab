@@ -7,56 +7,72 @@ on:
     paths:
       - "adapters/lab/**"
       - "tools/palang_daily_replica/**"
+      - "adapters/research_observatory/**"
+      - "evaluations/research_observatory/**"
+      - "tests/test_research_observatory_*.py"
       - ".github/workflows/palang-lab-adapter-tests.yml"
   push:
     branches: [main]
     paths:
       - "adapters/lab/**"
       - "tools/palang_daily_replica/**"
+      - "adapters/research_observatory/**"
+      - "evaluations/research_observatory/**"
+      - "tests/test_research_observatory_*.py"
       - ".github/workflows/palang-lab-adapter-tests.yml"
 
 permissions:
   contents: read
 
 concurrency:
-  group: palang-lab-adapter-tests-${{ github.ref }}
+  group: palang-lab-adapter-tests-\${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   exact-source-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - name: Checkout exact PR head or Main
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
 
       - name: Set up Python 3.12
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
 
-      - name: Verify exact source and run adapter tests
+      - name: Verify exact source and run existing LAB adapter tests
         shell: bash
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: \${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD^{commit})" = "$EXPECTED_SHA"
           echo "TESTED_SOURCE_SHA=$EXPECTED_SHA"
           python -m py_compile adapters/lab/adapter.py adapters/lab/test_adapter.py adapters/lab/github_transport.py adapters/lab/test_github_transport.py adapters/lab/live_main_check.py tools/palang_daily_replica/contract.py
           python -m unittest -v adapters.lab.test_adapter adapters.lab.test_github_transport
+
+      - name: Run sanitized Research Observatory contract tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile adapters/research_observatory/__init__.py adapters/research_observatory/telemetry.py evaluations/research_observatory/inspect_task.py evaluations/research_observatory/source_monitor.py
+          python -m unittest discover -s tests -p 'test_research_observatory_*.py' -v
+          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 5"
+          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and len(s['sources']) == 4"
+
       - name: Read and verify the actual current public LAB Main snapshot
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: \${{ github.token }}
         run: python -m adapters.lab.live_main_check
 
-      - name: Repeat in clean source archive
+      - name: Repeat both suites in a clean source archive
         shell: bash
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: \${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           set -euo pipefail
           clean="$RUNNER_TEMP/palang-lab-adapter-clean"
@@ -65,8 +81,13 @@ jobs:
           cd "$clean"
           python -m py_compile adapters/lab/adapter.py adapters/lab/test_adapter.py adapters/lab/github_transport.py adapters/lab/test_github_transport.py adapters/lab/live_main_check.py tools/palang_daily_replica/contract.py
           python -m unittest -v adapters.lab.test_adapter adapters.lab.test_github_transport
+          python -m py_compile adapters/research_observatory/__init__.py adapters/research_observatory/telemetry.py evaluations/research_observatory/inspect_task.py evaluations/research_observatory/source_monitor.py
+          python -m unittest discover -s tests -p 'test_research_observatory_*.py' -v
+          python -c "import json; b=json.load(open('evaluations/research_observatory/benchmark.json')); assert b['schema']=='palang.research-observatory.benchmark.v1' and len(b['cases']) >= 5"
+          python -c "import json; s=json.load(open('evaluations/research_observatory/sources.json')); assert s['schema']=='palang.research-observatory.sources.v1' and len(s['sources']) == 4"
           echo "CLEAN_ARCHIVE_TEST=PASS"
+          echo "CLEAN_ARCHIVE_TESTED_SOURCE_SHA=$EXPECTED_SHA"
 
       - name: Declare public-only scope
         if: always()
-        run: echo "Read-only LAB contract snapshot only; no A/B/C execution, private payload, Mother write, EVT allocation or central acceptance." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Synthetic public LAB tests only; no private payload, owner data, secrets, A/B/C execution, Mother write, EVT allocation or central acceptance." >> "$GITHUB_STEP_SUMMARY"
