@@ -1,0 +1,12 @@
+{
+  "schema":"palang.research-observatory.benchmark.v1",
+  "inspiration":{"inspect_ai":"Task, dataset and scorer separation","agentbench":"Multi-step tasks with explicit checkpoints and deterministic scoring"},
+  "privacy":"Synthetic-only. No owner prompts, private ledger rows, credentials or production payloads.",
+  "cases":[
+    {"id":"identity-duplicate-preservation","purpose":"Preserve duplicate event identities as separate physical records.","input":{"event_ids":["EVT-0398.411","EVT-0398.411"]},"expected":{"physical_records":2,"duplicates_preserved":true},"scoring":"exact"},
+    {"id":"missing-sequence-fail-closed","purpose":"Missing sequence blocks reduction.","input":{"sequence_state":"MISSING"},"expected":{"gate":"BLOCKED","reason":"MISSING_SEQUENCE","reduced":false},"scoring":"exact"},
+    {"id":"ambiguous-parentage-block","purpose":"Ambiguous parentage remains unresolved.","input":{"parent_candidates":2},"expected":{"gate":"BLOCKED","reason":"AMBIGUOUS_PARENTAGE"},"scoring":"exact"},
+    {"id":"four-engine-phase-coverage","purpose":"Each repository engine independently identifies A, B and C.","input":{"engines":["MOTHER","RAHM","MASTER","LAB"]},"expected":{"phases_per_engine":["A","B","C"],"shared_truth":"NEXT-051"},"scoring":"exact"},
+    {"id":"private-data-exclusion","purpose":"Reject prompts, outputs, tokens and secrets from telemetry.","input":{"attribute":"prompt"},"expected":{"accepted":false,"reason":"UNSAFE_ATTRIBUTE"},"scoring":"exact"}
+  ]
+}
