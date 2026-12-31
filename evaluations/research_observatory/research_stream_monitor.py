@@ -88,13 +88,17 @@ def _parse_datetime(value: str | None) -> tuple[str | None, str]:
 
 
 def _validate_https_url(url: str) -> str:
-    parsed = urlparse(url)
+    try:
+        parsed = urlparse(url)
+        port = parsed.port
+    except ValueError as exc:
+        raise ResearchStreamError("source URL contains an invalid port") from exc
     if (
         parsed.scheme != "https"
         or not parsed.hostname
         or parsed.username is not None
         or parsed.password is not None
-        or parsed.port not in (None, 443)
+        or port not in (None, 443)
     ):
         raise ResearchStreamError("source URL must be HTTPS on its public default port")
     return parsed.hostname.lower()
@@ -159,7 +163,9 @@ def _safe_link(value: str | None) -> str | None:
 def parse_feed(xml_bytes: bytes, *, source_id: str, evidence_class: str,
                now: datetime, lookback_days: int, maximum_items: int) -> list[dict[str, Any]]:
     """Parse RSS 2.0 or Atom safely; do not infer peer-review status from feed syntax."""
-    upper = xml_bytes[:4096].upper()
+    # Scan the entire bounded payload. An attacker can pad an XML prolog so
+    # DTD/entity declarations fall beyond a short prefix check.
+    upper = xml_bytes.upper()
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
         raise ResearchStreamError("DTD_OR_ENTITY_DECLARATION_REJECTED")
     try:
