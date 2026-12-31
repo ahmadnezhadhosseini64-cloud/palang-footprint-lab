@@ -368,3 +368,11 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Host collaborator permission readbacks: Mother/RAHM/MASTER `none`; LAB `write`. This is repository collaborator evidence only, not a full account/App audit.
 - Mother bounded writer exists but its production App installation and secret boundary are NOT independently verified. Do not dispatch it. Its token requests Contents: write and Pull requests: write; do not label it read-only.
 - Continue only under the existing fixed root and sole queue `NEXT-051`; no parallel root or queue.
+
+
+## NT-20261231-0008 — Public-safe Actions availability observation
+
+- Public-safe observation: [NT-20261231-0008](return-dock-observations/NT-20261231-0008-PRIVATE-ACTIONS-RUNNER-ALLOCATION-DIAGNOSTIC.md); time 2026-12-31T07:15:17+03:30 / 2026-12-31T03:45:17Z.
+- LAB Main hosted-runner probe passed all three steps and allocated an ubuntu-latest runner. This is proof of LAB's public runner allocation only.
+- Private Mother/RAHM have a separately documented pre-step Actions startup symptom; private run IDs, source data and implementation details are intentionally excluded from this public mirror. Root cause remains unknown; no billing inference or global-outage claim.
+- No private CL tests are claimed to have run. No secrets, credentials, ledger rows, private payloads, or workflow/runtime changes are included. Same fixed Return Dock and sole NEXT-051.
