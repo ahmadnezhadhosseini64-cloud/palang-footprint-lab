@@ -105,9 +105,15 @@ def _validate_https_url(url: str) -> str:
 
 
 def fetch_url(url: str, *, timeout: float = 12.0,
-              max_bytes: int = MAX_RESPONSE_BYTES) -> tuple[bytes, str]:
-    """Fetch a public HTTPS URL without credentials and reject cross-host redirects."""
+              max_bytes: int = MAX_RESPONSE_BYTES,
+              allowed_redirect_hosts: tuple[str, ...] = ()) -> tuple[bytes, str]:
+    """Fetch a public HTTPS URL without credentials; allow only declared host aliases."""
     host = _validate_https_url(url)
+    allowed_hosts = {host}
+    for alias in allowed_redirect_hosts:
+        if not isinstance(alias, str) or not re.fullmatch(r"[A-Za-z0-9.-]+", alias):
+            raise ResearchStreamError("invalid allowed redirect host")
+        allowed_hosts.add(alias.lower())
     request = urllib.request.Request(
         url,
         headers={
@@ -121,7 +127,7 @@ def fetch_url(url: str, *, timeout: float = 12.0,
         with urllib.request.urlopen(request, timeout=timeout) as response:
             final_url = response.geturl()
             final_host = _validate_https_url(final_url)
-            if final_host != host:
+            if final_host not in allowed_hosts:
                 raise ResearchStreamError("cross-host redirect rejected")
             body = response.read(max_bytes + 1)
     except urllib.error.HTTPError as exc:
@@ -134,12 +140,14 @@ def fetch_url(url: str, *, timeout: float = 12.0,
 
 
 
-def _fetch_checked(url: str, fetcher: Callable[[str], tuple[bytes, str]]) -> tuple[bytes, str]:
-    """Enforce HTTPS and same-host redirects for production and injected fetchers."""
+def _fetch_checked(url: str, fetcher: Callable[..., tuple[bytes, str]],
+                   allowed_redirect_hosts: tuple[str, ...] = ()) -> tuple[bytes, str]:
+    """Enforce HTTPS and explicit host aliases for production and injected fetchers."""
     expected_host = _validate_https_url(url)
-    body, final_url = fetcher(url)
+    body, final_url = fetcher(url, allowed_redirect_hosts=allowed_redirect_hosts) if fetcher is fetch_url else fetcher(url)
     final_host = _validate_https_url(final_url)
-    if final_host != expected_host:
+    allowed_hosts = {expected_host, *(host.lower() for host in allowed_redirect_hosts)}
+    if final_host not in allowed_hosts:
         raise ResearchStreamError("CROSS_HOST_REDIRECT_REJECTED")
     if not isinstance(body, bytes):
         raise ResearchStreamError("SOURCE_BODY_MUST_BE_BYTES")
@@ -161,7 +169,8 @@ def _safe_link(value: str | None) -> str | None:
 
 
 def parse_feed(xml_bytes: bytes, *, source_id: str, evidence_class: str,
-               now: datetime, lookback_days: int, maximum_items: int) -> list[dict[str, Any]]:
+               now: datetime, lookback_days: int, maximum_items: int,
+               relevance: list[str] | None = None) -> list[dict[str, Any]]:
     """Parse RSS 2.0 or Atom safely; do not infer peer-review status from feed syntax."""
     # Scan the entire bounded payload. An attacker can pad an XML prolog so
     # DTD/entity declarations fall beyond a short prefix check.
@@ -209,6 +218,7 @@ def parse_feed(xml_bytes: bytes, *, source_id: str, evidence_class: str,
         output.append({
             "source_id": source_id,
             "evidence_class": evidence_class,
+            "relevance": list(relevance or []),
             "title": _plain_text(title)[:300] or "UNTITLED",
             "published_at_utc": published_at,
             "date_status": date_status,
@@ -239,7 +249,8 @@ def _crossref_url(source: Mapping[str, Any], now: datetime) -> str:
 
 
 def parse_crossref(data: Mapping[str, Any], *, source_id: str, evidence_class: str,
-                   now: datetime, lookback_days: int, maximum_items: int) -> list[dict[str, Any]]:
+                   now: datetime, lookback_days: int, maximum_items: int,
+                   relevance: list[str] | None = None) -> list[dict[str, Any]]:
     message = data.get("message")
     if not isinstance(message, Mapping) or not isinstance(message.get("items"), list):
         raise ResearchStreamError("CROSSREF_RESPONSE_SCHEMA_INVALID")
@@ -273,6 +284,7 @@ def parse_crossref(data: Mapping[str, Any], *, source_id: str, evidence_class: s
         output.append({
             "source_id": source_id,
             "evidence_class": evidence_class,
+            "relevance": list(relevance or []),
             "title": _plain_text(str(title))[:300] or "UNTITLED",
             "published_at_utc": published_at,
             "date_status": date_status,
@@ -300,13 +312,16 @@ def inspect_source(source: Mapping[str, Any], *, now: datetime,
         "kind": kind,
         "evidence_class": evidence_class,
         "trust_tier": source.get("trust_tier"),
+        "relevance": source.get("relevance", []),
         "observed_at_utc": observed_at,
         "url": source.get("url") or source.get("base_url"),
+        "initial_review_candidates": source.get("initial_review_candidates", []),
         "human_review_required": True,
     }
     try:
         if kind in {"rss_or_atom", "html_snapshot"}:
-            body, final_url = _fetch_checked(str(source["url"]), fetcher)
+            aliases = tuple(source.get("allowed_redirect_hosts", ()))
+            body, final_url = _fetch_checked(str(source["url"]), fetcher, aliases)
             base["final_url"] = final_url
             base["response_bytes"] = len(body)
             base["content_sha256"] = hashlib.sha256(body).hexdigest()
@@ -315,6 +330,7 @@ def inspect_source(source: Mapping[str, Any], *, now: datetime,
                     body, source_id=source_id, evidence_class=evidence_class,
                     now=now, lookback_days=int(source.get("lookback_days", 21)),
                     maximum_items=int(source.get("maximum_items", 20)),
+                    relevance=source.get("relevance", []),
                 )
                 base.update({
                     "status": "ITEMS_FOUND" if items else "NO_RECENT_ITEMS",
@@ -349,6 +365,7 @@ def inspect_source(source: Mapping[str, Any], *, now: datetime,
                 data, source_id=source_id, evidence_class=evidence_class,
                 now=now, lookback_days=int(source.get("lookback_days", 45)),
                 maximum_items=int(source.get("maximum_items", 15)),
+                relevance=source.get("relevance", []),
             )
             base.update({
                 "status": "ITEMS_FOUND" if items else "NO_RECENT_ITEMS",
@@ -426,6 +443,21 @@ def as_markdown(report: Mapping[str, Any]) -> str:
         lines.append(
             f"| {row.get('id')} | {row.get('evidence_class')} | {row.get('status')} | {row.get('item_count', 0)} |"
         )
+        for seed in row.get("initial_review_candidates", []):
+            lines.append("")
+            lines.append(f"### Seed candidate — {seed.get('title')}")
+            lines.append(f"- Source: {row.get('id')} / {seed.get('class', row.get('evidence_class'))}")
+            lines.append(f"- Publication date: {seed.get('published_at', 'DATE_UNKNOWN')}")
+            if seed.get("consultation_deadline"):
+                lines.append(f"- Consultation deadline: {seed['consultation_deadline']}")
+            if seed.get("url"):
+                lines.append(f"- URL: {seed['url']}")
+            if seed.get("initial_summary"):
+                lines.append(f"- Finding: {seed['initial_summary']}")
+            if seed.get("palang_countertest"):
+                lines.append(f"- Palang counter-test: {seed['palang_countertest']}")
+            if seed.get("palang_relevance"):
+                lines.append(f"- Palang relevance: {seed['palang_relevance']}")
     lines += ["", "## Recent evidence candidates", ""]
     for item in report.get("items", [])[:40]:
         published = item.get("published_at_utc") or item.get("date_status") or "DATE_UNKNOWN"
@@ -435,6 +467,8 @@ def as_markdown(report: Mapping[str, Any]) -> str:
         )
         if item.get("peer_review_status"):
             lines.append(f"  - Peer-review classification: {item['peer_review_status']}")
+        if item.get("relevance"):
+            lines.append(f"  - Palang relevance tags: {', '.join(item['relevance'])}")
         if item.get("excerpt"):
             lines.append(f"  - {item['excerpt'][:MAX_EXCERPT_CHARS]}")
     lines += [
