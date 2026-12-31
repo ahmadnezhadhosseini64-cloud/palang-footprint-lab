@@ -38,13 +38,13 @@
       "maximum_items": 20,
       "peer_review_status": "NOT_APPLICABLE_TO_PUBLISHER_NEWS",
       "review_rule": "Use publisher tags and the original article to separate research results, product announcements, safety notes and engineering posts. A publisher announcement is not an independent evaluation.",
-      "url_access_validation": "Feed URL discovered in OpenAI community discussion as the current news RSS destination; live runner must confirm host response before treating it as active."
+      "url_access_validation": "The current official OpenAI News page at https://openai.com/news/ lists an RSS link to this URL. Its XML response has not yet been validated by a live Mother run; any fetch/parse failure must remain visible rather than being treated as no news."
     },
     {
       "id": "github-blog",
       "title": "GitHub Blog — official engineering and platform updates",
       "kind": "rss_or_atom",
-      "url": "https://github.blog/feed/",
+      "url": "https://blog.github.com/feed/",
       "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
       "trust_tier": "T1_PRIMARY_PUBLISHER",
       "relevance": [
@@ -57,13 +57,18 @@
       "lookback_days": 21,
       "maximum_items": 15,
       "peer_review_status": "NOT_APPLICABLE_TO_PLATFORM_NEWS",
-      "review_rule": "Prioritize Actions, runner, API, security, permissions, billing and reliability changes affecting Palang execution."
+      "review_rule": "Prioritize Actions, runner, API, security, permissions, billing and reliability changes affecting Palang execution.",
+      "allowed_redirect_hosts": [
+        "blog.github.com",
+        "github.blog"
+      ],
+      "url_access_validation": "Current feed discovery reports this public feed URL; allow only the explicitly listed GitHub blog host aliases for redirects and preserve failures."
     },
     {
       "id": "github-changelog",
       "title": "GitHub Changelog — precise product and API changes",
       "kind": "rss_or_atom",
-      "url": "https://github.blog/changelog/feed/",
+      "url": "https://blog.github.com/changelog/feed/",
       "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
       "trust_tier": "T1_PRIMARY_PUBLISHER",
       "relevance": [
@@ -77,13 +82,18 @@
       "lookback_days": 21,
       "maximum_items": 20,
       "peer_review_status": "NOT_APPLICABLE_TO_PLATFORM_CHANGELOG",
-      "review_rule": "Treat as primary evidence of GitHub platform changes; verify whether the feature is generally available, preview, limited or repository-plan dependent before proposing architecture changes."
+      "review_rule": "Treat as primary evidence of GitHub platform changes; verify whether the feature is generally available, preview, limited or repository-plan dependent before proposing architecture changes.",
+      "allowed_redirect_hosts": [
+        "blog.github.com",
+        "github.blog"
+      ],
+      "url_access_validation": "Current feed discovery reports this public changelog feed URL; allow only the explicitly listed GitHub blog host aliases for redirects and preserve failures."
     },
     {
       "id": "arxiv-ai-ml-language-software",
-      "title": "arXiv cs.AI, cs.LG, cs.CL and cs.SE — preprint discovery",
+      "title": "arXiv cs.AI, cs.LG, cs.CL, cs.SE and cs.CR — preprint discovery",
       "kind": "rss_or_atom",
-      "url": "https://rss.arxiv.org/atom/cs.AI+cs.LG+cs.CL+cs.SE",
+      "url": "https://rss.arxiv.org/atom/cs.AI+cs.LG+cs.CL+cs.SE+cs.CR",
       "evidence_class": "PREPRINT_UNREVIEWED",
       "trust_tier": "T2_RESEARCH_PREPRINT",
       "relevance": [
@@ -92,12 +102,26 @@
         "language-models",
         "software-engineering",
         "evaluation",
-        "safety"
+        "safety",
+        "cyber-security"
       ],
       "lookback_days": 21,
       "maximum_items": 30,
       "peer_review_status": "UNVERIFIED_PREPRINT",
-      "review_rule": "Always label as preprint. Do not promote claims to verified scientific evidence until peer-reviewed publication, replication, or independent evaluation is separately identified."
+      "review_rule": "Always label as preprint. Do not promote claims to verified scientific evidence until peer-reviewed publication, replication, or independent evaluation is separately identified. Treat security/evaluation-policy findings as context-specific and inspect the attack/evaluation setup.",
+      "terms_url": "https://info.arxiv.org/help/api/tou.html",
+      "url_access_validation": "Official arXiv RSS/Atom documentation defines category feeds under rss.arxiv.org and permits combining category identifiers with +; see the linked documentation.",
+      "initial_review_candidates": [
+        {
+          "title": "Attack Policy Selection can Mislead Monitor Evaluators",
+          "published_at": "2026-11-25",
+          "url": "https://arxiv.org/abs/2611.34934",
+          "class": "PREPRINT_UNREVIEWED",
+          "peer_review_status": "UNVERIFIED_PREPRINT",
+          "initial_summary": "The preprint reports that monitor-evaluation false-negative results can be sensitive to attack-policy choice and optimisation level. Treat its result as context-bound until independently reproduced.",
+          "palang_countertest": "For synthetic monitor tests, vary multiple attack-policy families and optimisation levels, preserve a held-out monitor/evaluation set, and report policy sensitivity and proxy limitations rather than relying on one basic attack."
+        }
+      ]
     },
     {
       "id": "crossref-journal-discovery",
@@ -146,13 +170,32 @@
         "control"
       ],
       "baseline_sha256": null,
-      "review_rule": "Treat as government research/evaluation, distinguish the Institute's own evaluations from external cited work, and preserve dates, methods and stated limitations."
+      "review_rule": "Treat as government research/evaluation, distinguish the Institute's own evaluations from external cited work, and preserve dates, methods and stated limitations.",
+      "initial_review_candidates": [
+        {
+          "title": "Evidence & Trends in AI Monitorability",
+          "published_at": "2026-12-02",
+          "url": "https://www.aisi.gov.uk/research/evidence-trends-in-ai-monitorability",
+          "class": "GOVERNMENT_RESEARCH_REPORT",
+          "initial_summary": "UK AISI reports that several properties supporting agent monitorability are weakening in its pre-deployment testing. Review the report's measurement definitions, model/task scope, methodology and limitations before adopting the finding.",
+          "palang_countertest": "For a synthetic long-horizon A/B/C task, prove that canonical receipts remain reconstructable across all phases and that missing event/span coverage is reported as observability-incomplete without mutating the canonical ledger."
+        },
+        {
+          "title": "Transect: Making large-scale agentic evaluations easier to understand",
+          "published_at": null,
+          "date_status": "VERIFY_AT_PUBLISHER",
+          "url": "https://www.aisi.gov.uk/blog/transect-making-large-scale-agentic-evaluations-easier-to-understand",
+          "class": "OFFICIAL_GOVERNMENT_RESEARCH_TOOL_ANNOUNCEMENT",
+          "initial_summary": "AISI describes Transect as an open-source analysis tool built on Inspect Scout for long-horizon agent-evaluation transcripts, with structural timelines, token/context telemetry, human interventions, sub-agent activity and provenance/reliability information.",
+          "palang_countertest": "Use only synthetic or redacted transcripts; compare the extracted phase timeline to canonical A/B/C RESULT/READBACK receipts, then confirm that no prompts, system instructions, owner text or private transcript content is sent to a judge or external service."
+        }
+      ]
     },
     {
       "id": "nist-ai-risk-framework-development",
       "title": "NIST AI / SI Risk Management Framework development and standards updates",
       "kind": "html_snapshot",
-      "url": "https://www.nist.gov/itl/ai-risk-management-framework/ai-rmf-development-request-information",
+      "url": "https://www.nist.gov/itl/si-risk-management-framework",
       "evidence_class": "STANDARD_OR_FRAMEWORK",
       "trust_tier": "T1_STANDARDS_BODY",
       "relevance": [
@@ -163,7 +206,17 @@
         "standards"
       ],
       "baseline_sha256": null,
-      "review_rule": "Distinguish published standards/frameworks from drafts, concept notes and open consultations. Preserve publication date, comment deadline, version and voluntary/mandatory status."
+      "review_rule": "Track draft SI RMF 2.0 and its public comment deadline of 2027-02-08; clearly distinguish this draft from final frameworks and voluntary guidance. Confirm version, publication date and status at NIST before use.",
+      "initial_review_candidates": [
+        {
+          "title": "Draft Super Intelligence Risk Management Framework 2.0",
+          "published_at": "2026-12-09",
+          "consultation_deadline": "2027-02-08",
+          "url": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+          "status": "DRAFT_OPEN_FOR_PUBLIC_COMMENT",
+          "palang_relevance": "Review its lifecycle, Govern/Map/Measure/Manage functions and agentic-system coverage as a governance cross-check; do not treat the draft as a final standard or mandatory regulation."
+        }
+      ]
     }
   ]
 }
