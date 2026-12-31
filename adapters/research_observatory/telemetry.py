@@ -107,12 +107,29 @@ def _parse_otlp_headers(raw_headers: str | None) -> dict[str, str] | None:
     return parsed
 
 
+def resolve_otlp_trace_endpoint(base_endpoint: str | None = None,
+                                traces_endpoint: str | None = None) -> str | None:
+    """Resolve OTLP/HTTP's signal endpoint exactly once.
+
+    OTEL_EXPORTER_OTLP_ENDPOINT is a base URL; the traces exporter must append
+    /v1/traces. OTEL_EXPORTER_OTLP_TRACES_ENDPOINT is already signal-specific
+    and must be used as-is.
+    """
+    traces_endpoint = traces_endpoint or os.getenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")
+    if traces_endpoint:
+        return traces_endpoint
+    base_endpoint = base_endpoint or os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+    if not base_endpoint:
+        return None
+    return base_endpoint.rstrip("/") + "/v1/traces"
+
+
 def build_otlp_tracer(*, endpoint: str | None = None, headers: str | None = None,
                       service_name: str = "palang-four-engine-observatory"):
     """Return an isolated OTLP tracer/provider; no endpoint means safely disabled."""
-    endpoint = endpoint or os.getenv("OTEL_EXPORTER_OTLP_ENDPOINT")
+    resolved_endpoint = resolve_otlp_trace_endpoint(endpoint)
     headers = headers if headers is not None else os.getenv("OTEL_EXPORTER_OTLP_HEADERS")
-    if not endpoint:
+    if not resolved_endpoint:
         return None, None
     try:
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
@@ -121,7 +138,7 @@ def build_otlp_tracer(*, endpoint: str | None = None, headers: str | None = None
         from opentelemetry.sdk.trace.export import BatchSpanProcessor
     except ImportError as exc:
         raise RuntimeError("OTLP endpoint configured but OpenTelemetry Python SDK/exporter is not installed") from exc
-    exporter = OTLPSpanExporter(endpoint=endpoint, headers=_parse_otlp_headers(headers))
+    exporter = OTLPSpanExporter(endpoint=resolved_endpoint, headers=_parse_otlp_headers(headers))
     provider = TracerProvider(resource=Resource.create({"service.name": service_name}))
     provider.add_span_processor(BatchSpanProcessor(exporter))
     return provider.get_tracer("palang.research_observatory"), provider
@@ -145,13 +162,27 @@ def export_event(tracer: Any, event: Mapping[str, Any]) -> bool:
         attributes=event["attributes"],
     )
     with tracer.start_as_current_span(f"palang.{checked['engine'].lower()}.{checked['phase']}") as span:
-        for key in ("event_id", "trace_id", "span_id", "engine", "phase", "status", "source_sha"):
-            span.set_attribute("palang." + key, str(checked[key]))
+        # The SDK owns the actual W3C trace_id/span_id in the exported SpanContext.
+        # Palang's stable identifiers are correlation keys, not claims about SDK-generated IDs.
+        span.set_attribute("langfuse.observation.type", "span")
+        safe_metadata = {
+            "canonical_event_id": str(checked["event_id"]),
+            "canonical_trace_key": str(checked["trace_id"]),
+            "canonical_span_key": str(checked["span_id"]),
+            "palang_engine": str(checked["engine"]),
+            "palang_phase": str(checked["phase"]),
+            "palang_status": str(checked["status"]),
+            "source_commit": str(checked["source_sha"]),
+        }
         if checked.get("parent_event_id"):
-            span.set_attribute("palang.parent_event_id", str(checked["parent_event_id"]))
+            safe_metadata["parent_receipt_id"] = str(checked["parent_event_id"])
         for key, value in checked.get("attributes", {}).items():
             if value is not None:
-                span.set_attribute("palang." + key, value)
+                safe_metadata["palang_" + key] = value
+        for key, value in safe_metadata.items():
+            span.set_attribute("langfuse.observation.metadata." + key, value)
+            otel_key = key.removeprefix("palang_") if key.startswith("palang_") else key
+            span.set_attribute("palang." + otel_key, value)
     return True
 
 
