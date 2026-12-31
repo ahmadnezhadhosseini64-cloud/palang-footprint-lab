@@ -439,3 +439,9 @@ The fallback is a governance/workflow decision, not a technical repair of any pr
 - LAB Main repair commit: 6fbf8d3904ebd16658fba4c426548598c15493cf (2026-12-31T14:14:04Z). Restored four missing synthetic safety countertest cases in evaluations/research_observatory/benchmark.json while retaining all LAB-specific cases; benchmark now has 12 unique cases.
 - Exact-Main Actions run 52979710704 completed SUCCESS. The workflow passed sanitized Research Observatory tests, live public Main snapshot verification and clean-archive repeat; all steps completed against exact SHA 6fbf8d3904ebd16658fba4c426548598c15493cf.
 - Public adapter remains read-only and synthetic-only. This does not prove private engine execution, central acceptance, A/B/C receipts, quota use or GPR; OPEN_END=TRUE.
+
+
+## NT-20261231 — LAB synthetic daily-engine model verification
+
+- Public observer readback: 2026-12-31T14:17:54.357Z UTC / 2026-12-31T17:47:54.357Z Tehran. Enabled the existing synthetic daily-engine model CI on LAB Main. Run 52980194137 completed SUCCESS on exact source SHA 2c234806cfe7ba0c5e09d07b3acd397119430941; normal model tests and clean-source-snapshot repeat passed.
+- Synthetic-only model contract; no private data, real transport/ACK, production A/B/C receipts, quota use or GPR. OPEN_END=TRUE.
