@@ -15,3 +15,11 @@ LAB Main hosted-runner probe passed all three steps and allocated an ubuntu-late
 Private Mother/RAHM have a separately documented pre-step Actions startup symptom; private run IDs, source data and implementation details are intentionally excluded from this public mirror. Root cause remains unknown; no billing inference or global-outage claim.
 
 No private CL tests are claimed to have run. No secrets, credentials, ledger rows, private payloads, or workflow/runtime changes are included. Same fixed Return Dock and sole NEXT-051.
+
+
+## Post-merge readback — public-runner control — 2026-12-31T07:18:27+03:30 / 2026-12-31T03:48:27Z
+
+- LAB PR #299 merged to Main `a9af6e3a70ef0a71ad97e065138d9de9d923e6b5`.
+- Runner probe job `163760456052` passed with runner ID `1000099101`; Host 2 public safety scan job `163760455860` passed with runner ID `1000099100`. All visible steps passed.
+- Private Mother, RAHM and MASTER have separately recorded pre-step hosted-runner allocation failures. Their run IDs and private details remain excluded from this public mirror. Root cause remains unknown; no billing inference or global-outage claim.
+- No private CL tests are claimed to have run. No secrets, credentials, ledger rows, private payloads, or workflow/runtime changes are included.
