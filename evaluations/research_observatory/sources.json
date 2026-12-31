@@ -1,6 +1,6 @@
 {
   "schema": "palang.research-observatory.sources.v1",
-  "reviewed_at": "2026-12-31T15:12:53+03:30",
+  "reviewed_at": "2026-12-31",
   "rule": "Reference-first. Do not vendor source code, benchmark datasets, model outputs, prompts, private Palang records, or credentials merely because the repository license is permissive. Re-check upstream license and any subdataset terms at the point of reuse.",
   "sources": [
     {
@@ -147,6 +147,51 @@
         },
         "absent_optional_license_files": [],
         "reviewed_tree_sha": "350887246cdf9801930f979cadef678c562e21ce"
+      }
+    },
+    {
+      "id": "transect",
+      "name": "Transect — AISI transcript analysis for long-horizon agent evaluations",
+      "repository": "https://github.com/AI-Safety-Institute/transect",
+      "license": {
+        "spdx": "MIT (project); vendored Inspect Scout HAL has a separate MIT notice",
+        "scope": "Transect project under MIT; src/transect/ingestion/openclaw_telemetry_hal is identified as vendored Inspect Scout code with its own preserved notice",
+        "conditions": [
+          "Retain the UK AI Safety Institute MIT copyright and permission notice for redistributed Transect portions",
+          "Retain the Inspect Scout copyright and permission notice in LICENSES/inspect-scout-MIT.txt for any redistributed vendored HAL portions",
+          "Review dependency and included component notices before redistribution"
+        ],
+        "verified_files": [
+          "LICENSE",
+          "LICENSES/README.md",
+          "LICENSES/inspect-scout-MIT.txt"
+        ]
+      },
+      "adaptable_capability": "Structural transcript analysis, turn-based timelines, token/context compaction telemetry, human interventions, sub-agent activity, phase classification provenance and judge disagreement.",
+      "limitations": [
+        "Requires Python 3.12 or newer and a non-trivial Inspect/Pandas/UI dependency stack",
+        "Judged classification requires provider SDK/API credentials and may incur model costs; structural mode can run without judge credentials",
+        "Input Inspect .eval or OpenClaw .jsonl transcripts and resulting frames/reports can contain task prompts, system/scaffold text, human interventions, delegation instructions and model outputs",
+        "Reports and dataframes are not anonymized; export/sharing can disclose private transcript data",
+        "Judge classifications are descriptive and reliability/provenance estimates, not ground truth"
+      ],
+      "palang_compatibility_test": "Use only synthetic or fully redacted test transcripts; test structural mode first. Do not pass production RAHM, owner IN/OUT, private event payloads or raw prompts to Transect.",
+      "engineering_decision": "ADOPT methodology/reference only at this stage. Structural-only evaluation on synthetic/redacted transcripts may be considered in a sandbox; do not install as a production dependency or send private transcripts to external judges.",
+      "code_or_data_copied": false,
+      "upstream_watch": {
+        "default_branch": "main",
+        "reviewed_tree_sha": "432e62972c2d85e38790676838054ea6f1bc80ef",
+        "license_file_blobs": {
+          "LICENSE": "6080a8f6f724e107a48868729cdf94211f6033c6",
+          "LICENSES/README.md": "52ad8a54ebc5d9db02efb582d70a28ffb30a16b5",
+          "LICENSES/inspect-scout-MIT.txt": "4f47c9420169a79f1b64036506d27d83df5306f1"
+        },
+        "watch_context_blobs": {
+          "README.md": "b9040042f32306b52b4a79e71f6babbbdca32aef",
+          "pyproject.toml": "6fe82ba3b13b3b76237e704cae26b7ed7b1ee40a",
+          "CONTRIBUTING.md": "54c097006c279de98ad58179eb9ba4240a2b299a"
+        },
+        "absent_optional_license_files": []
       }
     }
   ],
