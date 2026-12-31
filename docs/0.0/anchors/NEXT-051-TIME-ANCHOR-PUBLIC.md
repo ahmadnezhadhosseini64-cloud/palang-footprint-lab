@@ -247,3 +247,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 
 - Public observer readback: 2026-12-31T14:17:54.357Z UTC / 2026-12-31T17:47:54.357Z Tehran. Enabled the existing synthetic daily-engine model CI on LAB Main. Run 52980194137 completed SUCCESS on exact source SHA 2c234806cfe7ba0c5e09d07b3acd397119430941; normal model tests and clean-source-snapshot repeat passed.
 - Synthetic-only model contract; no private data, real transport/ACK, production A/B/C receipts, quota use or GPR. OPEN_END=TRUE.
+
+
+## NT-20261231 — public verified-CLAIM telemetry parity
+
+- Observer readback: 2026-12-31T17:43:00Z UTC / 2026-12-31T21:13:00+03:30 Tehran. Existing Return Dock .003 and public NEXT-051 remain the only anchors.
+- LAB Main SHA 73dcb5fa6563e97ae5a6b6b54614abdb8074982e carries the verified-CLAIM adapter blob 39363c9c7fa36010c55a0519fb90401b267a4d89. The same adapter blob is present in Mother, RAHM and MASTER Main; LAB test blob 0779154ab855c04df598f325d3097f9c3c5fa648 is also identical to Mother and MASTER test blobs.
+- Exact-source public run 52992743399 and safety scan 52992743384 passed all steps. The adapter emits only allowlisted STARTED metadata after exact canonical CLAIM read-back; public/synthetic-only boundaries remain.
+- No private payload, production A/B/C receipt, live Langfuse ingestion, or private executor execution is claimed. OPEN_END=TRUE.
