@@ -431,3 +431,11 @@ The fallback is a governance/workflow decision, not a technical repair of any pr
 - Includes Transect source/licence boundary, expanded research stream coverage, synthetic benchmark and monitorability tests. Public/synthetic-only boundary remains; no private payloads or credentials are mirrored.
 - PR exact-head public tests passed before merge; the final two-parent merge commit was not separately tested. Status: MERGED; PR-HEAD TESTS PASS; MERGE-COMMIT TEST NOT RUN. Do not represent this as post-merge exact-SHA PASS.
 - No production A/B/C engine or live feed schedule is claimed in LAB; OPEN_END=TRUE.
+
+
+## NT-20261231 — LAB post-merge compatibility repair and verification
+
+- Public observer readback: 2026-12-31T14:15:47.653Z UTC / 2026-12-31T17:45:47.653Z Tehran. Same Return Dock .003 / public NEXT-051; no private payloads or credentials copied.
+- LAB Main repair commit: 6fbf8d3904ebd16658fba4c426548598c15493cf (2026-12-31T14:14:04Z). Restored four missing synthetic safety countertest cases in evaluations/research_observatory/benchmark.json while retaining all LAB-specific cases; benchmark now has 12 unique cases.
+- Exact-Main Actions run 52979710704 completed SUCCESS. The workflow passed sanitized Research Observatory tests, live public Main snapshot verification and clean-archive repeat; all steps completed against exact SHA 6fbf8d3904ebd16658fba4c426548598c15493cf.
+- Public adapter remains read-only and synthetic-only. This does not prove private engine execution, central acceptance, A/B/C receipts, quota use or GPR; OPEN_END=TRUE.
