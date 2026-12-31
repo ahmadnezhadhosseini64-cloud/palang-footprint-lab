@@ -20,7 +20,7 @@ from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Callable, Mapping
-from urllib.parse import urlparse
+from urllib.parse import urljoin, urlparse
 
 HERE = Path(__file__).resolve().parent
 REGISTRY_PATH = HERE / "research_streams.json"
@@ -104,10 +104,22 @@ def _validate_https_url(url: str) -> str:
     return parsed.hostname.lower()
 
 
+class _SameHostRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Reject cross-host, downgrade, credentialed, or non-default-port redirects before following."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        source_host = _validate_https_url(req.full_url)
+        target_url = urljoin(req.full_url, newurl)
+        target_host = _validate_https_url(target_url)
+        if target_host != source_host:
+            raise ResearchStreamError("CROSS_HOST_REDIRECT_REJECTED")
+        return super().redirect_request(req, fp, code, msg, headers, target_url)
+
+
 def fetch_url(url: str, *, timeout: float = 12.0,
               max_bytes: int = MAX_RESPONSE_BYTES) -> tuple[bytes, str]:
-    """Fetch a public HTTPS URL without credentials and reject cross-host redirects."""
-    host = _validate_https_url(url)
+    """Fetch a public HTTPS URL; cross-host redirects are blocked before the new request."""
+    _validate_https_url(url)
     request = urllib.request.Request(
         url,
         headers={
@@ -117,12 +129,11 @@ def fetch_url(url: str, *, timeout: float = 12.0,
         },
         method="GET",
     )
+    opener = urllib.request.build_opener(_SameHostRedirectHandler())
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as response:
+        with opener.open(request, timeout=timeout) as response:
             final_url = response.geturl()
-            final_host = _validate_https_url(final_url)
-            if final_host != host:
-                raise ResearchStreamError("cross-host redirect rejected")
+            _validate_https_url(final_url)
             body = response.read(max_bytes + 1)
     except urllib.error.HTTPError as exc:
         raise ResearchStreamError(f"HTTP_{exc.code}") from exc
