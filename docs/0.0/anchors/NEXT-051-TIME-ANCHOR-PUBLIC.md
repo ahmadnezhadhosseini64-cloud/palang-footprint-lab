@@ -233,3 +233,11 @@ New observations append with previous ID, local Main SHA/blob, independent read-
 - LAB PR #311 merged; current Main readback SHA 47a65879560c593826a1aa8072fc57dd7e2c09c6; source-change time 2026-12-31T14:04:39Z.
 - Public PR-head exact-source/clean-archive tests passed before merge. Final two-parent merge commit was not separately tested. Public/synthetic-only boundary remains; no private payloads, production A/B/C receipt or live feed run is claimed.
 - Continue under the same public-safe mirror; OPEN_END=TRUE.
+
+
+## NT-20261231 — LAB exact-Main test result
+
+- Public observer readback: 2026-12-31T14:15:47.653Z UTC / 2026-12-31T17:45:47.653Z Tehran. Same .003 / public NEXT-051.
+- LAB Main SHA: 6fbf8d3904ebd16658fba4c426548598c15493cf. Benchmark has 12 unique synthetic cases, including the four safety countertests previously absent after merge.
+- Actions run 52979710704 SUCCESS on that exact SHA; sanitized adapter and observatory tests, public Main readback and clean-archive repeat all completed successfully.
+- Public/synthetic-only scope retained. No private payload, owner data, private A/B/C runtime, quota or GPR claim; OPEN_END=TRUE.
