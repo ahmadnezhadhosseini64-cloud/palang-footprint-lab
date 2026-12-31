@@ -1,0 +1,169 @@
+{
+  "schema": "palang.research-streams.v1",
+  "reviewed_at": "2026-12-31",
+  "policy": {
+    "purpose": "Read-only screening of primary research, engineering, preprint, independent-evaluation and standards channels for material changes relevant to Palang.",
+    "no_parallel_ledger": true,
+    "persistence": "Each scheduled GitHub Actions run summary is the observation artifact. Do not create another event ledger, baseline database, queue or automation.",
+    "baseline_rule": "No first-run source baseline is trusted. Website snapshots with no approved baseline are labelled BASELINE_CANDIDATE and require human review. The monitor never updates baselines automatically.",
+    "publication_classes": [
+      "OFFICIAL_PUBLISHER",
+      "OFFICIAL_PLATFORM_CHANGELOG",
+      "PREPRINT_UNREVIEWED",
+      "JOURNAL_ARTICLE_METADATA_CANDIDATE",
+      "INDEPENDENT_EVALUATION",
+      "GOVERNMENT_EVALUATION_RESEARCH",
+      "STANDARD_OR_FRAMEWORK"
+    ],
+    "evidence_rule": "Publisher identity, publication date, peer-review status, independent-evaluator status, vendor participation and methodological limits must be assessed separately. A Crossref journal-article record alone does not prove peer review. An arXiv record is treated as a preprint unless a separate publication record is verified.",
+    "output_rule": "Emit title, source, publication date, URL and a short feed-description excerpt only. No full article body, prompts, owner data, private ledgers, model outputs, credentials or downloaded corpora."
+  },
+  "sources": [
+    {
+      "id": "openai-news",
+      "title": "OpenAI News — publisher announcements, research, safety and engineering",
+      "kind": "rss_or_atom",
+      "url": "https://openai.com/news/rss.xml",
+      "evidence_class": "OFFICIAL_PUBLISHER",
+      "trust_tier": "T1_PRIMARY_PUBLISHER",
+      "relevance": [
+        "model-research",
+        "engineering",
+        "safety",
+        "science",
+        "security",
+        "product"
+      ],
+      "lookback_days": 21,
+      "maximum_items": 20,
+      "peer_review_status": "NOT_APPLICABLE_TO_PUBLISHER_NEWS",
+      "review_rule": "Use publisher tags and the original article to separate research results, product announcements, safety notes and engineering posts. A publisher announcement is not an independent evaluation.",
+      "url_access_validation": "Feed URL discovered in OpenAI community discussion as the current news RSS destination; live runner must confirm host response before treating it as active."
+    },
+    {
+      "id": "github-blog",
+      "title": "GitHub Blog — official engineering and platform updates",
+      "kind": "rss_or_atom",
+      "url": "https://github.blog/feed/",
+      "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
+      "trust_tier": "T1_PRIMARY_PUBLISHER",
+      "relevance": [
+        "github-actions",
+        "runner-infrastructure",
+        "api",
+        "security",
+        "developer-platform"
+      ],
+      "lookback_days": 21,
+      "maximum_items": 15,
+      "peer_review_status": "NOT_APPLICABLE_TO_PLATFORM_NEWS",
+      "review_rule": "Prioritize Actions, runner, API, security, permissions, billing and reliability changes affecting Palang execution."
+    },
+    {
+      "id": "github-changelog",
+      "title": "GitHub Changelog — precise product and API changes",
+      "kind": "rss_or_atom",
+      "url": "https://github.blog/changelog/feed/",
+      "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
+      "trust_tier": "T1_PRIMARY_PUBLISHER",
+      "relevance": [
+        "actions",
+        "runner",
+        "api",
+        "security",
+        "permissions",
+        "limits"
+      ],
+      "lookback_days": 21,
+      "maximum_items": 20,
+      "peer_review_status": "NOT_APPLICABLE_TO_PLATFORM_CHANGELOG",
+      "review_rule": "Treat as primary evidence of GitHub platform changes; verify whether the feature is generally available, preview, limited or repository-plan dependent before proposing architecture changes."
+    },
+    {
+      "id": "arxiv-ai-ml-language-software",
+      "title": "arXiv cs.AI, cs.LG, cs.CL and cs.SE — preprint discovery",
+      "kind": "rss_or_atom",
+      "url": "https://rss.arxiv.org/atom/cs.AI+cs.LG+cs.CL+cs.SE",
+      "evidence_class": "PREPRINT_UNREVIEWED",
+      "trust_tier": "T2_RESEARCH_PREPRINT",
+      "relevance": [
+        "agents",
+        "machine-learning",
+        "language-models",
+        "software-engineering",
+        "evaluation",
+        "safety"
+      ],
+      "lookback_days": 21,
+      "maximum_items": 30,
+      "peer_review_status": "UNVERIFIED_PREPRINT",
+      "review_rule": "Always label as preprint. Do not promote claims to verified scientific evidence until peer-reviewed publication, replication, or independent evaluation is separately identified."
+    },
+    {
+      "id": "crossref-journal-discovery",
+      "title": "Crossref — recent journal-article metadata for AI agent evaluation",
+      "kind": "crossref_works",
+      "base_url": "https://api.crossref.org/works",
+      "query": "large language model evaluation OR AI agent evaluation OR AI safety evaluation OR agent observability",
+      "work_type": "journal-article",
+      "lookback_days": 45,
+      "maximum_items": 15,
+      "evidence_class": "JOURNAL_ARTICLE_METADATA_CANDIDATE",
+      "trust_tier": "T2_BIBLIOGRAPHIC_METADATA",
+      "peer_review_status": "NOT_VERIFIED_BY_CROSSREF_METADATA_ALONE",
+      "review_rule": "Crossref metadata is discovery evidence only. Confirm the journal's review policy, article version, publication venue and publication date at the publisher before classifying as peer-reviewed."
+    },
+    {
+      "id": "metr-evaluations",
+      "title": "METR — independent model evaluation and capability measurement",
+      "kind": "html_snapshot",
+      "url": "https://metr.org/evaluations/",
+      "evidence_class": "INDEPENDENT_EVALUATION",
+      "trust_tier": "T2_INDEPENDENT_EVALUATOR",
+      "relevance": [
+        "agent-capabilities",
+        "long-horizon-tasks",
+        "autonomy",
+        "monitoring",
+        "risk-assessment"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "Record vendor involvement/partnership per evaluation, task methodology, scope and limitations. Do not describe partnered access assessments as fully independent without checking the report."
+    },
+    {
+      "id": "aisi-research",
+      "title": "UK AI Security Institute — technical research and evaluations",
+      "kind": "html_snapshot",
+      "url": "https://www.aisi.gov.uk/research",
+      "evidence_class": "GOVERNMENT_EVALUATION_RESEARCH",
+      "trust_tier": "T2_GOVERNMENT_RESEARCH_INSTITUTE",
+      "relevance": [
+        "safety",
+        "cyber",
+        "red-team",
+        "monitorability",
+        "agent-evaluation",
+        "control"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "Treat as government research/evaluation, distinguish the Institute's own evaluations from external cited work, and preserve dates, methods and stated limitations."
+    },
+    {
+      "id": "nist-ai-risk-framework-development",
+      "title": "NIST AI / SI Risk Management Framework development and standards updates",
+      "kind": "html_snapshot",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework/ai-rmf-development-request-information",
+      "evidence_class": "STANDARD_OR_FRAMEWORK",
+      "trust_tier": "T1_STANDARDS_BODY",
+      "relevance": [
+        "risk-governance",
+        "measurement",
+        "evaluation",
+        "assurance",
+        "standards"
+      ],
+      "baseline_sha256": null,
+      "review_rule": "Distinguish published standards/frameworks from drafts, concept notes and open consultations. Preserve publication date, comment deadline, version and voluntary/mandatory status."
+    }
+  ]
+}
