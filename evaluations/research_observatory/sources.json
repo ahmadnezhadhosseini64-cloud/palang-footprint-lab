@@ -1,0 +1,154 @@
+{
+  "schema": "palang.research-observatory.sources.v1",
+  "reviewed_at": "2026-12-31T15:12:53+03:30",
+  "rule": "Reference-first. Do not vendor source code, benchmark datasets, model outputs, prompts, private Palang records, or credentials merely because the repository license is permissive. Re-check upstream license and any subdataset terms at the point of reuse.",
+  "sources": [
+    {
+      "id": "opentelemetry-python",
+      "name": "OpenTelemetry Python",
+      "repository": "https://github.com/open-telemetry/opentelemetry-python",
+      "license": {
+        "spdx": "Apache-2.0",
+        "scope": "upstream repository code",
+        "conditions": [
+          "Retain copyright and license notices for redistributed source",
+          "Include NOTICE when applicable",
+          "Review patent and attribution provisions before redistributing modified upstream code"
+        ],
+        "verified_files": [
+          "LICENSE"
+        ],
+        "absent_optional_files": [
+          "NOTICE"
+        ]
+      },
+      "adaptable_capability": "Stable trace API/SDK and OTLP exporters; common trace/span identifiers across independent A/B/C engine instances.",
+      "limitations": [
+        "No durable source-of-truth ledger",
+        "Collector/backend availability and network are external dependencies",
+        "GenAI semantic conventions continue to evolve"
+      ],
+      "palang_compatibility_test": "Offline adapter test uses a fake tracer; optional OTLP exporter import/config is isolated and disabled when no endpoint is set.",
+      "engineering_decision": "ADOPT API/OTLP pattern only. Do not vendor upstream implementation; add spans only after canonical append and independent readback.",
+      "code_or_data_copied": false,
+      "upstream_watch": {
+        "default_branch": "main",
+        "license_file_blobs": {
+          "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+        },
+        "absent_optional_license_files": [
+          "NOTICE"
+        ],
+        "reviewed_tree_sha": "75d98a308d5c47c843f942b0ed79448fa1df0347"
+      }
+    },
+    {
+      "id": "inspect-ai",
+      "name": "Inspect AI",
+      "repository": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "license": {
+        "spdx": "MIT",
+        "scope": "Inspect AI repository code",
+        "conditions": [
+          "Retain copyright and permission notice in copies or substantial portions"
+        ],
+        "verified_files": [
+          "LICENSE",
+          "CITATION.cff"
+        ]
+      },
+      "adaptable_capability": "Task/dataset/solver/scorer separation, deterministic graders, model-based behavioural and safety evaluation.",
+      "limitations": [
+        "Model-backed runs may need provider credentials, compute, and API cost",
+        "Exact-match scoring tests output shape, not real execution correctness",
+        "Model/provider nondeterminism needs repeated runs and rubric-aware scoring"
+      ],
+      "palang_compatibility_test": "Optional synthetic-only task; CI compiles it without importing Inspect AI; offline contract tests remain standard-library only.",
+      "engineering_decision": "ADOPT optional evaluation adapter; do not install in production engines or send private ledgers/prompts to external models.",
+      "code_or_data_copied": false,
+      "upstream_watch": {
+        "default_branch": "main",
+        "license_file_blobs": {
+          "LICENSE": "72fc87742ef8a944fab4f28fe6231696c62f2fa4",
+          "CITATION.cff": "5ae4de08eeaf7ead77508e13476a56fd7ec8ac77"
+        },
+        "absent_optional_license_files": [],
+        "reviewed_tree_sha": "298bc25aa1c9d09e396fe30dbe78836542b31b8b"
+      }
+    },
+    {
+      "id": "agentbench",
+      "name": "AgentBench",
+      "repository": "https://github.com/THUDM/AgentBench",
+      "license": {
+        "spdx": "Apache-2.0",
+        "scope": "AgentBench repository code; individual incorporated datasets/environments may have separate terms",
+        "conditions": [
+          "Retain Apache-2.0 notices for any redistributed upstream code",
+          "Review every dataset/environment license and access terms separately",
+          "Do not assume the repository license grants rights to underlying third-party datasets"
+        ],
+        "verified_files": [
+          "LICENSE",
+          "README.md"
+        ]
+      },
+      "adaptable_capability": "Multi-step task decomposition, environment interaction, explicit checkpoints, success criteria and benchmark methodology.",
+      "limitations": [
+        "Full benchmark environments can require containers, services, external resources and substantial compute",
+        "Included/referenced source datasets may have distinct licenses, access policies or research restrictions"
+      ],
+      "palang_compatibility_test": "Synthetic Palang-only cases cover duplicate identity, missing sequence, ambiguous parentage, four-engine A/B/C coverage and private-data exclusion.",
+      "engineering_decision": "ADOPT evaluation methodology only at this stage. Do not copy AgentBench datasets, environments, tasks or code until their individual terms are reviewed.",
+      "code_or_data_copied": false,
+      "upstream_watch": {
+        "default_branch": "main",
+        "license_file_blobs": {
+          "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+        },
+        "watch_context_blobs": {
+          "README.md": "dce14d556dceb75d9c55e8e6196608d39ec92efc"
+        },
+        "absent_optional_license_files": [],
+        "reviewed_tree_sha": "d1e4a10db08c87075c78972e48ecc182be03e2d5"
+      }
+    },
+    {
+      "id": "langfuse",
+      "name": "Langfuse",
+      "repository": "https://github.com/langfuse/langfuse",
+      "license": {
+        "spdx": "MIT for core outside ee paths; separate enterprise license applies to ee paths",
+        "scope": "upstream repository is open-core",
+        "conditions": [
+          "Retain MIT notices for redistributed core source",
+          "Do not treat ee/ or other explicitly designated enterprise paths as MIT",
+          "Cloud usage and data processing remain subject to service terms"
+        ],
+        "verified_files": [
+          "LICENSE",
+          "ee/LICENSE"
+        ]
+      },
+      "adaptable_capability": "OTLP trace ingestion, trace exploration, error inspection and evaluation workflows.",
+      "limitations": [
+        "Cloud delivery sends only the selected telemetry metadata to a third party; region, retention, access control and data-processing terms must be approved",
+        "Some self-hosted enterprise governance features require a commercial license",
+        "An OTLP acceptance response does not replace canonical Palang ledger receipts"
+      ],
+      "palang_compatibility_test": "Adapter tests verify allowlisted attributes and HTTP header parsing; live ingestion is intentionally not claimed until an endpoint and credentials are explicitly configured.",
+      "engineering_decision": "ADOPT as optional OTLP destination; prefer self-hosting if private-event observability is needed; send metadata-only spans, never prompts, model outputs, owner IN/OUT text or raw ledger rows.",
+      "code_or_data_copied": false,
+      "upstream_watch": {
+        "default_branch": "main",
+        "license_file_blobs": {
+          "LICENSE": "eaa2e5e444c8634f35b2a1137f7ea06e8353f475",
+          "ee/LICENSE": "3e78f3e97ac04d255328733b8c479d62bbaebadf"
+        },
+        "absent_optional_license_files": [],
+        "reviewed_tree_sha": "350887246cdf9801930f979cadef678c562e21ce"
+      }
+    }
+  ],
+  "observation_policy": "Weekly read-only GitHub tree/license revision check. Any change is REVIEW_REQUIRED; the observer never updates the approved baseline, downloads upstream source code, opens an issue, or promotes a dependency automatically."
+}
