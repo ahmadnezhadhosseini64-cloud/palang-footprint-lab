@@ -411,3 +411,14 @@ Independent Main readback after the NT-0008 follow-up merges:
 - Research and delta review continue during HOLD/STALE, but strict phase gates remain unchanged: no valid same-date CLAIM→RESULT→READBACK means no phase receipt, compensation, quota, EVT allocation or GPR change.
 - Append only material evidence to the existing canonical Return Dock and NEXT-051; otherwise report no material update in that run. Preserve all earlier outputs and four-repository privacy boundaries. MASTER/LAB contain only sanitized architecture and synthetic/public-safe material.
 - This mirror records policy only; it does not claim that a phase has run or that engineering has been applied.
+
+## Owner-authorized documentation-only merge fallback — 2026-12-31
+
+- Independent observer time for this registration: 2026-12-31T07:41:49.953Z UTC / 2026-12-31T11:11:49.953+03:30 Asia/Tehran / 2026-12-31T11:41:49.953+04:00 Asia/Baku (runtime clock; GitHub server timestamps remain independent source-change evidence; not a cryptographic TSA).
+
+The canonical owner policy permits Palang-Yaar to use a normal GitHub merge for a sanitized documentation-only PR when Actions fails before runner allocation/step execution, without repeated owner approval. This is eligible only after fresh exact-head/Main reads, unchanged head, ahead/0-behind comparison, mergeable=true, non-draft status, and full diff inspection confirming documentation-only text with no code, tests, workflow/CI/config/dependency/security/permission/runtime changes, deletes/renames/binaries, secrets, credentials, private payloads or non-public data.
+
+A pre-step runner failure means NOT EXECUTED, not PASS. The merge result must be labelled MERGED_WITH_TESTS_NOT_EXECUTED; it does not certify tests, runtime behaviour or another repository. Use a normal merge with expected_head_sha. If GitHub rejects due to branch protection or review requirements, stop; do not bypass, disable checks or modify rulesets. Code/runtime/workflow/security/configuration PRs remain subject to exact-head test gates unless a per-PR owner exception is recorded. This public mirror contains no private PR identifiers, private runner logs, account/billing details or private repository payloads.
+
+The fallback is a governance/workflow decision, not a technical repair of any private Runner allocation problem.
+
