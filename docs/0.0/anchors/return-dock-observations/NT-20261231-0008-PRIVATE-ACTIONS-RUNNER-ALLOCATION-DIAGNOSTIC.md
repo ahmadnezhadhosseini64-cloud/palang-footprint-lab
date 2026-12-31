@@ -23,3 +23,16 @@ No private CL tests are claimed to have run. No secrets, credentials, ledger row
 - Runner probe job `163760456052` passed with runner ID `1000099101`; Host 2 public safety scan job `163760455860` passed with runner ID `1000099100`. All visible steps passed.
 - Private Mother, RAHM and MASTER have separately recorded pre-step hosted-runner allocation failures. Their run IDs and private details remain excluded from this public mirror. Root cause remains unknown; no billing inference or global-outage claim.
 - No private CL tests are claimed to have run. No secrets, credentials, ledger rows, private payloads, or workflow/runtime changes are included.
+
+
+## NT-0008 follow-up — public adapter CI closure
+
+Observation boundary: 2026-12-31T04:06:57Z UTC / 2026-12-31T07:36:57+03:30 Tehran; application time derived from completed public GitHub job logs, not a cryptographic TSA.
+
+- Public LAB PR #301 merged as `6787f52c7ae20aa48c17388dd28b4d666e8f8716`; current LAB Main independently read back at that SHA.
+- PR #301 strengthened the immutable-SHA fixture test and added a package-import regression for the live Main checker. Both existing adapter workflows now also expose `workflow_dispatch` for future manual checks.
+- Exact PR-head and post-merge Main evidence: public LAB adapter suite 15/15 plus clean archive 15/15; live current-Main snapshot PASS; synthetic private-source fixture suite 9/9 plus clean archive 9/9; Host 2 Admission Gate 28 tests PASS; safety scan and Runner Probe PASS. Runs: PR `52898672138`, `52898672119`, `52898672101`, `52898672265`; Main `52898758314`, `52898758123`, `52898758153`.
+- Earlier public failures are classified: a stale fake transport in the immutable-Main-movement test; script-style invocation of a package module; and an old safety-scan failure caused by a prohibited public credential consumer that was subsequently removed. The relevant current Main adapter workflows now pass.
+- These are public LAB/synthetic fixture results only. No private Mother/RAHM source, ledger, token, key, Secret, or live A/B/C execution is involved. No private CL health claim is made.
+- Private Mother/RAHM runner diagnostics remain in the private records; root cause is unknown and no billing inference is mirrored here.
+- No secrets, private payloads, ledger rows, or credentials are included. Same fixed Return Dock and sole NEXT-051.

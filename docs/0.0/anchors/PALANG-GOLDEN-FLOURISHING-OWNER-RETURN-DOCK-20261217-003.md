@@ -376,3 +376,13 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - LAB Main hosted-runner probe passed all three steps and allocated an ubuntu-latest runner. This is proof of LAB's public runner allocation only.
 - Private Mother/RAHM have a separately documented pre-step Actions startup symptom; private run IDs, source data and implementation details are intentionally excluded from this public mirror. Root cause remains unknown; no billing inference or global-outage claim.
 - No private CL tests are claimed to have run. No secrets, credentials, ledger rows, private payloads, or workflow/runtime changes are included. Same fixed Return Dock and sole NEXT-051.
+
+
+## NT-0008 follow-up — public adapter CI closure
+
+- Public LAB PR #301 merged and independently read back at `6787f52c7ae20aa48c17388dd28b4d666e8f8716`.
+- Exact PR-head and post-merge Main tests pass: public LAB adapter 15/15 + clean archive; synthetic private-source fixtures 9/9 + clean archive; live LAB Main snapshot PASS; Host 2 Admission Gate 28 tests PASS; Host 2 safety scan and hosted Runner Probe PASS.
+- Earlier public failures were test/entrypoint defects on old candidate revisions or a policy rejection of a prohibited public credential consumer; those conditions are now corrected/removed and current Main checks pass.
+- Private Mother/RAHM runner allocation remains a separate pre-step issue; details remain in private records and root cause remains unknown. No private CL health claim or billing inference is mirrored here.
+- Observation boundary: 2026-12-31T04:06:57Z UTC / 2026-12-31T07:36:57+03:30 Tehran, from completed job logs; application time, not cryptographic TSA.
+- Same fixed Return Dock and sole NEXT-051; no new root, queue, task, ledger or event family.
