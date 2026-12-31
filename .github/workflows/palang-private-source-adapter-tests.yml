@@ -1,6 +1,7 @@
 name: Palang private-source read-only adapter fixture tests
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
     paths:
