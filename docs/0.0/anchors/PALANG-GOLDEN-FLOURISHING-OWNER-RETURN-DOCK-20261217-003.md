@@ -386,3 +386,16 @@ This is a proposal branch only until its own exact-head hosted tests and Main re
 - Private Mother/RAHM runner allocation remains a separate pre-step issue; details remain in private records and root cause remains unknown. No private CL health claim or billing inference is mirrored here.
 - Observation boundary: 2026-12-31T04:06:57Z UTC / 2026-12-31T07:36:57+03:30 Tehran, from completed job logs; application time, not cryptographic TSA.
 - Same fixed Return Dock and sole NEXT-051; no new root, queue, task, ledger or event family.
+
+
+## NT-0008 final four-Main readback — 2026-12-31T04:11:25Z UTC / 2026-12-31T07:41:25+03:30 Tehran
+
+Independent Main readback after the NT-0008 follow-up merges:
+- Mother Main: `becab4d514de12e603555f48d95376923e2dcfa4`
+- RAHM Main: `5b9d580d565e3486b7a35c85dc94838d2c202984`
+- MASTER Main: `555447caa9739c6cb7df2ddcacae27b0e2f3031e`
+- LAB Main: `dd5e8c89da80bbb307179ba3a97e9976be1482cd`
+
+- LAB public adapter regression correction PR #301 is merged and verified by exact-head and post-merge Main tests.
+- RAHM PR #293 remains Draft/unmerged; exact-head tests did not execute because both ubuntu-latest and ubuntu-slim retries failed before runner allocation. Root cause remains unknown; no billing or CL defect inference.
+- Full private evidence and the public sanitized test closure are in the existing NT-0008 note. NEXT-051 remains the only execution queue.

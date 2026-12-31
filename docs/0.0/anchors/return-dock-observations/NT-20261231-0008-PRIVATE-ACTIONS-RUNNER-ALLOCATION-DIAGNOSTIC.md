@@ -36,3 +36,17 @@ Observation boundary: 2026-12-31T04:06:57Z UTC / 2026-12-31T07:36:57+03:30 Tehra
 - These are public LAB/synthetic fixture results only. No private Mother/RAHM source, ledger, token, key, Secret, or live A/B/C execution is involved. No private CL health claim is made.
 - Private Mother/RAHM runner diagnostics remain in the private records; root cause is unknown and no billing inference is mirrored here.
 - No secrets, private payloads, ledger rows, or credentials are included. Same fixed Return Dock and sole NEXT-051.
+
+
+## NT-0008 final four-Main reconciliation
+
+Observation boundary: 2026-12-31T04:11:25Z UTC / 2026-12-31T07:41:25+03:30 Tehran; application readback, not a cryptographic TSA.
+
+- Mother Main: `becab4d514de12e603555f48d95376923e2dcfa4`
+- RAHM Main: `5b9d580d565e3486b7a35c85dc94838d2c202984`
+- MASTER Main: `555447caa9739c6cb7df2ddcacae27b0e2f3031e`
+- LAB Main: `dd5e8c89da80bbb307179ba3a97e9976be1482cd`
+
+- Public LAB PR #301 is merged and exact-head/post-merge adapter and fixture tests passed. These are public/synthetic results only.
+- Private RAHM PR #293 remains OPEN/DRAFT/UNMERGED; its exact-head tests did not execute because the hosted jobs failed before runner allocation. Full private details remain in Mother/RAHM records. Root cause remains unknown; no billing inference or private CL health claim is mirrored.
+- Same fixed Return Dock and sole NEXT-051; no new root, queue, task, ledger, EVT or event family. No private payloads, secrets, credentials or keys included.
