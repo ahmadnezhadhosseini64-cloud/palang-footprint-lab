@@ -89,6 +89,10 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
             "https://cloud.langfuse.com/api/public/otel/v1/traces",
         )
         self.assertEqual(
+            resolve_otlp_trace_endpoint("https://collector.example/v1/traces"),
+            "https://collector.example/v1/traces",
+        )
+        self.assertEqual(
             resolve_otlp_trace_endpoint(
                 "https://cloud.langfuse.com/api/public/otel",
                 "https://collector.example/v1/traces",
