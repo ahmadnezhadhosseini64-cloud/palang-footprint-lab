@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from unittest.mock import patch
 
 from adapters.research_observatory.telemetry import (
-    _parse_otlp_headers, _verified_result_projection, build_otlp_tracer, export_event, export_verified_result, make_event, resolve_otlp_trace_endpoint,
+    _parse_otlp_headers, _verified_result_projection, build_otlp_tracer, export_event, export_verified_claim, export_verified_result, make_event, _verified_claim_projection, resolve_otlp_trace_endpoint,
 )
 
 SHA = "a" * 40
@@ -268,6 +268,53 @@ class ResearchObservatoryTelemetryTests(unittest.TestCase):
         self.assertNotIn("palang.span_id", tracer.span.attributes)
         self.assertEqual(tracer.span.attributes["palang.test_result"], "PASS")
         self.assertNotIn("prompt", tracer.span.attributes)
+
+
+
+    def claim_pair(self):
+        key = "d" * 64
+        claim = {
+            "record_id": f"CLAIM-{key}-1",
+            "record_type": "CLAIM",
+            "event_anchor_id": "EVT-EXEC-" + key[:16] + "-CLAIM-001",
+            "time_anchor_id": "TIME-EXEC-" + key[:16] + "-CLAIM-001",
+            "occurred_at_utc": UTC,
+            "occurred_at_tehran": "2026-12-31T14:48:00+03:30",
+            "idempotency_key": key,
+            "attempt": 1,
+            "task_id": "PALANG-DAILY-ENGINE-TASK",
+            "source_intake_id": "OWNER-DAILY-ENGINE-AUDIT-20261205-001",
+            "parent_receipt_id": "OWNER-APPROVED-PARENT-RECEIPT",
+            "phase_id": "B-20261231",
+            "project_root": "POINT-0/GOLDEN",
+            "mission_queue": "NEXT-051",
+            "connection_id": "PALANG-CONNECTION-POINT0-MAIN-TIME-PRPL-GPR-TASKENGINE-001",
+            "source_sha": SHA,
+            "action_sha256": "e" * 64,
+            "status": "CLAIMED",
+        }
+        return claim, dict(claim)
+
+    def test_verified_claim_requires_exact_readback_and_exports_started_span(self):
+        claim, observed = self.claim_pair()
+        event = _verified_claim_projection(claim, observed, engine="RAHM", repo_role="executor")
+        self.assertEqual(event["status"], "STARTED")
+        self.assertEqual(event["attributes"]["gate_state"], "CLAIM_READBACK_VERIFIED")
+        self.assertEqual(event["parent_event_id"], claim["parent_receipt_id"])
+        wrong = dict(observed, source_sha="f" * 40)
+        with self.assertRaisesRegex(ValueError, "read-back mismatch"):
+            _verified_claim_projection(claim, wrong, engine="RAHM", repo_role="executor")
+
+        tracer = FakeTracer()
+        provider = FakeProvider()
+        with patch("adapters.research_observatory.telemetry.build_otlp_tracer", return_value=(tracer, provider)):
+            status = export_verified_claim(claim, observed, engine="RAHM", repo_role="executor", run_id="12345")
+        self.assertEqual(status, "EXPORTED")
+        self.assertEqual(tracer.name, "palang.rahm.B")
+        self.assertEqual(tracer.span.attributes["palang.palang_status"], "STARTED")
+        self.assertEqual(tracer.span.attributes["palang.gate_state"], "CLAIM_READBACK_VERIFIED")
+        self.assertTrue(provider.flushed)
+        self.assertTrue(provider.closed)
 
 
 if __name__ == "__main__":
