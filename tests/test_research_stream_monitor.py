@@ -10,6 +10,7 @@ from evaluations.research_observatory.research_stream_monitor import (
     observe,
     parse_crossref,
     parse_feed,
+    _SameHostRedirectHandler,
 )
 
 NOW = datetime(2026, 12, 31, 12, 0, tzinfo=timezone.utc)
@@ -127,6 +128,26 @@ class ResearchStreamMonitorTests(unittest.TestCase):
         result = inspect_source(source, now=NOW, fetcher=fetcher)
         self.assertEqual(result["status"], "FETCH_OR_PARSE_FAILED")
         self.assertEqual(result["error_code"], "CROSS_HOST_REDIRECT_REJECTED")
+
+    def test_real_redirect_handler_blocks_cross_host_before_following(self):
+        from urllib.request import Request
+
+        handler = _SameHostRedirectHandler()
+        request = Request("https://www.nist.gov/ai-rmf")
+        with self.assertRaisesRegex(ResearchStreamError, "CROSS_HOST_REDIRECT_REJECTED"):
+            handler.redirect_request(
+                request, None, 302, "Found", {},
+                "https://evil.example/collect",
+            )
+        with self.assertRaisesRegex(ResearchStreamError, "public default port"):
+            handler.redirect_request(
+                request, None, 302, "Found", {},
+                "https://www.nist.gov:8443/other",
+            )
+        same_host = handler.redirect_request(
+            request, None, 302, "Found", {}, "/ai-rmf/latest"
+        )
+        self.assertEqual(same_host.full_url, "https://www.nist.gov/ai-rmf/latest")
 
     def test_negative_fetch_findings_are_preserved_in_report(self):
         registry = {
