@@ -17,6 +17,7 @@ The machine-readable source register is sources.json. It records each upstream r
 - **Inspect AI — MIT.** Preserve copyright and permission notices if code is later redistributed. The optional task wrapper is original Palang code and stays out of production runtime.
 - **AgentBench — Apache-2.0 for the repository.** Its included/referenced datasets and environments may carry separate third-party terms. This integration adopts methodology only; it does not copy tasks, source code, datasets, or container environments. Every subdataset must receive a separate licence/access review before reuse.
 - **Langfuse — open-core.** The core outside designated ee paths is MIT; ee paths are subject to a separate enterprise licence. Palang uses only the OTLP receiver interface and does not bundle Langfuse server source. Do not infer MIT licensing for ee modules.
+- **Transect (AISI) — MIT with an additional vendored-code notice.** The Transect project has its own MIT LICENSE; its vendored Inspect Scout OpenClaw telemetry HAL has a separate MIT notice in LICENSES/inspect-scout-MIT.txt. Transect can inspect long-horizon timelines, token/context events, human interventions, sub-agent activity and judge disagreement. Structural mode can run without a judge model; judged classification needs provider credentials and can incur cost. The logs, frames and reports can contain prompts, system/scaffold instructions, human interventions, sub-agent instructions and model outputs, so Palang's decision is methodology/reference only and synthetic/redacted inputs only. Do not install it in production or send private RAHM/owner data.
 
 Compatibility decisions are intentionally conservative: only synthetic inputs, no third-party benchmark corpus, no code vendoring, no secrets in Git, and no private Palang records sent to an external evaluation/model service. These are engineering notes, not legal advice.
 
@@ -28,7 +29,7 @@ A read-only source monitor is available:
 
 python evaluations/research_observatory/source_monitor.py --format markdown
 
-It reads only the public GitHub repository trees and compares them with the reviewed pins. The existing Research Observatory workflow runs this monitor weekly on Monday at 03:17 UTC and also supports manual workflow dispatch. Results are published to the GitHub Actions run summary, not to a second ledger or queue.
+It reads only the public GitHub repository trees and compares them with the reviewed pins. The existing Research Observatory workflow runs the repository and research-stream monitors weekly on Monday at 03:17 UTC and also supports manual workflow dispatch. Results are published to the GitHub Actions run summary, not to a second ledger or queue.
 
 - An unchanged tree and licence fingerprint is reported as UNCHANGED.
 - A changed source tree is reported as SOURCE_REVIEW_REQUIRED.
@@ -50,9 +51,42 @@ The existing Research Observatory workflow performs a read-only weekly watch of 
 
 The watch publishes its observation time, commit/tree IDs, and review signals in the GitHub Actions run summary. It does not download source code, change the reviewed baseline, open upstream issues, add dependencies, send Palang data, or merge upstream changes. Any adoption decision remains under the existing Return Dock and NEXT-051.
 
+
+## Research, preprint, independent-evaluation and standards streams
+
+The second read-only monitor is configured in research_streams.json and run by the same weekly workflow. It adds:
+
+- OpenAI News publisher feed for research, engineering, safety and science announcements.
+- GitHub Blog and Changelog feeds for Actions, runner, API, security and platform changes.
+- arXiv cs.AI, cs.LG, cs.CL, cs.SE and cs.CR as **preprints**, never silently labelled peer-reviewed.
+- Crossref journal-article metadata as **publication candidates**; Crossref metadata alone does not establish peer review.
+- METR evaluation reports and UK AISI research/evaluations as independent-evaluator and government-research sources, with vendor participation and methods reviewed per report.
+- NIST AI Risk Management Framework development page as a standards/framework watch. Drafts, consultation windows and final versions remain distinct.
+- AISI's *Evidence & Trends in AI Monitorability* (2026-12-02) and its Transect announcement as named review candidates. Transect is evaluated for synthetic long-horizon timelines and provenance, not used as a private transcript ingestion service.
+- The arXiv preprint *Attack Policy Selection can Mislead Monitor Evaluators* (2026-11-25) as a preprint candidate. Its signal is translated into a synthetic countertest that varies attack-policy families and optimisation levels; it is not treated as peer-reviewed or as proof of deployment safety.
+- NIST's Draft Super Intelligence Risk Management Framework 2.0 (2026-12-09) is recorded as a draft for public comment with a listed deadline of 2027-02-08. It is a voluntary governance cross-check, not a final standard or regulation.
+
+Run locally:
+
+python evaluations/research_observatory/research_stream_monitor.py --format markdown
+
+The monitor outputs publication timestamps when available, links, short excerpts, evidence class and explicit review flags. It preserves fetch/parse failures as negative findings. RSS/Atom sources are limited to a recent lookback window; Crossref is discovery metadata; HTML pages are monitored by content fingerprint. First-run HTML fingerprints are BASELINE_CANDIDATE until independently reviewed. The monitor never changes its baseline automatically.
+
+The weekly workflow appends the output to the GitHub Actions run summary. No second event ledger, cursor database, source archive, scheduler, queue or mission is created. It does not download full papers/articles, install new dependencies, open upstream issues, accept claims, or change Palang code automatically. Material findings must be assessed for evidence quality, recency, independence, replication, limitations and direct relevance before being translated into a NEXT-051 engineering decision or counter-test.
+
+### Evidence grading
+
+| Class | Meaning | Promotion rule |
+|---|---|---|
+| T1 primary publisher/standards body | Official statement, changelog, draft or standard | Confirms what the publisher/body issued; does not validate performance claims by itself |
+| T2 independent evaluator | METR/AISI evaluation or research report | Inspect methods, task selection, evaluator independence, vendor partnership and limitations |
+| T2 journal metadata candidate | Crossref journal-article record | Confirm publisher version and peer-review status independently |
+| T2 preprint | arXiv submission | Label preprint; do not treat as peer-reviewed or replicated |
+| Unavailable/incomplete | Fetch, parse, truncated or date problem | Preserve as a negative finding; never reinterpret as "no updates" |
+
 ## Run local adapter contract tests
 
-Run: python -m unittest discover -s tests -p 'test_research_observatory_*.py' -v
+Run: python -m unittest discover -s tests -p 'test_research_*.py' -v
 
 ## Run the optional Inspect AI evaluation
 
@@ -86,16 +120,3 @@ The adapter is not yet wired into production A/B/C entrypoints. Wiring each engi
 - Langfuse OTLP ingestion: https://langfuse.com/integrations/native/opentelemetry
 - Inspect tasks and scorers: https://inspect.aisi.org.uk/tasks.html and https://inspect.aisi.org.uk/scorers
 - AgentBench: https://github.com/THUDM/AgentBench
-
-
-## Public research-stream contract test mirror
-
-The public LAB copy includes the metadata-only research stream monitor and registry for deterministic, synthetic-only contract tests. It does **not** run scheduled feed polling; Mother owns the canonical weekly source/research watch.
-
-The monitor's sources are official OpenAI and GitHub feeds, arXiv preprint feeds, Crossref journal metadata candidates, METR and AISI evaluation/research pages, and the NIST framework-development page. Evidence labels are intentionally conservative: arXiv is a preprint, Crossref metadata does not prove peer review, and evaluator reports require per-report independence/methodology review.
-
-Run the offline contract tests with:
-
-python -m unittest discover -s tests -p 'test_research_stream_*.py' -v
-
-The LAB workflow checks exact source and repeats the suite from a clean archive. No feed is contacted by these unit tests; no live feed result is inferred. The monitor does not persist a cursor, source baseline, queue or ledger, and it does not download article bodies.
