@@ -157,6 +157,71 @@ class ResearchStreamMonitorTests(unittest.TestCase):
         self.assertEqual(statuses["aisi"], "BASELINE_CANDIDATE")
         self.assertIn("FETCH_OR_PARSE_FAILED", as_markdown(report))
 
+    def test_declared_github_host_alias_is_allowed_but_not_open_redirect(self):
+        source = {
+            "id": "github-blog", "kind": "rss_or_atom",
+            "url": "https://blog.github.com/feed/",
+            "allowed_redirect_hosts": ["blog.github.com", "github.blog"],
+            "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
+            "lookback_days": 21, "maximum_items": 10,
+        }
+        def alias_fetcher(url):
+            return RSS, "https://github.blog/feed/"
+        result = inspect_source(source, now=NOW, fetcher=alias_fetcher)
+        self.assertEqual(result["status"], "ITEMS_FOUND")
+        self.assertEqual(result["final_url"], "https://github.blog/feed/")
+
+    def test_unlisted_redirect_alias_is_rejected(self):
+        source = {
+            "id": "github-blog", "kind": "rss_or_atom",
+            "url": "https://blog.github.com/feed/",
+            "allowed_redirect_hosts": ["blog.github.com", "github.blog"],
+            "evidence_class": "OFFICIAL_PLATFORM_CHANGELOG",
+            "lookback_days": 21, "maximum_items": 10,
+        }
+        def bad_fetcher(url):
+            return RSS, "https://evil.example/feed/"
+        result = inspect_source(source, now=NOW, fetcher=bad_fetcher)
+        self.assertEqual(result["status"], "FETCH_OR_PARSE_FAILED")
+        self.assertEqual(result["error_code"], "CROSS_HOST_REDIRECT_REJECTED")
+
+    def test_seeded_aisi_and_nist_findings_are_visible_in_run_summary(self):
+        registry = {
+            "schema": "palang.research-streams.v1",
+            "sources": [
+                {
+                    "id": "aisi", "kind": "html_snapshot",
+                    "url": "https://www.aisi.gov.uk/research",
+                    "evidence_class": "GOVERNMENT_EVALUATION_RESEARCH",
+                    "initial_review_candidates": [
+                        {"title": "Evidence & Trends in AI Monitorability",
+                         "published_at": "2026-12-02",
+                         "palang_countertest": "Check long-horizon trace completeness."}
+                    ]
+                },
+                {
+                    "id": "nist", "kind": "html_snapshot",
+                    "url": "https://www.nist.gov/itl/si-risk-management-framework",
+                    "evidence_class": "STANDARD_OR_FRAMEWORK",
+                    "initial_review_candidates": [
+                        {"title": "Draft Super Intelligence Risk Management Framework 2.0",
+                         "published_at": "2026-12-09",
+                         "consultation_deadline": "2027-02-08",
+                         "palang_relevance": "Use as a voluntary governance cross-check only."}
+                    ]
+                }
+            ]
+        }
+        report = observe(
+            registry, now=NOW,
+            fetcher=lambda url: (b"<html>first snapshot</html>", url),
+        )
+        rendered = as_markdown(report)
+        self.assertIn("Evidence & Trends in AI Monitorability", rendered)
+        self.assertIn("Check long-horizon trace completeness.", rendered)
+        self.assertIn("2027-02-08", rendered)
+        self.assertIn("BASELINE_CANDIDATE", rendered)
+
     def test_invalid_registry_is_rejected(self):
         with self.assertRaisesRegex(ResearchStreamError, "schema"):
             observe({"schema": "wrong", "sources": []}, now=NOW)
